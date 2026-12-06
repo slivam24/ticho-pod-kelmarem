@@ -486,3 +486,11 @@ Požadavek uživatele: po spuštění menu s volbou spustit nebo načíst hru. P
 - **Šablona popisu předmětu:** „Účinek“ (statistiky, které předmět mění), u kusu v batohu porovnání s nasazeným, kvalita a odolnost, nakonec krátký popis bez čísel. Platí v batohu, na postavě i v obchodě. Čísla hra skládá z dat předmětu, v textech popisů nejsou.
 - **Texty se musí vejít:** test `test_text_fit` otevře všechny obrazovky, projde všechna tlačítka a každý text z překladové tabulky (i jako řeč v dialogu) a v pixelech hlídá, že se vejde na své místo, do rámečku a na obrazovku. Pouští se po každé změně textů nebo rozhraní. Měří se v pixelech, ne podle počtu znaků, protože písmo je proporcionální (každé písmeno má jinou šířku).
 - **Podklady srovnané se stavem hry** (zadal uživatel 6. 12. 2026): design dokument, inventář a výroba, postavy, příběh, mapa, rozpis dnů a roadmapa odpovídají hře k 6. 12. 2026. Zjištěno při srovnání: bonus krumpáče k zásahu Úderu (Pevný +1, Mistrovský +2) v design dokumentu ve hře není. [OTEVŘENÉ] doplnit do hry, nebo z dokumentu vyškrtnout.
+
+## Obrázky k minihrám (zadal uživatel 6. 12. 2026, podoba Claude, lze změnit)
+
+- Důvod: minihry byly abstraktní (kruhy, pruhy, šipky) a hráč nepoznal, jak souvisí s tím, co vyrábí nebo těží.
+- **Výroba:** nahoře řádek ikon suroviny × počet → výrobek. Pod ním scénka podle činnosti: kožich na rámu a palička (úder Enterem, kůže se s každým úderem zesvětlí), výheň s kelímkem mědi a měchem (barva mědi a plameny podle žáru), u steaku ohniště s masem na roštu (maso tmavne, při přepálení zčerná), cihla, průvlak a kleště s drátem (drát se chvěje a rudne před prasknutím), kus kůže nebo hadru s křídovou čarou, jehlou a stehy, trn s navíjenými závity. Ukazatele (teploměr, napětí) zůstávají vedle scénky.
+- Nápovědy pojmenovávají činnost (Vydělávání, Tavení, Vaření, Tažení drátu, Navíjení, Šití) místo jména minihry.
+- **Těžba:** nad lištou je ložisko s měděnými krystaly. Praská podle ubrané odolnosti, krumpáč při úderu švihne a zásah odrazí kamínky.
+- Vše je kreslené v kódu, bez cizích assetů. Pravidla miniher se nemění.

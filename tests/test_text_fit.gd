@@ -163,6 +163,15 @@ func _initialize() -> void:
 	await sweep(main.workshop_ui, "dílna")
 	main.workshop_ui.hide()
 
+	var cg = main.get_node("CraftGame")  # minihry výroby: nápověda a řádek surovin
+	for r in [["drum", "tan"], ["heat", "smelt"], ["heat", "steak"], ["tension", "draw"], ["ring", "ring_mdr"], ["stitch", "sturdy_vest"]]:
+		var rec: Dictionary = root.get_node("Craft").RECIPES[r[1]]
+		var out: String = rec.get("piece", rec.get("out", {}).keys().front() if rec.has("out") else "")
+		cg.play(r[0], 1, 1.0, rec.in, out, rec.get("out", {}).get(out, 1))
+		await process_frame
+		check_fit(cg, "minihra " + r[1])
+		cg._end(-1.0)
+
 	main.level_up.open()
 	await sweep(main.level_up, "nová úroveň")
 	main.level_up.hide()

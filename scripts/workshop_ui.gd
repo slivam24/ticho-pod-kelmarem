@@ -183,7 +183,8 @@ func craft(id: String) -> void:
 		_say(tr(why), Color(1, 0.45, 0.4))
 		return
 	var r: Dictionary = Craft.RECIPES[id]
-	var acc: float = await get_node("../CraftGame").play(r.game, Hero.craft_level(), 1.0)
+	var out: String = r.get("piece", r.get("out", {}).keys().front() if r.has("out") else "")
+	var acc: float = await get_node("../CraftGame").play(r.game, Hero.craft_level(), 1.0, r.in, out, r.get("out", {}).get(out, 1))
 	if acc < 0.0:
 		return
 	finish_craft(id, acc)
@@ -202,7 +203,7 @@ func table_repair(uid: int) -> void:
 	var p := Gear.piece(uid)
 	if p.is_empty() or not Craft.repair_info(p.id).size() == 2:
 		return
-	var acc: float = await get_node("../CraftGame").play(Craft.repair_info(p.id)[1], Hero.craft_level(), 1.0)
+	var acc: float = await get_node("../CraftGame").play(Craft.repair_info(p.id)[1], Hero.craft_level(), 1.0, {Craft.repair_info(p.id)[0]: 1}, p.id)
 	if acc < 0.0:
 		return
 	if Craft.repair(uid, acc):
