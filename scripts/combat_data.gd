@@ -1,0 +1,86 @@
+class_name CombatData
+## Data boje. Pět schopností hrdiny podle docs/design-dokument.md (rozhodnuto 5. 12. 2026), nepřátelé podle SRD 5.2.1 (CC-BY-4.0).
+## Cena schopnosti: energy (výchozí 1), mana (výchozí 0), cd = cooldown v tazích (výchozí 0).
+
+const ENERGY_COST := 1  ## cena jednoho úderu při těžbě (platí jen pro těžbu)
+
+## kind: attack (d20 + stat + bonus dovednosti + hit proti Obraně), save (cíl hází d20 + save proti 8 + stat + bonus dovednosti,
+## při úspěchu polovina), heal, bless, cleanse (zruší stavy jako otrava), meditate (mana + první použití za den energie).
+## target: enemy, all_enemies, self. dice: [počet, stěny]. add_mod: kolikrát se přičte modifikátor stat k zásahu kostek.
+const ABILITIES := {
+	"strike": {"name": "AB_STRIKE", "energy": 2, "kind": "attack", "stat": "sil", "hit": -5, "dice": [2, 8], "add_mod": 2, "target": "enemy"},
+	"cure": {"name": "AB_CURE", "mana": 2, "cd": 1, "kind": "heal", "stat": "mdr", "dice": [2, 8], "add_mod": 1, "cleanse_from": 3, "target": "self"},
+	"lightning_bolt": {"name": "AB_LIGHTNING_BOLT", "mana": 2, "kind": "attack", "stat": "mdr", "dice": [1, 8], "add_mod": 1, "target": "enemy"},
+	"meditate": {"name": "AB_MEDITATE", "energy": 0, "cd": 4, "kind": "meditate", "mana_gain": 4, "energy_gain": 2, "target": "self"},
+	"thunderstorm": {"name": "AB_THUNDERSTORM", "mana": 5, "cd": 3, "kind": "save", "stat": "mdr", "save": "obr", "dice": [3, 8], "add_mod": 1, "target": "all_enemies"},
+	"bite": {"name": "AB_BITE", "kind": "attack", "stat": "obr", "dice": [1, 3], "target": "enemy"},
+	"big_bite": {"name": "AB_BITE", "kind": "attack", "stat": "obr", "dice": [1, 4], "add_mod": 1, "target": "enemy"},
+	"guardian_bite": {"name": "AB_BITE", "kind": "attack", "stat": "obr", "dice": [1, 6], "add_mod": 1, "target": "enemy"},
+	"claw": {"name": "AB_CLAW", "kind": "attack", "stat": "sil", "dice": [1, 6], "add_mod": 1, "target": "enemy"},
+	"crushing_bite": {"name": "AB_CRUSHING_BITE", "mana": 2, "cd": 1, "kind": "attack", "stat": "sil", "dice": [2, 6], "add_mod": 1, "target": "enemy"},
+}
+
+static func energy_cost(id: String) -> int:
+	return ABILITIES[id].get("energy", 1)
+
+
+static func mana_cost(id: String) -> int:
+	return ABILITIES[id].get("mana", 0)
+
+
+static func cooldown(id: String) -> int:
+	return ABILITIES[id].get("cd", 0)
+
+## Krysa je oproti SRD zesílená (4 životy, 1d3), rozhodnuto 3. 12. 2026.
+const ENEMIES := {
+	"rat": {"name": "EN_RAT", "hp": 4, "defense": 10, "energy": 10, "mana": 0, "prof": 2,
+		"mods": {"obr": 0, "odl": -1}, "abilities": ["bite"], "xp": 1,
+		"flee_dc": 5, "drops": {"rat_tail": 0.5, "rat_pelt": 0.5, "rat_meat": 0.4}},
+	## Velká krysa podle SRD (7 životů, Obrana 13, kousnutí +5 za 1d4 + 3), bez Pack Tactics. Rozhodnuto 4. 12. 2026.
+	"big_rat": {"name": "EN_BIG_RAT", "hp": 7, "defense": 13, "energy": 12, "mana": 0, "prof": 2,
+		"mods": {"obr": 3, "odl": 0}, "abilities": ["big_bite"], "xp": 3,
+		"flee_dc": 10, "sprite": "res://assets/ninja/actors/MouseBlack/SpriteSheet.png",
+		"drops": {"big_rat_tail": 1.0, "rat_pelt": 1.0, "rat_meat": 0.8}},
+	## Krysí strážce (vlastní, 5. 12. 2026, oblast 3): 20 životů, Obrana 13, kousnutí +5 za 1d6 + 3, 6 zkušeností.
+	"rat_guardian": {"name": "EN_RAT_GUARDIAN", "hp": 20, "defense": 13, "energy": 14, "mana": 0, "prof": 2,
+		"mods": {"obr": 3, "odl": 2}, "abilities": ["guardian_bite"], "xp": 6, "flee_dc": 12,
+		"sprite": "res://assets/ninja/actors/MouseBlack/SpriteSheet.png", "tint": Color(1.0, 0.7, 0.5),
+		"drops": {"big_rat_tail": 1.0, "rat_pelt": 1.0, "rat_meat": 0.8}},
+	## Boss: Krysí matka, síla podle Goblin Boss ze SRD (CR 1). Drtivé kousnutí stojí manu, pak drápy. Rozhodnuto 4. 12. 2026.
+	"rat_mother": {"name": "EN_RAT_MOTHER", "hp": 30, "defense": 14, "energy": 30, "mana": 6, "prof": 3,
+		"mods": {"sil": 3, "obr": 2, "odl": 2}, "abilities": ["crushing_bite", "claw"], "xp": 15, "flee_dc": 14},
+}
+
+
+## Kořist z poražených nepřátel: {předmět: počet}. Každý předmět padá se svou šancí.
+static func roll_drops(enemy_ids: Array, rng: RandomNumberGenerator) -> Dictionary:
+	var out := {}
+	for id in enemy_ids:
+		var drops: Dictionary = ENEMIES[id].get("drops", {})
+		for item in drops:
+			if rng.randf() < drops[item]:
+				out[item] = out.get(item, 0) + 1
+	return out
+
+
+## Skupiny nepřátel podle oblasti dolů: [váha, [nepřátelé]] (docs: Těžební oblasti a nepřátelé, 5. 12. 2026).
+const GROUPS := {
+	1: [[80, ["rat"]], [20, ["rat", "rat"]]],
+	2: [[30, ["big_rat"]], [25, ["rat", "rat", "rat"]], [25, ["big_rat", "rat", "rat"]], [20, ["big_rat", "big_rat"]]],
+	3: [[30, ["big_rat", "big_rat", "big_rat"]], [30, ["rat_guardian", "big_rat", "big_rat"]],
+		[25, ["rat_guardian", "rat_guardian", "big_rat"]], [15, ["rat_guardian", "rat_guardian", "rat_guardian"]]],
+}
+
+
+## Vylosuje skupinu pro oblast. single = hrdina ještě nemá Blesk: z víc nepřátel zbude jen první.
+static func roll_group(area: int, single: bool, rng: RandomNumberGenerator) -> Array:
+	var table: Array = GROUPS[area]
+	var total := 0
+	for row in table:
+		total += row[0]
+	var pick := rng.randi_range(1, total)
+	for row in table:
+		pick -= row[0]
+		if pick <= 0:
+			return row[1].slice(0, 1) if single else row[1].duplicate()
+	return table[0][1].duplicate()

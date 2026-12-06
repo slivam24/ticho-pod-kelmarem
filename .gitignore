@@ -1,0 +1,15 @@
+# Godot 4
+.godot/
+.import/
+export.cfg
+export_presets.cfg
+*.translation
+# Mono (nepoužíváme, pro jistotu)
+.mono/
+data_*/
+mono_crash.*.json
+# OS
+.DS_Store
+Thumbs.db
+# Exporty (build pro PC a web)
+build/

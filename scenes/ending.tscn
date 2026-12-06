@@ -1,0 +1,28 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ending.gd" id="1"]
+
+[node name="Ending" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1")
+
+[node name="Bg" type="ColorRect" parent="."]
+offset_right = 320.0
+offset_bottom = 180.0
+color = Color(0.05, 0.05, 0.08, 1)
+
+[node name="Text" type="Label" parent="."]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 304.0
+offset_bottom = 148.0
+theme_override_font_sizes/font_size = 10
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="Menu" type="HBoxContainer" parent="."]
+offset_left = 16.0
+offset_top = 152.0
+offset_right = 304.0
+offset_bottom = 172.0
+alignment = 1

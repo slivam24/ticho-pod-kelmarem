@@ -1,0 +1,79 @@
+// Oblast 1: Horní štoly 48×28
+// Scéna oblasti 1 je mine.tscn (rozhodl Claude 6. 12. 2026, lze změnit: uložené hry a testy).
+scene: res://scenes/maps/mine.tscn
+tileset: res://assets/ninja/tiles/mine.tres
+root: res://scripts/mine_area.gd
+legend:
+# tile 4 look=wall
+. tile 3 look=floor detail=3
+v vein
+R enemy
+// R: skupina krys. Závazný je počet (o 50 % víc než v docs, rozhodl uživatel 6. 12. 2026), místo je jen výchozí: při každém vstupu se skupiny rozmístí náhodně (main.scatter_rats).
+@ warp res://scenes/maps/prison.tscn 19,1
+G warp res://scenes/maps/mine2.tscn 51,30 level=4
+H node ThunderStone
+Y node WhisperVein
+q node OldPickaxe
+B node Package
+P marker Support
+// jen pro oko (E, rozhodl Claude 6. 12. 2026, lze změnit): koleje s vozíkem, podpěry, trámy a pochodně na stěnách; na zemi jen pár kamenů a hlušiny (uživatel)
+= deco rail
+m deco minecart
+at:
+42,5 deco stairs
+43,5 deco stairs
+22,10 deco support
+25,10 deco support
+22,13 deco support
+25,13 deco support
+5,0 deco torch
+8,0 deco beam
+18,1 deco beam
+21,1 deco torch
+24,1 deco beam
+27,1 deco torch
+30,1 deco beam
+4,9 deco torch
+9,9 deco beam
+40,10 deco torch
+45,10 deco beam
+17,13 deco torch
+20,13 deco beam
+28,13 deco beam
+31,13 deco torch
+12,22 deco torch
+4,1 deco cobweb
+16,2 deco cobweb
+40,11 deco cobweb
+46,11 deco rock
+3,19 deco rock
+16,20 deco ore_rock
+map:
+################################################
+####......######################################
+####.Y....######................################
+####......######..v.............################
+######..####q................v..################
+######..####.........R..........##########GG####
+######..########................##########..####
+######..########................##########..####
+######..########................##########..####
+######..##############....################..####
+###........###########P..P################..####
+###........###########....##############.......#
+###...R....###########....##############.....H.#
+###........###########....##############.......#
+###........###....................######.......#
+###..v.....###....................######.......#
+###........###..v.................######.......#
+###.........................R..................#
+###m===========================================#
+###........###...........=.....v..######....v..#
+##############...........=........######.......#
+##############...........=........##############
+######################...=######################
+##########.....#######...=######################
+##########.....#######...=######################
+##########.B.............=######################
+##########...............=######################
+##########.....#######.@@.######################

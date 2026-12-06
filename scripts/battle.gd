@@ -1,0 +1,187 @@
+class_name Battle
+extends RefCounted
+## Logika tahového boje bez UI. Strany: 0 = hrdina (později i spojenci), 1 = nepřátelé.
+## Hlavní hrdina je první v seznamu heroes: když mu dojde energie, usne a boj je prohraný.
+
+var fighters: Array[Combatant] = []
+var order: Array[Combatant] = []  ## pořadí podle iniciativy
+var turn := 0
+var outcome := ""  ## "" = boj běží, "won", "lost" (0 života), "asleep" (0 energie), "fled"
+var xp_gain := 0
+var rng: RandomNumberGenerator
+
+
+func _init(heroes: Array, enemies: Array, rng_: RandomNumberGenerator = null) -> void:
+	rng = rng_ if rng_ else RandomNumberGenerator.new()
+	fighters.assign(heroes + enemies)
+	for f in fighters:
+		f.cooldowns = {}
+		f.bless = 0
+		f.initiative = roll(20) + f.mod("obr")
+	order = fighters.duplicate()
+	order.sort_custom(func(a, b): return a.initiative > b.initiative \
+			or (a.initiative == b.initiative and a.side < b.side))
+
+
+func roll(sides: int, count := 1) -> int:
+	var total := 0
+	for i in count:
+		total += rng.randi_range(1, sides)
+	return total
+
+
+func current() -> Combatant:
+	return order[turn]
+
+
+func foes(f: Combatant) -> Array:
+	return fighters.filter(func(o): return o.side != f.side and o.alive())
+
+
+func can_use(f: Combatant, id: String) -> bool:
+	return f.energy >= CombatData.energy_cost(id) and f.mana >= CombatData.mana_cost(id) \
+			and f.cooldowns.get(id, 0) == 0
+
+
+## Bojovník na tahu použije schopnost. Vrátí řádky do záznamu boje.
+func use(id: String, target: Combatant = null) -> PackedStringArray:
+	var u := current()
+	var out := PackedStringArray()
+	if outcome != "" or not id in u.abilities or not can_use(u, id):
+		return out
+	var ab: Dictionary = CombatData.ABILITIES[id]
+	u.energy -= CombatData.energy_cost(id)
+	u.mana -= CombatData.mana_cost(id)
+	u.cooldowns[id] = CombatData.cooldown(id)
+	u.casts[id] = u.casts.get(id, 0) + 1
+	if id == "strike":
+		u.strikes_used += 1
+	out.append(tr("LOG_USES") % [tr(u.name_key), tr(ab.name)])
+	var targets: Array
+	match ab.target:
+		"self":
+			targets = [u]
+		"all_enemies":
+			targets = foes(u)
+		_:
+			targets = [target if target and target.alive() else foes(u)[0]]
+	for t in targets:
+		match ab.kind:
+			"attack":
+				var r := roll(20)
+				var bonus := roll(4) if u.bless > 0 else 0
+				if r != 1 and (r == 20 or r + u.mod(ab.stat) + u.prof + ab.get("hit", 0) + bonus >= t.defense):
+					var dice: Array = ab.upgrade[1] if ab.has("upgrade") and u.level >= ab.upgrade[0] else ab.dice
+					var dice_count: int = dice[0] * (2 if r == 20 else 1)
+					var dmg: int = roll(dice[1], dice_count) + u.mod(ab.stat) * int(ab.get("add_mod", 0))
+					_damage(t, maxi(dmg, 0), out, r == 20)
+				else:
+					out.append(tr("LOG_MISS") % tr(t.name_key))
+			"save":
+				var dmg := roll(ab.dice[1], ab.dice[0]) + u.mod(ab.stat) * int(ab.get("add_mod", 0))
+				var bonus := roll(4) if t.bless > 0 else 0
+				if roll(20) + t.mod(ab.save) + bonus >= 8 + u.mod(ab.stat) + u.prof:
+					dmg /= 2
+				_damage(t, dmg, out, false)
+			"heal":
+				var amount: int = roll(ab.dice[1], ab.dice[0]) + u.mod(ab.stat)
+				t.hp = mini(t.max_hp, t.hp + amount)
+				out.append(tr("LOG_HEAL") % [tr(t.name_key), amount])
+				if u.level >= ab.get("cleanse_from", 99):
+					t.statuses.clear()
+			"meditate":
+				t.mana = mini(t.max_mana, t.mana + ab.mana_gain)
+				var gain := 0
+				if not t.meditated:
+					t.meditated = true
+					gain = ab.energy_gain
+					t.energy = mini(t.energy + gain, t.max_energy + gain)  # nad maximum nejvýš o 2 do spánku
+				out.append(tr("LOG_MEDITATE") % [tr(t.name_key), ab.mana_gain, gain])
+			"cleanse":
+				t.statuses.clear()
+				out.append(tr("LOG_CLEANSE") % tr(t.name_key))
+			"bless":
+				t.bless = ab.turns
+				out.append(tr("LOG_BLESS") % tr(t.name_key))
+	_end_turn(u, id, out)
+	return out
+
+
+## Obtížnost útěku = nejsilnější žijící nepřítel.
+func flee_dc(f: Combatant) -> int:
+	var dc := 0
+	for e in foes(f):
+		dc = maxi(dc, e.flee_dc)
+	return dc
+
+
+## Útěk: d20 + Obratnost proti obtížnosti útěku, neúspěch stojí tah.
+func flee() -> PackedStringArray:
+	var u := current()
+	var out := PackedStringArray()
+	if outcome != "":
+		return out
+	if roll(20) + u.mod("obr") >= flee_dc(u):
+		outcome = "fled"
+		out.append(tr("LOG_FLEE_OK"))
+	else:
+		out.append(tr("LOG_FLEE_FAIL"))
+		_end_turn(u, "", out)
+	return out
+
+
+## Tah nepřítele: první použitelná schopnost na náhodný cíl.
+func enemy_turn() -> PackedStringArray:
+	var u := current()
+	for id in u.abilities:
+		if can_use(u, id):
+			var targets := foes(u)
+			return use(id, targets[rng.randi() % targets.size()])
+	var out := PackedStringArray([tr("LOG_WAIT") % tr(u.name_key)])
+	_end_turn(u, "", out)
+	return out
+
+
+func _damage(t: Combatant, dmg: int, out: PackedStringArray, crit: bool) -> void:
+	t.hits_taken += 1
+	t.hp = maxi(0, t.hp - dmg)
+	out.append(tr("LOG_CRIT" if crit else "LOG_HIT") % [tr(t.name_key), dmg])
+	if not t.alive():
+		out.append(tr("LOG_DOWN") % tr(t.name_key))
+
+
+func _end_turn(u: Combatant, used: String, out: PackedStringArray) -> void:
+	for id in u.cooldowns:
+		if id != used and u.cooldowns[id] > 0:
+			u.cooldowns[id] -= 1
+	if u.bless > 0 and used != "bless":
+		u.bless -= 1
+	var heroes := fighters.filter(func(f): return f.side == 0)
+	if fighters.all(func(f): return f.side == 0 or not f.alive()):
+		outcome = "won"
+		for f in fighters:
+			if f.side == 1:
+				xp_gain += f.xp
+		out.append(tr("LOG_WON") % xp_gain)
+	elif not heroes.any(func(f): return f.alive()):
+		outcome = "lost"
+		out.append(tr("LOG_LOST"))
+	elif fighters[0].energy <= 0:
+		outcome = "asleep"
+		out.append(tr("LOG_ASLEEP"))
+	else:
+		turn = (turn + 1) % order.size()
+		while not order[turn].alive():
+			turn = (turn + 1) % order.size()
+
+
+## Hrdina na tahu použije předmět z inventáře (nestojí energii, ale stojí tah).
+func use_item(id: String, inventory: Node) -> PackedStringArray:
+	var u := current()
+	var out := PackedStringArray()
+	if outcome != "" or not ItemData.usable(id) or not inventory.remove(id):
+		return out
+	out.append(tr("LOG_USES") % [tr(u.name_key), tr(ItemData.ITEMS[id].name)])
+	out.append_array(ItemData.apply(id, u, rng))
+	_end_turn(u, "", out)
+	return out

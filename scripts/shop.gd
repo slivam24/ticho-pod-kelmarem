@@ -1,0 +1,83 @@
+class_name Shop
+## Obchod vedoucího směny: ceny podle reputace u zaměstnanců a nákup/prodej přes Inventory.
+
+const GOODS: Array[String] = ["potion_healing", "potion_energy", "potion_mana", "mine_helmet", "sturdy_pickaxe", "master_pickaxe", "rag", "bread_cheese", "stew"]  ## co obchodník prodává (zásoby neomezené)
+const REP_STEP := 0.05  ## každých 10 bodů reputace ±5 %
+const REP_CAP := 0.25
+const BLACK_RISK := 0.1  ## šance, že stráže při návštěvě černého trhu něco zahlédnou
+const BLACK_ORE := 3  ## rudu Pištík vykupuje dráž než obchodník
+const BLACK_ORE_FRIEND := 4  ## při reputaci u vězňů 30+
+## Hodnota hotových kusů (základ prodeje i zakázek, docs: Prodej vyrobených kusů).
+const PIECE_VALUE := {"cloth_cap": 6, "rag_gloves": 6, "leather_boots": 15, "leather_gloves": 18, "leather_helmet": 24, "leather_vest": 36, "sturdy_vest": 60,
+		"ring_sil": 24, "ring_obr": 24, "ring_odl": 24, "ring_int": 24, "ring_mdr": 24, "ring_cha": 24, "ring_endurance": 24}
+const QUALITY_COEF := [0.25, 0.5, 0.75, 1.0]  ## Zmetek, Špatná, Slabá, Normální a výš
+
+
+## Sleva (kladná) nebo přirážka (záporná) podle reputace u zaměstnanců.
+static func rep_factor(rep: int) -> float:
+	return clampf(REP_STEP * int(rep / 10.0), -REP_CAP, REP_CAP)
+
+
+static func buy_price(id: String, rep := 0) -> int:
+	return maxi(1, ceili(ItemData.ITEMS[id].buy * (1.0 - rep_factor(rep))))
+
+
+static func sell_price(id: String, rep := 0) -> int:
+	return maxi(1, floori(ItemData.ITEMS[id].sell * (1.0 + rep_factor(rep))))
+
+
+static func can_sell(id: String) -> bool:
+	return ItemData.ITEMS.has(id) and ItemData.ITEMS[id].has("sell")
+
+
+static func buy(inv: Node, id: String, rep := 0) -> bool:
+	if not id in GOODS:
+		return false
+	var price := buy_price(id, rep)
+	if inv.gold < price:
+		return false
+	if not inv.add(id):  # plný batoh: peníze zůstanou
+		return false
+	inv.gold -= price
+	return true
+
+
+## Kolik kusů jde prodat. reserved = ruda na neodevzdanou normu (Day.reserved()), ta zůstává hrdinovi.
+static func sellable(inv: Node, id: String, reserved := 0) -> int:
+	if not can_sell(id):
+		return 0
+	return maxi(0, inv.count(id) - (reserved if id == "ore" else 0))
+
+
+## unit = cena za kus, když ji neurčuje obchodník (černý trh).
+static func sell(inv: Node, id: String, amount := 1, rep := 0, reserved := 0, unit := 0) -> bool:
+	if amount > sellable(inv, id, reserved) or not inv.remove(id, amount):
+		return false
+	inv.gold += (unit if unit > 0 else sell_price(id, rep)) * amount
+	inv.changed.emit()
+	return true
+
+
+## Výkupní cena rudy na černém trhu podle reputace u vězňů.
+static func black_price(inmates := 0) -> int:
+	return BLACK_ORE_FRIEND if inmates >= 30 else BLACK_ORE
+
+
+## Výkup kusu: 50 % hodnoty × koeficient kvality × stav (odolnost), reputace u zaměstnanců jako u rudy. 0 = kus se nevykupuje.
+static func piece_price(p: Dictionary, rep := 0) -> int:
+	if not PIECE_VALUE.has(p.id) or p.max <= 0:
+		return 0
+	var coef: float = QUALITY_COEF[mini(p.q, QUALITY_COEF.size()) - 1]
+	return maxi(1, floori(PIECE_VALUE[p.id] * 0.5 * coef * (float(p.dur) / p.max) * (1.0 + rep_factor(rep))))
+
+
+## Prodá nenasazený kus podle uid. False, když nejde.
+static func sell_piece(inv: Node, gear: Node, uid: int, rep := 0) -> bool:
+	var p: Dictionary = gear.piece(uid)
+	if p.is_empty() or uid in gear.equipped.values() or piece_price(p, rep) == 0:
+		return false
+	inv.gold += piece_price(p, rep)
+	gear.owned.erase(p)
+	gear.changed.emit()
+	inv.changed.emit()
+	return true

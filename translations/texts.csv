@@ -1,0 +1,732 @@
+keys,cs
+MSG_SAVED,Uloženo
+MSG_SAVE_FAILED,Uložení se nepovedlo
+MSG_LOADED,Načteno
+MSG_NO_SAVE,Žádná uložená hra
+HERO_NAME,Šaman
+EN_RAT,Krysa
+AB_CURE,Léčení
+AB_BITE,Kousnutí
+MENU_ABILITY,Schopnost
+MENU_ITEM,Předmět
+MENU_FLEE,Útěk
+MENU_BACK,Zpět
+MENU_NO_ITEMS,Nemáš žádné předměty.
+STATS,Úr. %d   Život %d/%d   Energie %d/%d   Mana %d/%d
+LOG_START,Útočí na tebe: %s!
+LOG_USES,%s: %s
+LOG_HIT,%s dostane %d poškození.
+LOG_CRIT,Kritický zásah! %s dostane %d poškození.
+LOG_MISS,%s uhne.
+LOG_DOWN,%s padá.
+LOG_HEAL,%s se uzdraví o %d.
+LOG_BLESS,%s cítí posilu.
+LOG_FLEE_OK,Útěk se podařil.
+LOG_FLEE_FAIL,Útěk se nepodařil.
+LOG_WAIT,%s čeká.
+LOG_WON,Vítězství! Zkušenosti +%d.
+LOG_LOST,Ztrácíš vědomí.
+LOG_ASLEEP,Došla ti energie a usínáš.
+LEVEL_UP,"Úroveň %d! Vyber vlastnost (zbývá bodů: %d). 4 body v jedné vlastnosti = +1."
+STAT_SIL,Síla
+STAT_OBR,Obratnost
+STAT_ODL,Odolnost
+STAT_INT,Inteligence
+STAT_MDR,Moudrost
+STAT_CHA,Charisma
+AB_LIGHTNING_BOLT,Blesk
+LOG_CLEANSE,%s je očištěn.
+CHAR_LEVEL,Úroveň %d
+CHAR_XP,Zkušenosti %d/%d
+CHAR_XP_MAX,Zkušenosti %d
+CHAR_HP,Život %d/%d
+CHAR_ENERGY,Energie %d/%d
+CHAR_MANA,Mana %d/%d
+CHAR_DEFENSE,Obrana %d
+CHAR_PROF,Dovednost +%d
+CHAR_POINTS,Rozdělit body (%d)
+CHAR_ABILITIES,Do boje (%d/%d):
+CHAR_COST,"%s: energie %d, mana %d, cooldown %d"
+CHAR_FULL,"Do boje se vejdou jen 4 schopnosti, nejdřív nějakou odeber."
+CHAR_LAST,Aspoň jedna schopnost musí zůstat.
+CHAR_HINT,"Enter: sundat / vybrat   Esc: zavřít"
+ABIL_HINT,"Enter: vzít do boje / odebrat (nejvýš 4)   Esc: zavřít"
+CHAR_LEARNED,Nová schopnost: %s
+IT_ORE,Ruda
+IT_ORE_DESC,"Ruda z dolů. Odevzdává se jako denní norma, přebytek jde prodat."
+IT_POTION_HEALING,Léčivý lektvar
+IT_POTION_HEALING_DESC,Vyléčí 2d4 + 2 životů. Použij Enterem.
+INV_TITLE,Inventář
+INV_EMPTY,Inventář je prázdný.
+INV_HINT,"Enter: použít / nasadit   Esc: zavřít"
+INV_HEADER,"Batoh     Zlaťáky: %d     Místa: %d/%d"
+INV_CANT_USE,Teď se nedá použít.
+INV_EQUIPPED,Nasazeno. Sundat jde na záložce Postava (E).
+INV_COUNT,Počet: %d
+INV_ENTER_USE,Enter: použít.
+INV_ENTER_EQUIP,Enter: nasadit.
+QUEST_REWARD,Odměna: %s
+REWARD_XP,zkušenosti +%d
+MINE_TITLE,"Odolnost ložiska %d, úder %d"
+MINE_HIT,Zásah! odolnost -%d
+MINE_NEAR,Těsně vedle: odolnost -%d
+MINE_MISS,Vedle: odolnost -%d
+MINE_HINT,Enter: úder
+MINE_NO_ENERGY,Nemáš energii na těžbu.
+MINE_ORE,Ruda +%d
+MINE_LEVEL,Těžba: úroveň %d!
+MINE_RAT,Z díry vylezla krysa!
+NPC_MERCHANT_NAME,Grim Taler
+SHOP_TITLE,%s: obchod     Zlaťáky: %d
+SHOP_WELCOME,"Co to bude? Rudu vykoupím, lektvar prodám."
+SHOP_BUY,%s  (%d zl)
+SHOP_SELL,%s ×%d  (%d zl/ks)
+SHOP_SELL_ALL,"%s: vše (%d zl)"
+SHOP_BOUGHT,"Koupeno: %s. Máš %d ks, zbývá %d zl."
+SHOP_NO_GOLD,"Na %s nemáš dost zlaťáků: stojí %d zl, máš %d zl."
+SHOP_BAG_FULL,"%s se ti už nevejde, batoh je plný. Něco prodej nebo spotřebuj."
+SHOP_SOLD,Prodáno: %s ×%d za %d zl.
+SHOP_HINT,"Enter: koupit / prodat   Esc: odejít"
+SHOP_H_NORM,Norma:
+SHOP_H_BUY,Koupit – %s:
+SHOP_H_SELL,Prodat – %s:
+INV_GOLD,Inventář     Zlaťáky: %d
+NORM_DELIVER,Odevzdat normu: %d rudy (máš %d)
+NORM_DELIVERED,"Norma převzata. Dobrá práce, vězni."
+NORM_MISSING,Na normu ti chybí %d rudy.
+NORM_HUD,"Den %d, %s   Norma: %d/%d rudy"
+NORM_HUD_DONE,"Den %d, %s   Norma odevzdána"
+DAY_MORNING,ráno
+DAY_MINING,těžba
+DAY_EVENING,večer
+DAY_WAKE,"Den %d, ráno. Vyspal ses do sytosti."
+DAY_COLLAPSE,"Došla ti energie a zhroutil ses únavou. Spíš až do rána, život, energie a mana budou nejvýš do poloviny."
+DAY_COLLAPSE_WAKE,"Je den %d, ráno. Snídaně se v jídelně ještě vydává."
+MINE_CARRIED,Stráže tě našly v dole a odnesly do ubikace.
+DAY_ROBBED,Krysa ukradla %d rudy.
+DAY_ATE,Najedl ses: energie +%d  život +%d
+DAY_NO_FOOD,Jídlo se vydává jen ráno a jednou.
+CHAR_REP,Reputace: stráže %+d   vězni %+d
+REP_STAFF,Reputace u stráží %+d
+REP_INMATES,Reputace u vězňů %+d
+REP_STAFF_-40,"přepadové kontroly, zabavují rudu."
+REP_STAFF_-30,"horší úkoly, přísnější norma (+1)."
+REP_STAFF_-20,častější kontroly a úřední jednání.
+REP_STAFF_-10,stráže tě ignorují.
+REP_STAFF_0,stráže tě berou jako každého jiného.
+REP_STAFF_10,občas bonus k jídlu.
+REP_STAFF_20,lepší jídlo v jídelně.
+REP_STAFF_30,"mírnější kontrola normy (−1), tipy."
+REP_STAFF_40,předák naznačí práci navíc.
+REP_STAFF_50,předák ti důvěřuje.
+REP_INMATES_-40,"obcházejí tě, hrozí otrava jídla."
+REP_INMATES_-30,rival ti schovává krumpáč.
+REP_INMATES_-20,"rival krade rudu, kazí jídlo."
+REP_INMATES_-10,posmívají se ti.
+REP_INMATES_0,vězni tě nechávají být.
+REP_INMATES_10,zdraví tě a radí k těžbě.
+REP_INMATES_20,"svěří ti drby, hlídají ti jídlo."
+REP_INMATES_30,goblin ti dá slevu.
+REP_INMATES_40,"kamarád ti přilepší jídlo, trpaslík se rozpovídá."
+REP_EV_RAID,Přepadová kontrola! Zabavili ti %d rudy.
+REP_EV_THEFT,Rival ti v noci ukradl %d rudy.
+REP_EV_PICKAXE,"Rival ti schoval krumpáč, první žíla dnes stojí energii navíc."
+REP_EV_GOOD_FOOD,Kuchař ti nandal lepší porci.
+REP_EV_FOOD_BONUS,Dostal jsi přídavek.
+REP_EV_POISON,Někdo ti otrávil jídlo! Ztrácíš 3 životy.
+REP_EV_SPOILED,Jídlo bylo pokažené: %s −1 do rána.
+REP_EV_FRIEND,Kamarád ti přilepšil: %s +1 do rána.
+IT_POTION_ENERGY,Lektvar energie
+IT_POTION_ENERGY_DESC,Doplní 4 energie. Použij Enterem.
+IT_POTION_MANA,Lektvar many
+IT_POTION_MANA_DESC,Doplní 4 many. Použij Enterem.
+LOG_ENERGY,%s získá %d energie.
+LOG_MANA,%s získá %d many.
+DAY_MEDITATED,Meditace: mana +%d  energie +%d
+DAY_NO_MEDITATION,Dnes už jsi meditoval.
+NPC_VALEK,Valek Horn
+VALEK_1,"Varn. Jsi tu nový, tak poslouchej: pravidla visí na zdi a platí pro všechny."
+VALEK_2,"Normu přebírá vedoucí směny, ne já. Já hlídám papíry a pořádek."
+VALEK_3,"Kdo pracuje poctivě, toho si všimnu. Kdo dělá potíže, toho taky."
+RECAP_ASK,"Ještě něco? Jestli sis z rána nic nezapamatoval, zeptej se znovu."
+RECAP_NO,"Nic, díky."
+RECAP_A3,"Pracuj v dolech a plň normu. Ráno jídelna, pak šachta, večer odevzdáš rudu Grimovi a lehneš si. Kdo se osvědčí, toho doporučím k podmíněnému propuštění."
+RECAP_BYE,"Tak běž. Práce se sama neudělá."
+NPC_DORGAN,Dorgan Kremen
+DORGAN_1,"Hm, nová tvář. Já jsem Dorgan. Kopu tu déle, než si stráže pamatují."
+DORGAN_2,"Rudu poznáš podle oranžových žilek. Trefuj se do středu a kámen ti dá víc."
+DORGAN_3,"A jez ráno, chlapče. S prázdným žaludkem krumpáč neudržíš."
+NPC_HRUBOS,Hruboš Rank
+HRUBOS_1,Na co čumíš? Tohle je moje místo na dvoře.
+HRUBOS_2,"Novej, co? Uvidíme, jak dlouho tu vydržíš."
+NPC_PISTIK,Pištík
+PISTIK_1,"Psst. Nic tu nevidíš a já tu nejsem, jasný?"
+PISTIK_2,"Obchoduju jen s tím, komu věřím. Ty mezi ně zatím nepatříš."
+TUNNEL_NAME,Zamřížovaný tunel
+TUNNEL_1,Starý tunel je zavřený těžkou mříží. Zevnitř je slyšet škrábání.
+TUNNEL_2,Bez povolení se dál nedostaneš.
+MINE_LOCKED,"Stráž tě nepustí: tahle štola je od úrovně těžby %d."
+NPC_JIRKA,Jirka Smola
+NPC_HANUS,Hanuš Brt
+Q1_TITLE,Ztracený krumpáč
+Q1_OFFER_1,"Hm, nová tvář. Já jsem Dorgan. Kopu tu déle, než si stráže pamatují."
+Q1_OFFER_2,"Včera jsem v dolech nechal svůj starý krumpáč, někde u jižní stěny. Najdeš ho? Nový mi nedají."
+Q1_PROGRESS,"Krumpáč leží v prvním patře dolů, u jižní stěny. Poznáš ho, má omotanou násadu."
+Q1_TURN_IN,"To je on! Třicet let mi slouží. Díky, chlapče, to ti nezapomenu."
+Q1_DONE,"Rudu poznáš podle oranžových žilek. Trefuj se do středu a kámen ti dá víc."
+Q2_TITLE,Rozepře dvou vězňů
+Q2_OFFER_1,"Hruboš mi sebral rudu, co jsem si schovával! Mně nic neřekne, je to hromotluk."
+Q2_OFFER_2,Promluv s ním na dvoře. Pak se vrať a řekni mi, co dál.
+Q2_PROGRESS,"Hruboš stojí na dvoře, napravo od Dorgana. Promluv s ním."
+Q2_TURN_IN,"Tak co říkal? Co mám udělat?"
+Q2_CHOICE_REPORT,Nahlásit to strážím
+Q2_CHOICE_COVER,Krýt Hruboše
+Q2_CHOICE_TALK,Usmířit je (Charisma)
+Q2_REPORT,"Řekneš to strážím. Hruboš dostane trest, Jirka rudu zpátky. Ostatní vězni si tě od teď měří pohledem."
+Q2_COVER,"Řekneš Jirkovi, ať to nechá být. Hruboš se dozví, že jsi ho kryl, a pokývne ti."
+Q2_TALK_OK,"Přesvědčíš je, ať si rudu rozdělí. Oba si podají ruce a na dvoře se o tobě mluví s respektem."
+Q2_TALK_FAIL,"Tvoje slova nikoho nepřesvědčí. Oba odejdou naštvaní a na tebe taky."
+Q2_DONE,Díky za pomoc. Snad už bude klid.
+HRUBOS_DISPUTE_1,"Jirkova ruda? Ležela na zemi, tak je moje."
+HRUBOS_DISPUTE_2,"Jestli mu chceš pomáhat, je to tvoje věc. Ale strážím nic říkat nebudeš."
+HRUBOS_DISPUTE_3,(Vrať se za Jirkou a rozhodni se.)
+Q3_TITLE,Nemocný spoluvězeň
+Q3_OFFER_1,"*kašle* Horečka mě drží už třetí den. Na ošetřovnu mě nepustí."
+Q3_OFFER_2,"V dolech roste bylinka s modrými lístky, u západní stěny. A říkají, že ty umíš léčit…"
+Q3_PROGRESS,"Bylinka roste v prvním patře dolů, u západní stěny. *kašle*"
+Q3_BLOCKED,"Bylinka sama nestačí. Potřebuju i tvoje Léčení a na to ti chybí síla. (Potřebuješ znát Léčení a mít 3 many.)"
+Q3_TURN_IN,"Rozdrtíš bylinku do misky a Léčením ji probudíš. Hanuš to vypije a horečka povolí."
+Q3_DONE,"Už je mi líp. Kdybys něco potřeboval, ozvi se."
+Q4_TITLE,Balík pro pašeráka
+Q4_OFFER_1,"Dorgan říkal, že jsi v pořádku. Mám pro tebe práci."
+Q4_OFFER_2,"V severovýchodním koutě dolů je schovaný balík. Přines mi ho a nikomu o tom neříkej."
+Q4_PROGRESS,"Balík je v severovýchodním koutě dolů. A potichu, jasný?"
+Q4_TURN_IN,"Dobrá práce. Tady máš za námahu. Kdybys měl rudu navíc, vykoupím ji líp než ten u stolu."
+Q4_CAUGHT,"Stráž si všimla, jak si něco předáváte. Bude si tě pamatovat."
+Q4_DONE,(Pištík se tváří nenápadně.)
+IT_OLD_PICKAXE,Starý krumpáč
+IT_OLD_PICKAXE_DESC,"Dorganův krumpáč s omotanou násadou. Patří jemu."
+IT_HERB,Léčivá bylinka
+IT_HERB_DESC,"Bylinka s modrými lístky. Hanuš ji potřebuje proti horečce."
+IT_PACKAGE,Balík
+IT_PACKAGE_DESC,"Převázaný balík. Raději se nedívej, co je uvnitř."
+REWARD_GOLD,zlaťáky +%d
+REWARD_REP_STAFF,reputace u stráží %+d
+REWARD_REP_INMATES,reputace u vězňů %+d
+PICKUP_FOUND,Našel jsi: %s
+BLACK_WELCOME,"Rudu beru, víc nechci vědět. A rychle, než se někdo podívá."
+BLACK_NOTHING,"Nemáš rudu navíc. Normu ti nevezmu, to by si všimli."
+BLACK_CAUGHT,Stráž si všimla tvého obchodu s Pištíkem.
+EN_BIG_RAT,Velká krysa
+EN_RAT_MOTHER,Krysí matka
+AB_CLAW,Drápy
+AB_CRUSHING_BITE,Drtivé kousnutí
+Q5_TITLE,Krysí hnízdo v tunelu
+Q5_OFFER_VALEK_1,"Varn. Tvoje záznamy jsou čisté a normu plníš. To se tu nevidí často."
+Q5_OFFER_VALEK_2,"Starý tunel na východě zamořily krysy. Velké. Uprostřed hnízda je jejich matka a dokud žije, budou se množit."
+Q5_OFFER_VALEK_3,"Vyčisti tunel a já napíšu doporučení k podmíněnému propuštění. Stráž ti zvedne mříž."
+Q5_OFFER_DORGAN_1,"Poslouchej, chlapče. Ten zamřížovaný tunel na východě… vím, co v něm je."
+Q5_OFFER_DORGAN_2,"Krysí hnízdo. A jejich matka, velká jako tele. Vedení by dalo hodně za to, aby zmizela."
+Q5_OFFER_DORGAN_3,"Mříž jde zvednout, když víš, kde zatlačit. Ukážu ti to. Ale dávej na sebe pozor."
+Q5_PROGRESS,"Tunel je na východní zdi nádvoří. Krysí matka sedí v hnízdě vzadu. Vezmi si lektvary."
+Q5_TURN_IN_VALEK,"Krysí matka je mrtvá? Viděl jsem stopy na tvém krumpáči. Dobrá práce, Varne. Zapíšu to."
+Q5_TURN_IN_DORGAN,"Tys to dokázal! Ta bestie je pryč. Valek se to dozví, o to se postarám."
+Q5_DONE_VALEK,"Tunel je čistý. O tvém propuštění rozhodnu podle záznamů."
+Q5_DONE_DORGAN,"Tunel je čistý. Jestli tě pustí ven, nezapomeň na starého Dorgana."
+DUNGEON_CARRIED,Stráže tě vynesly z tunelu a probudil ses v ubikaci.
+DRAFT_NAME,Průvan
+DRAFT_1,Odněkud zezadu táhne čerstvý vzduch. Za krysím hnízdem pokračuje stará chodba.
+DRAFT_2,"Vede nahoru, ven z dolů. Někdo ji kdysi vykopal, ale nikdy ji nepoužil."
+RELEASE_NOT_YET,"Tunel je čistý, to ti nezapomenu. K propuštění ale ještě něco chybí."
+RELEASE_NEED_REP,"Důvěra stráží: potřeba +%d, máš %+d."
+RELEASE_NEED_QUEST,Nedokončené: %s
+RELEASE_1,"Varn. Tunel je čistý, záznamy bez poskvrny, úkoly splněné. Podepsal jsem doporučení."
+RELEASE_2,"Viděl jsi tu chodbu za hnízdem. Vím o ní roky. Nikdo ji nepoužil, protože kdo uteče, je štvanec do smrti."
+RELEASE_3,"Ty odejdeš hlavní branou. Podmíněně: zkušební doba v Dolním Brodu a žádné potíže."
+RELEASE_4,"A vezmi si tohle. Tvoje složka. Přečti si, kdo tě sem poslal. Já to nepochopil."
+END_1,"Brána Kamenné brány se za tebou zavřela. Poprvé po dlouhých dnech vidíš nebe bez mříží.
+
+V kapse máš papír: Tomáš Varn, podmíněně propuštěn. Zkušební doba: Dolní Brod."
+END_2,"Na kraji cesty otevřeš složku. Obvinění: pašování. Svědci: žádní.
+
+Pod rozsudkem je podpis, který nikdo ve věznici neznal, a pečeť, jakou jsi nikdy neviděl."
+END_3,"Duch léčení i duch blesků mlčí, ale cítíš je. Tělo, ve kterém ses probudil, mělo minulost.
+
+A ta minulost tě možná pořád hledá."
+END_4,"Cesta do Dolního Brodu vede údolím. Nesmíš dělat potíže. Ale musíš zjistit, jak ses do vězení dostal a proč.
+
+KONEC KAPITOLY 1"
+END_CREDITS,"Ticho pod Kelmarem, kapitola 1
+Hra v Godot Engine (licence MIT). Grafika: Ninja Adventure od Pixel-boy (CC0).
+
+This work includes material from the System Reference Document 5.2.1 (""SRD 5.2.1"") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode."
+END_NEXT,Dál
+END_CONTINUE,Hrát dál
+END_QUIT,Ukončit hru
+IT_RAT_TAIL,Krysí ocas
+IT_RAT_TAIL_DESC,"Důkaz, že v dolech ubyla jedna krysa. Stráže za něj ocení snahu."
+IT_RAT_PELT,Krysí kožich
+IT_RAT_PELT_DESC,"Kus kůže se srstí. Jednou se z něj dá něco vyrobit."
+LOOT,Kořist: %s
+TAILS_GIVEN,"Krysí ocasy? Dobře. Čím méně havěti v dolech, tím líp se tam pracuje."
+TAILS_REP,Reputace u stráží %+d
+EV_INMATE,Spoluvězeň
+EV_CANT,"Na to teď nemáš. Spoluvězeň jen pokrčí rameny."
+EV_SHORT_NORM,"Ráno tě u pryčny zastaví vyhublý vězeň: „Včera jsem normu nedal. Půjčíš mi dvě rudy? Jinak mě dneska nechají bez jídla.“"
+EV_SHORT_NORM_GIVE,Dát mu 2 rudy
+EV_SHORT_NORM_REFUSE,Odmítnout
+EV_SHORT_NORM_THANKS,"„Tohle ti nezapomenu.“ Do večera to ví půl ubikace."
+EV_SHORT_NORM_ANGRY,"Vězeň odchází se sklopenou hlavou. Ostatní si to všimnou."
+EV_BULLY,"Na dvoře dva svalovci strkají do nováčka a berou mu příděl chleba."
+EV_BULLY_HELP,Zastat se ho
+EV_BULLY_IGNORE,Nevšímat si toho
+EV_BULLY_HELPED,"Pár ran schytáš, ale svalovci nakonec odtáhnou. Nováček se na tebe dívá jako na hrdinu. (životy −3)"
+EV_BULLY_IGNORED,"Odvrátíš oči. Nejsi jediný, kdo to viděl."
+EV_INJURED,"Vězeň z vedlejší pryčny si v noci rozsekl ruku o krumpáč. Rána nevypadá dobře."
+EV_INJURED_HEAL,Ošetřit ho kouzlem (2 many)
+EV_INJURED_GUARDS,Zavolat stráže
+EV_INJURED_HEALED,"Rána se pod tvýma rukama zatáhne. Vězeň nevěřícně kroutí hlavou."
+EV_INJURED_SENT,"Stráže ho odvedou na ošetřovnu. Pochvalně kývnou, vězni se mračí, že jsi volal dozor."
+EV_BREAD,"Stráž hledá, kdo v noci ukradl chleba z kuchyně. Všichni vědí, že to byl hladový stařík z rohu."
+EV_BREAD_BLAME,Vzít vinu na sebe
+EV_BREAD_SILENT,Mlčet
+EV_BREAD_TELL,Prozradit starce
+EV_BREAD_BLAMED,"Dostaneš kázání a týden horší práci. Stařík ti potají stiskne ruku."
+EV_BREAD_QUIET,"Stráž nic nezjistí a odejde. Den jde dál."
+EV_BREAD_TOLD,"Stařík jde do díry. Stráž si tě poznamená, vězni ti přestanou zdravit."
+EV_RAT,"V noci ubikací proběhne krysa a půl místnosti vyskočí z pryčen."
+EV_RAT_CATCH,Chytit ji (1 energie)
+EV_RAT_SLEEP,Spát dál
+EV_RAT_CAUGHT,"Po chvíli honičky ji máš. Ubikace se konečně uklidní a ocas i maso si necháš."
+EV_RAT_SLEPT,"Krysa zmizí ve škvíře. Do rána nikdo pořádně nespal."
+EV_LETTER,"Starší vězeň ti ukáže zmačkaný dopis: „Neumím číst. Je to od dcery. Přečteš mi ho?“"
+EV_LETTER_READ,Přečíst mu ho
+EV_LETTER_NO,Nemám čas
+EV_LETTER_THANKS,"Čteš pomalu, on poslouchá se zavřenýma očima. Pak ti beze slova podá ruku."
+EV_LETTER_SAD,"Vězeň dopis znovu složí a schová do kapsy."
+AB_STRIKE,Úder
+AB_MEDITATE,Meditace
+AB_THUNDERSTORM,Bouře
+LOG_MEDITATE,"%s medituje: mana +%d, energie +%d."
+IT_RAT_MEAT,Krysí maso
+IT_RAT_MEAT_DESC,"Syrové a žilnaté. V dílně z něj usmažíš steak (Výroba 2)."
+EN_RAT_GUARDIAN,Krysí strážce
+QUEST_PAID,Zaplaceno %d zlaťáků.
+HINT_Q1,"Dorgan se ráno rozhlíží po nádvoří, jako by někoho hledal."
+HINT_Q2,"Z ubikace je slyšet hádku. Jirka vypadá nervózně."
+HINT_Q3,"Hanuš v ubikaci tiše zakašlal. Vypadá hůř než včera."
+HINT_Q4,"Ve stínu za skladem se cosi mihlo. Prý tě někdo hledá."
+HINT_Q5,"Valek se na tebe dlouze zadíval. Něco zvažuje."
+JIRKA_1,"Jo, to jsem já. Jirka. Tady se naučíš všechno rychle, nebo vůbec."
+JIRKA_2,"Rudu nech na nádvoří, s krumpáčem se nikomu nesahá. A hlavně: nikomu nic neslibuj."
+HANUS_1,"Jsem v pořádku... jen trochu unavený. Dolů to nejde, ruce se mi třesou."
+INTRO_CARD_1,"Pamatuješ si jen svůj dřívější život a tvrdou podlahu pod zády."
+INTRO_CARD_2,"Něco ti hučí v uších. Pak slyšíš cizí hlas."
+INTRO_V_0,"Probral ses. Jsem Valek Horn, předák téhle věznice. V šachtě ses po směně zhroutil a vězeň Brt tě dovlekl až sem. Ten pád ti vzal paměť, takže ti musím všechno vysvětlit znovu. Jmenuješ se Tomáš Varn. Na co se chceš zeptat?"
+INTRO_Q1,Proč tu jsem?
+INTRO_Q2,Jak to tu funguje?
+INTRO_Q3,Co mám dělat?
+INTRO_A1_1,"Obvinění z pašování. Bez svědků, s podpisem a pečetí, které tu nikdo nezná."
+INTRO_A1_2,"Soud o tobě rozhodne později. Do té doby pracuješ v dolech. O doporučení k podmíněnému propuštění rozhoduju já a dostane ho jen ten, kdo se osvědčí."
+INTRO_A2_1,"Ráno jídelna, pak doly, večer odevzdáš normu vedoucímu směny Grimu Talerovi a lehneš si. Norma jsou dva kusy mědi na každou úroveň těžby, ze začátku tedy dva."
+INTRO_A2_2,"Každý úder, každé kouzlo i každé zpracování stojí sílu. Když ti dojde, padneš tam, kde stojíš. Stráže pamatují poslušnost, vězni pamatují mlčení."
+INTRO_A2_3,"A ocasy krys nos Grimovi spolu s normou. Stráže ocení, že se o doly staráš."
+INTRO_A3_1,"Tady máš papír s číslem vězně. Doly ti ukáže někdo, kdo tu už nějakou dobu je."
+INTRO_A3_2,"Jirko! Pojď sem a provedeš Varna po věznici."
+INTRO_V_MORE,"Ještě něco?"
+INTRO_V_END,"Tak běž. Jirka na tebe čeká na nádvoří."
+INTRO_J_YARD_1,"Tohle je nádvoří. Támhle ten starý trpaslík je Dorgan. Ten ví o dolech víc než předák. A ten velký, hrubý je Hruboš. Tomu se vyhni, bere všechno, co neleží pevně."
+INTRO_J_YARD_2,"S nikým se zatím nebav. Pojď, ukážu ti, kde spíš."
+INTRO_J_BED_1,"Tady je tvoje postel. Spánek doplní všechno a ráno začíná nový den. Rohože na zemi si nevšímej, tu tu nechal někdo před tebou a nikdo ji nepoužívá."
+INTRO_J_BED_2,"Teď do jídelny. Stoupni si k jídlu a stiskni Enter."
+INTRO_J_FOOD,"Snídaně je zdarma a jednou za den. Kdo nejí, ráno nemá sílu a může být Hladový. Teď za Grimem, vedoucím směny."
+INTRO_G_1,"Ty jsi ten nový. Tady máš Věznický krumpáč. Zničit se nedá, tak se o něj neboj."
+INTRO_G_2,"Normu odevzdáváš mně. Co vytěžíš navíc, vykoupím za dva zlaťáky kus."
+INTRO_G_3,"A až nějaké budeš mít, nos mi večer krysí ocasy. Za každý ti stráže zapíšou plus."
+INTRO_J_WORKSHOP,"Dílnu pro vězně vede mistr Lubor Šik. Dnes je zavřená, ale večer ti ji ukážu. Teď k šachtě."
+INTRO_J_MINE_1,"Ložisko mědi poznáš podle oranžového krystalu. Stoupni k němu a stiskni Enter. Ukazatel běhá po liště, udeř, když je v zelené. Každý úder stojí energii a ubere z odolnosti ložiska."
+INTRO_J_MINE_2,"Čím jsi silnější, tím líp trefíš a tím větší je zelená zóna. Krumpáč je i zbraň: Úder stojí dvě energie a trefíš ho hůř, než si myslíš. Zatím je to jediné, co umíš."
+INTRO_J_MINE_3,"Krysy nech být. Než jednu zabiješ, nemáš sílu na těžbu. Když nějakou uvidíš, zdrhej, před krysou ti to vyjde skoro vždycky."
+INTRO_J_MINE_4,"Dnes žádná nebude. Vytěž dva kusy, odnes je Grimovi a lehni si. Ráno tě čeká nový den."
+INTRO_GOAL_1,"Cíl: jdi za Jirkou na nádvoří (k Dorganovi)."
+INTRO_GOAL_2,"Cíl: jdi do ubikace k posteli."
+INTRO_GOAL_3,"Cíl: nasnídej se v jídelně (Enter u jídla)."
+INTRO_GOAL_4,"Cíl: promluv s Grimem, vedoucím směny."
+INTRO_GOAL_5,"Cíl: jdi do dolů (vchod na severu nádvoří)."
+INTRO_G_DORGAN,"Grim ještě utrousí: Dorgan prý někoho hledá."
+IT_WHISPER_SHARD,Šeptající střep
+IT_WHISPER_SHARD_DESC,"Střep z žíly, která tiše šeptá. Když ho držíš, slyšíš skoro slova."
+IT_SILENT_STONE,Tichý kámen
+IT_SILENT_STONE_DESC,"Hladký kámen, který nedá žádnou rudu. Je v něm ticho, které se nedá přeslechnout."
+SPOT_WHISPER,Šeptající žíla
+SPOT_THUNDER,Hřmotný kámen
+SPOT_EVENING,"Až večer, po odevzdání normy."
+SPOT_NEED_STONE,"Potřebuješ Tichý kámen."
+S_DONE,"Valek přikývl. „Dobře.“"
+S1_TITLE,Šeptající střep
+S1_GOAL,"V prvním patře dolů, v severozápadním koutě, šeptá jedna žíla: modrý střep na zemi. Dojdi k ní a stiskni Enter. Střep pak dones Valkovi do kanceláře."
+S1_DREAM,"Zdálo se ti o hlase v kameni. V dole prý šeptá jedna žíla, kdo ví, najde ji."
+S1_VISION_1,"Dotkneš se žíly. Kámen je studený a zdá se, že něco říká."
+S1_VISION_2,"Neslyšíš slova, spíš dech. Jako by někdo čekal, jestli vydržíš stát."
+S1_VISION_3,"Do dlaně ti spadne střep. Je teplý."
+S1_TURN_1,"Valek střep dlouho drží a mlčí. Pak se usmívá poprvé, co ho znáš."
+S1_TURN_2,"„Nejsem jen vězeň, hochu. Jsem šaman. Naposledy, co jsem to řekl nahlas, mi to nepomohlo.“"
+S1_TURN_3,"„Duchové neposlouchají sílu, ale moudrost. Čím víc ji máš, tím silnější kouzla a víc many.“"
+S1_TURN_4,"„Síla jde do Úderu a těžby, obratnost do úhybu a útěku, odolnost do životů a energie. Každou úroveň dáš jeden bod, kam chceš.“"
+S1_TURN_5,"„Střep patří duchu léčení. Naučím tě, jak ho slyšet, a jak v klidu načerpat sílu.“"
+S2_TITLE,Hlas ducha blesků
+S2_GOAL,"Večer, až odevzdáš normu, jdi v prvním patře dolů k Hřmotnému kameni. Je to pulzující modrofialový krystal ve východní štole. Postav se k němu a stiskni Enter, energii to nebere. Pak za Valkem."
+S2_OFFER_1,"„Duch blesků chce odvahu. Nedá se k němu dojít bojem.“"
+S2_OFFER_2,"„Večer, až odevzdáš normu, jdi k Hřmotnému kameni v dole a stůj. Jen stůj a poslouchej.“"
+S2_TURN_1,"„Slyšel jsi ho?“ Valek se nakloní. „Pak ti ho nechá použít.“"
+S2_TURN_2,"„Blesk se neřídí tím, kolik máš síly. Řídí se tím, kolik sis troufl.“"
+S2_LISTEN_1,"Stojíš u kamene. Nic se neděje. Pak ještě chvíli."
+S2_LISTEN_2,"Vzduch voní kovem. Na kůži cítíš zvláštní brnění."
+S2_LISTEN_3,"Někde daleko zahřmí, i když je pod zemí ticho. Rozumíš."
+S3_TITLE,Večer ticha
+S3_GOAL,"Večer, až odevzdáš normu, si sedni na podložku v ubikaci a medituj (Enter). Pak za Valkem."
+S3_OFFER,"„Večer si sedni na podložku a mlč. Nedělej nic. Pak ti něco povím.“"
+S3_TURN,"Valek kývne. „Za jeden večer víc než většina za rok.“ Pak ti přes ramena přehodí zelený plášť s kožešinovým límcem. „Šamanský. Nos ho, ať tě duchové poznají. Strážím řekni, že je to deka.“"
+S3_STORY_1,"„Dávno před věznicí žili v horách Kelmaru šamani. Doly nekopali, jen poslouchali. Kámen podle nich není mrtvý, je to ztuhlá řeč duchů.“"
+S3_STORY_2,"„Každé ložisko je věta, kterou duch kdysi řekl a nikdo ji nedočetl. Duchové nejsou služebníci a každý chce něco jiného.“"
+S3_STORY_3,"„Duch léčení chce trpělivost, duch blesků odvahu a duch ticha, nejstarší, aby ho někdo vydržel nechat mluvit.“"
+S3_STORY_4,"„První šaman Kelmaru se jmenoval Orin a jako první vydržel ticho celý večer. Duch ticha mu za to řekl jméno, které nikdo nezná. Od té doby se šamani učí tím, že mlčí.“"
+S3_STORY_5,"„Proto zadávám tohle a ne bitvu. Kdo nevydrží ticho, neunese ani bouři.“ Na otázku, co se se šamany stalo, jen řekne: „Ne dnes.“"
+S4_TITLE,Kámen pro ducha
+S4_GOAL,"Ve druhém patře dolů leží Tichý kámen, hladký šedý kámen v severozápadní části. Seber ho (Enter) a dones Valkovi."
+S4_OFFER_1,"„Ve druhé oblasti dolu leží kámen, který nedá žádnou rudu. Je to věta, která se nedočetla.“"
+S4_OFFER_2,"„Přines ho. Orin ho prý našel taky.“"
+S4_TURN,"Valek kámen vezme do dlaní a chvíli ho jen drží. „Ano. Je to on.“"
+S5_TITLE,Zkouška bouře
+S5_GOAL,"Večer po normě jdi s Tichým kamenem k Hřmotnému kameni (modrofialový krystal ve východní štole prvního patra) a stiskni Enter. Pak za Valkem."
+S5_OFFER_1,"„Připravím tě na bouři. Musíš umět blesk a mít Tichý kámen.“"
+S5_OFFER_2,"„Večer jdi s kamenem k Hřmotnému kameni. Já budu poblíž.“"
+S5_TURN_1,"Valek má vlhké vlasy a oči mu září. „Orin udělal tutéž zkoušku.“"
+S5_TURN_2,"„Bouře není síla, hochu. Je to odvaha, která se nebojí vlastního hlasu.“"
+S5_TRIAL_1,"Položíš Tichý kámen k Hřmotnému kameni. Vzduch těžkne."
+S5_TRIAL_2,"Blesk dopadne do kamene a ty stojíš. Nemáš kam utéct, a ani nechceš."
+S5_TRIAL_3,"Valek ve tmě tiše vypráví konec Orinova příběhu. Rozumíš mu."
+IT_BIG_RAT_TAIL,Ocas velké krysy
+IT_BIG_RAT_TAIL_DESC,"Tlustý, svalnatý ocas. Grim je počítá do hlášení o škůdcích a strážím se hodí."
+IT_COPPER_BRICK,Měděná cihla
+IT_COPPER_BRICK_DESC,"Přetavená měď, těžká jako kámen. Takové se dávají pod podpěry štol."
+IT_SEAL_FRAGMENT,Zlomek pečeti
+IT_SEAL_FRAGMENT_DESC,"Kus vosku s polovinou znaku. Znak jsi už někde viděl, na složce od Valeka."
+IT_STURDY_PICKAXE,Pevný krumpáč
+IT_STURDY_PICKAXE_DESC,"Starý, ale vyrobený na jisto. Patřil člověku, jehož tělo teď neseš ty."
+HINT_Q6,"Valek si v dole prohlížel podpěry a netvářil se spokojeně."
+HINT_Q7,"U Valeka na stole přibyl list papíru s čárkami. Asi počty krys."
+HINT_Q8,"Dorgan se na tebe zadíval, jako by chtěl něco říct o tvé minulosti."
+Q6_TITLE,Podpěry pro štolu
+Q6_OFFER_1,"V první štole praskají podpěry. Potřebuju tři měděné cihly, které je zesílí."
+Q6_OFFER_2,"Přines je a dostaneš zaplaceno. Nemáš-li čím roztavit, Lubor je prodává."
+Q6_PROGRESS,"Tři měděné cihly. Bez nich se štola nevyztuží."
+Q6_TURN_IN,"Tak to držet bude. Dobrá práce."
+Q6_DONE,"Podpěry drží, díky."
+Q7_TITLE,Hlášení o škůdcích
+Q7_OFFER_1,"Ve střední štole se usadily velké krysy. Musím to nahlásit a potřebuju důkaz."
+Q7_OFFER_2,"Přines čtyři ocasy velkých krys Grimovi, ten je započítá do hlášení. Pak za mnou."
+Q7_PROGRESS,"Čtyři ocasy velkých krys u Grima. Střední štola, velké krysy."
+Q7_TURN_IN,"Grim mi to potvrdil. Hlášení odejde."
+Q7_DONE,"Hlášení odešlo, vedení je spokojené."
+Q8_TITLE,Stopa po předchozím vězni
+Q8_OFFER_1,"Znal jsem toho, jehož tělo teď neseš. Měl skrýš někde v dolech."
+Q8_OFFER_2,"V nejhlubší štole je za závalem malá kapsa. Má to být vlevo nahoře."
+Q8_OFFER_3,"Co v ní je, to nevím. Ale je to tvoje."
+Q8_PROGRESS,"Nejhlubší štola, vlevo nahoře za závalem."
+Q8_TURN_IN,"Pečeť? Tu jsem viděl u Valeka na složkách. O tom radši pomlč."
+Q8_DONE,"Pevný krumpáč ti sluší. Nikomu ani slovo o pečeti."
+JIRKA_HUNGRY,"Jirka na tebe zavolá: „Zapomněl ses najíst?“"
+JIRKA_STEAK,"„Zapomněl ses najíst. Můžu ti prodat steak z krysy za 4 zlaťáky, ať nejdeš spát hladový.“"
+JIRKA_STEAK_FREE,"„Zapomněl ses najíst, co? Na, steak z krysy. Dneska zadarmo, kamarádi se nenechávají hladovět.“"
+JIRKA_STEAK_YES,Vzít steak
+JIRKA_STEAK_NO,Ne děkuju
+JIRKA_STEAK_ATE,"Steak je žilnatý a přepečený, ale zahřeje. Spát se bude líp."
+JIRKA_STEAK_REFUSED,"Jirka pokrčí rameny. „Tvoje věc. Zítra to bude znát.“"
+SLOT_HEAD,Hlava
+SLOT_BODY,Tělo
+SLOT_LEGS,Nohy
+SLOT_HANDS,Ruce
+SLOT_TOOL,Nástroj
+SLOT_TALISMAN,Talisman
+SLOT_CLOAK,Plášť
+SLOT_RING,Prsten
+Q_SCRAP,Zmetek
+Q_BAD,Špatná
+Q_WEAK,Slabá
+Q_NORMAL,Normální
+Q_GOOD,Dobrá
+Q_EXCELLENT,Výborná
+Q_MASTER,Mistrovská
+Q_SUPERB,Vynikající
+Q_LEGEND,Legendární
+Q_MYTHIC,Mýtická
+GEAR_QUALITY,Kvalita: %s
+GEAR_DURABILITY,Odolnost: %d / %d
+GEAR_DURABILITY_INF,Odolnost: nezničitelné
+GEAR_BROKEN,Rozbité: nedává žádný účinek. Dá se opravit.
+GEAR_DEF,Obrana +%d
+GEAR_ZONE,Zelená zóna těžby +%d %%
+GEAR_ENERGY,Maximum energie +%d
+GEAR_MANA,Maximum many +%d
+GEAR_POINT,%s +%d dílčí bod
+GEAR_SUMMARY,"Obrana %d, zelená zóna +%d %%, maximum energie %d"
+GEAR_CANT,"Nejde nasadit nebo sundat (není místo, plné prsteny, nejvýš 2 prsteny vytrvalosti)."
+IT_PRISON_SHIRT,Vězeňská košile
+IT_PRISON_SHIRT_DESC,"Hrubé plátno s číslem. Nezničitelná, ale nic nechrání."
+IT_LEATHER_VEST,Kožená vesta
+IT_LEATHER_VEST_DESC,"Pevná kůže přešitá na míru. Slušná ochrana před zuby."
+IT_STURDY_VEST,Pevná vesta
+IT_STURDY_VEST_DESC,"Kůže zpevněná měděným drátem. Dodá sílu i ochranu."
+IT_WOODEN_CLOGS,Dřevěné cokle
+IT_WOODEN_CLOGS_DESC,"Dřevo na nohou. Nezničitelné, ale tlačí."
+IT_LEATHER_BOOTS,Kožené boty
+IT_LEATHER_BOOTS_DESC,"Boty z vyčiněné kůže. Chrání nohy před kousnutím."
+IT_CLOTH_CAP,Látková čapka
+IT_CLOTH_CAP_DESC,"Čapka ze zbytků hadrů. Aspoň něco."
+IT_LEATHER_HELMET,Kožená přilba
+IT_LEATHER_HELMET_DESC,"Vyztužená kůže na hlavě. Chrání před padajícími kamínky i zuby."
+IT_MINE_HELMET,Důlní přilba
+IT_MINE_HELMET_DESC,"Železná přilba, jaké nosí zaměstnanci v dolech."
+IT_RAG_GLOVES,Hadrové rukavice
+IT_RAG_GLOVES_DESC,"Hadry kolem dlaní. Krumpáč se drží líp, takže je snazší trefit střed."
+IT_LEATHER_GLOVES,Kožené rukavice
+IT_LEATHER_GLOVES_DESC,"Kůže na rukou. Lepší úchop a trochu ochrany."
+IT_PRISON_PICKAXE,Věznický krumpáč
+IT_PRISON_PICKAXE_DESC,"Zapůjčený krumpáč. Nelze ho zničit ani vylepšit, aby ses nikdy nezasekl bez nástroje."
+IT_STURDY_PICKAXE,Pevný krumpáč
+IT_STURDY_PICKAXE_DESC,"Vyvážený krumpáč s širší zelenou zónou těžby."
+IT_MASTER_PICKAXE,Mistrovský krumpáč
+IT_MASTER_PICKAXE_DESC,"Nejlepší krumpáč, jaký se dá koupit. Zelená zóna je znatelně širší."
+IT_STONE_AMULET,Kamenný amulet
+IT_STONE_AMULET_DESC,"Hladký kámen na šňůrce. Slyšíš, kdo mluví za kamenem."
+IT_SHAMAN_CLOAK,Šamanský plášť
+IT_SHAMAN_CLOAK_DESC,"Zelený plášť s kožešinovým límcem od Valeka. Duchové v něm šamana poznají a ochotněji mu půjčí sílu."
+IT_RAT_TOOTH,Zub velké krysy
+IT_RAT_TOOTH_DESC,"Žlutý zub jako talisman. Prý odrazí jedno kousnutí."
+IT_RING_DESC,"Měděný prsten ze stočeného drátu. Dá dílčí bod vlastnosti, čtyři body jsou +1."
+IT_RING_SIL,Prsten Síly
+IT_RING_OBR,Prsten Obratnosti
+IT_RING_ODL,Prsten Odolnosti
+IT_RING_INT,Prsten Inteligence
+IT_RING_MDR,Prsten Moudrosti
+IT_RING_CHA,Prsten Charismy
+IT_RING_ENDURANCE,Prsten vytrvalosti
+IT_RING_ENDURANCE_DESC,"Dává +1 maximum energie. Na sobě nejvýš dva."
+NPC_LUBOR,Lubor Šik
+LUBOR_1,"Kus je hotový, až drží. Dílna je otevřená večer, až odevzdáš normu."
+LUBOR_2,"Opravuju vybavení za zlaťáky a učím, kdo má zájem a trochu mincí."
+LUBOR_EVENING,"Dílna je otevřená až po odevzdání normy. Přijď večer."
+IT_RAG,Hadry
+IT_RAG_DESC,"Zbytky látky. Na šití jednoduchých věcí."
+REWARD_CRAFT_XP,Výroba +%d
+HINT_V1,"Lubor v dílně něco chystá. Prý má pro tebe první kus."
+HINT_V2,"Lubor se na tebe dívá, jestli už umíš zacházet s ohněm."
+HINT_V3,"Na Luborově stole leží rozbitá čapka."
+HINT_V4,"Lubor se ptá, co umíš z kůže."
+HINT_V5,"U Lubora se válí svitek drátu."
+V1_TITLE,První steh
+V1_OFFER_1,"Přijď večer, říkal jsem. Tady máš čtyři hadry. Ušij z nich čapku."
+V1_OFFER_2,"Aspoň Slabá, aby držela. Stůl na šití je tamhle."
+V1_PROGRESS,"Čapka z hadrů, aspoň Slabá. Kus je hotový, až drží."
+V1_TURN_IN,"Drží. Od teď tě můžu učit za pár mincí, jednou za den."
+V1_DONE,"Čapka nosí. To stačí."
+V2_TITLE,Cihla do žáru
+V2_OFFER_1,"Ukážu ti výheň. Vytav z rudy měděnou cihlu, tři rudy na kus."
+V2_OFFER_2,"Aspoň Slabá, odkoupím ji od tebe za osm zlaťáků."
+V2_PROGRESS,"Měděná cihla, aspoň Slabá. Tři rudy a výheň."
+V2_TURN_IN,"Čistá cihla. Tady je osm zlaťáků."
+V2_DONE,"Cihla se povedla."
+V3_TITLE,Oprava není hanba
+V3_OFFER_1,"Tady je čapka, co se rozpadla. Oprav ji u stolu."
+V3_OFFER_2,"Aspoň 55 % přesnost, jeden hadr, jedna energie. Opravit se musí umět."
+V3_PROGRESS,"Opravená čapka u stolu, jeden hadr."
+V3_TURN_IN,"Opravit je často lepší než ušít nové. Naučím tě pečlivou opravu."
+V3_DONE,"Opravuj pečlivě."
+V4_TITLE,Kožená zkouška
+V4_OFFER_1,"Co umíš z kůže? Ušij kožené rukavice, dvě vyčiněné kůže."
+V4_OFFER_2,"Aspoň Slabá. Kůži musíš nejdřív vyčinit."
+V4_PROGRESS,"Kožené rukavice, aspoň Slabá."
+V4_TURN_IN,"Rukavice drží. Řemeslo ti jde."
+V4_DONE,"Rukavice ti poslouží."
+V5_TITLE,Prsten z drátu
+V5_OFFER_1,"Poslední zkouška. Měděný drát, prsten vytrvalosti, šest rud a pět energie."
+V5_OFFER_2,"Aspoň Slabá. Kdo tohle umí, může se mnou mluvit jako s kolegou."
+V5_PROGRESS,"Prsten vytrvalosti, aspoň Slabá."
+V5_TURN_IN,"Prsten drží. Od teď ti opravy zlevním na polovinu."
+V5_DONE,"Dobrá práce, kolego."
+WORKSHOP_TITLE,"%s: dílna     Zlaťáky: %d     Výroba %d (%d)"
+WORKSHOP_HINT,"Enter: vyrobit / opravit   Esc: zavřít"
+WORKSHOP_H_REPAIR,Oprava u Lubora:
+WORKSHOP_H_MAKE,Vyrobit – %s:
+WORKSHOP_H_TABLE,Oprava na stole:
+WORKSHOP_H_LESSON,Lekce:
+CRAFT_NEEDS,Potřeba: %s
+WORKSHOP_WELCOME,"Oprava: 1 zlaťák za chybějící bod, maximum odolnosti klesne o 10 %."
+WORKSHOP_REPAIR,"Opravit: %s (%d/%d) za %d zl"
+WORKSHOP_REPAIR_DESC,"Obnoví odolnost na maximum. Maximum se tím sníží o 10 %."
+WORKSHOP_REPAIRED,"%s opraveno za %d zl."
+WORKSHOP_LESSON,"Lekce Výroby (%d zl, +%d zk)"
+WORKSHOP_LESSON_DESC,"Jednou za den. Lubor učí do úrovně Výroby %d."
+WORKSHOP_LESSON_DONE,"Lekce hotová, Výroba +%d."
+WORKSHOP_LEVEL,Nová úroveň Výroby: %d
+WORKSHOP_NO_LESSONS,"Lekce nabízí Lubor, až dokončíš První steh."
+WORKSHOP_LESSON_TODAY,"Dnes už lekce byla."
+WORKSHOP_LESSON_CAP,"Víc tě zatím Lubor nenaučí. Dokonči jeho další úkol."
+WORKSHOP_NO_GOLD,"Na lekci nemáš dost zlaťáků."
+WORKSHOP_NOTHING,"Nic k opravě a lekce zatím nejsou."
+IT_TANNED_LEATHER,Vyčiněná kůže
+IT_TANNED_LEATHER_DESC,"Kůže vydělaná z krysího kožichu. Z ní se šije zbroj."
+IT_COPPER_WIRE,Měděný drát
+IT_COPPER_WIRE_DESC,"Tenký měděný drát natažený z cihly. Na prsteny a zpevnění."
+CRAFT_NEED_LEVEL,"Na tohle máš malou Výrobu."
+CRAFT_NEED_ITEMS,"Chybí suroviny."
+CRAFT_NEED_ENERGY,"Nemáš dost energie. Výroba nezačne, kdyby tě měla dorazit."
+CRAFT_NEED_SPACE,"V inventáři není místo."
+CRAFT_RECIPE,"Vyrobit: %s (%s)"
+CRAFT_REPAIR,"Opravit u stolu: %s (%d/%d)"
+CRAFT_REPAIR_DESC,"Spotřebuje 1 %s a 1 energii. Odolnost se obnoví podle přesnosti, maximum klesne."
+CRAFT_DONE,"Hotovo: %s, kvalita %s. Výroba +%d zk."
+CRAFT_REPAIRED,"Opraveno: %s, odolnost %d/%d."
+CRAFT_GAME_drum,"Buben: stiskni, když se kruh zavře (Enter)."
+CRAFT_GAME_heat,"Žár: drž Enter, aby žár zůstal v pásmu."
+CRAFT_GAME_tension,"Napětí: drž Enter a pusť v zelené."
+CRAFT_GAME_ring,"Kroužek: zapamatuj šipky a zadej je."
+CRAFT_GAME_stitch,"Steh: šipkami nahoru a dolů drž ukazatel na čáře."
+CRAFT_GAME_RESULT,"Přesnost %d %%"
+CRAFT_GAME_TIME,Zbývá %.1f s
+CRAFT_GAME_SO_FAR,Zatím %d %%
+TAN_NAME,Vyčinit kůži
+SMELT_NAME,Vytavit cihlu
+DRAW_NAME,Natáhnout drát
+STEAK_NAME,Usmažit krysí steak
+IT_RAT_STEAK_1,Krysí steak (Zmetek)
+IT_RAT_STEAK_1_DESC,"Spálený na uhel. Nasytí, ale Těžký žaludek: −3 energie (projeví se ráno)."
+IT_RAT_STEAK_2,Krysí steak (Špatná)
+IT_RAT_STEAK_2_DESC,"Přepečený a tuhý. Nasytí, ale Těžký žaludek: −1 energie (projeví se ráno)."
+IT_RAT_STEAK_3,Krysí steak (Slabá)
+IT_RAT_STEAK_3_DESC,"Jde to snít. Jen nasytí."
+IT_RAT_STEAK_4,Krysí steak (Normální)
+IT_RAT_STEAK_4_DESC,"Docela dobrý steak. Nasytí, +3 energie do spánku."
+IT_BREAD_CHEESE,Chléb se sýrem
+IT_BREAD_CHEESE_DESC,"Obyčejné jídlo. Nasytí, +3 energie do spánku."
+IT_STEW,Dušené maso
+IT_STEW_DESC,"Teplé a sytné. Nasytí, +2 energie a +1 k Síle do spánku."
+FOOD_ENERGY,Energie +%d do spánku
+FOOD_TEMP,%s +1 do rána
+HUD_HUNGRY,Hladový
+SHOP_SELL_PIECE,"%s (%s, %d/%d)  %d zl"
+ORDER_OFFER,"„Potřebuju %s, kvalita aspoň %s, do %d dnů. Za kvalitní kus dám %d zlaťáků. Vezmeš to?“"
+ORDER_YES,Vezmu to
+ORDER_NO,Teď ne
+ORDER_ACCEPTED,"„Dobře. Hlídej si lhůtu.“"
+ORDER_DECLINED,"„Jak chceš. Třeba později.“"
+ORDER_DELIVERED,"Odevzdal jsi %s. „Přesně to jsem chtěl.“ Dostáváš %d zlaťáků."
+ORDER_FAILED,Zakázka propadla: %s
+ORDER_HUD,"Zakázka: %s (aspoň %s) pro %s, %d d"
+HUD_GOLD,%d zl
+HELP_STRIKE_HIT,Úder na krysu
+HELP_STRIKE_DMG,Poškození Úderu
+HELP_ZONE,Zelená zóna těžby
+HELP_DEFENSE,Obrana
+HELP_FLEE,Útěk od krysy
+HELP_MAX_HP,Život max
+HELP_MAX_ENERGY,Energie max
+HELP_MAX_MANA,Mana max
+HELP_BOLT_HIT,Blesk na krysu
+HELP_CURE,Léčení
+HELP_STAT_HEAD,"%s %+d   dílčí body %d/%d"
+HELP_AFFECTS,Ovlivňuje:
+HELP_STAT_SIL,"Úder (zásah a poškození 2d8 + 2× Síla), zelenou zónu těžby (+2 % za bod)."
+HELP_STAT_OBR,"Obranu (10 + Obratnost), pořadí v boji a útěk."
+HELP_STAT_ODL,"Životy (+1 za úroveň za bod) a energii (10 + Odolnost)."
+HELP_STAT_MDR,"Sílu kouzel (Léčení, Blesk, Bouře: zásah a +1 za bod), manu (2 + 2× úroveň + Moudrost)."
+HELP_STAT_INT,"Výrobu a učení. Přesná čísla zatím nejsou."
+HELP_STAT_CHA,"Reputaci, ceny a dialogy. Přesná čísla zatím nejsou."
+HELP_MAXED,Vlastnost je na maximu.
+HELP_POINTS_LEFT,"Do dalšího +1 chybí ještě %d b."
+HELP_PREVIEW,"%s %+d → %+d:"
+HELP_IMPROVES,Zlepšuje:
+HELP_GEAR_DEF,"Obrana +%d (nepřátelé tě trefí asi o %d %% méně)"
+HELP_GEAR_ZONE,"zelená zóna +%d %% (teď %d %%)"
+HELP_GEAR_ENERGY,"energie max +%d (teď %d)"
+HELP_GEAR_POINT,"%s +%d dílčí bod (máš %d/%d)"
+HELP_WEAR_HEAD,Odolnost ubírá každý zásah v boji.
+HELP_WEAR_BODY,Odolnost ubírá každý zásah v boji.
+HELP_WEAR_LEGS,Odolnost ubírá každý zásah v boji.
+HELP_WEAR_HANDS,Odolnost ubírá zásah v boji a vytěžené ložisko.
+HELP_WEAR_TOOL,Odolnost ubírá každý Úder a vytěžené ložisko.
+HELP_WEAR_RING,Odolnost ubírá každá noc.
+HELP_WEAR_AMULET,Odolnost ubírá každá noc.
+HELP_COST,"Energie %d, mana %d, cooldown %d"
+HELP_SRC_STRIKE,krumpáč a Síla
+HELP_SRC_CURE,duch a Moudrost
+HELP_SRC_LIGHTNING_BOLT,duch a Moudrost
+HELP_SRC_MEDITATE,"jen v boji a u podložky"
+HELP_SRC_THUNDERSTORM,duch a Moudrost
+HELP_AB_STRIKE,"Rána krumpáčem do jednoho nepřítele. Hod d20 + Síla + dovednost − 5 proti jeho Obraně."
+HELP_AB_CURE,"Duch zahojí rány. Léčí hrdinu, od úrovně 3 zruší i otravu."
+HELP_AB_LIGHTNING_BOLT,"Blesk do jednoho nepřítele. Hod d20 + Moudrost + dovednost proti Obraně."
+HELP_AB_MEDITATE,"Ztišení: +4 many, poprvé za den i +2 energie. Mimo boj u podložky jednou denně."
+HELP_AB_THUNDERSTORM,"Bouře zasáhne všechny nepřátele. Kdo se ubrání (d20 + Obratnost), dostane polovinu."
+HELP_HIT,Zásah:
+HELP_SAVE,Ubrání se:
+HELP_DMG,"Poškození %dd%d %+d, průměr %s"
+HELP_HEAL,"Léčí %dd%d %+d, průměr %s"
+HELP_GROWS,Roste s: %s
+HELP_LEARN,"Zamčeno. Naučíš se úkolem: %s"
+HELP_LEARN_MISSING,Chybí:
+HELP_MISS_DAY,od dne %d
+HELP_MISS_LEVEL,úroveň %d z %d
+HELP_MISS_MINING,těžba %d z %d
+HELP_MISS_CRAFT,výroba %d z %d
+HELP_MISS_REP_STAFF,reputace u stráží %d z %d
+HELP_MISS_REP_INMATES,reputace u vězňů %d z %d
+HELP_MISS_CASTS,"%s %d z %d"
+HELP_MISS_AFTER,nejdřív %s
+HELP_MISS_EVENING,večer po odevzdání normy
+HELP_MISS_OR_REP,vyšší reputace
+CHAR_LOCKED,"[--] %s"
+CHAR_STATS,Vlastnosti:
+TAB_BAG,Batoh
+TAB_CHARACTER,Postava
+TAB_ABILITIES,Schopnosti
+TAB_QUESTS,Úkoly
+TAB_HINT,"   Q / E: přepnout"
+QL_ACTIVE,Rozpracované:
+QL_ORDERS,Zakázky:
+QL_DONE,Splněné:
+QL_NOTHING,Zatím žádné úkoly.
+QL_RETURN,"Splněno. Vrať se za: %s."
+QL_FINISHED,Úkol je hotový.
+QL_PROGRESS,Postup: %d/%d
+QL_GIVER,Odevzdat: %s
+QL_HINT,"Šipky: vybrat úkol   Esc: zavřít"
+CHAR_GEAR,Vybavení
+CHAR_INTRO,"Šipkami vyber vybavení, vlastnost nebo schopnost, tady uvidíš její popis."
+CHAR_SLOT_EMPTY,"%s: nic. Nasadit jde v Batohu (Q)."
+CHAR_UNEQUIP,Enter: sundat do batohu.
+CHAR_UNEQUIPPED,Sundáno do batohu.
+HUD_MORE,"  (+%d, J)"
+HUD_LIST_TITLE,Úkoly a zakázky (J: zavřít)
+HUD_LIST_EMPTY,Žádné rozpracované úkoly.
+FOOD_ATE,Snědl jsi: %s
+FOOD_FULL,"Dnes už jsi jedl dvakrát, víc se do tebe nevejde."
+FOOD_HEAVY_MORNING,Těžký žaludek: ráno o %d energie méně
+
+GUARD_1,"Stráž tě sleduje: „Do dolů projdeš bránou. A nezdržuj.“"
+GUARD_2,"Stráž si tě změří: „Ráno tam, večer zpátky. Tak to tu chodí.“"
+NPC_GUARD,Stráž
+KOUT_LOCKED,"Ulička je zatarasená bednami. Někdo tu má skrýš, jen zatím ne pro tebe."
+RUBBLE_NAME,Sesuv
+RUBBLE_1,"Chodbu zavalil sesuv kamení. Bez důvodu se tím prokopávat nebudeš."
+WORKSHOP_CLOSED,"Dílna je zavřená. Lubor otvírá večer, až odevzdáš normu."
+GROUP_POTIONS,Lektvary
+GROUP_FOOD,Jídlo
+GROUP_RAG,Hadrové vybavení
+GROUP_LEATHER,Kožené vybavení
+GROUP_METAL,Kovové vybavení a nástroje
+GROUP_RINGS,Prsteny
+GROUP_GEAR,Ostatní vybavení
+GROUP_MATERIAL,Suroviny
+GROUP_QUEST,Úkolové předměty

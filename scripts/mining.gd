@@ -1,0 +1,102 @@
+class_name Mining
+extends RefCounted
+## Logika těžby jednoho ložiska bez UI. Čísla rozhodnutá 5. 12. 2026 (docs: Těžba, Přepracování těžby, issue #41).
+## Pozice na liště jsou 0..1. Zóna je zelená, "těsně vedle" je pásmo široké jako polovina zóny po obou stranách.
+## Ložisko má odolnost, každý úder ji sníží, při 0 se vytěží. Každý úder stojí 1 energii.
+
+const ZONE := [0.10, 0.25]  ## šířka zóny na úrovni těžby 1 a 10
+const CROSS_TIME := [1.0, 1.6]  ## s na přejetí lišty na úrovni těžby 1 a 10
+const STRENGTH_BONUS := 0.02  ## + šířka zóny za bod Síly
+const MAX_ZONE := 0.4
+const RAT_BASE := 0.05  ## výchozí šance (začátečnická oblast)
+const RAT_PER_MISS := 0.20
+const RAT_MAX := 0.8
+
+var mining_level: int
+var zone: float
+var cross_time: float
+var center: float  ## střed zóny pro aktuální úder
+var results: Array[String] = []
+var resistance := 5  ## zbývající odolnost ložiska
+var ore_yield := 3  ## kusů mědi z vytěženého ložiska
+var rat_base := RAT_BASE
+var hero: Combatant  ## když je zadaný, každý úder mu vezme 1 energii a těžba končí s jeho energií
+var rng: RandomNumberGenerator
+
+
+func _init(level: int, strength_mod: int, rng_: RandomNumberGenerator = null, resist_range := Vector2i(3, 8), zone_bonus := 0.0) -> void:
+	rng = rng_ if rng_ else RandomNumberGenerator.new()
+	mining_level = clampi(level, 1, 10)
+	var t := (mining_level - 1) / 9.0
+	zone = clampf(lerpf(ZONE[0], ZONE[1], t) + STRENGTH_BONUS * strength_mod + zone_bonus, 0.02, MAX_ZONE)
+	cross_time = lerpf(CROSS_TIME[0], CROSS_TIME[1], t)
+	resistance = rng.randi_range(resist_range.x, resist_range.y)
+	_new_zone()
+
+
+## Pozice ukazatele v čase (běhá tam a zpět).
+func pointer(time: float) -> float:
+	var p := fmod(time / cross_time, 2.0)
+	return p if p <= 1.0 else 2.0 - p
+
+
+func judge(pos: float) -> String:
+	var d := absf(pos - center)
+	if d <= zone / 2:
+		return "hit"
+	if d <= zone:
+		return "near"
+	return "miss"
+
+
+## O kolik úder ubere odolnost: mimo těžba / 2 (aspoň 1), vedle těžba, zásah těžba + 2.
+func reduction(result: String) -> int:
+	match result:
+		"hit":
+			return mining_level + 2
+		"near":
+			return mining_level
+	return maxi(1, mining_level / 2)
+
+
+func strike(pos: float) -> String:
+	if done():
+		return ""
+	var r := judge(pos)
+	results.append(r)
+	resistance -= reduction(r)
+	if hero:
+		hero.energy -= 1
+	if not done():
+		_new_zone()
+	return r
+
+
+func broken() -> bool:
+	return resistance <= 0
+
+
+## Konec těžby: ložisko povoleno, nebo hrdinovi došla energie.
+func done() -> bool:
+	return broken() or (hero != null and hero.energy <= 0)
+
+
+func ore() -> int:
+	return ore_yield if broken() else 0
+
+
+func misses() -> int:
+	return results.count("miss")
+
+
+func rat_chance() -> float:
+	return minf(RAT_MAX, rat_base + RAT_PER_MISS * misses())
+
+
+func rat_appears() -> bool:
+	return broken() and rng.randf() < rat_chance()
+
+
+## Nová poloha zóny, celá i s pásmem "těsně vedle" na liště.
+func _new_zone() -> void:
+	center = rng.randf_range(zone, 1.0 - zone)

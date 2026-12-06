@@ -1,0 +1,87 @@
+// Nádvoří 40×25 (docs/mapa-tabora-a-dolu.md). Formát a generátor: tools/build_maps.gd.
+// Scéna nádvoří je prison.tscn (rozhodl Claude 6. 12. 2026, lze změnit: méně změn v testech a uložených hrách).
+scene: res://scenes/maps/prison.tscn
+tileset: res://assets/ninja/tiles/prison.tres
+legend:
+# tile 4 look=wall
+. tile 1 look=yard detail=4
++ tile 3 look=yard
+// budovy (styl střechy): kancelář břidlice, sklad červená, ubikace došky, jídelna mech, dílna tmavá
+K building 1
+S building 0
+U building 3
+J building 2
+D building 4
+// kout goblina zatarasený bednami, sudy a pytli
+G deco clutter mix
+W deco well
+B warp res://scenes/maps/mine.tscn 23,26 on .
+T node Tunnel
+// jen pro oko (E, rozhodl Claude 6. 12. 2026, lze změnit): stánek u obchodníka, vůz u brány, strom, lavička, dřevo u dílny
+a deco apples
+n deco crate_bread
+s deco sack
+b deco barrel
+c deco clutter mix
+x deco cart
+y deco hay
+i deco sign
+t deco tree
+h deco bush
+r deco rock
+L deco lamp
+e deco bench
+l deco logs
+w deco bucket
+g deco grass
+p deco puddle
+at:
+6,5 warp res://scenes/maps/kancelar.tscn 6,7
+6,18 warp res://scenes/maps/ubikace.tscn 10,1
+16,18 warp res://scenes/maps/jidelna.tscn 9,1
+24,18 warp res://scenes/maps/dilna.tscn 8,1 evening
+31,21 warp res://scenes/maps/kout_goblina.tscn 1,3 quest=q_package
+32,6 node Merchant
+4,12 node Dorgan
+32,14 node Hrubos
+17,12 node Jirka
+29,19 node Pistik
+// stráž u mříže jen při úkolu 5, Jirka ráno v jídelně a večer u studny, Lubor jen večer (rozvrh: Npc.only_phase, while_quest)
+38,10 node TunnelGuard
+17,1 node Guard
+22,1 node Guard
+// pochodně na zdi u brány a prapory na průčelí kanceláře a skladu
+8,0 deco torch
+17,0 deco torch
+22,0 deco torch
+31,0 deco torch
+4,5 deco banner
+8,5 deco banner
+30,5 deco banner
+34,5 deco banner
+map:
+##################BBBB##################
+#hKKKKKKKKKK..i.............SSSSSSSSSSh#
+#.KKKKKKKKKK.............xx.SSSSSSSSSS.#
+#.KKKKKKKKKK.............xx.SSSSSSSSSS.#
+#.KKKKKKKKKK.y..............SSSSSSSSSS.#
+#.KKKK+KKKKK................SSSS+SSSSS.#
+#c..........L..............L..a..ns....#
+#bc....................................#
+#.....tt...............................#
+#.....tt...............................#
+#..g...................................#
+#..................WWw.................T
+#..................WW..................T
+#.........p............................#
+#.....................eee..............#
+#.....................................r#
+#.........................ll...........#
+#.....................................b#
+#.UUUU+UUUUU.JJJ+JJJ.DDD+DDDD..GGGGGGGG#
+#.UUUUUUUUUU.JJJJJJJ.DDDDDDDD..GGGGGGGG#
+#.UUUUUUUUUU.JJJJJJJ.DDDDDDDD..GGGGGGGG#
+#.UUUUUUUUUU.JJJJJJJ.DDDDDDDD..+GGGGGGG#
+#.UUUUUUUUUU.JJJJJJJ.DDDDDDDD..GGGGGGGG#
+#.UUUUUUUUUU.JJJJJJJ.DDDDDDDD..GGGGGGGG#
+########################################

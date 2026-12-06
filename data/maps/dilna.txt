@@ -1,0 +1,34 @@
+// Dílna 16×10
+scene: res://scenes/maps/dilna.tscn
+tileset: res://assets/ninja/tiles/prison.tres
+legend:
+# tile 4 look=iwall
+. tile 3 look=floor
+// šicí stůl, rám na kůže, výheň, kovadlina, Luborův stůl, pracovní stůl, police
+S deco table
+U deco hide_frame
+V deco forge
+K deco anvil
+M deco desk
+T deco desk
+s deco rack
++ warp res://scenes/maps/prison.tscn 24,17
+// jen pro oko (E, rozhodl Claude 6. 12. 2026, lze změnit)
+b deco barrel_small
+c deco clutter mix
+w deco bucket
+l deco logs
+at:
+7,3 node Lubor
+4,0 deco window
+map:
+########+#######
+#c..........VVw#
+#.SS...........#
+#.............s#
+#......MM.....s#
+#...........KK.#
+#.UU...........#
+#.....TTT......#
+#ll...........b#
+################

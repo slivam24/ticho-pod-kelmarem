@@ -1,0 +1,522 @@
+extends Node
+## Úkoly (autoload "Quests"): definice, stav a průběh. Stav je jeden slovník kvůli ukládání.
+## Životní cyklus: new -> active (přijat u NPC) -> splněno (progress >= count) -> done (odevzdán u NPC).
+## Úkoly kapitoly 1 rozhodnuté 4. 12. 2026 (docs: pribeh-kapitola-1, Úkoly).
+
+signal changed
+
+## Texty jsou klíče z translations/texts.csv. "event" je jméno události z report(), "count" kolikrát.
+## Volitelné:
+## - "requires_done": id úkolu, bez kterého zadavatel mluví jen řádky "locked" (bez nich své obyčejné řádky).
+## - "unlock_rep": {mluvčí: {staff/inmates: práh}}, každý zadavatel nabídne úkol při svém prahu reputace.
+## - Řádky (offer, progress, ...) můžou být slovník podle mluvčího (klíč jména NPC), když úkol zadává víc postav.
+## - "consume": {předmět: počet}, odevzdá se při dokončení.
+## - "needs": {"ability", "mana"}, bez nich zadavatel mluví řádky "blocked".
+## - "choices": klíče voleb a "outcomes" stejně dlouhé ({lines, rep} nebo {check: {stat, dc}, success, fail}).
+## - "risk": {chance, action, line}.
+## - "reward": {xp, items, gold, rep: {staff/inmates: n}, gear: [kus rovnou na sebe]}.
+## - "track": "main" (výchozí), "s" (Valek) nebo "v" (Lubor). Nejvýš 1 nový hlavní a 1 nový mistrovský (s nebo v) úkol za den, rozpracované nejvýš 2 hlavní, 1 s a 1 v.
+## - "gate": spouštěč (docs: Spouštěče úkolů): {"day": nejdřívější den, "level", "mining", "craft" (Výroba), "staff", "inmates" (reputace),
+##   "after": [id splněných úkolů], "or_rep": {staff/inmates: práh} (stačí jeden), "gold_alt": {"cost": zlaťáky, "waive": [podmínky, které platba nahradí], "xp": méně zkušeností, "give": {předměty při přijetí}, "skip": [předměty, které se neodevzdávají], "done": hned splněno}, "or_done": [úkoly, které nahradí or_rep]}.
+## - "hint": klíč textu, který hráč dostane den před nejdřívějším dnem.
+## - "goal": popis pro záložku Úkoly, když nestačí řádky "progress" (ty řekne i zadavatel).
+const QUESTS := {
+	"q_pickaxe": {
+		"title": "Q1_TITLE",
+		"gate": {"day": 2},
+		"hint": "HINT_Q1",
+		"event": "find_pickaxe",
+		"count": 1,
+		"offer": ["Q1_OFFER_1", "Q1_OFFER_2"],
+		"progress": ["Q1_PROGRESS"],
+		"turn_in": ["Q1_TURN_IN"],
+		"done": ["Q1_DONE"],
+		"consume": {"old_pickaxe": 1},
+		"reward": {"xp": 3, "rep": {"inmates": 2}},
+	},
+	"q_dispute": {
+		"title": "Q2_TITLE",
+		"gate": {"day": 4, "after": ["q_pickaxe"], "inmates": 2},
+		"hint": "HINT_Q2",
+		"event": "talk_hrubos",
+		"count": 1,
+		"offer": ["Q2_OFFER_1", "Q2_OFFER_2"],
+		"progress": ["Q2_PROGRESS"],
+		"turn_in": ["Q2_TURN_IN"],
+		"done": ["Q2_DONE"],
+		"choices": ["Q2_CHOICE_REPORT", "Q2_CHOICE_COVER", "Q2_CHOICE_TALK"],
+		"outcomes": [
+			{"lines": ["Q2_REPORT"], "rep": {"staff": 2, "inmates": -3}},
+			{"lines": ["Q2_COVER"], "rep": {"inmates": 2, "staff": -1}},
+			{"check": {"stat": "cha", "dc": 12},
+				"success": {"lines": ["Q2_TALK_OK"], "rep": {"inmates": 3}},
+				"fail": {"lines": ["Q2_TALK_FAIL"], "rep": {"inmates": -1}}},
+		],
+		"reward": {"xp": 4},
+	},
+	"q_sick": {
+		"title": "Q3_TITLE",
+		"gate": {"day": 6, "level": 3, "mining": 4, "gold_alt": {"cost": 20, "waive": ["mining"], "skip": ["herb"], "done": true, "xp": 4}},
+		"hint": "HINT_Q3",
+		"event": "find_herb",
+		"count": 1,
+		"offer": ["Q3_OFFER_1", "Q3_OFFER_2"],
+		"progress": ["Q3_PROGRESS"],
+		"blocked": ["Q3_BLOCKED"],
+		"turn_in": ["Q3_TURN_IN"],
+		"done": ["Q3_DONE"],
+		"consume": {"herb": 1},
+		"needs": {"ability": "cure", "mana": 3},
+		"reward": {"xp": 6, "rep": {"inmates": 2}, "items": {"potion_healing": 1}},
+	},
+	"q_package": {
+		"title": "Q4_TITLE",
+		"gate": {"day": 7, "after": ["q_pickaxe"], "inmates": 10, "gold_alt": {"cost": 15, "waive": ["inmates"], "xp": 3}},
+		"hint": "HINT_Q4",
+		"requires_done": "q_pickaxe",
+		"locked": ["PISTIK_1", "PISTIK_2"],
+		"event": "find_package",
+		"count": 1,
+		"offer": ["Q4_OFFER_1", "Q4_OFFER_2"],
+		"progress": ["Q4_PROGRESS"],
+		"turn_in": ["Q4_TURN_IN"],
+		"done": ["Q4_DONE"],
+		"consume": {"package": 1},
+		"risk": {"chance": 0.25, "action": "black_market_caught", "line": "Q4_CAUGHT"},
+		"reward": {"xp": 4, "gold": 30},
+	},
+	## Šamanská stopa od Valeka (Š1 až Š5, docs: pribeh-kapitola-1, Zvrat). Nabízí se večer po normě, mají vlastní limit jednoho rozpracovaného.
+	"q_s1": {
+		"title": "S1_TITLE", "track": "s", "auto": true,
+		"gate": {"day": 3}, "event": "find_shard", "count": 1,
+		"offer": ["S1_DREAM"], "goal": ["S1_GOAL"], "turn_in": ["S1_TURN_1", "S1_TURN_2", "S1_TURN_3", "S1_TURN_4", "S1_TURN_5"], "done": ["S_DONE"],
+		"consume": {"whisper_shard": 1},
+		"reward": {"xp": 3, "unlock": ["cure", "meditate"]},
+	},
+	"q_s2": {
+		"title": "S2_TITLE", "track": "s",
+		"gate": {"day": 5, "level": 2, "after": ["q_s1"], "evening": true}, "event": "listen_thunder", "count": 1,
+		"offer": ["S2_OFFER_1", "S2_OFFER_2"], "goal": ["S2_GOAL"], "turn_in": ["S2_TURN_1", "S2_TURN_2"], "done": ["S_DONE"],
+		"reward": {"xp": 4, "unlock": ["lightning_bolt"]},
+	},
+	"q_s3": {
+		"title": "S3_TITLE", "track": "s",
+		"gate": {"day": 10, "level": 3, "after": ["q_s2"], "evening": true}, "event": "story_told", "count": 1,
+		"offer": ["S3_OFFER"], "goal": ["S3_GOAL"], "turn_in": ["S3_TURN"], "done": ["S_DONE"],
+		"reward": {"xp": 5, "gear": ["shaman_cloak"]},
+	},
+	"q_s4": {
+		"title": "S4_TITLE", "track": "s",
+		"gate": {"day": 11, "mining": 4, "after": ["q_s3"], "evening": true}, "event": "find_silent_stone", "count": 1,
+		"offer": ["S4_OFFER_1", "S4_OFFER_2"], "goal": ["S4_GOAL"], "turn_in": ["S4_TURN"], "done": ["S_DONE"],
+		"reward": {"xp": 6},
+	},
+	"q_s5": {
+		"title": "S5_TITLE", "track": "s",
+		"gate": {"day": 13, "level": 5, "after": ["q_s4"], "evening": true, "casts": {"id": "lightning_bolt", "n": 10, "late_day": 15, "late_n": 5}},
+		"event": "storm_trial", "count": 1,
+		"offer": ["S5_OFFER_1", "S5_OFFER_2"], "goal": ["S5_GOAL"], "turn_in": ["S5_TURN_1", "S5_TURN_2"], "done": ["S_DONE"],
+		"consume": {"silent_stone": 1},
+		"reward": {"xp": 8, "unlock": ["thunderstorm"]},
+	},
+	## Úkoly 6 až 8 jsou vedlejší (docs: Nové úkoly), k propuštění nejsou nutné. Limit 6 dní u úkolu 6 zatím není.
+	"q_supports": {
+		"title": "Q6_TITLE",
+		"gate": {"day": 8, "staff": 10, "craft": 2, "gold_alt": {"cost": 15, "waive": ["craft"], "give": {"copper_brick": 3}, "xp": 4}},
+		"hint": "HINT_Q6",
+		"event": "none",
+		"count": 0,
+		"offer": ["Q6_OFFER_1", "Q6_OFFER_2"],
+		"progress": ["Q6_PROGRESS"],
+		"turn_in": ["Q6_TURN_IN"],
+		"done": ["Q6_DONE"],
+		"consume": {"copper_brick": 3},
+		"reward": {"xp": 5, "gold": 20, "rep": {"staff": 3}},
+	},
+	"q_pests": {
+		"title": "Q7_TITLE",
+		"gate": {"day": 9, "level": 3, "mining": 4, "or_rep": {"staff": 15}, "or_done": ["q_supports"]},
+		"hint": "HINT_Q7",
+		"event": "big_tails",
+		"count": 4,
+		"offer": ["Q7_OFFER_1", "Q7_OFFER_2"],
+		"progress": ["Q7_PROGRESS"],
+		"turn_in": ["Q7_TURN_IN"],
+		"done": ["Q7_DONE"],
+		"reward": {"xp": 6, "gold": 15, "rep": {"staff": 3}},
+	},
+	"q_trace": {
+		"title": "Q8_TITLE",
+		"gate": {"day": 12, "mining": 7, "inmates": 30, "gold_alt": {"cost": 30, "waive": ["inmates"], "xp": 6}},
+		"hint": "HINT_Q8",
+		"event": "find_seal",
+		"count": 1,
+		"offer": ["Q8_OFFER_1", "Q8_OFFER_2", "Q8_OFFER_3"],
+		"progress": ["Q8_PROGRESS"],
+		"turn_in": ["Q8_TURN_IN"],
+		"done": ["Q8_DONE"],
+		"reward": {"xp": 8, "rep": {"inmates": 4}, "items": {"sturdy_pickaxe": 1}},
+	},
+	## Stopa výrobce V1 až V5 (docs: pribeh-kapitola-1, Mistr Lubor Šik). Nepovinná, vlastní limit jednoho rozpracovaného. Události hlásí výroba (C3).
+	"q_v1": {
+		"title": "V1_TITLE", "track": "v",
+		"gate": {"day": 2, "evening": true}, "hint": "HINT_V1", "event": "craft_cap", "count": 1,
+		"offer": ["V1_OFFER_1", "V1_OFFER_2"], "progress": ["V1_PROGRESS"], "turn_in": ["V1_TURN_IN"], "done": ["V1_DONE"],
+		"give": {"rag": 4},
+		"reward": {"xp": 2, "craft_xp": 5, "rep": {"staff": 1}},
+	},
+	"q_v2": {
+		"title": "V2_TITLE", "track": "v",
+		"gate": {"day": 4, "craft": 2, "after": ["q_v1"]}, "hint": "HINT_V2", "event": "craft_brick", "count": 1,
+		"offer": ["V2_OFFER_1", "V2_OFFER_2"], "progress": ["V2_PROGRESS"], "turn_in": ["V2_TURN_IN"], "done": ["V2_DONE"],
+		"reward": {"xp": 3, "craft_xp": 8, "gold": 8, "rep": {"staff": 1}},
+	},
+	"q_v3": {
+		"title": "V3_TITLE", "track": "v",
+		"gate": {"day": 7, "craft": 3, "after": ["q_v2"]}, "hint": "HINT_V3", "event": "repair_cap", "count": 1,
+		"offer": ["V3_OFFER_1", "V3_OFFER_2"], "progress": ["V3_PROGRESS"], "turn_in": ["V3_TURN_IN"], "done": ["V3_DONE"],
+		"give": {"rag": 1}, "give_gear": {"cloth_cap": {"q": 2, "dur": 0}},
+		"reward": {"xp": 4, "craft_xp": 6, "rep": {"staff": 1}},
+	},
+	"q_v4": {
+		"title": "V4_TITLE", "track": "v",
+		"gate": {"day": 9, "craft": 4, "after": ["q_v3"]}, "hint": "HINT_V4", "event": "craft_gloves", "count": 1,
+		"offer": ["V4_OFFER_1", "V4_OFFER_2"], "progress": ["V4_PROGRESS"], "turn_in": ["V4_TURN_IN"], "done": ["V4_DONE"],
+		"reward": {"xp": 5, "craft_xp": 10, "rep": {"staff": 1}},
+	},
+	"q_v5": {
+		"title": "V5_TITLE", "track": "v",
+		"gate": {"day": 12, "craft": 5, "after": ["q_v4"]}, "hint": "HINT_V5", "event": "craft_ring", "count": 1,
+		"offer": ["V5_OFFER_1", "V5_OFFER_2"], "progress": ["V5_PROGRESS"], "turn_in": ["V5_TURN_IN"], "done": ["V5_DONE"],
+		"reward": {"xp": 6, "craft_xp": 12, "rep": {"staff": 1}},
+	},
+	"q_dungeon": {
+		"title": "Q5_TITLE",
+		"gate": {"day": 14, "level": 5, "after": ["q_pickaxe", "q_s5"], "or_rep": {"staff": 50, "inmates": 40}},
+		"hint": "HINT_Q5",
+		"unlock_rep": {"NPC_VALEK": {"staff": 50}, "NPC_DORGAN": {"inmates": 40}},
+		"event": "defeat_rat_mother",
+		"count": 1,
+		"offer": {"NPC_VALEK": ["Q5_OFFER_VALEK_1", "Q5_OFFER_VALEK_2", "Q5_OFFER_VALEK_3"],
+			"NPC_DORGAN": ["Q5_OFFER_DORGAN_1", "Q5_OFFER_DORGAN_2", "Q5_OFFER_DORGAN_3"]},
+		"progress": ["Q5_PROGRESS"],
+		"turn_in": {"NPC_VALEK": ["Q5_TURN_IN_VALEK"], "NPC_DORGAN": ["Q5_TURN_IN_DORGAN"]},
+		"done": {"NPC_VALEK": ["Q5_DONE_VALEK"], "NPC_DORGAN": ["Q5_DONE_DORGAN"]},
+		"reward": {"xp": 10, "rep": {"staff": 5}},
+	},
+}
+
+## Úkoly potřebné k propuštění (docs: úkoly 1 až 4 a dungeon).
+const RELEASE_QUESTS := ["q_pickaxe", "q_dispute", "q_sick", "q_package", "q_s1", "q_s2", "q_s3", "q_s4", "q_s5", "q_dungeon"]
+
+var state := {}  ## id -> {"status": "active"|"done", "progress": int}
+var rng := RandomNumberGenerator.new()
+var gates := true  ## false = testy, které nechtějí čekat na dny a podmínky spouštěčů
+
+
+func status(id: String) -> String:
+	return state[id].status if state.has(id) else "new"
+
+
+func is_complete(id: String) -> bool:
+	return status(id) == "active" and state[id].progress >= QUESTS[id].count
+
+
+## Běží úkol a ještě není splněný? (věci a boss úkolu jsou na mapě jen tehdy)
+func wants(id: String) -> bool:
+	return status(id) == "active" and not is_complete(id)
+
+
+## Které podmínky spouštěče zatím nejsou splněné (prázdné = úkol se smí nabídnout). Platba z gold_alt nahradí podmínky ve "waive".
+func gate_missing(id: String) -> PackedStringArray:
+	var g: Dictionary = QUESTS[id].get("gate", {})
+	var out := PackedStringArray()
+	if not gates:
+		return out
+	if Day.day < g.get("day", 0):
+		out.append("day")
+	if Hero.level() < g.get("level", 0):
+		out.append("level")
+	if Hero.mining_level() < g.get("mining", 0):
+		out.append("mining")
+	if Hero.craft_level() < g.get("craft", 0):
+		out.append("craft")
+	for who in ["staff", "inmates"]:
+		if Reputation.get(who) < g.get(who, -1000):
+			out.append(who)
+	if g.get("evening", false) and not Day.norm_done:
+		out.append("evening")
+	var cg: Dictionary = g.get("casts", {})
+	if not cg.is_empty():
+		var need: int = cg.late_n if Day.day >= cg.late_day else cg.n
+		if Hero.c.casts.get(cg.id, 0) < need:
+			out.append("casts")
+	if Array(g.get("after", [])).any(func(a): return status(a) != "done"):
+		out.append("after")
+	var any: Dictionary = g.get("or_rep", {})
+	var alt_done: Array = g.get("or_done", [])  # stačí i hotový jeden z těchto úkolů
+	if not any.is_empty() and not any.keys().any(func(w): return Reputation.get(w) >= any[w]) \
+			and not alt_done.any(func(d): return status(d) == "done"):
+		out.append("or_rep")
+	return out
+
+
+## Platba za záruku apod.: {cost, waive} nebo prázdný slovník, když ji úkol nemá nebo ji hráč nemůže použít.
+func _alt_payment(id: String, missing: PackedStringArray) -> Dictionary:
+	var alt: Dictionary = QUESTS[id].get("gate", {}).get("gold_alt", {})
+	if alt.is_empty() or missing.is_empty() or Inventory.gold < alt.cost:
+		return {}
+	return alt if Array(missing).all(func(m): return m in alt.waive) else {}
+
+
+## Limity dne a rozpracovaných úkolů podle stopy (hlavní / Š / V).
+func _track(id: String) -> String:
+	return QUESTS[id].get("track", "main")
+
+
+func _slot_free(id: String) -> bool:
+	if not gates:
+		return true
+	var track := _track(id)
+	var mastery := track != "main"
+	var active := 0
+	var today := 0
+	for other in state:
+		var t := _track(other)
+		if t == track and state[other].status == "active":
+			active += 1
+		if (t != "main") == mastery and state[other].get("since", 0) == Day.day:
+			today += 1
+	return today < 1 and active < (2 if track == "main" else 1)
+
+
+## Který z úkolů postavy teď řeší rozhovor: nejdřív rozpracovaný, pak první nabídnutelný. Mistrovské stopy jen večer po normě.
+func pick(ids: PackedStringArray, speaker: String) -> String:
+	for id in ids:
+		if status(id) == "active" and (_track(id) == "main" or Day.norm_done or not gates):
+			return id
+	for id in ids:
+		if status(id) == "new" and available(id, speaker):
+			return id
+	if not ids.is_empty() and status(ids[-1]) == "done":
+		return ids[-1]  # poslední úkol postavy hotový: její řádky "done"
+	return ""
+
+
+## Úkoly, které se spustí samy při ránu (sen u Š1). Vrátí klíče textů.
+func morning_starts() -> PackedStringArray:
+	var out := PackedStringArray()
+	for id in QUESTS:
+		if QUESTS[id].get("auto", false) and status(id) == "new" and gate_missing(id).is_empty():
+			state[id] = {"status": "active", "progress": 0, "since": Day.day}
+			out.append_array(QUESTS[id].offer)
+	if not out.is_empty():
+		changed.emit()
+	return out
+
+
+## Texty nápověd pro zítřejší úkoly (den před nejdřívějším dnem).
+func hints_for_tomorrow() -> PackedStringArray:
+	var out := PackedStringArray()
+	for id in QUESTS:
+		var q: Dictionary = QUESTS[id]
+		if status(id) == "new" and q.has("hint") and q.get("gate", {}).get("day", 0) == Day.day + 1:
+			out.append(q.hint)
+	return out
+
+
+## Může mluvčí úkol nabídnout? (předchozí úkol, práh reputace)
+func available(id: String, speaker := "") -> bool:
+	var q: Dictionary = QUESTS[id]
+	if q.has("requires_done") and status(q.requires_done) != "done":
+		return false
+	if q.has("unlock_rep"):
+		var need: Dictionary = q.unlock_rep.get(speaker, {})
+		if need.is_empty():
+			return false
+		for who in need:
+			if Reputation.get(who) < need[who]:
+				return false
+	var missing := gate_missing(id)
+	return (missing.is_empty() or not _alt_payment(id, missing).is_empty()) and _slot_free(id)
+
+
+## Rozhovor se zadavatelem: posune stav a vrátí řádky dialogu (prázdné = mluvčí řekne své obyčejné řádky).
+## U úkolu s volbou vrátí výzvu a volby nabídne choices(), dokončí ho až choose().
+func talk(id: String, speaker := "") -> PackedStringArray:
+	var q: Dictionary = QUESTS[id]
+	match status(id):
+		"new":
+			if not available(id, speaker):
+				return _lines(q, "locked", speaker)
+			var paid := _alt_payment(id, gate_missing(id))
+			state[id] = {"status": "active", "progress": 0, "since": Day.day}
+			var lines := _lines(q, "offer", speaker)
+			if not paid.is_empty():
+				Inventory.gold -= paid.cost
+				Inventory.changed.emit()
+				lines.append(tr("QUEST_PAID") % paid.cost)
+				state[id].alt = true
+				if paid.get("done", false):
+					state[id].progress = q.count
+				for item in paid.get("give", {}):
+					Inventory.add(item, paid.give[item])
+			for item in q.get("give", {}):
+				Inventory.add(item, q.give[item])
+			for id2 in q.get("give_gear", {}):
+				var g: Dictionary = q.give_gear[id2]
+				if Gear.add_piece(id2, g.q):
+					Gear.owned[-1].dur = g.dur
+			changed.emit()
+			return lines
+		"active":
+			if not is_complete(id):
+				return _lines(q, "progress", speaker)
+			if not _needs_met(q, id):
+				return _lines(q, "blocked", speaker) if q.has("blocked") else _lines(q, "progress", speaker)
+			if q.has("choices"):
+				return _lines(q, "turn_in", speaker)
+			return _lines(q, "turn_in", speaker) + _finish(id, {})
+	return _lines(q, "done", speaker)
+
+
+## Řádky úkolu; u slovníku podle mluvčího ty jeho (nebo první, když mluvčí chybí).
+func _lines(q: Dictionary, key: String, speaker: String) -> PackedStringArray:
+	var v = q.get(key, [])
+	if v is Dictionary:
+		v = v.get(speaker, v.values()[0])
+	return PackedStringArray(v)
+
+
+## Volby, které zadavatel právě nabízí (prázdné, když žádné).
+func choices(id: String) -> PackedStringArray:
+	var q: Dictionary = QUESTS[id]
+	return PackedStringArray(q.choices) if q.has("choices") and is_complete(id) else PackedStringArray()
+
+
+## Vybraná volba: dokončí úkol a vrátí řádky s výsledkem.
+func choose(id: String, index: int) -> PackedStringArray:
+	if choices(id).is_empty():
+		return PackedStringArray()
+	var o: Dictionary = QUESTS[id].outcomes[index]
+	if o.has("check"):
+		var roll := rng.randi_range(1, 20) + Hero.mod(o.check.stat)
+		o = o.success if roll >= o.check.dc else o.fail
+	return PackedStringArray(o.lines) + _finish(id, o.get("rep", {}))
+
+
+## Něco se ve hře stalo (např. "enter_mine"): započítá se aktivním úkolům s tímto cílem.
+func report(event: String, amount := 1) -> bool:
+	var counted := false
+	for id in state:
+		var s: Dictionary = state[id]
+		if s.status == "active" and QUESTS[id].event == event and s.progress < QUESTS[id].count:
+			s.progress = mini(QUESTS[id].count, s.progress + amount)
+			counted = true
+			changed.emit()
+	return counted
+
+
+## Text pro ukazatel: aktivní úkoly s průběhem.
+func active_text() -> String:
+	var out := PackedStringArray()
+	for id in state:
+		if state[id].status == "active":
+			out.append(("%s (%d/%d)" % [tr(QUESTS[id].title), state[id].progress, QUESTS[id].count]) if QUESTS[id].count > 0 else tr(QUESTS[id].title))
+	return "\n".join(out)
+
+
+## Načte stav z uložené hry. Neznámé úkoly a vadné záznamy přeskočí, při vadném formátu vrátí false a nic nezmění.
+func load_state(data) -> bool:
+	if not data is Dictionary:
+		return false
+	var loaded := {}
+	for id in data:
+		var s = data[id]
+		if QUESTS.has(id) and s is Dictionary and s.get("status") in ["active", "done"] \
+				and (s.get("progress") is float or s.get("progress") is int):
+			loaded[id] = {"status": s.status, "progress": int(s.progress), "since": int(s.get("since", 0)), "alt": bool(s.get("alt", false))}
+	state = loaded
+	changed.emit()
+	return true
+
+
+func _needs_met(q: Dictionary, id: String) -> bool:
+	for item in _consume(q, id):
+		if Inventory.count(item) < q.consume[item]:
+			return false
+	var n: Dictionary = q.get("needs", {})
+	return n.is_empty() or (n.ability in Hero.known() and Hero.c.mana >= n.mana)
+
+
+## Předměty k odevzdání (alternativa za zlaťáky může některé vynechat).
+func _consume(q: Dictionary, id := ""):
+	var out: Dictionary = q.get("consume", {}).duplicate()
+	if state.get(id, {}).get("alt", false):
+		for item in q.get("gate", {}).get("gold_alt", {}).get("skip", []):
+			out.erase(item)
+	return out
+
+
+## Dokončí úkol: odebere předměty a manu, riziko, odměna. Vrátí řádky do dialogu.
+func _finish(id: String, extra_rep: Dictionary) -> PackedStringArray:
+	var q: Dictionary = QUESTS[id]
+	for item in _consume(q, id):
+		Inventory.remove(item, q.consume[item])
+	if q.has("needs"):
+		Hero.c.mana -= q.needs.mana
+	state[id].status = "done"
+	Sound.sfx("quest_done")
+	var out := PackedStringArray()
+	if q.has("risk") and rng.randf() < q.risk.chance:
+		Reputation.act(q.risk.action)
+		out.append(tr(q.risk.line))
+	var reward: Dictionary = q.get("reward", {}).duplicate(true)
+	if state[id].get("alt", false) and q.gate.gold_alt.has("xp"):
+		reward.xp = q.gate.gold_alt.xp  # alternativa za zlaťáky dává méně zkušeností
+	var rep: Dictionary = reward.get("rep", {}).duplicate()
+	for who in extra_rep:
+		rep[who] = rep.get(who, 0) + extra_rep[who]
+	reward.rep = rep
+	out.append_array(_give_reward(reward))
+	changed.emit()
+	return out
+
+
+## Dá odměnu za úkol a vrátí řádek do dialogu (prázdné pole, když odměna není).
+func _give_reward(reward: Dictionary) -> PackedStringArray:
+	var parts := PackedStringArray()
+	if reward.get("xp", 0) > 0:
+		Hero.add_xp(reward.xp)
+		parts.append(tr("REWARD_XP") % reward.xp)
+	if reward.get("craft_xp", 0) > 0:
+		Hero.add_craft_xp(reward.craft_xp)
+		parts.append(tr("REWARD_CRAFT_XP") % reward.craft_xp)
+	for id in reward.get("unlock", []):
+		Hero.unlock(id)
+		parts.append(tr("CHAR_LEARNED") % tr(CombatData.ABILITIES[id].name))
+	for id in reward.get("gear", []):
+		Gear.give_worn(id)
+		parts.append(tr(ItemData.ITEMS[id].name))
+	for id in reward.get("items", {}):
+		Inventory.add(id, reward.items[id])
+		parts.append("%s ×%d" % [tr(ItemData.ITEMS[id].name), reward.items[id]])
+	if reward.get("gold", 0) > 0:
+		Inventory.gold += reward.gold
+		Inventory.changed.emit()
+		parts.append(tr("REWARD_GOLD") % reward.gold)
+	for who in reward.get("rep", {}):
+		Reputation.add(who, reward.rep[who])
+		parts.append(tr("REWARD_REP_" + who.to_upper()) % reward.rep[who])
+	return PackedStringArray([tr("QUEST_REWARD") % ", ".join(parts)]) if parts else PackedStringArray()
+
+
+## Co chybí k podmíněnému propuštění (prázdné = hrdina může jít): reputace u stráží a úkoly 1 až 5.
+func release_missing() -> PackedStringArray:
+	var out := PackedStringArray()
+	if Reputation.staff < Reputation.RELEASE_STAFF:
+		out.append(tr("RELEASE_NEED_REP") % [Reputation.RELEASE_STAFF, Reputation.staff])
+	for id in RELEASE_QUESTS:
+		if status(id) != "done":
+			out.append(tr("RELEASE_NEED_QUEST") % tr(QUESTS[id].title))
+	return out

@@ -1,0 +1,149 @@
+extends CanvasLayer
+## Záložka menu Úkoly: rozpracované úkoly a zakázky, vpravo co a kde udělat a za kým se vrátit, dole splněné.
+## Popis bere z řádků "progress" úkolu (stejné řekne i zadavatel). Otevírá main.open_menu.
+
+signal closed
+
+## Za kým se s úkolem vrátit (zadavatel nebo ten, kdo úkol převezme).
+const GIVERS := {"q_pickaxe": "NPC_DORGAN", "q_dispute": "NPC_JIRKA", "q_sick": "NPC_HANUS", "q_package": "NPC_PISTIK",
+	"q_dungeon": "NPC_VALEK", "q_supports": "NPC_VALEK", "q_pests": "NPC_VALEK", "q_trace": "NPC_DORGAN",
+	"q_s1": "NPC_VALEK", "q_s2": "NPC_VALEK", "q_s3": "NPC_VALEK", "q_s4": "NPC_VALEK", "q_s5": "NPC_VALEK",
+	"q_v1": "NPC_LUBOR", "q_v2": "NPC_LUBOR", "q_v3": "NPC_LUBOR", "q_v4": "NPC_LUBOR", "q_v5": "NPC_LUBOR"}
+
+var switch := 0  ## po zavření: 0 = menu zavřít, ±1 = přepnout záložku
+var list: VBoxContainer
+var item_name: Label
+var detail: Label
+
+
+func _ready() -> void:
+	add_to_group("modal")
+	layer = 6
+	var bg := ColorRect.new()
+	bg.color = Color(0.08, 0.07, 0.1, 1)
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(bg)
+	MenuTabs.make(self, 3)
+	var scroll := ScrollContainer.new()
+	scroll.position = Vector2(6, 16)
+	scroll.size = Vector2(144, 150)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.follow_focus = true
+	add_child(scroll)
+	list = VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", 0)
+	scroll.add_child(list)
+	var panel := ColorRect.new()
+	panel.color = Color(0.13, 0.12, 0.16, 1)
+	panel.position = Vector2(154, 16)
+	panel.size = Vector2(162, 150)
+	add_child(panel)
+	item_name = _label(Vector2(158, 19), Vector2(154, 12), Color(1, 0.85, 0.4))
+	detail = _label(Vector2(158, 32), Vector2(154, 132), Color(0.85, 0.85, 0.85))
+	var hint := _label(Vector2(6, 168), Vector2(308, 10), Color(0.6, 0.6, 0.6))
+	hint.text = tr("QL_HINT")
+	hide()
+
+
+func open() -> void:
+	switch = 0
+	show()
+	for child in list.get_children():
+		list.remove_child(child)
+		child.queue_free()
+	var active := Quests.state.keys().filter(func(id): return Quests.status(id) == "active")
+	_header(tr("QL_ACTIVE"))
+	for id in active:
+		var mark := "[✓] " if Quests.is_complete(id) else "[  ] "
+		_button(mark + tr(Quests.QUESTS[id].title), _show_quest.bind(id), Color(1, 1, 1))
+	if active.is_empty():
+		_header(tr("HUD_LIST_EMPTY"), Color(0.6, 0.6, 0.6))
+	var orders := Orders.hud_text()
+	if orders:
+		_header(tr("QL_ORDERS"))
+		for line in orders.split("\n"):
+			_button(line, func(): item_name.text = tr("QL_ORDERS"); detail.text = line, Color(1, 1, 1))
+	var done := Quests.state.keys().filter(func(id): return Quests.status(id) == "done")
+	if not done.is_empty():
+		_header(tr("QL_DONE"))
+		for id in done:
+			_button(tr(Quests.QUESTS[id].title), _show_quest.bind(id), Color(0.55, 0.55, 0.6))
+	var first := list.get_children().filter(func(c): return c is Button)
+	if first.is_empty():
+		item_name.text = ""
+		detail.text = tr("QL_NOTHING")
+	else:
+		first[0].grab_focus()
+
+
+## Co úkol chce, kde to najít a za kým se vrátit.
+func describe(id: String) -> String:
+	var q: Dictionary = Quests.QUESTS[id]
+	var giver := tr(GIVERS.get(id, ""))
+	if Quests.status(id) == "done":
+		return tr("QL_FINISHED")
+	if Quests.is_complete(id):
+		return tr("QL_RETURN") % giver
+	var lines := PackedStringArray()
+	for key in q.get("goal", q.get("progress", [])):  # "goal" = jen pro záložku Úkoly, "progress" řekne i zadavatel
+		lines.append(tr(key))
+	if q.count > 1:
+		lines.append(tr("QL_PROGRESS") % [Quests.state[id].progress, q.count])
+	lines.append(tr("QL_GIVER") % giver)
+	return "\n".join(lines)
+
+
+func _show_quest(id: String) -> void:
+	item_name.text = tr(Quests.QUESTS[id].title)
+	detail.text = describe(id)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not visible:
+		return
+	var dir := MenuTabs.direction(event)
+	if dir != 0 or event.is_action_pressed("ui_cancel") or event.is_action_pressed("quests"):
+		get_viewport().set_input_as_handled()
+		switch = dir
+		hide()
+		closed.emit()
+
+
+func _label(pos: Vector2, size: Vector2, color: Color) -> Label:
+	var l := Label.new()
+	l.position = pos
+	l.size = size
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_font_size_override("font_size", 8)
+	l.add_theme_constant_override("line_spacing", -3)
+	l.add_theme_color_override("font_color", color)
+	add_child(l)
+	return l
+
+
+func _header(text: String, color := Color(1, 0.85, 0.4)) -> void:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_size_override("font_size", 8)
+	l.add_theme_color_override("font_color", color)
+	list.add_child(l)
+
+
+func _button(text: String, on_focus: Callable, color: Color) -> void:
+	var b := Button.new()
+	b.text = text
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.clip_text = true
+	b.add_theme_font_size_override("font_size", 8)
+	b.add_theme_color_override("font_color", color)
+	for state in ["normal", "hover", "pressed", "focus"]:
+		var style := StyleBoxFlat.new()
+		style.bg_color = Color(0.3, 0.26, 0.12) if state == "focus" else Color(0.13, 0.12, 0.16)
+		style.draw_center = state != "normal"
+		style.border_color = Color(1, 0.85, 0.3)
+		style.set_border_width_all(1 if state == "focus" else 0)
+		style.set_content_margin_all(2)
+		b.add_theme_stylebox_override(state, style)
+	b.focus_entered.connect(on_focus)
+	list.add_child(b)

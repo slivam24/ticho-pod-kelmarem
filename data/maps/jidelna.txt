@@ -1,0 +1,33 @@
+// Jídelna 18×10
+scene: res://scenes/maps/jidelna.tscn
+tileset: res://assets/ninja/tiles/prison.tres
+legend:
+# tile 4 look=iwall
+. tile 3 look=floor
+// výdejní okénko a dlouhé stoly
+h deco desk
+T deco table
++ warp res://scenes/maps/prison.tscn 16,17
+// jen pro oko (E, rozhodl Claude 6. 12. 2026, lze změnit): kotel, sudy, pytle, koše
+k deco cauldron
+b deco barrel
+s deco sack
+a deco apples
+n deco crate_bread
+w deco bucket_wood
+at:
+5,1 node Food
+7,3 node Jirka
+3,0 deco window
+13,0 deco window
+map:
+#########+########
+#k.hhhhh.......bb#
+#................#
+#................#
+#..TTTTTTTTTTTT..#
+#................#
+#................#
+#..TTTTTTTTTTTT..#
+#a..............w#
+##################

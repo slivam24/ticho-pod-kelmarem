@@ -1,0 +1,734 @@
+extends Node2D
+## Drží aktuální mapu a hráče, přepíná mapy přes Warp uzly, ukládá a načítá hru.
+
+const TILE := 16
+const SAVE_PATH := "user://save.json"
+const SAVE_VERSION := 1
+const QUARTERS := "res://scenes/maps/ubikace.tscn"
+const QUARTERS_CELL := Vector2i(2, 3)  ## vedle hrdinovy postele
+
+@export_file("*.tscn") var start_map := "res://scenes/maps/prison.tscn"  ## hra bez úvodu (testy); úvod začíná v kanceláři (Intro.start)
+@export var start_cell := Vector2i(14, 10)
+
+var map: Node2D
+
+@onready var player := $Player
+@onready var camera: Camera2D = $Player/Camera2D
+@onready var dialog := $Dialog
+@onready var hud := $Hud
+@onready var battle_ui := $Battle
+@onready var level_up := $LevelUp
+@onready var character := $Character
+@onready var inventory_ui := $Inventory
+@onready var quest_log := $QuestLog
+@onready var mining_ui := $Mining
+@onready var shop_ui := $Shop
+@onready var workshop_ui := $Workshop
+@onready var ending := $Ending
+
+
+var group_rng := RandomNumberGenerator.new()
+var hunger_warned := 0  ## den, kdy Jirka naposledy upozornil na jídlo
+var intro: Node  ## Intro (scripts/intro.gd)
+
+## Osvětlení (docs: mapa-tabora-a-dolu, Osvětlení): barva mapy podle scény, nádvoří večer modré, v tmavých oblastech světlo kolem hrdiny.
+const LIGHTS := {"mine2.tscn": Color(0.72, 0.7, 0.8), "mine3.tscn": Color(0.3, 0.28, 0.38), "dungeon.tscn": Color(0.26, 0.24, 0.32)}
+const EVENING := Color(0.62, 0.7, 1.0)  ## nádvoří po odevzdání normy
+const TORCH_RADIUS := 72  ## kruh světla kolem hrdiny v tmavé oblasti (px)
+var shade := CanvasModulate.new()
+var torch := PointLight2D.new()
+
+func _ready() -> void:
+	player.moved.connect(_on_player_moved)
+	for pair in [["ui_up", KEY_W], ["ui_left", KEY_A], ["ui_down", KEY_S], ["ui_right", KEY_D]]:  # WASD vedle šipek
+		var key := InputEventKey.new()
+		key.physical_keycode = pair[1]
+		if not InputMap.action_has_event(pair[0], key):
+			InputMap.action_add_event(pair[0], key)
+	player.interact.connect(_on_player_interact)
+	dialog.finished.connect(_after_dialog)
+	intro = preload("res://scripts/intro.gd").new(self)
+	add_child(intro)
+	add_child(shade)
+	var glow := GradientTexture2D.new()
+	glow.fill = GradientTexture2D.FILL_RADIAL
+	glow.fill_from = Vector2(0.5, 0.5)
+	glow.fill_to = Vector2(1.0, 0.5)
+	glow.width = TORCH_RADIUS * 2
+	glow.height = TORCH_RADIUS * 2
+	glow.gradient = Gradient.new()
+	glow.gradient.set_color(0, Color(1, 0.9, 0.7))
+	glow.gradient.set_color(1, Color(1, 0.9, 0.7, 0))
+	torch.texture = glow
+	torch.position = Vector2(8, 8)
+	torch.energy = 0.9
+	player.add_child(torch)
+	Day.changed.connect(apply_light)
+	load_map(start_map, start_cell)
+	if Day.intro == 0 and DisplayServer.get_name() != "headless":  # testy úvod přeskočí, hraje ho test_intro
+		intro.start()
+
+
+## Po dialogu: když odměna za úkol přinesla novou úroveň, rovnou nabídne rozdělení bodu.
+func _after_dialog() -> void:
+	if Hero.pending_points() > 0:
+		level_up.open()
+		await level_up.done
+	player.busy = false
+
+
+## Po dialogu počká, až _after_dialog uvolní hráče a případně se rozdělí body z nové úrovně (jinak by se přes výběr otevřel obchod nebo dílna).
+func _settle() -> void:
+	await get_tree().process_frame
+	while level_up.visible:
+		await level_up.done
+		await get_tree().process_frame
+
+
+## report=false při načítání hry, aby se vstup na mapu nezapočítal do úkolů podruhé.
+func load_map(path: String, cell: Vector2i, report := true) -> void:
+	if map:
+		remove_child(map)  # hned pryč ze stromu, jinak by se nová kopie stejné mapy přejmenovala
+		map.queue_free()
+	map = load(path).instantiate()
+	if map is MineArea:
+		for node in map.get_children():
+			if node is Enemy and not node.quest_id:
+				if Day.day == 1 and Day.intro != 0:  # intro 0 = testy a hra bez úvodu
+					node.free()  # první krysa přijde až druhý den
+					continue
+				node.set_group(_roll_group(map))
+			if node is Vein:
+				node.rich = group_rng.randf() < Vein.RICH_CHANCE
+	for node in map.get_children():
+		if node is ShamanSpot and not Array(node.quests).any(func(q): return Quests.wants(q)):
+			node.free()  # stopa Š tu je, jen dokud běží její úkol
+			continue
+		if (node is Pickup or node is Enemy) and node.quest_id and not Quests.wants(node.quest_id):
+			node.free()  # úkol neběží nebo už je splněný (věc nalezená, boss poražen)
+	add_child(map)
+	move_child(map, 0)
+	var ground: TileMapLayer = map.get_node("Ground")
+	player.map = ground
+	player.deco = map.get_node_or_null("Deco")
+	player.place(cell)
+	if map is MineArea:
+		scatter_rats(cell)
+	var r := ground.get_used_rect()
+	# Mapa menší než obrazovka (interiér) je vystředěná: meze kamery se rozšíří na velikost obrazovky.
+	var view := get_viewport().get_visible_rect().size
+	var pad := (view - Vector2(r.size * TILE)).max(Vector2.ZERO) / 2
+	camera.limit_left = int(r.position.x * TILE - pad.x)
+	camera.limit_top = int(r.position.y * TILE - pad.y)
+	camera.limit_right = int(r.end.x * TILE + pad.x)
+	camera.limit_bottom = int(r.end.y * TILE + pad.y)
+	camera.reset_smoothing()
+	apply_light()
+	map_music()
+	intro.on_map_loaded()
+	if report:
+		Quests.report("enter_" + map.name.to_lower())
+		if map is MineArea:
+			Day.enter_mine()
+			intro.on_mine_entered()
+
+
+const RAT_SPACING := 5  ## skupiny krys stojí aspoň tolik dlaždic od sebe
+const RAT_FROM_ENTRY := 7  ## a aspoň tolik od hrdiny a od přechodů
+
+## Skupiny krys stojí při každém vstupu jinde (rozhodl uživatel 6. 12. 2026): na místě dosažitelném od vstupu,
+## uprostřed prostoru (všech 8 sousedů volných, dá se obejít), ne u ložiska ani jiné věci, dál od vstupu i od sebe.
+## Když vhodné místo není, skupina zůstane na výchozím místě z mapy.
+func scatter_rats(entry: Vector2i) -> void:
+	var rats: Array = map.get_children().filter(func(n): return n is Enemy and not n.quest_id)
+	if rats.is_empty():
+		return
+	var blocked := {}
+	var exits: Array[Vector2i] = [entry]
+	for n in map.get_children():
+		if n.is_in_group("blocker") and not n in rats:
+			blocked[n.cell()] = true
+		if n is Warp:
+			exits.append(n.cell())
+	var free := func(c: Vector2i) -> bool:
+		return not player.solid_at(c) and not blocked.has(c)
+	var reach := {entry: true}
+	var todo: Array[Vector2i] = [entry]
+	while not todo.is_empty():
+		var c: Vector2i = todo.pop_front()
+		for d in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+			if not reach.has(c + d) and free.call(c + d):
+				reach[c + d] = true
+				todo.append(c + d)
+	var dist := func(a: Vector2i, b: Vector2i) -> int: return absi(a.x - b.x) + absi(a.y - b.y)
+	var spots: Array[Vector2i] = []
+	for c in reach:
+		var open := true
+		for dx in [-1, 0, 1]:
+			for dy in [-1, 0, 1]:
+				open = open and free.call(c + Vector2i(dx, dy))
+		if open and exits.all(func(e): return dist.call(e, c) >= RAT_FROM_ENTRY):
+			spots.append(c)
+	var placed: Array[Vector2i] = []
+	for r in rats:
+		var ok := spots.filter(func(s): return placed.all(func(p): return dist.call(p, s) >= RAT_SPACING))
+		if ok.is_empty():
+			continue
+		var c: Vector2i = ok[group_rng.randi_range(0, ok.size() - 1)]
+		r.position = Vector2(c * TILE)
+		placed.append(c)
+
+
+func apply_light() -> void:
+	if map == null:
+		return
+	var file := map.scene_file_path.get_file()
+	var c: Color = LIGHTS.get(file, Color.WHITE)
+	if file == "prison.tscn" and Day.norm_done:
+		c = EVENING
+	shade.color = c
+	torch.enabled = c.get_luminance() < 0.5
+
+
+func map_music() -> void:
+	Sound.music(map.get_meta("music", "mine" if map is MineArea else "prison"))
+
+
+func vein_key(vein: Vein) -> String:
+	return map.scene_file_path + ":" + vein.name
+
+
+func save_game(path := SAVE_PATH) -> bool:
+	var data := {
+		"version": SAVE_VERSION,
+		"map": map.scene_file_path,
+		"cell": [player.cell.x, player.cell.y],
+		"facing": [player.facing.x, player.facing.y],
+		"quests": Quests.state,
+		"hero": Hero.to_save(),
+		"inventory": Inventory.items,
+		"gold": Inventory.gold,
+		"day": Day.to_save(),
+		"reputation": Reputation.to_save(),
+		"gear": Gear.to_save(),
+		"orders": Orders.to_save(),
+	}
+	# Zápis přes dočasný soubor: výpadek uprostřed zápisu nepoškodí poslední uloženou hru.
+	var tmp := path + ".tmp"
+	var f := FileAccess.open(tmp, FileAccess.WRITE)
+	if f == null:
+		return false
+	f.store_string(JSON.stringify(data, "\t"))
+	f.close()
+	return DirAccess.rename_absolute(tmp, path) == OK
+
+
+## Vrátí false a nic nezmění, když soubor chybí nebo je poškozený.
+func load_game(path := SAVE_PATH) -> bool:
+	if not FileAccess.file_exists(path):
+		return false
+	var data = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not data is Dictionary or data.get("version") != SAVE_VERSION:
+		return false
+	var map_path = data.get("map")
+	if not (map_path is String and map_path.begins_with("res://scenes/maps/") and not ".." in map_path and ResourceLoader.exists(map_path)):
+		return false
+	var cell = _to_vec(data.get("cell"))
+	var facing = _to_vec(data.get("facing"))
+	if cell == null or facing == null or not data.get("quests") is Dictionary or not Hero.can_load(data.get("hero")) \
+			or not Inventory.can_load(data.get("inventory")) or not (data.get("gold", 0) is int or data.get("gold", 0) is float) \
+			or not Day.can_load(data.get("day")) or not Reputation.can_load(data.get("reputation")) or not Gear.can_load(data.get("gear")) or not Orders.can_load(data.get("orders")):
+		return false
+	Quests.load_state(data.quests)
+	Gear.load_state(data.get("gear"))  # před hrdinou: maxima many a energie z vybavení platí už při jeho načtení
+	Hero.load_state(data.get("hero"))
+	Inventory.load_state(data.get("inventory"))
+	Inventory.gold = maxi(int(data.get("gold", 0)), 0)  # chybí ve starších uložených hrách
+	Reputation.load_state(data.get("reputation"))
+	Day.load_state(data.get("day"))  # po hrdinovi: bez uloženého dne se norma spočítá z jeho úrovně těžby
+	Orders.load_state(data.get("orders"))
+	load_map(map_path, cell, false)
+	player.facing = facing
+	return true
+
+
+func _to_vec(v) -> Variant:
+	if v is Array and v.size() == 2 and v.all(func(n): return n is float or n is int):
+		return Vector2i(int(v[0]), int(v[1]))
+	return null
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F11:
+		var full := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if full else DisplayServer.WINDOW_MODE_FULLSCREEN)
+		return
+	if player.busy or player.moving:
+		return
+	if event.is_action_pressed("menu"):
+		get_viewport().set_input_as_handled()
+		open_menu(1)
+		return
+	if event.is_action_pressed("quests"):
+		get_viewport().set_input_as_handled()
+		hud.toggle_quests()
+		return
+	if event.is_action_pressed("inventory"):
+		get_viewport().set_input_as_handled()
+		open_menu(0)
+		return
+	if not (event is InputEventKey and event.pressed and not event.echo):
+		return
+	match event.keycode:
+		KEY_F5:
+			hud.show_message(tr("MSG_SAVED" if save_game() else "MSG_SAVE_FAILED"))
+		KEY_F9:
+			hud.show_message(tr("MSG_LOADED" if load_game() else "MSG_NO_SAVE"))
+
+
+func _on_player_moved(cell: Vector2i) -> void:
+	intro.on_moved(cell)
+	for node in map.get_children():
+		if node is Warp and node.cell() == cell and Hero.mining_level() < node.min_mining_level:
+			hud.show_message(tr("MINE_LOCKED") % node.min_mining_level)
+			Sound.sfx("locked")
+			return
+		if node is Warp and node.cell() == cell and node.needs_quest and Quests.status(node.needs_quest) != "done":
+			hud.show_message(tr("KOUT_LOCKED"))
+			Sound.sfx("locked")
+			return
+		if node is Warp and node.cell() == cell and node.evening_only and not Day.norm_done and not Day.tour():
+			hud.show_message(tr("WORKSHOP_CLOSED"))
+			Sound.sfx("locked")
+			return
+		if node is Warp and node.cell() == cell:
+			if Reputation.inmates >= Reputation.FRIEND_HUNGER and Day.can_eat() and not map is MineArea and node.target_map.ends_with("mine.tscn") and hunger_warned != Day.day:
+				hunger_warned = Day.day  # Jirka upozorní jednou za den, hráč se může vrátit do jídelny
+				hud.show_message(tr("JIRKA_HUNGRY"))
+				return
+			Sound.sfx("door")
+			load_map.call_deferred(node.target_map, node.target_cell)
+			return
+	for node in map.get_children():
+		if node is Enemy:
+			node.notice(cell)
+	for node in map.get_children():
+		if node is Enemy and absi(node.cell().x - cell.x) + absi(node.cell().y - cell.y) == 1:
+			start_battle(node.enemy_id, node)
+			return
+
+
+## node = nepřítel na mapě, po výhře zmizí; null = nepřítel bez uzlu (krysa ze žíly).
+func start_battle(enemy_id: String, node: Enemy = null, extra: Array = []) -> void:
+	player.busy = true
+	var companions: Array = Array(node.companions) if node else extra
+	var enemies := [Combatant.from_enemy(enemy_id)]
+	for id in companions:
+		enemies.append(Combatant.from_enemy(id))
+	var battle := Battle.new([Hero.c], enemies)
+	Sound.music("boss" if enemy_id == "rat_mother" else "battle")
+	battle_ui.start(battle)
+	var outcome: String = await battle_ui.ended
+	Gear.wear_battle(Hero.c)
+	match outcome:
+		"won":
+			Quests.report("defeat_" + enemy_id)
+			if node:
+				node.queue_free()  # po await už na node nesahat
+			var loot := CombatData.roll_drops([enemy_id] + companions, Reputation.rng)
+			var found := PackedStringArray()
+			for item in loot:
+				Inventory.add(item, loot[item])
+				found.append("%s ×%d" % [tr(ItemData.ITEMS[item].name), loot[item]])
+			if not found.is_empty():
+				hud.show_message(tr("LOOT") % ", ".join(found))
+			var known_before := Hero.known()
+			Hero.add_xp(battle.xp_gain)
+			if Hero.pending_points() > 0:
+				level_up.open()
+				await level_up.done
+			var learned := PackedStringArray()
+			for id in Hero.known():
+				if not id in known_before:
+					learned.append(tr(CombatData.ABILITIES[id].name))
+			if not learned.is_empty():
+				hud.show_message(tr("CHAR_LEARNED") % ", ".join(learned))
+		"fled":
+			if node:
+				node.queue_free()  # skupina zmizí do dalšího vstupu do oblasti
+		"lost", "asleep":
+			collapse(true)
+	map_music()  # po kolapsu ji load_map už nastavil, stejná skladba se nerestartuje
+	if outcome in ["won", "fled"] and Hero.c.energy <= 0:
+		collapse()
+	player.busy = false
+
+
+## Kolaps (energie 0) nebo prohra: hrdina usne, ráno má vše nejvýš do poloviny (docs: Průběh dne).
+## robbed = prohra v boji, krysa ukradne polovinu nesené rudy. Z dolů a tunelu ho stráže odnesou do ubikace,
+## takže stihne snídani (rozhodl uživatel 6. 12. 2026). Co se stalo, řekne dialog, ne jen krátká hláška.
+func collapse(robbed := false) -> void:
+	Sound.sfx("collapse")
+	var lines := PackedStringArray([tr("DAY_COLLAPSE")])
+	var stolen := Inventory.count("ore") / 2
+	if robbed and stolen > 0:
+		Inventory.remove("ore", stolen)
+		lines.append(tr("DAY_ROBBED") % stolen)
+	var carried := map.has_meta("return_map") or map is MineArea
+	if carried:
+		lines.append(tr("DUNGEON_CARRIED" if map.has_meta("return_map") else "MINE_CARRIED"))
+	var events := Day.sleep(false)
+	if carried:
+		load_map(map.get_meta("return_map", QUARTERS), map.get_meta("return_cell", QUARTERS_CELL), false)
+	else:
+		load_map(map.scene_file_path, player.cell, false)  # nový den: obnoví žíly a nepřátele
+	lines.append(tr("DAY_COLLAPSE_WAKE") % Day.day)
+	notice(lines + events + _morning_news())
+	await dialog.finished
+
+
+## Oznámení bez mluvčího, které hráč odklikne (důležité věci by v krátké hlášce HUD zapadly).
+func notice(lines: PackedStringArray) -> void:
+	player.busy = true  # uvolní _after_dialog
+	dialog.portrait = null
+	dialog.start("", lines)
+
+
+## Ranní sen (úkol, který začne sám) a náznaky zítřejších úkolů.
+func _morning_news() -> PackedStringArray:
+	var out := PackedStringArray()
+	for key in Quests.morning_starts():
+		out.append(tr(key))
+	for key in Quests.hints_for_tomorrow():
+		out.append(tr(key))
+	return out
+
+
+## Jirka (vězni od +20): hrdina nejedl a nemá jídlo, nabídne steak z krysy. Od +40 zdarma. Vrátí true, když ho hrdina snědl.
+func offer_steak() -> void:
+	if Reputation.inmates < Reputation.FRIEND_STEAK or Day.ate or Inventory.items.keys().any(func(id): return ItemData.ITEMS[id].kind == "food"):
+		return
+	var free := Reputation.inmates >= Reputation.FRIEND_FREE
+	if not free and Inventory.gold < Reputation.STEAK_PRICE:
+		return
+	player.busy = true
+	dialog.portrait = null
+	dialog.start("NPC_JIRKA", PackedStringArray(["JIRKA_STEAK_FREE" if free else "JIRKA_STEAK"]), PackedStringArray(["JIRKA_STEAK_YES", "JIRKA_STEAK_NO"]))
+	var i: int = await dialog.chosen
+	if i == 0:
+		if not free:
+			Inventory.gold -= Reputation.STEAK_PRICE
+			Inventory.changed.emit()
+		var eaten := Day.eat_food("rat_steak_4" if free else "rat_steak_3")
+		dialog.start("NPC_JIRKA", PackedStringArray(["JIRKA_STEAK_ATE"]) + eaten)
+		await dialog.finished
+		await get_tree().process_frame
+	else:
+		dialog.start("NPC_JIRKA", PackedStringArray(["JIRKA_STEAK_REFUSED"]))
+		await dialog.finished
+		await get_tree().process_frame
+	player.busy = false
+
+
+func sleep_in_bed() -> void:
+	await offer_steak()
+	var events := Day.sleep(true)
+	load_map(map.scene_file_path, player.cell, false)
+	var hints: Array = []
+	for key in Quests.morning_starts():
+		hints.append(tr(key))
+	for key in Quests.hints_for_tomorrow():
+		hints.append(tr(key))
+	hud.show_message("\n".join([tr("DAY_WAKE") % Day.day] + Array(events) + hints))
+	var ev := Reputation.roll_event()
+	if ev:
+		player.busy = true  # uvolní _after_dialog
+		dialog.portrait = null
+		dialog.start("EV_INMATE", PackedStringArray(Reputation.EVENTS[ev].lines), Reputation.event_choices(ev))
+		var i: int = await dialog.chosen
+		dialog.start("EV_INMATE", Reputation.event_choose(ev, i))
+
+
+func meditate() -> void:
+	var c := Hero.c
+	var before := [c.mana, c.energy]
+	if Day.meditate():
+		hud.show_message(tr("DAY_MEDITATED") % [c.mana - before[0], c.energy - before[1]])
+		if Quests.wants("q_s3") and Day.norm_done:
+			await intro.say_wait("NPC_VALEK", ["S3_STORY_1", "S3_STORY_2", "S3_STORY_3", "S3_STORY_4", "S3_STORY_5"])
+			Quests.report("story_told")
+			player.busy = false
+	else:
+		hud.show_message(tr("DAY_NO_MEDITATION"))
+
+
+func eat() -> void:
+	var lines := Day.eat()
+	hud.show_message("\n".join(lines) if lines else tr("DAY_NO_FOOD"))
+	if lines:
+		intro.on_ate()
+
+
+## Jedno menu se záložkami Batoh (I), Postava (Tab), Schopnosti a Úkoly; Q / E přepíná (MenuTabs).
+## Tlačítko "Rozdělit body" na Postavě přejde na výběr vlastností a pak se vrátí.
+func open_menu(tab: int) -> void:
+	player.busy = true
+	while true:
+		var screen: CanvasLayer = [inventory_ui, character, character, quest_log][tab]
+		if screen == character:
+			character.open("abilities" if tab == 2 else "stats")
+		else:
+			screen.open()
+		var want_points = await screen.closed
+		if want_points == true and Hero.pending_points() > 0:
+			level_up.open()
+			await level_up.done
+			continue
+		if screen.switch == 0:
+			break
+		tab = wrapi(tab + screen.switch, 0, 4)
+	player.busy = false
+
+
+func _on_player_interact(cell: Vector2i) -> void:
+	for node in map.get_children():
+		if node is Npc and node.cell() == cell and node.visible:
+			talk_to(node)
+			return
+		if node is Pickup and node.cell() == cell:
+			Sound.sfx("pickup")
+			Inventory.add(node.item)
+			Quests.report(node.event)
+			node.queue_free()
+			hud.show_message(tr("PICKUP_FOUND") % tr(ItemData.ITEMS[node.item].name))
+			return
+		if node is Vein and node.cell() == cell:
+			start_mining(node)
+			return
+		if node is ShamanSpot and node.cell() == cell:
+			use_spot(node)
+			return
+		if node is Spot and node.covers(cell):
+			match node.action:
+				"bed": sleep_in_bed()
+				"food": eat()
+				"meditate": meditate()
+			return
+
+
+## Zakázky u postavy: odevzdání hotového kusu, nebo nabídka nové zakázky. Po dialogu rozhovor pokračuje dál (obchod, úkol).
+func _orders(npc: Npc) -> void:
+	var done := Orders.deliverable(npc.speaker)
+	var offer := Orders.offered(npc.speaker) if done == "" else ""
+	if done == "" and offer == "":
+		return
+	if done != "":
+		var text := Orders.order_text(done)
+		var gold := Orders.deliver(done)
+		dialog.start(npc.speaker, PackedStringArray([tr("ORDER_DELIVERED") % [text, gold]]))
+		await dialog.finished
+		hud.show_message("")  # změna reputace
+	else:
+		var o: Dictionary = Orders.ORDERS[offer]
+		var best := Orders.reward(offer, [])  # bez kvalit = vše Normální
+		dialog.start(npc.speaker, PackedStringArray([tr("ORDER_OFFER") % [Orders.order_text(offer), tr(Gear.QUALITY[o.min - 1].name), o.days, best]]), PackedStringArray(["ORDER_YES", "ORDER_NO"]))
+		var i: int = await dialog.chosen
+		if i == 0:
+			Orders.accept(offer)
+			Day.changed.emit()
+			dialog.start(npc.speaker, PackedStringArray(["ORDER_ACCEPTED"]))
+		else:
+			dialog.start(npc.speaker, PackedStringArray(["ORDER_DECLINED"]))
+		await dialog.finished
+	await _settle()  # _after_dialog nejdřív uvolní hráče, pak rozhovor pokračuje
+	player.busy = true
+
+
+## Rozhovor s postavou: dveře, obchod, černý trh, úkol (i s volbou), nebo obyčejný dialog.
+func talk_to(npc: Npc) -> void:
+	player.busy = true
+	npc.face(-player.facing)
+	dialog.portrait = npc.faceset
+	if npc.door_map and Quests.status(npc.door_quest) != "new":
+		player.busy = false
+		load_map.call_deferred(npc.door_map, npc.door_cell)
+		return
+	if npc.workshop:
+		await _workshop(npc)
+		return
+	if npc.takes_tails and (Inventory.count("rat_tail") > 0 or Inventory.count("big_rat_tail") > 0):
+		var big := Inventory.count("big_rat_tail")
+		var tails := Inventory.count("rat_tail") + big
+		Inventory.remove("rat_tail", Inventory.count("rat_tail"))
+		Inventory.remove("big_rat_tail", big)
+		for i in tails:
+			Reputation.act("help_guards")
+		if big > 0:
+			Quests.report("big_tails", big)
+		dialog.start(npc.speaker, PackedStringArray(["TAILS_GIVEN", tr("TAILS_REP") % tails]))
+		await dialog.finished
+		await _settle()  # _after_dialog nejdřív uvolní hráče, pak rozhovor pokračuje (obchod, úkol, propuštění)
+		if not is_instance_valid(npc):
+			return
+		player.busy = true
+	await _orders(npc)
+	if not is_instance_valid(npc):
+		return
+	if npc.shop or (npc.black_market_quest and Quests.status(npc.black_market_quest) == "done"):
+		if npc.shop:
+			await intro.on_merchant()
+		var black := not npc.shop
+		var caught := black and Reputation.rng.randf() < Shop.BLACK_RISK
+		shop_ui.open(npc.speaker, black)
+		await shop_ui.closed
+		if caught:
+			Sound.sfx("alert")
+			Reputation.act("black_market_caught")
+			hud.show_message(tr("BLACK_CAUGHT"))
+		player.busy = false
+		return
+	if npc.releases and Quests.status("q_dungeon") == "done":
+		var missing := Quests.release_missing()
+		if not missing.is_empty():
+			dialog.start(npc.speaker, PackedStringArray(["RELEASE_NOT_YET"]) + missing)
+			return
+		dialog.start(npc.speaker, PackedStringArray(["RELEASE_1", "RELEASE_2", "RELEASE_3", "RELEASE_4"]))
+		await dialog.finished
+		await _settle()  # _after_dialog nejdřív uvolní hráče
+		if not is_instance_valid(npc):
+			return
+		player.busy = true
+		ending.open()
+		await ending.closed
+		map_music()
+		player.busy = false
+		return
+	if npc.report_event and Quests.report(npc.report_event):
+		dialog.start(npc.speaker, npc.event_lines)
+		return
+	var id := Quests.pick(npc.quests, npc.speaker) if not npc.quests.is_empty() else ""
+	if id == "":
+		id = npc.quest_id  # nic nového: řádky prvního úkolu (u hotového jeho "done")
+	if npc.next_quest and Quests.status(id) == "done" \
+			and (Quests.status(npc.next_quest) != "new" or Quests.available(npc.next_quest, npc.speaker)):
+		id = npc.next_quest
+	var lines := Quests.talk(id, npc.speaker) if id else PackedStringArray()
+	if lines.is_empty():
+		if npc.recap:
+			await _recap(npc)
+			return
+		dialog.start(npc.speaker, npc.lines)
+		return
+	var choices := Quests.choices(id)
+	dialog.start(npc.speaker, lines, choices)
+	if not choices.is_empty():
+		var i: int = await dialog.chosen
+		dialog.start(npc.speaker, Quests.choose(id, i))
+
+
+## Předák zopakuje odpovědi z úvodu (třetí odpověď jiná: Jirka už hrdinu provedl).
+func _recap(npc: Npc) -> void:
+	dialog.start(npc.speaker, npc.lines + PackedStringArray(["RECAP_ASK"]), PackedStringArray(["INTRO_Q1", "INTRO_Q2", "INTRO_Q3", "RECAP_NO"]))
+	var i: int = await dialog.chosen
+	var answers := [["INTRO_A1_1", "INTRO_A1_2"], ["INTRO_A2_1", "INTRO_A2_2", "INTRO_A2_3"], ["RECAP_A3"], ["RECAP_BYE"]]
+	dialog.start(npc.speaker, intro.pages(answers[i]))
+
+
+## Těžba žíly: 1 energie, minihra, ruda do inventáře, případně krysa (docs: Těžba).
+func start_mining(vein: Vein) -> void:
+	var extra := 1 if Day.pickaxe_hidden else 0  # rival schoval krumpáč: první úder navíc stojí energii
+	if Hero.c.energy < 1 + extra:
+		hud.show_message(tr("MINE_NO_ENERGY"))
+		return
+	player.busy = true
+	Hero.c.energy -= extra
+	Day.pickaxe_hidden = false
+	var game: Mining
+	if map is MineArea:
+		game = Mining.new(Hero.mining_level(), Hero.mod("sil"), null, Vector2i(map.resist_min, map.resist_max), Gear.zone_bonus() / 100.0)
+		game.ore_yield = map.ore_yield + (1 if vein.rich else 0)
+		game.rat_base = map.rat_base
+	else:
+		game = Mining.new(Hero.mining_level(), Hero.mod("sil"), null, Vector2i(3, 8), Gear.zone_bonus() / 100.0)
+	game.hero = Hero.c
+	mining_ui.start(game)
+	await mining_ui.finished
+	if game.broken():
+		Gear.wear_mine()
+		vein.queue_free()  # ložiska se obnoví při dalším vstupu do oblasti
+	var ore := game.ore()
+	var msg := tr("MINE_ORE") % ore
+	if ore > 0:
+		Inventory.add("ore", ore)
+		Quests.report("mine_ore", ore)
+		if Hero.add_mining_xp(ore) > 0:
+			msg += "  " + tr("MINE_LEVEL") % Hero.mining_level()
+	if (Day.day > 1 or Day.intro == 0) and game.rat_appears():
+		hud.show_message(tr("MINE_RAT"))
+		var group := _roll_group()
+		await start_battle(group[0], null, group.slice(1))
+	elif Hero.c.energy <= 0:
+		collapse()
+	else:
+		hud.show_message(msg)
+	player.busy = false
+
+
+## Skupina nepřátel z tabulky aktuální oblasti. Do Blesku (Š2) nejvýš 1 nepřítel.
+func _roll_group(area_map: Node = map) -> Array:
+	return CombatData.roll_group(area_map.area if area_map is MineArea else 1, not "lightning_bolt" in Hero.known(), group_rng)
+
+
+## Místo šamanské stopy: Šeptající žíla (Š1), Hřmotný kámen (Š2, Š5), Tichý kámen (Š4).
+func use_spot(spot: ShamanSpot) -> void:
+	match spot.kind:
+		"whisper":  # šamanská místa energii neberou (rozhodl uživatel 6. 12. 2026)
+			player.busy = true
+			await intro.say_wait("SPOT_WHISPER", ["S1_VISION_1", "S1_VISION_2", "S1_VISION_3"])
+			Inventory.add("whisper_shard")
+			Quests.report("find_shard")
+			spot.queue_free()
+			hud.show_message(tr("PICKUP_FOUND") % tr(ItemData.ITEMS.whisper_shard.name))
+			player.busy = false
+		"thunder":
+			if Quests.wants("q_s2"):
+				if not Day.norm_done:
+					hud.show_message(tr("SPOT_EVENING"))
+				else:
+					player.busy = true
+					await intro.say_wait("SPOT_THUNDER", ["S2_LISTEN_1", "S2_LISTEN_2", "S2_LISTEN_3"])
+					Quests.report("listen_thunder")
+					player.busy = false
+			elif Quests.wants("q_s5"):
+				if not Day.norm_done:
+					hud.show_message(tr("SPOT_EVENING"))
+				elif Inventory.count("silent_stone") == 0:
+					hud.show_message(tr("SPOT_NEED_STONE"))
+				else:
+					player.busy = true
+					await intro.say_wait("SPOT_THUNDER", ["S5_TRIAL_1", "S5_TRIAL_2", "S5_TRIAL_3"])
+					Quests.report("storm_trial")
+					player.busy = false
+		"silent":
+			Inventory.add("silent_stone")
+			Quests.report("find_silent_stone")
+			spot.queue_free()
+			hud.show_message(tr("PICKUP_FOUND") % tr(ItemData.ITEMS.silent_stone.name))
+
+
+## Lubor: nová nabídka nebo odevzdání úkolu stopy V, potom (po normě) dílna s opravou a lekcí.
+func _workshop(npc: Npc) -> void:
+	var id := Quests.pick(npc.quests, npc.speaker)
+	if id != "" and Quests.status(id) != "done":
+		dialog.start(npc.speaker, Quests.talk(id, npc.speaker))
+		await dialog.finished
+		await _settle()  # _after_dialog nejdřív uvolní hráče
+		if not is_instance_valid(npc):
+			return
+		player.busy = true
+	if not Day.norm_done:
+		dialog.start(npc.speaker, PackedStringArray(["LUBOR_EVENING"]))
+		return
+	workshop_ui.open()
+	await workshop_ui.closed
+	player.busy = false

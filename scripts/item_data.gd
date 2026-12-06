@@ -1,0 +1,122 @@
+class_name ItemData
+## Předměty. kind: material (suroviny), consumable (dá se použít). hp: [počet kostek, stěny, bonus].
+## icon: obrázek do inventáře, obchodu a na mapu (Ninja Adventure nebo vlastní assets/own).
+## buy: cena u obchodníka, sell: výkup (zlaťáky, rozhodnuto 4. 12. 2026, docs: Denní cyklus a ekonomika).
+## energy, mana: pevná obnova (rozhodnuto 4. 12. 2026, docs: Energie a mana).
+
+const ITEMS := {
+	"ore": {"name": "IT_ORE", "desc": "IT_ORE_DESC", "kind": "material", "sell": 2, "icon": "res://assets/ninja/objects/GemYellow.png"},
+	# Potion of Healing z D&D SRD 5.2.1 (CC-BY-4.0): 2d4 + 2.
+	"potion_healing": {"name": "IT_POTION_HEALING", "desc": "IT_POTION_HEALING_DESC", "kind": "consumable", "hp": [2, 4, 2], "buy": 20, "sell": 10, "icon": "res://assets/ninja/objects/LifePot.png"},
+	"potion_energy": {"name": "IT_POTION_ENERGY", "desc": "IT_POTION_ENERGY_DESC", "kind": "consumable", "energy": 4, "buy": 15, "sell": 7, "icon": "res://assets/ninja/objects/MilkPot.png"},
+	"potion_mana": {"name": "IT_POTION_MANA", "desc": "IT_POTION_MANA_DESC", "kind": "consumable", "mana": 4, "buy": 15, "sell": 7, "icon": "res://assets/ninja/objects/WaterPot.png"},
+	# Kořist z krys (rozhodnuto 4. 12. 2026): ocasy pro stráže za reputaci, kožichy na pozdější výrobu. Nejdou prodat.
+	"rat_tail": {"name": "IT_RAT_TAIL", "desc": "IT_RAT_TAIL_DESC", "kind": "material", "icon": "res://assets/own/rat_tail.png"},
+	"rat_pelt": {"name": "IT_RAT_PELT", "desc": "IT_RAT_PELT_DESC", "kind": "material", "icon": "res://assets/own/rat_pelt.png"},
+	"rat_meat": {"name": "IT_RAT_MEAT", "desc": "IT_RAT_MEAT_DESC", "kind": "material", "icon": "res://assets/own/rat_meat.png"},
+	# Druhé jídlo dne (docs: Jídlo a hlad): nasytí a dá energii do spánku (i nad maximum), dušené maso navíc +1 vlastnost. Steak podle kvality: Zmetek −3, Špatná −1 (Těžký žaludek), Slabá 0, Normální +3.
+	"rat_steak_1": {"name": "IT_RAT_STEAK_1", "desc": "IT_RAT_STEAK_1_DESC", "kind": "food", "energy": -3, "icon": "res://assets/own/rat_meat.png"},
+	"rat_steak_2": {"name": "IT_RAT_STEAK_2", "desc": "IT_RAT_STEAK_2_DESC", "kind": "food", "energy": -1, "icon": "res://assets/own/rat_meat.png"},
+	"rat_steak_3": {"name": "IT_RAT_STEAK_3", "desc": "IT_RAT_STEAK_3_DESC", "kind": "food", "energy": 0, "icon": "res://assets/own/rat_meat.png"},
+	"rat_steak_4": {"name": "IT_RAT_STEAK_4", "desc": "IT_RAT_STEAK_4_DESC", "kind": "food", "energy": 3, "icon": "res://assets/own/rat_meat.png"},
+	"bread_cheese": {"name": "IT_BREAD_CHEESE", "desc": "IT_BREAD_CHEESE_DESC", "kind": "food", "energy": 3, "buy": 3, "icon": "res://assets/ninja/objects/Noodle.png"},
+	"stew": {"name": "IT_STEW", "desc": "IT_STEW_DESC", "kind": "food", "energy": 2, "temp": "sil", "buy": 8, "icon": "res://assets/ninja/objects/Noodle.png"},
+	# Úkolové předměty: nejdou prodat ani použít.
+	"old_pickaxe": {"name": "IT_OLD_PICKAXE", "desc": "IT_OLD_PICKAXE_DESC", "kind": "quest", "icon": "res://assets/ninja/objects/Pickaxe.png"},
+	"whisper_shard": {"name": "IT_WHISPER_SHARD", "desc": "IT_WHISPER_SHARD_DESC", "kind": "quest", "icon": "res://assets/own/whisper_shard.png"},
+	"silent_stone": {"name": "IT_SILENT_STONE", "desc": "IT_SILENT_STONE_DESC", "kind": "quest", "icon": "res://assets/own/silent_stone.png"},
+	"big_rat_tail": {"name": "IT_BIG_RAT_TAIL", "desc": "IT_BIG_RAT_TAIL_DESC", "kind": "material", "icon": "res://assets/own/rat_tail.png"},
+	"copper_brick": {"name": "IT_COPPER_BRICK", "desc": "IT_COPPER_BRICK_DESC", "kind": "material", "icon": "res://assets/own/copper_brick.png"},
+	"seal_fragment": {"name": "IT_SEAL_FRAGMENT", "desc": "IT_SEAL_FRAGMENT_DESC", "kind": "quest", "icon": "res://assets/own/seal_fragment.png"},
+	# Vybavení kapitoly 1 (docs: inventar-a-vyroba). slot, def (Obrana), zone (zelená zóna těžby v % bodech), points (dílčí body), energy (max energie), dur (základní odolnost, bez dur = nezničitelné).
+	"prison_shirt": {"name": "IT_PRISON_SHIRT", "desc": "IT_PRISON_SHIRT_DESC", "kind": "gear", "slot": "body", "icon": "res://assets/own/gear_body.png"},
+	"leather_vest": {"name": "IT_LEATHER_VEST", "desc": "IT_LEATHER_VEST_DESC", "kind": "gear", "group": "leather", "slot": "body", "def": 2, "dur": 40, "icon": "res://assets/own/gear_body.png"},
+	"sturdy_vest": {"name": "IT_STURDY_VEST", "desc": "IT_STURDY_VEST_DESC", "kind": "gear", "group": "leather", "slot": "body", "def": 3, "points": {"sil": 1}, "dur": 50, "icon": "res://assets/own/gear_body.png"},
+	"shaman_cloak": {"name": "IT_SHAMAN_CLOAK", "desc": "IT_SHAMAN_CLOAK_DESC", "kind": "gear", "slot": "cloak", "mana": 3, "points": {"mdr": 2}, "icon": "res://assets/own/gear_cloak.png"},
+	"wooden_clogs": {"name": "IT_WOODEN_CLOGS", "desc": "IT_WOODEN_CLOGS_DESC", "kind": "gear", "slot": "legs", "icon": "res://assets/own/gear_legs.png"},
+	"leather_boots": {"name": "IT_LEATHER_BOOTS", "desc": "IT_LEATHER_BOOTS_DESC", "kind": "gear", "group": "leather", "slot": "legs", "def": 1, "dur": 30, "icon": "res://assets/own/gear_legs.png"},
+	"cloth_cap": {"name": "IT_CLOTH_CAP", "desc": "IT_CLOTH_CAP_DESC", "kind": "gear", "group": "rag", "slot": "head", "def": 1, "dur": 20, "icon": "res://assets/own/gear_head.png"},
+	"leather_helmet": {"name": "IT_LEATHER_HELMET", "desc": "IT_LEATHER_HELMET_DESC", "kind": "gear", "group": "leather", "slot": "head", "def": 2, "dur": 30, "icon": "res://assets/own/gear_head.png"},
+	"mine_helmet": {"name": "IT_MINE_HELMET", "desc": "IT_MINE_HELMET_DESC", "kind": "gear", "group": "metal", "slot": "head", "def": 2, "dur": 50, "buy": 60, "icon": "res://assets/own/gear_head.png"},
+	"rag_gloves": {"name": "IT_RAG_GLOVES", "desc": "IT_RAG_GLOVES_DESC", "kind": "gear", "group": "rag", "slot": "hands", "zone": 2, "dur": 20, "icon": "res://assets/own/gear_hands.png"},
+	"leather_gloves": {"name": "IT_LEATHER_GLOVES", "desc": "IT_LEATHER_GLOVES_DESC", "kind": "gear", "group": "leather", "slot": "hands", "zone": 3, "def": 1, "dur": 30, "icon": "res://assets/own/gear_hands.png"},
+	"prison_pickaxe": {"name": "IT_PRISON_PICKAXE", "desc": "IT_PRISON_PICKAXE_DESC", "kind": "gear", "group": "metal", "slot": "tool", "icon": "res://assets/ninja/objects/Pickaxe.png"},
+	"sturdy_pickaxe": {"name": "IT_STURDY_PICKAXE", "desc": "IT_STURDY_PICKAXE_DESC", "kind": "gear", "group": "metal", "slot": "tool", "zone": 5, "dur": 40, "buy": 100, "icon": "res://assets/ninja/objects/Pickaxe.png"},
+	"master_pickaxe": {"name": "IT_MASTER_PICKAXE", "desc": "IT_MASTER_PICKAXE_DESC", "kind": "gear", "group": "metal", "slot": "tool", "zone": 8, "dur": 60, "buy": 300, "icon": "res://assets/ninja/objects/Pickaxe.png"},
+	"stone_amulet": {"name": "IT_STONE_AMULET", "desc": "IT_STONE_AMULET_DESC", "kind": "gear", "slot": "talisman", "points": {"mdr": 2}, "icon": "res://assets/own/gear_amulet.png"},
+	"rat_tooth": {"name": "IT_RAT_TOOTH", "desc": "IT_RAT_TOOTH_DESC", "kind": "gear", "slot": "talisman", "def": 1, "icon": "res://assets/own/gear_amulet.png"},
+	"ring_sil": {"name": "IT_RING_SIL", "desc": "IT_RING_DESC", "kind": "gear", "slot": "ring", "points": {"sil": 1}, "dur": 30, "icon": "res://assets/own/gear_ring.png"},
+	"ring_obr": {"name": "IT_RING_OBR", "desc": "IT_RING_DESC", "kind": "gear", "slot": "ring", "points": {"obr": 1}, "dur": 30, "icon": "res://assets/own/gear_ring.png"},
+	"ring_odl": {"name": "IT_RING_ODL", "desc": "IT_RING_DESC", "kind": "gear", "slot": "ring", "points": {"odl": 1}, "dur": 30, "icon": "res://assets/own/gear_ring.png"},
+	"ring_int": {"name": "IT_RING_INT", "desc": "IT_RING_DESC", "kind": "gear", "slot": "ring", "points": {"int": 1}, "dur": 30, "icon": "res://assets/own/gear_ring.png"},
+	"ring_mdr": {"name": "IT_RING_MDR", "desc": "IT_RING_DESC", "kind": "gear", "slot": "ring", "points": {"mdr": 1}, "dur": 30, "icon": "res://assets/own/gear_ring.png"},
+	"ring_cha": {"name": "IT_RING_CHA", "desc": "IT_RING_DESC", "kind": "gear", "slot": "ring", "points": {"cha": 1}, "dur": 30, "icon": "res://assets/own/gear_ring.png"},
+	"ring_endurance": {"name": "IT_RING_ENDURANCE", "desc": "IT_RING_ENDURANCE_DESC", "kind": "gear", "slot": "ring", "energy": 1, "dur": 30, "icon": "res://assets/own/gear_ring.png"},
+	"rag": {"name": "IT_RAG", "desc": "IT_RAG_DESC", "kind": "material", "buy": 2, "icon": "res://assets/own/rag.png"},
+	"tanned_leather": {"name": "IT_TANNED_LEATHER", "desc": "IT_TANNED_LEATHER_DESC", "kind": "material", "icon": "res://assets/own/tanned_leather.png"},
+	"copper_wire": {"name": "IT_COPPER_WIRE", "desc": "IT_COPPER_WIRE_DESC", "kind": "material", "icon": "res://assets/own/copper_wire.png"},
+	"herb": {"name": "IT_HERB", "desc": "IT_HERB_DESC", "kind": "quest", "icon": "res://assets/ninja/objects/Plant.png"},
+	"package": {"name": "IT_PACKAGE", "desc": "IT_PACKAGE_DESC", "kind": "quest", "icon": "res://assets/ninja/objects/Bag.png"},
+}
+
+
+## Skupiny v obchodě a dílně v tomto pořadí (rozhodl uživatel 6. 12. 2026: jídlo, hadrové a kožené vybavení, suroviny).
+const GROUPS := ["potions", "food", "rag", "leather", "metal", "rings", "gear", "material", "quest"]
+
+
+## Skupina předmětu: podle druhu, u vybavení podle materiálu ("group"), prsteny zvlášť.
+static func group(id: String) -> String:
+	var it: Dictionary = ITEMS[id]
+	match it.kind:
+		"consumable":
+			return "potions"
+		"gear":
+			return it.get("group", "rings" if it.slot == "ring" else "gear")
+	return it.kind
+
+
+## Seřadí id předmětů podle skupin (stabilně, uvnitř skupiny zůstane původní pořadí).
+static func by_group(ids: Array) -> Array:
+	var out := []
+	for g in GROUPS:
+		out.append_array(ids.filter(func(id): return group(id) == g))
+	return out
+
+
+static func is_gear(id: String) -> bool:
+	return ITEMS.has(id) and ITEMS[id].kind == "gear"
+
+
+static func usable(id: String) -> bool:
+	return ITEMS.has(id) and ITEMS[id].kind == "consumable"
+
+
+## Použije účinek předmětu na bojovníka, vrátí řádky do záznamu. Odebrání z inventáře řeší volající.
+static func apply(id: String, target: Combatant, rng: RandomNumberGenerator) -> PackedStringArray:
+	var it: Dictionary = ITEMS[id]
+	var out := PackedStringArray()
+	if it.has("hp"):
+		var amount := it.hp[2] as int
+		for i in it.hp[0]:
+			amount += rng.randi_range(1, it.hp[1])
+		target.hp = mini(target.max_hp, target.hp + amount)
+		out.append(TranslationServer.translate("LOG_HEAL") % [TranslationServer.translate(target.name_key), amount])
+	if it.has("energy"):
+		var before := target.energy
+		target.energy = mini(target.max_energy, target.energy + it.energy)
+		out.append(TranslationServer.translate("LOG_ENERGY") % [TranslationServer.translate(target.name_key), target.energy - before])
+	if it.has("mana"):
+		var before := target.mana
+		target.mana = mini(target.max_mana, target.mana + it.mana)
+		out.append(TranslationServer.translate("LOG_MANA") % [TranslationServer.translate(target.name_key), target.mana - before])
+	return out
+
+
+## Ikona zmenšená na 14 px (bylinka má 24 px), pro mapu i tlačítka.
+static func icon(id: String) -> Texture2D:
+	var tex: Texture2D = load(ITEMS[id].icon)
+	if maxi(tex.get_width(), tex.get_height()) <= 16:
+		return tex
+	var img := tex.get_image()
+	img.resize(14, 14, Image.INTERPOLATE_NEAREST)
+	return ImageTexture.create_from_image(img)

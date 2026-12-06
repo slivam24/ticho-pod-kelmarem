@@ -1,0 +1,167 @@
+extends RefCounted
+## Nápověda v menu (docs: inventar-a-vyroba, Nápověda v menu): co ovlivňují vlastnosti, co zlepšuje kus vybavení
+## a velký popis schopnosti, vše s čísly pro aktuální postavu. Bez class_name: používá autoloady (Hero, Gear, Quests).
+
+const FOES := ["rat", "big_rat", "rat_mother"]
+const ABILITY_STAT := {"strike": "sil", "cure": "mdr", "lightning_bolt": "mdr", "thunderstorm": "mdr"}
+
+
+## Šance v procentech, že útok d20 + mod + dovednost + hit trefí Obranu (1 vždy mine, 20 vždy trefí).
+static func hit_chance(bonus: int, defense: int) -> int:
+	var need := clampi(defense - bonus, 2, 20)
+	return (20 - need + 1) * 5 if need < 20 else 5
+
+
+static func avg(dice: Array, add: int) -> float:
+	return dice[0] * (dice[1] + 1) / 2.0 + add
+
+
+static func _attack_bonus(id: String) -> int:
+	var ab: Dictionary = CombatData.ABILITIES[id]
+	return Hero.c.mod(ab.stat) + Hero.c.prof + ab.get("hit", 0)
+
+
+## Čísla, která vlastnost ovlivňuje: [[popis, hodnota], ...]. Inteligence a Charisma zatím čísla nemají (docs, otevřená otázka 9).
+static func stat_numbers(stat: String) -> Array:
+	var c := Hero.c
+	match stat:
+		"sil":
+			return [[_t("HELP_STRIKE_HIT"), "%d %%" % hit_chance(_attack_bonus("strike"), CombatData.ENEMIES.rat.defense)],
+					[_t("HELP_STRIKE_DMG"), "2d8 %+d" % (2 * c.mod("sil"))],
+					[_t("HELP_ZONE"), "%d %%" % roundi(mining_zone() * 100)]]
+		"obr":
+			return [[_t("HELP_DEFENSE"), str(c.defense)], [_t("HELP_FLEE"), "%d %%" % hit_chance(c.mod("obr"), CombatData.ENEMIES.rat.flee_dc)]]
+		"odl":
+			return [[_t("HELP_MAX_HP"), str(c.max_hp)], [_t("HELP_MAX_ENERGY"), str(c.max_energy)]]
+		"mdr":
+			return [[_t("HELP_MAX_MANA"), str(c.max_mana)],
+					[_t("HELP_BOLT_HIT"), "%d %%" % hit_chance(_attack_bonus("lightning_bolt"), CombatData.ENEMIES.rat.defense)],
+					[_t("HELP_CURE"), "2d8 %+d" % c.mod("mdr")]]
+	return []
+
+
+static func mining_zone() -> float:
+	return Mining.new(Hero.mining_level(), Hero.mod("sil"), null, Vector2i(3, 8), Gear.zone_bonus() / 100.0).zone
+
+
+## Řádek vlastnosti a "Ovlivňuje" s aktuálními čísly.
+static func stat_text(stat: String) -> String:
+	var lines := PackedStringArray([_t("HELP_STAT_HEAD") % [_t("STAT_" + stat.to_upper()), Hero.mod(stat), Hero.points.get(stat, 0) % Hero.POINTS_PER_MOD, Hero.POINTS_PER_MOD],
+			_t("HELP_AFFECTS") + " " + _t("HELP_STAT_" + stat.to_upper())])
+	for n in stat_numbers(stat):
+		lines.append("%s: %s" % n)
+	return "\n".join(lines)
+
+
+## Náhled při růstu úrovně: co se změní, když bod do vlastnosti zvýší modifikátor.
+static func stat_preview(stat: String) -> String:
+	var have: int = Hero.points.get(stat, 0) % Hero.POINTS_PER_MOD
+	if Hero.mod(stat) >= Hero.MAX_MOD:
+		return _t("HELP_MAXED")
+	if have + 1 < Hero.POINTS_PER_MOD:
+		return _t("HELP_POINTS_LEFT") % (Hero.POINTS_PER_MOD - have - 1)
+	var before := stat_numbers(stat)
+	var c := Hero.c
+	var keep := [c.hp, c.energy, c.mana]
+	var m := Hero.mod(stat)
+	Hero.points[stat] = Hero.points.get(stat, 0) + 1
+	Hero._recompute()
+	var after := stat_numbers(stat)
+	Hero.points[stat] -= 1
+	Hero._recompute()
+	c.hp = keep[0]
+	c.energy = keep[1]
+	c.mana = keep[2]
+	var parts := PackedStringArray()
+	for i in before.size():
+		if before[i][1] != after[i][1]:
+			parts.append("%s %s → %s" % [before[i][0], before[i][1], after[i][1]])
+	var head := _t("HELP_PREVIEW") % [_t("STAT_" + stat.to_upper()), m, m + 1]
+	return head + ("\n" + "\n".join(parts) if not parts.is_empty() else "")
+
+
+## "Zlepšuje" u kusu vybavení: konkrétní dopad a co ubírá odolnost.
+static func gear_text(p: Dictionary) -> String:
+	var it: Dictionary = ItemData.ITEMS[p.id]
+	var bonus: int = Gear.QUALITY[p.q - 1].bonus
+	var fx := PackedStringArray()
+	if it.get("def", 0) > 0:
+		fx.append(_t("HELP_GEAR_DEF") % [it.def + bonus, (it.def + bonus) * 5])
+	if it.get("zone", 0) > 0:
+		fx.append(_t("HELP_GEAR_ZONE") % [it.zone + bonus, roundi(mining_zone() * 100)])
+	if it.get("energy", 0) > 0:
+		fx.append(_t("HELP_GEAR_ENERGY") % [it.energy, Hero.c.max_energy])
+	for stat in it.get("points", {}):
+		var have: int = (Hero.points.get(stat, 0) + Gear.stat_points(stat)) % Hero.POINTS_PER_MOD
+		fx.append(_t("HELP_GEAR_POINT") % [_t("STAT_" + stat.to_upper()), it.points[stat], have, Hero.POINTS_PER_MOD])
+	var lines := PackedStringArray()
+	if not fx.is_empty():
+		lines.append(_t("HELP_IMPROVES") + " " + "; ".join(fx))
+	if p.max > 0:
+		lines.append(_t("HELP_WEAR_" + it.slot.to_upper().rstrip("12345")))
+	return "\n".join(lines)
+
+
+## Velký popis schopnosti: zdroj a vlastnost, cena, účinek, čísla pro hrdinu, u zamčené jak se ji naučit.
+static func ability_text(id: String) -> String:
+	var ab: Dictionary = CombatData.ABILITIES[id]
+	var c := Hero.c
+	var lines := PackedStringArray([_t(ab.name) + " — " + _t("HELP_SRC_" + id.to_upper()),
+			_t("HELP_COST") % [CombatData.energy_cost(id), CombatData.mana_cost(id), CombatData.cooldown(id)],
+			_t("HELP_AB_" + id.to_upper())])
+	var add := 0
+	if ab.has("stat") and ab.has("dice"):
+		add = c.mod(ab.stat) * int(ab.get("add_mod", 1 if ab.kind == "heal" else 0))
+	match ab.kind:
+		"attack":
+			var ch := PackedStringArray()
+			for f in FOES:
+				ch.append("%s %d %%" % [_t(CombatData.ENEMIES[f].name), hit_chance(_attack_bonus(id), CombatData.ENEMIES[f].defense)])
+			lines.append(_t("HELP_HIT") + " " + ", ".join(ch))
+			lines.append(_t("HELP_DMG") % [ab.dice[0], ab.dice[1], add, str(avg(ab.dice, add)).replace(".", ",")])
+		"save":
+			var ch := PackedStringArray()
+			for f in FOES:  # cíl se ubrání (polovina), když d20 + jeho mod >= 8 + mod + dovednost
+				var e: Dictionary = CombatData.ENEMIES[f]
+				ch.append("%s %d %%" % [_t(e.name), 100 - hit_chance(e.mods.get(ab.save, 0), 8 + c.mod(ab.stat) + c.prof)])
+			lines.append(_t("HELP_SAVE") + " " + ", ".join(ch))
+			lines.append(_t("HELP_DMG") % [ab.dice[0], ab.dice[1], add, str(avg(ab.dice, add)).replace(".", ",")])
+		"heal":
+			lines.append(_t("HELP_HEAL") % [ab.dice[0], ab.dice[1], add, str(avg(ab.dice, add)).replace(".", ",")])
+	if ABILITY_STAT.has(id):
+		lines.append(_t("HELP_GROWS") % _t("STAT_" + ABILITY_STAT[id].to_upper()))
+	if not id in Hero.unlocked:
+		lines.append(learn_text(id))
+	return "\n".join(lines)
+
+
+## Kdo schopnost učí a co chybí: úkol, který ji odemkne, a jeho nesplněné podmínky.
+static func learn_text(id: String) -> String:
+	for qid in Quests.QUESTS:
+		if id in Quests.QUESTS[qid].get("reward", {}).get("unlock", []):
+			var miss := Quests.gate_missing(qid)
+			var text := _t("HELP_LEARN") % _t(Quests.QUESTS[qid].title)
+			return text + ("\n" + _t("HELP_LEARN_MISSING") + " " + ", ".join(Array(miss).map(func(k): return _miss_text(qid, k))) if Quests.status(qid) == "new" and not miss.is_empty() else "")
+	return ""
+
+
+static func _miss_text(qid: String, key: String) -> String:
+	var g: Dictionary = Quests.QUESTS[qid].get("gate", {})
+	match key:
+		"day": return _t("HELP_MISS_DAY") % g.day
+		"level": return _t("HELP_MISS_LEVEL") % [Hero.level(), g.level]
+		"mining": return _t("HELP_MISS_MINING") % [Hero.mining_level(), g.mining]
+		"craft": return _t("HELP_MISS_CRAFT") % [Hero.craft_level(), g.craft]
+		"staff", "inmates": return _t("HELP_MISS_REP_" + key.to_upper()) % [Reputation.get(key), g[key]]
+		"casts":
+			var cg: Dictionary = g.casts
+			var need: int = cg.late_n if Day.day >= cg.late_day else cg.n
+			return _t("HELP_MISS_CASTS") % [_t(CombatData.ABILITIES[cg.id].name), Hero.c.casts.get(cg.id, 0), need]
+		"after":
+			var titles := Array(g.after).filter(func(a): return Quests.status(a) != "done").map(func(a): return _t(Quests.QUESTS[a].title))
+			return _t("HELP_MISS_AFTER") % ", ".join(titles)
+	return _t("HELP_MISS_" + key.to_upper())
+
+
+static func _t(key: String) -> String:
+	return TranslationServer.translate(key)

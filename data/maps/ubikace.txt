@@ -1,0 +1,37 @@
+// Ubikace 22×12
+scene: res://scenes/maps/ubikace.tscn
+tileset: res://assets/ninja/tiles/prison.tres
+legend:
+# tile 4 look=iwall
+. tile 3 look=floor
+L deco bed_a
+h deco bed_c
+l deco bed_b
+T deco table
+o deco hearth
+m deco mat
++ warp res://scenes/maps/prison.tscn 6,17
+// jen pro oko (E, rozhodl Claude 6. 12. 2026, lze změnit)
+b deco bucket_wood
+s deco sack
+w deco cobweb
+k deco barrel
+at:
+2,2 node Bed
+4,5 node Hanus
+18,9 node Mat
+4,0 deco window
+16,0 deco window
+map:
+##########+###########
+#w..................k#
+#.LL....ll......oo..k#
+#....................#
+#....................#
+#.hh......TTT........#
+#....................#
+#...................b#
+#.ll....ll...........#
+#.................mm.#
+#s..................s#
+######################

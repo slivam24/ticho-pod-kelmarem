@@ -1,0 +1,232 @@
+extends Node
+## Hrdina mimo boj (autoload "Hero"): vlastnosti, úroveň a zdroje, které přetrvávají mezi boji.
+## Čísla rozhodnutá 3. 12. 2026 (issue #14, docs Postava a staty).
+
+## Součet zkušeností pro úroveň 1..10.
+const XP_TABLE := [0, 5, 15, 30, 50, 75, 105, 140, 180, 225]
+const BASE_MODS := {"sil": 1, "obr": 2, "odl": 2, "int": 0, "mdr": 3, "cha": 0}
+const POINTS_PER_MOD := 4  ## 4 dílčí body ve stejné vlastnosti = +1 modifikátor
+const MAX_MOD := 5
+## Schopnosti hrdiny v pořadí nabídky. Hrdina začíná jen s Úderem, ostatní se odemykají (docs: Schopnosti hrdiny).
+const ABILITY_ORDER := ["strike", "cure", "meditate", "lightning_bolt", "thunderstorm"]
+const LOADOUT_SIZE := 4  ## do boje se berou nejvýš 4 schopnosti
+
+var c: Combatant
+var xp := 0
+var points := {}  ## dílčí body podle vlastnosti, např. {"odl": 2}
+var temp := {}  ## dočasná úprava vlastností do rána (jídlo), např. {"sil": -1}
+var unlocked: Array[String] = []  ## odemčené schopnosti
+
+
+func _init() -> void:
+	Gear.changed.connect(_recompute)
+	reset()
+
+
+func reset() -> void:
+	c = Combatant.new()
+	c.name_key = "HERO_NAME"
+	c.abilities.assign(["strike"])
+	unlocked = ["strike"]
+	Gear.reset()
+	xp = 0
+	mining_xp = 0
+	craft_xp = 0
+	points = {}
+	temp = {}
+	_recompute()
+	c.hp = c.max_hp
+	c.energy = c.max_energy
+	c.mana = c.max_mana
+
+
+func level() -> int:
+	var lvl := 0
+	for need in XP_TABLE:
+		if xp >= need:
+			lvl += 1
+	return lvl
+
+
+func mod(stat: String) -> int:
+	return mini(MAX_MOD, BASE_MODS[stat] + (points.get(stat, 0) + Gear.stat_points(stat)) / POINTS_PER_MOD + temp.get(stat, 0))
+
+
+## Kolik dílčích bodů za nové úrovně ještě hráč nerozdělil (1 za každou úroveň nad 1).
+func pending_points() -> int:
+	var used := 0
+	for stat in points:
+		used += points[stat]
+	return level() - 1 - used
+
+
+## Přidá zkušenosti, vrátí počet nových úrovní.
+func add_xp(amount: int) -> int:
+	var before := level()
+	xp += amount
+	_recompute()
+	if level() > before:
+		Sound.sfx("level_up")
+	return level() - before
+
+
+func add_point(stat: String) -> bool:
+	if pending_points() <= 0 or not BASE_MODS.has(stat) or mod(stat) >= MAX_MOD:
+		return false
+	points[stat] = points.get(stat, 0) + 1
+	_recompute()
+	return true
+
+
+## Odvozené hodnoty z úrovně a vlastností. Zvýšení maxima zvýší i aktuální hodnotu (jako v D&D).
+func _recompute() -> void:
+	var old := [c.max_hp, c.max_energy, c.max_mana]
+	var lvl := level()
+	for stat in BASE_MODS:
+		c.mods[stat] = mod(stat)
+	c.level = lvl
+	c.prof = 2 + (lvl - 1) / 4  # +2 na úrovních 1-4, +3 na 5-8, +4 od 9
+	c.defense = 10 + c.mod("obr") + Gear.defense()
+	c.max_hp = 8 + c.mod("odl") + (lvl - 1) * (5 + c.mod("odl"))  # kostka d8
+	c.max_energy = maxi(1, 10 + c.mod("odl") + Gear.energy_bonus())
+	c.max_mana = 2 + 2 * lvl + c.mod("mdr") + Gear.mana_bonus()
+	c.hp = clampi(c.hp + maxi(0, c.max_hp - old[0]), 0, c.max_hp)
+	var over := maxi(0, c.energy - old[1])  # energie nad maximum (snídaně, jídlo, meditace) zůstane do spánku
+	c.energy = clampi(c.energy - over + maxi(0, c.max_energy - old[1]), 0, c.max_energy) + over
+	c.mana = clampi(c.mana + maxi(0, c.max_mana - old[2]), 0, c.max_mana)
+
+
+func to_save() -> Dictionary:
+	return {"hp": c.hp, "energy": c.energy, "mana": c.mana, "xp": xp, "points": points, "loadout": c.abilities, "mining_xp": mining_xp, "craft_xp": craft_xp, "temp": temp, "unlocked": unlocked, "meditated": c.meditated, "casts": c.casts}
+
+
+## null = starší uložená hra bez hrdiny (platí, hrdina začne s plnými zdroji).
+func can_load(d) -> bool:
+	if d == null:
+		return true
+	if not (d is Dictionary and ["hp", "energy", "mana", "xp"].all(func(k): return d.get(k) is int or d.get(k) is float)):
+		return false
+	var p = d.get("points", {})
+	var l = d.get("loadout", [])
+	var m = d.get("mining_xp", 0)
+	if not (m is int or m is float):
+		return false
+	var t = d.get("temp", {})
+	var stats_ok := func(x): return x is Dictionary and x.keys().all(func(k): return BASE_MODS.has(k) and (x[k] is int or x[k] is float))
+	return stats_ok.call(p) and stats_ok.call(t) and l is Array and l.all(func(id): return id is String)
+
+
+func load_state(d) -> void:
+	reset()
+	if d == null:
+		return
+	xp = maxi(int(d.xp), 0)
+	mining_xp = maxi(int(d.get("mining_xp", 0)), 0)
+	craft_xp = maxi(int(d.get("craft_xp", 0)), 0)
+	var p: Dictionary = d.get("points", {})
+	for stat in p:
+		points[stat] = maxi(int(p[stat]), 0)
+	var t: Dictionary = d.get("temp", {})
+	for stat in t:
+		temp[stat] = clampi(int(t[stat]), -1, 1)  # jídlo dává jen ±1 do rána
+	_recompute()
+	c.hp = clampi(int(d.hp), 0, c.max_hp)
+	c.energy = clampi(int(d.energy), 0, c.max_energy + 2)
+	c.meditated = d.get("meditated", false) == true
+	for id in d.get("casts", {}):
+		c.casts[id] = int(d.casts[id])
+	for id in d.get("unlocked", []):
+		if ABILITY_ORDER.has(id) and not id in unlocked:
+			unlocked.append(id)
+	c.mana = clampi(int(d.mana), 0, c.max_mana)
+	# Výběr do boje: jen známé schopnosti, nejvýš 4. Prázdný (nebo starší uložená hra) = výchozí.
+	var loadout: Array[String] = []
+	for id in d.get("loadout", []):
+		if id in known() and not id in loadout and loadout.size() < LOADOUT_SIZE:
+			loadout.append(id)
+	if not loadout.is_empty():
+		c.abilities = loadout
+
+
+## Odemčené schopnosti v pořadí nabídky.
+func known() -> Array[String]:
+	var out: Array[String] = []
+	for id in ABILITY_ORDER:
+		if id in unlocked:
+			out.append(id)
+	return out
+
+
+## Odemkne schopnost (volají ji úkoly Š1 až Š5) a vezme ji do boje, když je v něm místo.
+func unlock(id: String) -> bool:
+	if not ABILITY_ORDER.has(id) or id in unlocked:
+		return false
+	unlocked.append(id)
+	if c.abilities.size() < LOADOUT_SIZE:
+		c.abilities.append(id)
+	return true
+
+
+
+## Přidá nebo odebere schopnost z výběru do boje. Výběr má 1 až 4 známé schopnosti.
+func toggle_loadout(id: String) -> bool:
+	if id in c.abilities:
+		if c.abilities.size() <= 1:
+			return false
+		c.abilities.erase(id)
+		return true
+	if not id in known() or c.abilities.size() >= LOADOUT_SIZE:
+		return false
+	c.abilities.append(id)
+	return true
+
+
+## Úroveň těžby (docs: Těžba): 1 bod za vytěžený kus, součet bodů pro úroveň 1..10.
+const MINING_XP := [0, 10, 30, 60, 100, 150, 210, 280, 360, 450]
+var mining_xp := 0
+
+
+func mining_level() -> int:
+	var lvl := 0
+	for need in MINING_XP:
+		if mining_xp >= need:
+			lvl += 1
+	return lvl
+
+
+## Vrátí počet nových úrovní těžby.
+func add_mining_xp(amount: int) -> int:
+	var before := mining_level()
+	mining_xp += maxi(amount, 0)
+	return mining_level() - before
+
+
+func add_temp(stat: String, amount: int) -> void:
+	temp[stat] = temp.get(stat, 0) + amount
+	_recompute()
+
+
+func clear_temp() -> void:
+	temp = {}
+	_recompute()
+
+
+## Výroba: úroveň 1 až 10 podle bodů (docs: inventar-a-vyroba, Výroba).
+const CRAFT_XP := [0, 15, 45, 90, 150, 225, 315, 420, 540, 675]
+var craft_xp := 0
+
+
+func craft_level() -> int:
+	var lvl := 0
+	for need in CRAFT_XP:
+		if craft_xp >= need:
+			lvl += 1
+	return lvl
+
+
+## Vrátí počet nových úrovní Výroby.
+func add_craft_xp(amount: int) -> int:
+	var before := craft_level()
+	craft_xp += maxi(amount, 0)
+	return craft_level() - before
+
