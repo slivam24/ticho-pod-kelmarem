@@ -41,7 +41,7 @@ func _build() -> void:
 	for stat in STATS:
 		var b := Button.new()
 		b.text = "%s %+d  (%d/%d)" % [tr("STAT_" + stat.to_upper()), Hero.mod(stat),
-				Hero.points.get(stat, 0) % Hero.POINTS_PER_MOD, Hero.POINTS_PER_MOD]
+				Hero.partial(stat), Hero.POINTS_PER_MOD]
 		b.add_theme_font_size_override("font_size", 8)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.disabled = Hero.mod(stat) >= Hero.MAX_MOD

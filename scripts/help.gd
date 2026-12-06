@@ -46,7 +46,7 @@ static func mining_zone() -> float:
 
 ## Řádek vlastnosti a "Ovlivňuje" s aktuálními čísly.
 static func stat_text(stat: String) -> String:
-	var lines := PackedStringArray([_t("HELP_STAT_HEAD") % [_t("STAT_" + stat.to_upper()), Hero.mod(stat), Hero.points.get(stat, 0) % Hero.POINTS_PER_MOD, Hero.POINTS_PER_MOD],
+	var lines := PackedStringArray([_t("HELP_STAT_HEAD") % [_t("STAT_" + stat.to_upper()), Hero.mod(stat), Hero.partial(stat), Hero.POINTS_PER_MOD],
 			_t("HELP_AFFECTS") + " " + _t("HELP_STAT_" + stat.to_upper())])
 	for n in stat_numbers(stat):
 		lines.append("%s: %s" % n)
@@ -55,7 +55,7 @@ static func stat_text(stat: String) -> String:
 
 ## Náhled při růstu úrovně: co se změní, když bod do vlastnosti zvýší modifikátor.
 static func stat_preview(stat: String) -> String:
-	var have: int = Hero.points.get(stat, 0) % Hero.POINTS_PER_MOD
+	var have: int = Hero.partial(stat)
 	if Hero.mod(stat) >= Hero.MAX_MOD:
 		return _t("HELP_MAXED")
 	if have + 1 < Hero.POINTS_PER_MOD:
@@ -92,7 +92,7 @@ static func gear_text(p: Dictionary) -> String:
 	if it.get("energy", 0) > 0:
 		fx.append(_t("HELP_GEAR_ENERGY") % [it.energy, Hero.c.max_energy])
 	for stat in it.get("points", {}):
-		var have: int = (Hero.points.get(stat, 0) + Gear.stat_points(stat)) % Hero.POINTS_PER_MOD
+		var have: int = Hero.partial(stat)
 		fx.append(_t("HELP_GEAR_POINT") % [_t("STAT_" + stat.to_upper()), it.points[stat], have, Hero.POINTS_PER_MOD])
 	var lines := PackedStringArray()
 	if not fx.is_empty():

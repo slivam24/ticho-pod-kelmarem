@@ -52,6 +52,11 @@ func mod(stat: String) -> int:
 	return mini(MAX_MOD, BASE_MODS[stat] + (points.get(stat, 0) + Gear.stat_points(stat)) / POINTS_PER_MOD + temp.get(stat, 0))
 
 
+## Dílčí body k dalšímu +1 (vlastní i z vybavení), např. 3 z 4.
+func partial(stat: String) -> int:
+	return (points.get(stat, 0) + Gear.stat_points(stat)) % POINTS_PER_MOD
+
+
 ## Kolik dílčích bodů za nové úrovně ještě hráč nerozdělil (1 za každou úroveň nad 1).
 func pending_points() -> int:
 	var used := 0

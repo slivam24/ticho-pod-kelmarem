@@ -32,6 +32,10 @@ func _initialize() -> void:
 	gear.add_piece("leather_vest", 4)
 	var vest: Dictionary = gear.bag()[0]
 	check(help.gear_text(vest).contains("Obrana +2") and help.gear_text(vest).contains("zásah v boji"), "vesta: " + help.gear_text(vest))
+	var before: int = hero.partial("odl")
+	gear.add_piece("ring_odl", 4)
+	gear.equip(gear.bag().filter(func(p): return p.id == "ring_odl")[0].uid)
+	check(hero.partial("odl") == (before + 1) % 4, "prsten se počítá do dílčích bodů x/4")
 
 	var main = load("res://scenes/main.tscn").instantiate()
 	root.get_node("Day").intro = 6
