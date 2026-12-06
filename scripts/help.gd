@@ -77,29 +77,58 @@ static func stat_preview(stat: String) -> String:
 	return head + ("\n" + "\n".join(parts) if not parts.is_empty() else "")
 
 
-## "Zlepšuje" u kusu vybavení: konkrétní dopad a co ubírá odolnost.
-static func gear_text(p: Dictionary) -> String:
-	var it: Dictionary = ItemData.ITEMS[p.id]
-	var bonus: int = Gear.QUALITY[p.q - 1].bonus
-	var fx := PackedStringArray()
-	if it.get("def", 0) > 0:
-		fx.append(_t("HELP_GEAR_DEF") % [it.def + bonus, (it.def + bonus) * 5])
-	if it.get("zone", 0) > 0:
-		fx.append(_t("HELP_GEAR_ZONE") % [it.zone + bonus, roundi(mining_zone() * 100)])
-	if it.get("mining", 0) > 0:
-		fx.append(_t("HELP_GEAR_MINING") % [it.mining, Hero.mining_level() + it.mining])
-	if it.get("energy", 0) > 0:
-		fx.append(_t("HELP_GEAR_ENERGY") % [it.energy, Hero.c.max_energy])
-	if it.get("mana", 0) > 0:
-		fx.append(_t("HELP_GEAR_MANA") % [it.mana, Hero.c.max_mana])
-	for stat in it.get("points", {}):
-		fx.append(_t("HELP_GEAR_POINT") % [_t("STAT_" + stat.to_upper()), it.points[stat], Hero.mod(stat)])
+## Šablona popisu předmětu (rozhodl uživatel 6. 12. 2026: hráče zajímá hlavně, jak předmět ovlivní hodnoty).
+## Pořadí: 1. Účinek, 2. Po nasazení (jen kus v batohu), 3. kvalita a odolnost, 4. krátký popis bez čísel.
+## Čísla patří jen sem (z item_data), popis v texts.csv je jen o tom, co to je.
+static func item_text(id: String, p := {}) -> String:
+	var it: Dictionary = ItemData.ITEMS[id]
 	var lines := PackedStringArray()
+	var fx := effects(id, p)
 	if not fx.is_empty():
-		lines.append(_t("HELP_IMPROVES") + " " + "; ".join(fx))
-	if p.max > 0:
-		lines.append(_t("HELP_WEAR_" + it.slot.to_upper().rstrip("12345")))
+		lines.append(_t("ITEM_EFFECT") + " " + " · ".join(fx))
+	if not p.is_empty():
+		if Gear.slot_of(p.uid) == "":
+			lines.append(gear_compare(p))
+		var dur: String = _t("GEAR_DURABILITY_INF") if p.max < 0 else (_t("GEAR_BROKEN") if p.dur == 0 else
+				_t("GEAR_DURABILITY") % [p.dur, p.max] + ", " + _t("HELP_WEAR_" + it.slot.to_upper().rstrip("12345")))
+		lines.append(_t("GEAR_QUALITY") % _t(Gear.QUALITY[p.q - 1].name) + " · " + dur)
+	lines.append(_t(it.desc))
 	return "\n".join(lines)
+
+
+## Účinky předmětu jako krátké položky („Obrana +2“, „Životy +2d4 + 2“). Kvalita kusu přidává k obraně a zóně.
+static func effects(id: String, p := {}) -> PackedStringArray:
+	var it: Dictionary = ItemData.ITEMS[id]
+	var fx := PackedStringArray()
+	if it.kind == "gear":
+		var bonus: int = Gear.QUALITY[p.q - 1].bonus if not p.is_empty() else 0
+		if it.get("def", 0) > 0:
+			fx.append(_t("GEAR_DEF") % (it.def + bonus))
+		if it.get("zone", 0) > 0:
+			fx.append(_t("GEAR_ZONE") % (it.zone + bonus))
+		if it.get("mining", 0) > 0:
+			fx.append(_t("GEAR_MINING") % it.mining)
+		if it.get("energy", 0) > 0:
+			fx.append(_t("GEAR_ENERGY") % it.energy)
+		if it.get("mana", 0) > 0:
+			fx.append(_t("GEAR_MANA") % it.mana)
+		for stat in it.get("points", {}):
+			fx.append(_t("GEAR_POINT") % [_t("STAT_" + stat.to_upper()), it.points[stat]])
+		if fx.is_empty():
+			fx.append(_t("ITEM_NO_EFFECT"))
+	elif it.kind == "consumable":
+		if it.has("hp"):
+			fx.append(_t("ITEM_HP") % it.hp)
+		if it.has("energy"):
+			fx.append(_t("ITEM_ENERGY") % it.energy)
+		if it.has("mana"):
+			fx.append(_t("ITEM_MANA") % it.mana)
+	elif it.kind == "food":
+		var e: int = it.get("energy", 0)
+		fx.append(_t("FOOD_ENERGY") % e if e > 0 else (_t("FOOD_HEAVY_MORNING") % -e if e < 0 else _t("ITEM_JUST_FOOD")))
+		if it.has("temp"):
+			fx.append(_t("FOOD_TEMP") % _t("STAT_" + it.temp.to_upper()))
+	return fx
 
 
 ## Velký popis schopnosti: zdroj a vlastnost, cena, účinek, čísla pro hrdinu, u zamčené jak se ji naučit.

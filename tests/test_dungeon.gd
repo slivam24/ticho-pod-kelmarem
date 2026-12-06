@@ -72,13 +72,15 @@ func hero_move(b: Battle) -> void:
 		b.use("strike", foes[foes.size() - 1])  # matka je první, nejdřív krysy
 
 
-func win_rate(xp: int, runs: int) -> float:
+func win_rate(xp: int, runs: int, pts := []) -> float:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
 	var wins := 0
 	for i in runs:
 		hero.reset()
 		hero.add_xp(xp)
+		for s in pts:
+			hero.add_point(s)
 		hero.c.abilities.assign(["strike", "cure", "lightning_bolt", "thunderstorm"])
 		var b := Battle.new([hero.c], [Combatant.from_enemy("rat_mother"), Combatant.from_enemy("big_rat"), Combatant.from_enemy("big_rat")], rng)
 		var guard := 0
@@ -173,7 +175,7 @@ func _initialize() -> void:
 	main._on_player_moved(nest + Vector2i(0, -1))
 	var b: Battle = main.battle_ui.battle
 	check(main.battle_ui.visible and b.fighters.size() == 4, "boss bojuje s dvěma velkými krysami")
-	check(b.fighters[1].name_key == "EN_RAT_MOTHER" and b.fighters[1].max_hp == 30, "Krysí matka 30 životů")
+	check(b.fighters[1].name_key == "EN_RAT_MOTHER" and b.fighters[1].max_hp == 40, "Krysí matka 40 životů")
 	b.fighters[0].hp = 100
 	b.fighters[0].max_hp = 100
 	for f in b.foes(b.fighters[0]):
@@ -221,10 +223,12 @@ func _initialize() -> void:
 	await process_frame
 	check(main.map.name == "Dungeon", "tunel zůstává otevřený")
 
-	# Vyvážení: úroveň 5 bez lektvarů většinou vyhraje, úroveň 3 spíš ne
+	# Vyvážení (6. 12. 2026): k Matce se chodí kolem úrovně 7 a ta bez lektvarů skoro vždy vyhraje,
+	# úroveň 5 bez rozdělených bodů je risk, úroveň 3 spíš prohraje. Strážci cestou ubírají energii a manu.
+	var w7 := win_rate(105, 300, ["mdr", "odl", "mdr", "odl", "mdr", "odl"])
 	var w5 := win_rate(50, 300)
 	var w3 := win_rate(15, 300)
-	print("INFO úroveň 4: výhra v %d %% soubojů" % int(win_rate(30, 300) * 100))
-	check(w5 >= 0.5 and w5 <= 0.95, "úroveň 5: výhra v %d %% soubojů" % int(w5 * 100))
+	check(w7 >= 0.8, "úroveň 7: výhra v %d %% soubojů" % int(w7 * 100))
+	check(w5 >= 0.2 and w5 <= 0.8, "úroveň 5 bez bodů: výhra v %d %% soubojů" % int(w5 * 100))
 	check(w3 < w5 and w3 <= 0.5, "úroveň 3: výhra v %d %% soubojů" % int(w3 * 100))
 	quit(1 if failed else 0)

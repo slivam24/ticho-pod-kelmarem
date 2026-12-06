@@ -85,7 +85,7 @@ func _recompute() -> void:
 	c.level = lvl
 	c.prof = 2 + (lvl - 1) / 4  # +2 na úrovních 1-4, +3 na 5-8, +4 od 9
 	c.defense = 10 + c.mod("obr") + Gear.defense()
-	c.max_hp = 8 + c.mod("odl") + (lvl - 1) * (5 + c.mod("odl"))  # kostka d8
+	c.max_hp = 8 + c.mod("odl") + (lvl - 1) * 7  # Odolnost jen jednou (rozhodl uživatel 6. 12. 2026), 7 za úroveň jako dřív s Odolností +2
 	c.max_energy = maxi(1, 10 + c.mod("odl") + Gear.energy_bonus())
 	c.max_mana = 2 + 2 * lvl + c.mod("mdr") + Gear.mana_bonus()
 	c.hp = clampi(c.hp + maxi(0, c.max_hp - old[0]), 0, c.max_hp)

@@ -2,7 +2,7 @@ class_name MenuTabs
 ## Záložky jednoho menu nahoře na obrazovkách Batoh, Postava, Schopnosti, Úkoly a Deník (rozhodl uživatel 6. 12. 2026).
 ## Q / E přepíná na předchozí a další záložku, Tab na další. Menu otevírá a přepíná main.open_menu.
 
-const NAMES := ["TAB_BAG", "TAB_CHARACTER", "TAB_ABILITIES", "TAB_QUESTS", "TAB_TALK"]
+const NAMES := ["TAB_BAG", "TAB_CHARACTER", "TAB_STATS", "TAB_ABILITIES", "TAB_QUESTS", "TAB_TALK"]
 const ACTIVE := Color(1, 0.85, 0.4)
 const IDLE := Color(0.5, 0.5, 0.55)
 

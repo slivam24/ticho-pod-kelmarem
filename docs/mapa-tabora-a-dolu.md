@@ -375,16 +375,18 @@ Dungeon se otevře tunelem na východní zdi nádvoří při aktivním úkolu 5.
 ########################################################################
 ```
 
-Legenda: `@` příchod z nádvoří (vlevo), `r` velká krysa (samostatný strážní bod), `M` Krysí matka, `P` průvan (stará chodba ven za hnízdem).
+Legenda: `@` příchod z nádvoří (vlevo), `r` velká krysa (samostatný strážní bod), `M` Krysí matka (ASCII plánek je bez strážců, ti jsou popsaní níže), `P` průvan (stará chodba ven za hnízdem).
 
 **Části:**
 - **Vstupní chodba** (x 1 až 13, y 13 až 14).
 - **Místnost 1** (x 14 až 23, y 8 až 19): 1 velká krysa na (19, 13).
 - **Místnost 2** (x 29 až 39, y 6 až 17): **dvojice** velkých krys na (34, 10) a (36, 12), spojí se do jednoho boje.
+- **Průchod mezi místnostmi 2 a 3:** dva Krysí strážci na (41, 11), jeden boj (od 6. 12. 2026, rozhodl uživatel).
 - **Místnost 3** (x 44 až 53, y 8 až 17): 1 velká krysa na (49, 12).
+- **Průchod před hnízdem:** dva Krysí strážci na (55, 12), jeden boj (od 6. 12. 2026).
 - **Hnízdo** (x 58 až 69, y 7 až 18): Krysí matka na (60, 13) a její dvě velké krysy (59, 11) a (59, 15), jeden boj s tvorem 1 + 2 (viz postavy-a-nestvury).
 - **Průvan** (x 70 až 71, y 12 až 13) za hnízdem je stará chodba ven. Po porážce Krysí matky je průchod volný, ale hrdina jím neodchází. Valek ho při propuštění zmíní (viz pribeh-kapitola-1, Konec kapitoly) a hrdina odchází hlavní branou.
-- Velké krysy se obnoví při každém vstupu. Krysí matka se po porážce už neobjeví. Kolaps nebo prohra: stráže hrdinu vynesou do ubikace (stejně jako v dolech).
+- Velké krysy i strážci se obnoví při každém vstupu. Krysí matka se po porážce už neobjeví. Kolaps nebo prohra: stráže hrdinu vynesou do ubikace (stejně jako v dolech).
 
 ## Úkolové body a předměty
 

@@ -31,7 +31,7 @@ func _initialize() -> void:
 	var gear = root.get_node("Gear")
 	gear.add_piece("leather_vest", 4)
 	var vest: Dictionary = gear.bag()[0]
-	check(help.gear_text(vest).contains("Obrana +2") and help.gear_text(vest).contains("zásah v boji"), "vesta: " + help.gear_text(vest))
+	check(help.item_text(vest.id, vest).begins_with("Účinek: Obrana +2") and help.item_text(vest.id, vest).contains("zásahu v boji"), "vesta: " + help.item_text(vest.id, vest))
 	var before: int = hero.mod("odl")
 	gear.add_piece("ring_odl", 4)
 	gear.equip(gear.bag().filter(func(p): return p.id == "ring_odl")[0].uid)
@@ -39,7 +39,7 @@ func _initialize() -> void:
 	gear.add_piece("master_pickaxe", 4)
 	var pick: Dictionary = gear.bag().filter(func(p): return p.id == "master_pickaxe")[0]
 	var zone_before: float = help.mining_zone()
-	check(help.gear_text(pick).contains("těžba +3"), "krumpáč: " + help.gear_text(pick))
+	check(help.item_text(pick.id, pick).contains("Těžba +3"), "krumpáč: " + help.item_text(pick.id, pick))
 	gear.equip(pick.uid)
 	check(gear.mining_bonus() == 3 and help.mining_zone() > zone_before, "Mistrovský krumpáč: těžba +3, širší zóna")
 
@@ -72,7 +72,7 @@ func _initialize() -> void:
 	# Záložka Úkoly: co a kde udělat, za kým se vrátit
 	var quests = root.get_node("Quests")
 	quests.state["q_s1"] = {"status": "active", "progress": 0, "since": 1}
-	main.open_menu(3)
+	main.open_menu(4)
 	await process_frame
 	var ql = main.quest_log
 	ql._show_quest("q_s1")

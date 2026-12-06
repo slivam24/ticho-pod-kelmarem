@@ -96,7 +96,7 @@ func _initialize() -> void:
 	await process_frame
 	await process_frame
 	var ui = main.inventory_ui
-	check(ui.visible and main.player.busy and ui._buttons().size() == 1 and ui.detail.text.contains("Vyléčí"), "I otevře inventář s lektvarem (nasazené vybavení tu není)")
+	check(ui.visible and main.player.busy and ui._buttons().size() == 1 and ui.detail.text.begins_with("Účinek: Životy +2d4 + 2"), "I otevře inventář s lektvarem (nasazené vybavení tu není)")
 	hero.c.hp = 3
 	ui.use("potion_healing")
 	check(hero.c.hp > 3 and ui._buttons().is_empty() and ui.list.get_child_count() == 24, "lektvar použitý z inventáře")

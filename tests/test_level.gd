@@ -24,7 +24,7 @@ func _initialize() -> void:
 	c.hp = 6
 	c.mana = 3
 	check(hero.add_xp(5) == 1 and hero.level() == 2, "5 zkušeností = úroveň 2")
-	check(c.max_hp == 17 and c.hp == 13, "životy +5 + Odolnost (max 17, aktuální 6 + 7)")
+	check(c.max_hp == 17 and c.hp == 13, "životy +7 za úroveň (max 17, aktuální 6 + 7)")
 	check(c.max_mana == 9 and c.mana == 5, "mana 2 + 2 × úroveň + Moudrost (max 9, aktuální 3 + 2)")
 	check(c.max_energy == 12 and c.level == 2 and c.prof == 2, "energie beze změny, bonus dovednosti +2")
 	check(hero.pending_points() == 1, "1 bod k rozdělení")
@@ -35,7 +35,7 @@ func _initialize() -> void:
 	check(hero.level() == 5 and c.prof == 3 and hero.pending_points() == 3, "úroveň 5: bonus dovednosti +3, 3 body k rozdělení")
 	for i in 3:
 		hero.add_point("sil")
-	check(hero.mod("odl") == 3 and hero.mod("sil") == 4 and c.max_hp == 11 + 4 * 8 and c.max_energy == 13, "Síla +3 bodů = +4, životy přepočtené zpětně (43)")
+	check(hero.mod("odl") == 3 and hero.mod("sil") == 4 and c.max_hp == 11 + 4 * 7 and c.max_energy == 13, "Síla +3 bodů = +4, životy 8 + Odolnost + 7 za úroveň (39)")
 
 	hero.add_xp(1000)  # úroveň 10, 5 nových bodů
 	for i in 5:

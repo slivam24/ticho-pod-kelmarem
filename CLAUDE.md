@@ -18,3 +18,4 @@ Před prací na kódu si přečti relevantní dokument. Položky označené [OTE
 - Právní rámec: žádné převzaté texty, jména ani grafika z cizích chráněných děl. Vlastní svět, jména a postavy. V repu (je veřejné) nezmiňovat žádné knižní ani jiné předlohy.
 - Každý použitý asset (grafika, zvuk) zapiš do ASSETS.md se zdrojem a licencí. Preferuj CC0.
 - Docs neupravuj ručně bez dohody, mohou být přepsány z Projectu.
+- Po každé změně textů nebo rozhraní pusť `tests/test_text_fit.gd` (hlídá v pixelech, že se texty vejdou). Novou obrazovku do něj přidej.

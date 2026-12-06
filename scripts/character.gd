@@ -27,7 +27,7 @@ var _bars: Array[HBoxContainer] = []
 
 func _ready() -> void:
 	add_to_group("modal")
-	_bars = [MenuTabs.make(self, 1), MenuTabs.make(self, 2)]
+	_bars = [MenuTabs.make(self, 1), MenuTabs.make(self, 3)]
 	hide()
 	points_button.pressed.connect(func(): _close(true))
 
@@ -174,10 +174,9 @@ func _show_slot(slot: String) -> void:
 	if p.is_empty():
 		detail.text = tr("CHAR_SLOT_EMPTY") % _slot_name(slot)
 	else:
-		var inv := get_parent().get_node_or_null("Inventory")
 		detail.text = "%s: %s
 %s
-%s" % [_slot_name(slot), tr(ItemData.ITEMS[p.id].name), inv.gear_info(p) if inv else "", tr("CHAR_UNEQUIP")]
+%s" % [_slot_name(slot), tr(ItemData.ITEMS[p.id].name), Help.item_text(p.id, p), tr("CHAR_UNEQUIP")]
 
 
 func _unequip(slot: String) -> void:

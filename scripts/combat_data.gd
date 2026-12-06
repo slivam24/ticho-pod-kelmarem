@@ -47,7 +47,7 @@ const ENEMIES := {
 		"sprite": "res://assets/ninja/actors/MouseBlack/SpriteSheet.png", "tint": Color(1.0, 0.7, 0.5),
 		"drops": {"big_rat_tail": 1.0, "rat_pelt": 1.0, "rat_meat": 0.8}},
 	## Boss: Krysí matka, síla podle Goblin Boss ze SRD (CR 1). Drtivé kousnutí stojí manu, pak drápy. Rozhodnuto 4. 12. 2026.
-	"rat_mother": {"name": "EN_RAT_MOTHER", "hp": 30, "defense": 14, "energy": 30, "mana": 6, "prof": 3,
+	"rat_mother": {"name": "EN_RAT_MOTHER", "hp": 40, "defense": 14, "energy": 30, "mana": 6, "prof": 3,
 		"mods": {"sil": 3, "obr": 2, "odl": 2}, "abilities": ["crushing_bite", "claw"], "xp": 15, "flee_dc": 14},
 }
 

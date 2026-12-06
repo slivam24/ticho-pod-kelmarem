@@ -32,6 +32,7 @@ var hunger_warned := 0  ## den, kdy Jirka naposledy upozornil na jídlo
 var intro: Node  ## Intro (scripts/intro.gd)
 var game_menu: Node  ## úvodní menu a pauza (scripts/game_menu.gd)
 var dialog_log: Node  ## záložka Deník (scripts/dialog_log.gd)
+var stats_ui: Node  ## záložka Staty (scripts/stats_ui.gd)
 var tracker: Node2D  ## šipka k cíli sledovaného úkolu (scripts/tracker.gd)
 var map_view: CanvasLayer  ## mapa na M (scripts/map_view.gd)
 var autosave := false  ## ranní automatické uložení; v testech vypnuté, ať nepřepíšou hráčovu hru
@@ -73,6 +74,8 @@ func _ready() -> void:
 	add_child(map_view)
 	dialog_log = preload("res://scripts/dialog_log.gd").new()
 	add_child(dialog_log)
+	stats_ui = preload("res://scripts/stats_ui.gd").new()
+	add_child(stats_ui)
 	game_menu = preload("res://scripts/game_menu.gd").new()
 	add_child(game_menu)
 	load_map(start_map, start_cell)
@@ -608,9 +611,9 @@ func eat() -> void:
 func open_menu(tab: int) -> void:
 	player.busy = true
 	while true:
-		var screen: CanvasLayer = [inventory_ui, character, character, quest_log, dialog_log][tab]
+		var screen: CanvasLayer = [inventory_ui, character, stats_ui, character, quest_log, dialog_log][tab]
 		if screen == character:
-			character.open("abilities" if tab == 2 else "stats")
+			character.open("abilities" if tab == 3 else "stats")
 		else:
 			screen.open()
 		var want_points = await screen.closed
@@ -620,7 +623,7 @@ func open_menu(tab: int) -> void:
 			continue
 		if screen.switch == 0:
 			break
-		tab = wrapi(tab + screen.switch, 0, 5)
+		tab = wrapi(tab + screen.switch, 0, 6)
 	player.busy = false
 
 

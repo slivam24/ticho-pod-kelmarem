@@ -40,7 +40,7 @@ Hrdina zemřel v reálném světě a probudil se v těle vězně v dolech fantas
   - Dorgan a Hruboš postávají na nádvoří.
   - Pištík zatím jen mluví. Černý trh otevře úkol 4 (balík pro pašeráka).
   - Dialogy jsou zatím pevné. Na reputaci a úkolech začnou záviset s úkoly (#23).
-  - Ukládání F5 zůstává kdekoli, dokud nebudou rozhodnutá pravidla ukládání podle obtížnosti (otevřená otázka 3 v design dokumentu).
+  - Ukládání: ručně jen v ubikaci přes pauzu na Esc, automaticky každé ráno (od 6. 12. 2026, viz denik-rozhodnuti, Úvodní menu a ukládání). Klávesy F5 a F9 jsou zrušené.
 
 ## Úvod: první den (rozpracování 5. 12. 2026)
 
@@ -242,7 +242,7 @@ Nejsou alternativou nic z toho, co je technické omezení (těžba 4 pro středn
 - **Průběh ve hře** (rozhodnuto 4. 12. 2026, rozhodl Claude na pokyn "když chybí rozhodnutí, rozhodni", lze změnit):
   - Úkol 5 „Krysí hnízdo v tunelu“: předák Valek ho nabídne při +50 u stráží (slíbí doporučení k propuštění), Dorgan při +40 u vězňů po úkolu 1 (ukáže, jak zvednout mříž). Odevzdat jde u kteréhokoli z nich, odměna 10 zkušeností a stráže +5.
   - Zamřížovaný tunel na východní zdi nádvoří se otevře, jakmile úkol běží, a zůstane otevřený.
-  - Dungeon: vstupní chodba, místnosti s velkými krysami (jedna dvojice) a hnízdo vzadu. Krysí matka hlídá průchod, v boji ji doprovázejí 2 velké krysy. Za ní je průvan, stará chodba ven (zvrat pro konec kapitoly).
+  - Dungeon: vstupní chodba, místnosti s velkými krysami (jedna dvojice), dva průchody hlídané dvojicí Krysích strážců (od 6. 12. 2026, rozhodl uživatel: hráč musí šetřit lektvary a energii) a hnízdo vzadu. Krysí matka hlídá průchod, v boji ji doprovázejí 2 velké krysy. Za ní je průvan, stará chodba ven (zvrat pro konec kapitoly).
   - Doporučená úroveň 5 (úroveň 4 jen s lektvary energie).
   - Kolaps nebo prohra v dungeonu: stráže hrdinu vynesou a probudí se v ubikaci.
 

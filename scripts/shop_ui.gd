@@ -1,4 +1,6 @@
 extends CanvasLayer
+
+const Help = preload("res://scripts/help.gd")
 ## Obrazovka obchodu se záložkami Nákup a Prodej (Q / E), prodej po kusu nebo všech najednou. Odevzdání normy je nahoře v obou.
 ## Černý trh (black): jen výkup rudy za vyšší cenu, bez zboží a odevzdání normy.
 
@@ -147,7 +149,7 @@ func _refresh() -> void:
 func _add(text: String, callback: Callable, id: String) -> void:
 	UiList.button(list, text, ItemData.icon(id), callback, func():
 		item_name.text = tr(ItemData.ITEMS[id].name)
-		detail.text = tr(ItemData.ITEMS[id].desc)
+		detail.text = Help.item_text(id)
 		detail.remove_theme_color_override("font_color"))
 
 

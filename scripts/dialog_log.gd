@@ -15,7 +15,7 @@ func _ready() -> void:
 	bg.color = Color(0.08, 0.07, 0.1, 1)
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
-	MenuTabs.make(self, 4)
+	MenuTabs.make(self, 5)
 	scroll = ScrollContainer.new()
 	scroll.position = Vector2(6, 16)
 	scroll.size = Vector2(308, 150)

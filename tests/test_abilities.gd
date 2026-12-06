@@ -176,14 +176,19 @@ func _initialize() -> void:
 	Input.parse_input_event(ev)
 	await process_frame
 	await process_frame
-	check(ch.visible and ch.page == "abilities" and ch.abilities.visible and not ch.equipment.visible, "Tab přepne na záložku Schopnosti")
+	check(main.stats_ui.visible and not ch.visible, "E přepne na záložku Staty")
+	Input.parse_input_event(ev)
+	await process_frame
+	await process_frame
+	check(ch.visible and ch.page == "abilities" and ch.abilities.visible and not ch.equipment.visible, "další E přepne na záložku Schopnosti")
 	var q := InputEventKey.new()
 	q.physical_keycode = KEY_Q
 	q.pressed = true
-	Input.parse_input_event(q)
-	await process_frame
-	await process_frame
-	check(ch.visible and ch.page == "stats", "Q vrátí na záložku Postava")
+	for i in 2:
+		Input.parse_input_event(q)
+		await process_frame
+		await process_frame
+	check(ch.visible and ch.page == "stats", "dvakrát Q vrátí přes Staty na záložku Postava")
 	var esc := InputEventAction.new()
 	esc.action = "ui_cancel"
 	esc.pressed = true

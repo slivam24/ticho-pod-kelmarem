@@ -1,6 +1,6 @@
 # Ticho pod Kelmarem: design dokument
 
-Stav: koncept v0.1 (3. 12. 2026). Živý dokument, vyplňujeme postupně. Položky označené [OTEVŘENÉ] čekají na rozhodnutí.
+Stav: koncept v0.1 (3. 12. 2026), srovnáno se stavem hry 6. 12. 2026. Živý dokument, vyplňujeme postupně. Položky označené [OTEVŘENÉ] čekají na rozhodnutí.
 
 ## Vize
 
@@ -51,8 +51,14 @@ Vlastní fantasy svět (rozhodnuto 3. 12. 2026), ne hra ve hře. Země Kelmar. V
 - Boj: tahový, jako Pokémoni (viz sekce Boj)
 - Postava: základní staty, úroveň, schopnosti
 - Inventář, vybavení a opotřebení, výroba, vaření a zakázky (UI, itemy a minihry viz soubor inventar-a-vyroba), těžba surovin (minihra, viz sekce Těžba)
-- Ukládání: automaticky každý den, ruční ukládání v ubikacích. V nastavení obtížnosti půjde povolit ukládání kdykoli.
-- Ovládání: klávesnice i gamepad
+- Ukládání: automaticky každý den, ruční ukládání v ubikacích. V nastavení obtížnosti půjde povolit ukládání kdykoli. Úvodní menu, pozice a pauza viz denik-rozhodnuti (Úvodní menu a ukládání).
+- Ovládání: klávesnice i gamepad (rozložení gamepadu viz denik-rozhodnuti, Vylepšení hratelnosti)
+- **Menu hrdiny má šest záložek** (stav 6. 12. 2026): Batoh, Postava, Staty, Schopnosti, Úkoly, Deník. Přepínají se Q / E (gamepad LB / RB).
+  - **Staty** (rozhodl uživatel 6. 12. 2026): všechny hodnoty hrdiny na jednom místě, tedy tělo (život, energie, mana, obrana, dovednost), šest vlastností, práce (těžba, zóna těžby, výroba) a reputace. Po najetí na hodnotu hra ukáže, z čeho se skládá (základ, vlastnost, úrovně, body, vybavení, jídlo) a co dělá.
+  - **Úkoly** mají sledovaný úkol se šipkou k cíli. **Deník** drží posledních 80 řádků rozhovorů.
+  - **Mapa místa** je na M (gamepad Back), rychlé lektvary na 1, 2 a 3.
+- **Popis předmětu má jednotnou šablonu** (rozhodl uživatel 6. 12. 2026). Nahoře je „Účinek“, tedy co předmět dělá se statistikami (obrana, zóna, těžba, energie, mana, vlastnosti, léčení, nasycení). U kusu v batohu následuje porovnání s nasazeným, potom kvalita a odolnost a nakonec krátký popis bez čísel. Čísla se v textu popisu neopakují, hra je skládá z dat předmětu.
+- **Texty se musí vejít** (rozhodl uživatel 6. 12. 2026): automatický test (test_text_fit) projde všechny obrazovky a texty a v pixelech hlídá, že se každý vejde na své místo. Pouští se po každé změně textů nebo rozhraní.
 
 ## Boj
 
@@ -64,7 +70,7 @@ Vlastní fantasy svět (rozhodnuto 3. 12. 2026), ne hra ve hře. Země Kelmar. V
 - **Útěk z boje: d20 + Obratnost ≥ obtížnost podle nepřítele**, neúspěch stojí tah (základ rozhodnuto 3. 12. 2026, obtížnost podle nepřítele zadal uživatel 5. 12. 2026, čísla Claude). Obtížnost je podle nejsilnějšího nepřítele ve skupině: **krysa 5, velká krysa 10, Krysí strážce 12, Krysí matka 14**. Hrdina s Obratností +2 uteče před krysou v **90 %**, před velkou krysou v 65 %, před strážcem v 55 % a před Krysí matkou v 45 %. Po úspěšném útěku boj končí bez zkušeností a kořisti a skupina zmizí z mapy do dalšího vstupu do oblasti. Důvod: v prvních dnech má hráč jen Úder (viz Duchové a schopnosti, Boj bez ducha), takže útěk před krysami je správná volba a musí být spolehlivý. Zvažovali jsme jednotných 10 (před krysou jen 65 %, útěk by první dny selhával) a automatický útěk před krysami (hráč by o boj nikdy nepřišel).
 - **Pořadí tahů: iniciativa d20 + Obratnost**, hodí se jednou na začátku boje a platí celý boj (rozhodnuto 3. 12. 2026, podle SRD). Důvod: trocha napětí, krysa může občas začít. Zvažovali jsme pořadí jen podle Obratnosti bez hodu (předvídatelné) a hrdinu vždy prvního (Obratnost by ztratila účel).
 - **Zásah:** d20 + modifikátor + bonus dovednosti ≥ Obrana cíle. Hod 20 je kritický zásah (kostky poškození dvakrát), hod 1 vždy mine (podle SRD).
-- **Prohra (0 životů nebo 0 energie) je ve hře zatím provizorní:** hrdina přežije s 1 životem a 1 energií. Skutečné důsledky (krádež, zranění, probuzení ráno) navážou na denní cyklus.
+- **Prohra (0 životů nebo 0 energie):** hrdina usne jako při kolapsu a krysa mu ukradne polovinu nesené rudy (viz Průběh dne). Z dolů a tunelu ho stráže odnesou do ubikace.
 - V kapitole 1 hrdina bojuje sám. Systém se ale od začátku staví pro skupiny (v budoucnu totem, elementálové a spojenci), tedy s více bojovníky na obou stranách.
 - Setkání: nepřátelé jsou někde vidět na mapě. Když k nepříteli (krysa) hrdina dojde, spustí se boj. Boj může začít i znenadání při těžbě.
 - Těžba je minihra. Po jejím dokončení může na hrdinu zaútočit krysa a spustí se boj.
@@ -129,12 +135,13 @@ Rozhodnuto 3. 12. 2026: bereme z D&D SRD 5.2.1 vše, co jde, a čísla případn
 - **Testy:** zásah v boji, útěk z boje a kontroly v dialozích se rozhodují hodem d20 plus modifikátor proti obtížnosti. Těžba se nehází, je to minihra.
 - **Poškození:** malé kostky (d4, d6, d8) plus modifikátor.
 - **Život:** na úroveň pevný průměr podle kostky povolání plus modifikátor Odolnosti (bez hodu).
-- **Šaman má kostku života d8** (rozhodnuto 3. 12. 2026): úroveň 1 má 8 + Odolnost (hrdina tedy 10), každá další úroveň +5 + Odolnost. Při zvýšení Odolnosti se životy přepočítají zpětně za všechny úrovně (jako v D&D). Důvod: odpovídá léčivým povoláním z SRD (druid, kněz) a hrdina víc vydrží. Oproti dřívějšímu odhadu "asi 8 životů" je to 10. Zvažovali jsme d6 jako čaroděj (přesně 8, ale křehčí hrdina).
+- **Životy: 8 + Odolnost + 7 za každou další úroveň** (rozhodl uživatel 6. 12. 2026 po prvním dohrání). Odolnost se počítá jen jednou, ne za každou úroveň. Hrdina s Odolností +2 má stejně jako dřív (úroveň 1: 10, úroveň 5: 38). Důvod: hráč dával body do Odolnosti kvůli energii a životy mu narostly na asi 130 (úroveň 7). Původní pravidlo níže už neplatí.
+- *Platilo do 6. 12. 2026:* **Šaman má kostku života d8** (rozhodnuto 3. 12. 2026): úroveň 1 má 8 + Odolnost (hrdina tedy 10), každá další úroveň +5 + Odolnost. Při zvýšení Odolnosti se životy přepočítají zpětně za všechny úrovně (jako v D&D). Důvod: odpovídá léčivým povoláním z SRD (druid, kněz) a hrdina víc vydrží. Oproti dřívějšímu odhadu "asi 8 životů" je to 10. Zvažovali jsme d6 jako čaroděj (přesně 8, ale křehčí hrdina).
 - **Energie: 10 + Odolnost**, s úrovní neroste (rozhodnuto 3. 12. 2026). Hrdina má 12 (od 5. 12. 2026 viz Energie a mana: prsteny vytrvalosti, růst Odolnosti). Důvod: šetření energie má platit po celou kapitolu. Zvažovali jsme 4 + 2 × úroveň + Odolnost (stejný tvar jako mana, ale na vyšších úrovních by energie přestala omezovat) a 20 + Odolnost (skoro bez omezení).
 - **Obrana:** 10 + Obratnost (vězeň bez zbroje), hrdina má 12.
 - **Zkušenosti:** tvar tabulky z D&D (rostoucí náročnost), ale čísla podělená tak, aby krysa dávala 1 až 2 body a úroveň 2 chtěla asi 5 bodů. Maximální úroveň v kapitole 1: 10.
 - **Tabulka zkušeností** (součet bodů pro úroveň 2 až 10): 5, 15, 30, 50, 75, 105, 140, 180, 225 (rozhodnuto 3. 12. 2026). Každá úroveň chce o 5 bodů víc než předchozí. Důvod: rostoucí náročnost jako v D&D a úroveň 10 je dosažitelná s odměnami za úkoly. Tvar z D&D vydělený 60 by pro úroveň 10 chtěl 1067 bodů, v kapitole 1 nedosažitelné. Lineární růst po 5 by pozdní úrovně dával moc snadno.
-- **Růst vlastností:** každou úroveň získá hráč 1 dílčí bod do vybrané vlastnosti. Čtyři dílčí body v téže vlastnosti dají +1 modifikátor (odpovídá D&D, kde +1 modifikátor přichází každé 4 úrovně). Strop modifikátoru +5.
+- **Růst vlastností (rozhodl uživatel 6. 12. 2026):** každou úroveň získá hráč 1 bod do vybrané vlastnosti a ten zvýší modifikátor hned o +1. Stejně tak +1 z vybavení (prsteny, plášť, amulet). Dílčí body (4 = +1) ani strop +5 už neplatí.
 - **Počáteční vlastnosti hrdiny: Moudrost +3, Odolnost +2, Obratnost +2, Síla +1, Inteligence 0, Charisma 0** (rozhodnuto 3. 12. 2026, "bojový šaman"). Zatím pevně, obrazovka, kde sadu +3, +2, +2, +1, 0, 0 rozdělí hráč, může přijít později. Důvod: silná kouzla, víc života a energie, dobrý útěk a těžba. Cenou je slabší reputace a ceny (Charisma 0). Zvažovali jsme "společenského šamana" s Charismou +2 (rychlejší reputace, ale horší útěk a těžba).
 - Obtížnosti testů mimo boj (dialogy): [OTEVŘENÉ], vezmeme z SRD.
 
@@ -160,7 +167,7 @@ Přepracováno 5. 12. 2026 (zadal uživatel, čísla a pravidla odemykání rozh
 - Zásah: d20 + Síla + bonus dovednosti **− 5** + bonus krumpáče ≥ Obrana cíle. Hrdina úrovně 1 (Síla +1) tak trefí krysu (Obrana 10) v 45 %, velkou krysu (13) ve 30 % a Krysí matku (14) ve 25 %. Hod 20 je kritický zásah (kostky dvakrát).
 - Poškození: **2d8 + 2 × Síla** (průměr 11 se Sílou +1). Krysu (4 životy) zabije vždy, když zasáhne, velkou krysu (7) skoro vždy.
 - Stojí **2 energie**. Je to nejdražší schopnost a nejhůř trefuje, dává ale jedinou útočnou volbu bez many.
-- **Krumpáč se Úderem opotřebovává:** −1 odolnost za každé použití, i při minutí. Věznický krumpáč se nikdy nerozbije. Rozbitý krumpáč Úder nedovolí. Bonus krumpáče k zásahu: Pevný +1, Mistrovský +2 (bonus zóny těžby děleno 4, dolů). Rukavice a prsteny na Úder nepůsobí, zato Síla ano (zásah i dvojnásobek poškození), a tak se zvedá spolu s těžbou.
+- **Krumpáč se Úderem opotřebovává:** −1 odolnost za každé použití, i při minutí. Věznický krumpáč se nikdy nerozbije. Rozbitý krumpáč Úder nedovolí. Bonus krumpáče k zásahu: Pevný +1, Mistrovský +2 (bonus zóny těžby děleno 4, dolů); **ve hře zatím není** (stav 6. 12. 2026), Úder počítá jen Sílu a bonus dovednosti. Rukavice a prsteny na Úder nepůsobí, zato Síla ano (zásah i dvojnásobek poškození), a tak se zvedá spolu s těžbou.
 - Důvod: spojuje těžbu a boj. Síla je teď vidět na liště těžby i na Úderu, krumpáč má smysl i v boji a hráč zvažuje, jestli kvůli boji riskuje drahý krumpáč.
 
 **Blesk, Léčení:** Blesk trefí v 80 % krysu, v 65 % velkou krysu a v 60 % Krysí matku (d20 + Moudrost + bonus dovednosti, hrdina úrovně 1 má +5, úrovně 5 má +7). Na energii je mnohem výhodnější než Úder, ale limituje ho mana. Léčení se sesílá i mimo boj a stojí energii a manu, takže po boji si hráč musí vybrat, jestli se vyléčí, nebo šetří energii na těžbu.
@@ -174,6 +181,8 @@ Přepracováno 5. 12. 2026 (zadal uživatel, čísla a pravidla odemykání rozh
 - **Test na polovinu:** nepřítel hodí d20 + svou Obratnost proti obtížnosti 8 + Moudrost + bonus dovednosti (hrdina úrovně 5 má 15), při úspěchu dostane polovinu.
 
 **Maximální mana:** 2 + 2 × úroveň + modifikátor Moudrosti (úroveň 1: 7, úroveň 5: 16).
+
+**Krysí matka po prvním dohrání (6. 12. 2026):** má 40 životů místo 30 a cesta k ní vede přes dvě skupiny po dvou Krysích strážcích (viz postavy-a-nestvury, pribeh-kapitola-1). Simulace se 40 životy: hrdina úrovně 5 bez bodů vyhraje asi v 31 %, úrovně 7 s body do Moudrosti a Odolnosti asi v 99 %. Starší simulace níže počítá s 30 životy.
 
 **Simulace Krysí matky** (hrdina úrovně 5, 38 životů, 16 many, Moudrost +4, plná energie 12, žádné lektvary, 4000 pokusů):
 - bez Bouře, s Úderem, Léčením, Bleskem a Meditací: asi 20 % výher,
@@ -197,10 +206,10 @@ Bouře je tedy pro bosse nutná a rozhoduje trojice Blesk, Bouře a jedna volba 
   - Při 0 energii hrdina v dolech nebo v boji usne (kolaps). **Výroba se nezačne, pokud by energie klesla na 0**, protože u stolu hrdina neusíná.
   - Zdroje energie: spánek, jídlo, lektvary a Meditace (+2 jednou za den).
 - Energie a mana se obnovují spánkem, předměty, meditací a jídlem.
-- **Co určuje velikost energie (rozhodl uživatel 5. 12. 2026, čísla Claude):** základ **10 + modifikátor Odolnosti** (hrdina 12), s úrovní neroste. Zvednout ji jde dvěma cestami: Odolnost (každé 4 dílčí body jsou +1 modifikátor, tedy +1 energie, hrdina dostane 1 dílčí bod na úroveň) a **Prsten vytrvalosti**, který dá **+1 maximum energie** (nejvýš 2 prsteny na sobě, viz inventar-a-vyroba). Snížit ji může Těžký žaludek (krysí steak). Hrdina tak může mít na konci kapitoly nejvýš asi 16 energie. Záměr uživatele: vězeň prochází rutinou a neumí za 10 dní vyrobit všechno, takže energie zůstává vzácná. Prsten vytrvalosti se vyplatí asi po pěti dnech (stojí 5 energie na výrobu, vrací 1 každý den), jinak by bylo zbytečné ho nosit.
+- **Co určuje velikost energie (rozhodl uživatel 5. 12. 2026, čísla Claude):** základ **10 + modifikátor Odolnosti** (hrdina 12), s úrovní neroste. Zvednout ji jde dvěma cestami: Odolnost (od 6. 12. 2026 každý bod z úrovně +1 modifikátor, tedy +1 energie) a **Prsten vytrvalosti**, který dá **+1 maximum energie** (nejvýš 2 prsteny na sobě, viz inventar-a-vyroba). Těžký žaludek (špatný krysí steak) maximum nesnižuje, od 6. 12. 2026 jen ubere energii ráno. Hrdina tak mohl mít na konci kapitoly nejvýš asi 16 energie; s celými body (od 6. 12. 2026) až asi 23, když všechny body dá do Odolnosti. Záměr uživatele: vězeň prochází rutinou a neumí za 10 dní vyrobit všechno, takže energie zůstává vzácná. Prsten vytrvalosti se vyplatí asi po pěti dnech (stojí 5 energie na výrobu, vrací 1 každý den), jinak by bylo zbytečné ho nosit.
 - Nulová energie: hrdina usne tam, kde je. Ráno se probudí s postihem za to, že nespal ve své posteli: život i energie se mu doplní nejvýše do poloviny (rozhodnuto 3. 12. 2026). Postih platí na další den.
 - Nulová energie uprostřed boje: hrdina usne a boj prohraje, krysa ho okrade a zraní (rozhodnuto 3. 12. 2026). Krysa ukradne polovinu nesené rudy a hrdina se probudí jako po kolapsu (rozhodnuto 4. 12. 2026, viz Průběh dne).
-- **Hladový (rozhodl Claude 5. 12. 2026, lze změnit):** když hrdina za den vůbec nejedl, spánek mu doplní život a manu, ale energii jen na polovinu a stav drží do prvního jídla. Důvod: spánek doplňuje všechno, takže jídlo jinak ztrácelo smysl. Podrobnosti, jídla a ceny viz inventar-a-vyroba. Krysí steak (z masa z krys) léčí, ale stav Těžký žaludek snižuje maximum energie podle kvality.
+- **Hladový (rozhodl Claude 5. 12. 2026, lze změnit):** když hrdina za den vůbec nejedl, spánek mu doplní život a manu, ale energii jen na polovinu a stav drží do prvního jídla. Důvod: spánek doplňuje všechno, takže jídlo jinak ztrácelo smysl. Podrobnosti, jídla a ceny viz inventar-a-vyroba. Krysí steak (z masa z krys) nasytí a podle kvality dá energii, špatný steak ráno energii ubere (Těžký žaludek, viz inventar-a-vyroba).
 
 Následující body jsou zatím návrhy a upraví se později:
 
@@ -298,6 +307,8 @@ Rozhodnuto 3. 12. 2026: minihra "úder na správném místě".
   - **Krysa po ložisku** se počítá po jeho vytěžení: 5, 10, 15 % podle oblasti + 20 % za každý úder mimo (nejvýš 80 %).
   - **Žíly se jmenují ložiska**, v každé oblasti je jich 6, minihra je stejná. Zkušenosti těžby zůstávají 1 bod za kus rudy.
   - **Výroba z mědi, kůže a vybavení:** viz soubor inventar-a-vyroba.
+- **Krumpáče zvyšují těžbu (rozhodl uživatel 6. 12. 2026):** Pevný +1, Mistrovský +3 k úrovni těžby při kopání (silnější údery, širší zóna, pomalejší ukazatel). Na vstup do hlubších oblastí a na normu se nepočítá. Zelená zóna z krumpáče zůstává. Krumpáč z úkolu 8 (Krumpáč z minulosti) má stejné hodnoty jako Pevný.
+- **Události přes den (6. 12. 2026):** v dolech po vytěžení ložiska 10 %, na nádvoří při příchodu 15 %, nejvýš jedna denně (podrobnosti viz denik-rozhodnuti, Vylepšení hratelnosti).
 - **Úder bez časového limitu:** hráč udeří, až je připravený. Důvod: bez stresu, každý úder je čistá dovednost. Minihra pak může trvat déle než 10 s. Zvažovali jsme limit 3 s na úder (napětí, ale stres a chyby u pomalejších hráčů).
 
 ## Těžební oblasti a nepřátelé (rozpracování 5. 12. 2026)
@@ -374,7 +385,7 @@ Každá skupina na mapě je jeden boj. Po vytěžení ložiska se k šanci na ú
 - U každého assetu si ukládáme zdroj a licenci do souboru ASSETS.md v repozitáři.
 - Vlastní grafika až u klíčových postav.
 - **Balíček (rozhodnuto 4. 12. 2026 uživatelem):** Ninja Adventure od Pixel-boy (CC0, 16 x 16, pohled shora, s portréty postav, hudbou a zvuky). Další balíčky lze přidat, když něco chybí (rozhodnuto 4. 12. 2026). Doly skládáme z jeho dlaždic (tmavá dlažba jako stěna, hlína jako podlaha), krysy jsou myši, Krysí matka je odbarvený obří mýval.
-- **Hudba a zvuky (rozhodl Claude 4. 12. 2026 na pokyn uživatele, lze změnit):** ze stejného balíčku. Každá oblast má svou skladbu (věznice smutná Melancholia, doly The Cave, dungeon Dungeon), boj Fight, Krysí matka Tension, závěr End Theme. Krátké zvuky: úder krumpáče, kouzlo, léčení, zásah nepřítele, nalezení předmětu, mince v obchodě, splněný úkol, nová úroveň, kolaps a přistižení na černém trhu. Nastavení hlasitosti zatím není.
+- **Hudba a zvuky (rozhodl Claude 4. 12. 2026 na pokyn uživatele, lze změnit):** ze stejného balíčku. Každá oblast má svou skladbu (věznice smutná Melancholia, doly The Cave, dungeon Dungeon), boj Fight, Krysí matka Tension, závěr End Theme. Krátké zvuky: úder krumpáče, kouzlo, léčení, zásah nepřítele, nalezení předmětu, mince v obchodě, splněný úkol, nová úroveň, kolaps a přistižení na černém trhu. Od 6. 12. 2026 navíc nový úkol a splněný cíl (vlastní syntéza). Hlasitost hudby a zvuků se nastaví v úvodním menu a v pauze.
 - **Chybějící grafika (rozhodl uživatel 4. 12. 2026):** co v balíčcích chybí, Claude buď nakreslí sám (pixel art 16 × 16 v paletě Ninja Adventure, skript tools/own_art.gd, složka assets/own), nebo upraví něco, co už máme. Placené generátory (SpriteCook a podobné) ne, nesplňují „vše zdarma“. Kompletní grafická úprava hry může přijít později.
 - **Čitelnost textu (rozhodl Claude 4. 12. 2026 na pokyn uživatele, lze změnit):** hra dál počítá s rozměrem 320 × 180 a zvětšuje ho celým násobkem, ale text a ovládací prvky se vykreslují v plném rozlišení okna (Godot stretch mode canvas_items), takže jsou ostré i ve 1920 × 1080. Pixel art zůstává ostrý, pohyb je přichycený na pixely. F11 přepne celou obrazovku. Přechod celé hry na 1920 × 1080 jsme nedělali: všechny obrazovky by se musely přeskládat a mapy by byly malinké.
 

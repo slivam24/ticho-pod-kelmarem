@@ -473,3 +473,16 @@ Požadavek uživatele: po spuštění menu s volbou spustit nebo načíst hru. P
 - **Nové prsteny:** Havířský (zelená zóna +3 %, výroba úr. 4), Prsten ochrany (obrana +1, úr. 6), Prsten many (mana max +2, úr. 7). Stejně jako ostatní: 4 měděné dráty, minihra Kroužek.
 - **Vlastní ikony** pro všechny prsteny (barva kamene podle vlastnosti), krumpáče podle kvality, oblečení, jídlo, krysí zub a velký ocas.
 - Plynulý přechod dne a noci se nedělá (rozhodl uživatel). Ladicí klávesy se nedělají.
+
+## Vyvážení po prvním dohrání (rozhodl uživatel 6. 12. 2026)
+
+- **Životy:** 8 + Odolnost + 7 za každou další úroveň. Odolnost se do životů počítá jen jednou, ne za každou úroveň. Energie zůstává 10 + Odolnost. Důvod: hráč dával body do energie a životy mu narostly na asi 130 (úroveň 7, Odolnost +13); teď by měl 63. Hrdina s Odolností +2 má stejně jako dřív (úroveň 5: 38). Nahrazuje „životy +5 + Odolnost za úroveň“.
+- **Krysí matka** má 40 životů místo 30 (číslo Claude, lze změnit). Hráč k ní došel 14. den na úrovni 7 v kompletní kožené zbroji a vyhrál snadno. Se 45 životy potřeboval robot 7 až 8 pokusů, simulace se 40: úroveň 5 bez bodů asi 31 % výher, úroveň 7 s body asi 99 %.
+- **Cesta k Matce** vede přes dvě skupiny po dvou Krysích strážcích v průchodech mezi druhou a třetí místností a před hnízdem (rozhodl uživatel, rozmístění Claude). Obnovují se při každém vstupu jako velké krysy.
+
+## Staty, popisy předmětů a texty, které se vejdou (rozhodl uživatel 6. 12. 2026, podrobnosti Claude)
+
+- **Záložka Staty** v menu mezi Postavou a Schopnostmi. Ukazuje všechny hodnoty hrdiny: tělo (život, energie, mana, obrana, dovednost), vlastnosti, práci (těžba, zóna těžby, výroba) a reputaci. Po najetí na hodnotu: z čeho se skládá (základ, vlastnost, úrovně, body, vybavení, jídlo) a co dělá. Těžba a výroba dřív nebyly vidět nikde.
+- **Šablona popisu předmětu:** „Účinek“ (statistiky, které předmět mění), u kusu v batohu porovnání s nasazeným, kvalita a odolnost, nakonec krátký popis bez čísel. Platí v batohu, na postavě i v obchodě. Čísla hra skládá z dat předmětu, v textech popisů nejsou.
+- **Texty se musí vejít:** test `test_text_fit` otevře všechny obrazovky, projde všechna tlačítka a každý text z překladové tabulky (i jako řeč v dialogu) a v pixelech hlídá, že se vejde na své místo, do rámečku a na obrazovku. Pouští se po každé změně textů nebo rozhraní. Měří se v pixelech, ne podle počtu znaků, protože písmo je proporcionální (každé písmeno má jinou šířku).
+- **Podklady srovnané se stavem hry** (zadal uživatel 6. 12. 2026): design dokument, inventář a výroba, postavy, příběh, mapa, rozpis dnů a roadmapa odpovídají hře k 6. 12. 2026. Zjištěno při srovnání: bonus krumpáče k zásahu Úderu (Pevný +1, Mistrovský +2) v design dokumentu ve hře není. [OTEVŘENÉ] doplnit do hry, nebo z dokumentu vyškrtnout.

@@ -1,11 +1,11 @@
 # Ticho pod Kelmarem: UI, inventář, vybavení a výroba
 
-Stav: návrh v0.3 (5. 12. 2026, třetí kolo: výroba stojí energii; druhé kolo: zakázky, prodej, maso a vaření, poloviční odolnost ložisek). Označení: **(rozhodl uživatel)** zadal Michal, **(rozhodl Claude)** vymyslel Claude na pokyn "vymysli to", lze změnit. Položky [OTEVŘENÉ] čekají na rozhodnutí. Číselné hodnoty jsou první odhad pro ladění při hraní.
+Stav: návrh v0.3 (5. 12. 2026), srovnáno se stavem hry 6. 12. 2026 (třetí kolo: výroba stojí energii; druhé kolo: zakázky, prodej, maso a vaření, poloviční odolnost ložisek). Označení: **(rozhodl uživatel)** zadal Michal, **(rozhodl Claude)** vymyslel Claude na pokyn "vymysli to", lze změnit. Položky [OTEVŘENÉ] čekají na rozhodnutí. Číselné hodnoty jsou první odhad pro ladění při hraní.
 
 ## UI mimo boj (rozhodl Claude)
 
 - **Stálý HUD:** vlevo nahoře tři úzké pruhy (život, energie, mana) s ikonou a číslem. Vpravo nahoře zlaťáky. Vlevo dole číslo dne a část dne. Vedle ruda ve formátu vytěženo / norma (například 3/5). V dialogu a v menu se HUD schová.
-- **Hlavní menu (Esc):** záložky Inventář, Postava (staty, úroveň, zkušenosti, reputace), Schopnosti (výběr 4 do boje), Výroba, Úkoly, Uložit (jen v ubikaci), Nastavení.
+- **Menu hrdiny (I nebo Tab, gamepad X nebo Y, stav 6. 12. 2026):** záložky Batoh, Postava (panák s vybavením, staty, vlastnosti), Staty (všechny hodnoty, z čeho jsou a co dělají), Schopnosti (výběr 4 do boje), Úkoly (sledovaný úkol), Deník (rozhovory). Esc otevře pauzu (Uložit jen v ubikaci, Načíst, hlasitost, Hlavní menu). Výroba je v dílně, ne v menu.
 - **Varování:** při energii pod 3 pruh bliká, protože při 0 hrdina usne.
 - **Stavy (hladový, otrava, posila):** malé ikony pod pruhy, po najetí kurzorem popis.
 
@@ -13,25 +13,25 @@ Stav: návrh v0.3 (5. 12. 2026, třetí kolo: výroba stojí energii; druhé kol
 
 Zadal uživatel: hráč má vědět, na co která vlastnost působí (silnější kouzla dává Moudrost, Síla má vliv na jiné věci), v menu s vybavením vidět, co nasazený kus zlepšuje a na co působí, a u výběru schopností dostat delší popis. Hráč nemá nic hádat ani počítat z hlavy: hra ukazuje **konkrétní čísla pro aktuální postavu**.
 
-**1. Vlastnosti (záložka Postava):** u každé vlastnosti je řádek s modifikátorem, dílčími body do dalšího +1 (například 2 ze 4) a seznamem „Ovlivňuje“ s aktuálními čísly:
+**1. Vlastnosti (záložky Postava a Staty):** u každé vlastnosti je řádek s modifikátorem a seznamem „Ovlivňuje“ s aktuálními čísly:
 
 | Vlastnost | Ovlivňuje |
 |---|---|
 | Síla | šance zásahu a poškození **Úderu** (2d8 + 2 × Síla), zelená zóna těžby (+2 % za bod) |
 | Obratnost | **Obrana** (10 + Obratnost), pořadí tahů v boji, šance na **útěk** |
-| Odolnost | **životy** (+1 za každou úroveň za bod) a **energie** (10 + Odolnost) |
+| Odolnost | **životy** (8 + Odolnost + 7 za každou další úroveň, od 6. 12. 2026) a **energie** (10 + Odolnost) |
 | Moudrost | **síla kouzel** (Léčení, Blesk, Bouře: šance zásahu a +1 poškození nebo léčení za bod), **maximum many** (2 + 2 × úroveň + Moudrost), obtížnost testu na polovinu u Bouře |
 | Inteligence | výroba a rychlost učení schopností (přesná čísla [OTEVŘENÉ], viz otevřená otázka 9) |
 | Charisma | reputace, ceny a dialogy (přesná čísla [OTEVŘENÉ], viz otevřená otázka 9) |
 
 - **První výklad podá Valek** při úkolu Š1 (viz pribeh-kapitola-1, Zvrat): duchové poslouchají moudrost, síla jde do Úderu a těžby, obratnost do úhybu a útěku, odolnost do životů a energie. Hned potom hra upozorní na záložku Postava (blikající ikona, jednou).
-- **Obrazovka růstu úrovně:** při výběru vlastnosti pro dílčí bod se u každé zobrazí „Ovlivňuje“ a **změna čísel**, kdyby bod dal +1 modifikátor (například „Moudrost 3 → 4: mana 7 → 8, Blesk a Léčení +1“). Kdyby bod modifikátor nezvýšil, ukáže se jen „ještě 3 body do dalšího +1“.
+- **Obrazovka růstu úrovně:** při výběru vlastnosti pro bod se u každé zobrazí „Ovlivňuje“ a **změna čísel** (například „Moudrost 3 → 4: mana 7 → 8, Blesk a Léčení +1“). Od 6. 12. 2026 dá každý bod hned +1 modifikátor.
 
 **2. Vybavení (menu nasazení):** hrdina v kapitole 1 nemá zbraň, jeho „zbraní“ je **krumpáč** ve slotu Nástroj (útočí se Úderem, viz design-dokument). Vedle porovnání (zelené plus, červené minus) přibývá:
-- **Řádek „Zlepšuje“** s konkrétním dopadem na aktuální postavu a vysvětlením na co působí. Příklady: „Obrana +2: Obrana 12 → 14, nepřátelé tě trefí o 10 % méně (každý bod Obrany je asi 5 %)“, „Zelená zóna +3 %: zóna těžby 12 % → 15 %, snadnější zásah při těžbě“, „+1 maximum energie: energie 12 → 13“, „Moudrost +1 dílčí bod: 2 ze 4 → 3 ze 4, k dalšímu +1 modifikátoru chybí 1 bod“, „Krumpáč +1 k zásahu: šance Úderu na krysu 45 % → 50 %“.
+- **Řádek „Zlepšuje“** s konkrétním dopadem na aktuální postavu a vysvětlením na co působí. Příklady: „Obrana +2: Obrana 12 → 14, nepřátelé tě trefí o 10 % méně (každý bod Obrany je asi 5 %)“, „Zelená zóna +3 %: zóna těžby 12 % → 15 %, snadnější zásah při těžbě“, „+1 maximum energie: energie 12 → 13“, „Moudrost +1: mana 13 → 14“.
 - **Řádek „Odolnost a kvalita“:** aktuální a maximální odolnost, co ji ubírá (zásah, Úder, ložisko, noc u prstenu) a co dělá kvalita (Zmetek 40 % odolnosti, Normální 100 %).
 - **Souhrn postavy** pod sloty: Obrana, šance Úderu na krysu, zelená zóna těžby, maximum energie, životy, mana. Při výběru kusu se vedle čísel ukáže šipka s novou hodnotou (zeleně lepší, červeně horší).
-- **Dílčí body z prstenů** se v souhrnu přidávají k bodům vlastnosti, takže hráč vidí, kolik chybí do dalšího +1.
+- **Šablona popisu předmětu (rozhodl uživatel 6. 12. 2026):** v batohu, na postavě i v obchodě má každý předmět stejné pořadí: „Účinek“ (statistiky, které mění: obrana, zóna, těžba, energie, mana, vlastnosti, léčení, nasycení), u kusu v batohu porovnání s nasazeným, kvalita a odolnost s tím, co ji ubírá, a nakonec krátký popis bez čísel. Čísla hra skládá z dat předmětu.
 
 **3. Schopnosti (menu výběru čtyř):** vlevo seznam pěti schopností a čtyři sloty do boje, vpravo **velký popis** vybrané schopnosti:
 - **Název, zdroj a vlastnost**, která ji posiluje (Úder: krumpáč a Síla, kouzla: duch a Moudrost).
@@ -71,21 +71,26 @@ Odolnost (viz níže) je základ pro kvalitu Normální. Efekty jsou malá čís
 | Hlava | Důlní přilba | Obrana +2 | koupit, 60 zlaťáků | 50 |
 | Tělo | Vězeňská košile | Obrana +0 | start, nezničitelná | ∞ |
 | Tělo | Kožená vesta | Obrana +2 | šití, 5 vyčiněných kůží, Výroba 4 | 40 |
-| Tělo | Pevná vesta | Obrana +3, Síla +1 dílčí bod | šití, 6 kůží a 2 měděné dráty, Výroba 7 | 50 |
+| Tělo | Pevná vesta | Obrana +3, Síla +1 | šití, 6 kůží a 2 měděné dráty, Výroba 7 | 50 |
 | Nohy | Dřevěné cokle | Obrana +0 | start, nezničitelné | ∞ |
 | Nohy | Kožené boty | Obrana +1 | šití, 3 vyčiněné kůže, Výroba 2 | 30 |
 | Ruce | Hadrové rukavice | zelená zóna těžby +2 % | šití z hadrů, Výroba 1 | 20 |
 | Ruce | Kožené rukavice | zelená zóna +3 %, Obrana +1 | šití, 2 vyčiněné kůže, Výroba 4 | 30 |
 | Nástroj | Věznický krumpáč | žádný bonus | start, nezničitelný | ∞ |
-| Nástroj | Pevný krumpáč | zelená zóna +5 % | **jen koupit, 100 zlaťáků** | 40 |
-| Nástroj | Mistrovský krumpáč | zelená zóna +8 % | **jen koupit, 300 zlaťáků** | 60 |
-| Talisman | Kamenný amulet | Moudrost +2 dílčí body | odměna za úkol 3 | nemá |
+| Nástroj | Pevný krumpáč | zelená zóna +5 %, těžba +1 při kopání | **jen koupit, 100 zlaťáků** | 40 |
+| Nástroj | Mistrovský krumpáč | zelená zóna +8 %, těžba +3 při kopání | **jen koupit, 300 zlaťáků** | 60 |
+| Talisman | Kamenný amulet | Moudrost +1 | odměna za úkol 3 | nemá |
 | Talisman | Zub velké krysy | Obrana +1 | kořist z dungeonu | nemá |
-| Prsten | Měděný prsten (6 druhů) | +1 dílčí bod vlastnosti | navíjení z drátů | 30 |
+| Prsten | Měděný prsten (6 druhů) | +1 k vlastnosti | navíjení z drátů | 30 |
 | Prsten | **Prsten vytrvalosti** | **+1 maximum energie** (nejvýš 2 na sobě) | navíjení z drátů, Výroba 5 | 30 |
+| Prsten | Havířský prsten | zelená zóna +3 % | navíjení z drátů, Výroba 4 | 30 |
+| Prsten | Prsten ochrany | Obrana +1 | navíjení z drátů, Výroba 6 | 30 |
+| Prsten | Prsten many | mana max +2 | navíjení z drátů, Výroba 7 | 30 |
+| Plášť | Šamanský plášť | mana max +3, Moudrost +1 | odměna za Š3, nezničitelný | nemá |
+| Nástroj | Pevný krumpáč (z úkolu 8) | jako Pevný krumpáč | skrýš v oblasti 3, úkol 8 | 40 |
 
-- **Prsteny** (rozhodl uživatel: až 5 na sobě, bonusy do statistik; typy a čísla Claude). Každý prsten dá **+1 dílčí bod** jedné vlastnosti (4 dílčí body = +1 modifikátor, viz Postava a staty). Pět prstenů tak dá nejvýš asi +1 modifikátor navíc, statistiky zůstanou malé. Stejná vlastnost se skládá. Recept podle úrovně Výroby: Odolnosti 3, Síly 4, Obratnosti 5, Moudrosti 6, Inteligence 7, Charismy 8.
-- **Prsten vytrvalosti** (zadal uživatel 5. 12. 2026, čísla Claude): místo dílčího bodu dá **+1 maximum energie**. Recept Výroba 5, 2 cihly (6 rud), 4 dráty a navíjení, tedy **5 energie na výrobu**. Na sobě **nejvýš 2** (spolu s ostatními prsteny platí limit 5 slotů). Důvod: energie je hlavní zdroj a uživatel chce, aby zůstala vzácná. Dva prsteny dají +2, tedy asi 14 energie místo 12, a jejich výroba stojí 10 energie, takže se vyplatí až po pěti dnech. Prsten se opotřebovává jako ostatní (−1 odolnost za noc, kus 30), a tak ho hráč čas od času obnovuje. Prsten Odolnosti dává jen dílčí body, takže energii zvedá pomaleji (4 body za +1).
+- **Prsteny** (rozhodl uživatel: až 5 na sobě, bonusy do statistik; typy a čísla Claude). Každý prsten vlastnosti dá **+1** k jedné vlastnosti (od 6. 12. 2026 celý bod, dřív dílčí bod, viz design-dokument, Růst vlastností). Stejná vlastnost se skládá. Recept podle úrovně Výroby: Odolnosti 3, Síly 4, Obratnosti 5, Moudrosti 6, Inteligence 7, Charismy 8.
+- **Prsten vytrvalosti** (zadal uživatel 5. 12. 2026, čísla Claude): místo bodu vlastnosti dá **+1 maximum energie**. Recept Výroba 5, 2 cihly (6 rud), 4 dráty a navíjení, tedy **5 energie na výrobu**. Na sobě **nejvýš 2** (spolu s ostatními prsteny platí limit 5 slotů). Důvod: energie je hlavní zdroj a uživatel chce, aby zůstala vzácná. Dva prsteny dají +2, tedy asi 14 energie místo 12, a jejich výroba stojí 10 energie, takže se vyplatí až po pěti dnech. Prsten se opotřebovává jako ostatní (−1 odolnost za noc, kus 30), a tak ho hráč čas od času obnovuje. Prsten Odolnosti dává od 6. 12. 2026 také +1 energie (a +1 život).
 - **Důvod cen krumpáčů:** výkup rudy je 2 zlaťáky za kus, takže Pevný krumpáč je práce na týden až dva a Mistrovský na většinu kapitoly.
 
 ## Kvalita (rozhodl uživatel, stupně a čísla Claude)

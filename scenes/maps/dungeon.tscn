@@ -42,6 +42,18 @@ enemy_id = "big_rat"
 color = Color(0.45, 0.35, 0.3, 1)
 sprite = ExtResource("5_bigrat")
 
+[node name="Guardians1" parent="." instance=ExtResource("3_enemy")]
+position = Vector2(656, 176)
+enemy_id = "rat_guardian"
+companions = PackedStringArray("rat_guardian")
+color = Color(0.45, 0.35, 0.3, 1)
+
+[node name="Guardians2" parent="." instance=ExtResource("3_enemy")]
+position = Vector2(880, 192)
+enemy_id = "rat_guardian"
+companions = PackedStringArray("rat_guardian")
+color = Color(0.45, 0.35, 0.3, 1)
+
 [node name="RatMother" parent="." unique_id=154175153 instance=ExtResource("3_enemy")]
 position = Vector2(960, 208)
 enemy_id = "rat_mother"

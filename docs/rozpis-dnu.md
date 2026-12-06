@@ -35,7 +35,7 @@ Zkratky: Š je šamanská stopa u Valeka, V výrobní stopa u Lubora, čísla js
 
 ## Energie, ze které se den skládá
 
-Podle design-dokumentu má hrdina 12 energie (10 + Odolnost 2). Meditace od Š1 přidá +2 jednou za den, Prsten vytrvalosti +1 a dílčí body do Odolnosti časem také +1. Ráno po dobrém spánku je energie plná, takže ranní jídlo (+4) nic nedá, je to jen povinnost proti stavu Hladový.
+Podle design-dokumentu má hrdina 12 energie (10 + Odolnost 2). Meditace od Š1 přidá +2 jednou za den, Prsten vytrvalosti +1 a každý bod do Odolnosti také +1 (od 6. 12. 2026 celé body). Ráno po dobrém spánku je energie plná, takže ranní jídlo (+4) nic nedá, je to jen povinnost proti stavu Hladový.
 
 - **Těžba:** v oblasti 1 stojí ložisko na úrovni těžby 1 průměrně asi 4 energie a dá 3 kusy (0,75 kusu za energii), na úrovni 3 asi 0,9, v oblasti 2 na úrovni 4 asi 1,1.
 - **Výroba a úkoly V:** 1 energie za krok. V1 až V5 dohromady stojí přes 20 energie, Q6 (3 cihly) asi 6 až 8, Š2 stojí 3 energie, Š1 1 energii.

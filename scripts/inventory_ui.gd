@@ -143,7 +143,7 @@ func _show_item(id: String) -> void:
 	var it: Dictionary = ItemData.ITEMS[id]
 	item_name.text = tr(it.name)
 	item_name.add_theme_color_override("font_color", Color(1, 0.85, 0.4))
-	var lines := PackedStringArray([tr(it.desc), tr("INV_COUNT") % Inventory.count(id)])
+	var lines := PackedStringArray([Help.item_text(id), tr("INV_COUNT") % Inventory.count(id)])
 	if it.kind in ["food", "consumable"]:
 		lines.append(tr("INV_ENTER_USE"))
 	detail.text = "\n".join(lines)
@@ -152,37 +152,7 @@ func _show_item(id: String) -> void:
 func _show_gear(p: Dictionary) -> void:
 	item_name.text = tr(ItemData.ITEMS[p.id].name)
 	item_name.add_theme_color_override("font_color", QUALITY_COLORS[clampi(p.q - 1, 0, 9)])
-	var cmp := Help.gear_compare(p) if Gear.slot_of(p.uid) == "" else ""
-	detail.text = gear_info(p) + ("\n" + cmp if cmp else "") + "\n" + tr("INV_ENTER_EQUIP")
-
-
-
-
-## Řádek o kusu vybavení: kvalita, odolnost, účinky (docs: Vybavení, Kvalita).
-func gear_info(p: Dictionary) -> String:
-	var it: Dictionary = ItemData.ITEMS[p.id]
-	var lines := PackedStringArray([tr(it.desc), tr("GEAR_QUALITY") % tr(Gear.QUALITY[p.q - 1].name)])
-	lines.append(tr("GEAR_DURABILITY_INF") if p.max < 0 else (tr("GEAR_BROKEN") if p.dur == 0 else tr("GEAR_DURABILITY") % [p.dur, p.max]))
-	var fx := PackedStringArray()
-	var bonus: int = Gear.QUALITY[p.q - 1].bonus
-	if it.get("def", 0) > 0:
-		fx.append(tr("GEAR_DEF") % (it.def + bonus))
-	if it.get("zone", 0) > 0:
-		fx.append(tr("GEAR_ZONE") % (it.zone + bonus))
-	if it.get("mining", 0) > 0:
-		fx.append(tr("GEAR_MINING") % it.mining)
-	if it.get("energy", 0) > 0:
-		fx.append(tr("GEAR_ENERGY") % it.energy)
-	if it.get("mana", 0) > 0:
-		fx.append(tr("GEAR_MANA") % it.mana)
-	for stat in it.get("points", {}):
-		fx.append(tr("GEAR_POINT") % [tr("STAT_" + stat.to_upper()), it.points[stat]])
-	if not fx.is_empty():
-		lines.append(", ".join(fx))
-	var more := Help.gear_text(p)
-	if more:
-		lines.append(more)
-	return "\n".join(lines)
+	detail.text = Help.item_text(p.id, p) + "\n" + tr("INV_ENTER_EQUIP")
 
 
 func _gear_button(text: String, p: Dictionary, callback: Callable) -> void:
