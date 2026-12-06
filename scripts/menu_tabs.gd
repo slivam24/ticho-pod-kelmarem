@@ -7,14 +7,14 @@ const ACTIVE := Color(1, 0.85, 0.4)
 const IDLE := Color(0.5, 0.5, 0.55)
 
 
-## Lišta záložek v levém horním rohu obrazovky, active = index záložky.
-static func make(parent: Node, active: int) -> HBoxContainer:
+## Lišta záložek v levém horním rohu obrazovky, active = index záložky. names = vlastní záložky (obchod, dílna).
+static func make(parent: Node, active: int, names: Array = NAMES) -> HBoxContainer:
 	var bar := HBoxContainer.new()
 	bar.position = Vector2(6, 2)
 	bar.add_theme_constant_override("separation", 10)
-	for i in NAMES.size():
+	for i in names.size():
 		var l := Label.new()
-		l.text = ("[%s]" if i == active else "%s") % TranslationServer.translate(NAMES[i])
+		l.text = ("[%s]" if i == active else "%s") % TranslationServer.translate(names[i])
 		l.add_theme_font_size_override("font_size", 8)
 		l.add_theme_color_override("font_color", ACTIVE if i == active else IDLE)
 		bar.add_child(l)

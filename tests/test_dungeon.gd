@@ -31,6 +31,15 @@ func talk(cell: Vector2i) -> PackedStringArray:
 	return out
 
 
+## Odklikne okna, která přijdou až po rozhovoru (Nový úkol).
+func drain() -> void:
+	for i in 10:
+		await process_frame
+		while main.dialog.visible:
+			main.dialog.advance()
+	main.player.busy = false
+
+
 ## Políčka dosažitelná z pozice hráče (prohledávání do šířky).
 func reach() -> Dictionary:
 	var p = main.player
@@ -128,8 +137,16 @@ func _initialize() -> void:
 	main.load_map(OFFICE, Vector2i(5, 3))
 	check(talk(valek)[0].begins_with("Varn. Jsi tu nový"), "Valek pod +50 u stráží nic nenabídne (ani při vězních +100)")
 	rep.staff = 50
+	var valek_npc: Npc = main.map.get_children().filter(func(n): return n is Npc and n.cell() == valek)[0]
+	check(valek_npc.has_news(), "nad Valkem svítí vykřičník (nový úkol)")
 	check(talk(valek)[0].begins_with("Varn. Tvoje záznamy") and q.status("q_dungeon") == "active", "Valek při +50 u stráží nabídne tunel")
 
+	var shown := false
+	for i in 10:
+		await process_frame
+		shown = shown or (main.dialog.visible and main.dialog.text_label.text.begins_with("Nový úkol"))
+	check(shown, "po přijetí úkolu vyskočí okno Nový úkol")
+	await drain()  # okno „Nový úkol“ přijde až po dialogu
 	# Tunel
 	main.load_map(YARD, Vector2i(14, 10))
 	q.state = {}

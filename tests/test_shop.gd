@@ -67,11 +67,19 @@ func _initialize() -> void:
 	main._on_player_interact(Vector2i(32, 6))
 	var ui = main.shop_ui
 	check(ui.visible and main.player.busy, "Enter u obchodníka otevře obchod")
-	check(ui.title.text == "Grim Taler: obchod     Zlaťáky: 0", "nadpis: " + ui.title.text)
+	check(ui.title.text == "Grim Taler · 0 zl", "nadpis: " + ui.title.text)
 	var texts: Array = ui.list.get_children().map(func(b): return b.text)
-	check(texts == ["Koupit – Lektvary:", "Léčivý lektvar  (20 zl)", "Lektvar energie  (15 zl)", "Lektvar many  (15 zl)", "Koupit – Jídlo:", "Chléb se sýrem  (3 zl)", "Dušené maso  (8 zl)", "Koupit – Kovové vybavení a nástroje:", "Důlní přilba  (60 zl)", "Pevný krumpáč  (100 zl)", "Mistrovský krumpáč  (300 zl)", "Koupit – Suroviny:", "Hadry  (2 zl)", "Prodat – Suroviny:", "Ruda ×5  (2 zl/ks)", "Ruda: vše (10 zl)"], "nabídka seskupená podle druhu: %s" % [texts])
+	check(texts == ["Lektvary:", "Léčivý lektvar  (20 zl)", "Lektvar energie  (15 zl)", "Lektvar many  (15 zl)", "Jídlo:", "Chléb se sýrem  (3 zl)", "Dušené maso  (8 zl)", "Kovové vybavení a nástroje:", "Důlní přilba  (60 zl)", "Pevný krumpáč  (100 zl)", "Mistrovský krumpáč  (300 zl)", "Suroviny:", "Hadry  (2 zl)"], "záložka Nákup seskupená podle druhu: %s" % [texts])
+	var e_key := InputEventKey.new()
+	e_key.physical_keycode = KEY_E
+	e_key.pressed = true
+	ui._unhandled_input(e_key)
+	texts = ui.list.get_children().map(func(b): return b.text)
+	check(ui.tab == 1 and texts == ["Suroviny:", "Ruda ×5  (2 zl/ks)", "Ruda: vše (10 zl)"], "E: záložka Prodej: %s" % [texts])
 	ui.sell("ore", 5)
-	check(inv.gold == 10 and ui.detail.text == "Prodáno: Ruda ×5 za 10 zl." and UiList.buttons(ui.list).size() == 9, "prodej všeho z obrazovky")
+	check(inv.gold == 10 and ui.detail.text == "Prodáno: Ruda ×5 za 10 zl." and UiList.buttons(ui.list).is_empty(), "prodej všeho z obrazovky")
+	ui.tab = 0
+	ui._refresh()
 	ui.buy("potion_healing")
 	check(inv.count("potion_healing") == 0 and ui.detail.text == "Na Léčivý lektvar nemáš dost zlaťáků: stojí 20 zl, máš 10 zl." and ui.detail.get_theme_color("font_color") == ui.BAD, "hláška při nedostatku peněz (červeně, s důvodem)")
 	var bread: Button = UiList.buttons(ui.list)[3]

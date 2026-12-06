@@ -1,10 +1,13 @@
 extends CanvasLayer
-## Dílna mistra Lubora Šika: oprava vybavení za zlaťáky a lekce Výroby (docs: inventar-a-vyroba, Dílna a mistr Lubor Šik).
+## Dílna mistra Lubora Šika: záložky Výroba (recepty, lekce) a Opravy (u Lubora za zlaťáky, na stole), přepíná Q / E (docs: inventar-a-vyroba, Dílna a mistr Lubor Šik).
 
 signal closed
 
 const LESSON_PRICE := 10
 const LESSON_XP := 5
+
+var tab := 0  ## 0 = Výroba, 1 = Opravy
+var _bar: Control
 
 @onready var title: Label = $Title
 @onready var list: VBoxContainer = $Scroll/List
@@ -18,6 +21,8 @@ func _ready() -> void:
 
 
 func open() -> void:
+	tab = 0
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	show()
 	_refresh()
 	item_name.text = tr("NPC_LUBOR")
@@ -81,7 +86,16 @@ func lesson() -> bool:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if visible and event.is_action_pressed("ui_cancel"):
+	if not visible:
+		return
+	if MenuTabs.direction(event) != 0:
+		get_viewport().set_input_as_handled()
+		tab = 1 - tab
+		_refresh()
+		var all := UiList.buttons(list)
+		if not all.is_empty():
+			all[0].grab_focus()
+	elif event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		hide()
 		closed.emit()
@@ -92,11 +106,33 @@ func _refresh() -> void:
 	var scroll_value: int = $Scroll.scroll_vertical
 	title.text = tr("WORKSHOP_TITLE") % [tr("NPC_LUBOR"), Inventory.gold, Hero.craft_level(), Hero.craft_xp]
 	UiList.clear(list)
+	if _bar:
+		_bar.queue_free()
+	_bar = MenuTabs.make(self, tab, ["WORKSHOP_TAB_MAKE", "WORKSHOP_TAB_REPAIR"])
+	if tab == 1:
+		_repairs()
+	else:
+		_recipes()
+	if not UiList.keep($Scroll, list, index, scroll_value):
+		detail.text = tr("WORKSHOP_NOTHING_REPAIR" if tab == 1 else "WORKSHOP_NOTHING")
+
+
+## Záložka Opravy: u Lubora za zlaťáky a na stole se surovinou.
+func _repairs() -> void:
 	var repairs := Gear.owned.filter(func(p): return repair_cost(p) > 0)
 	if not repairs.is_empty():
 		UiList.header(list, tr("WORKSHOP_H_REPAIR"))
 	for p in repairs:
 		_add(tr("WORKSHOP_REPAIR") % [tr(ItemData.ITEMS[p.id].name), p.dur, p.max, repair_cost(p)], repair.bind(p.uid), tr("WORKSHOP_REPAIR_DESC"), p.id)
+	var table := Gear.owned.filter(func(p): return not Craft.repair_info(p.id).is_empty() and p.max > 0 and p.dur < p.max and Inventory.count(Craft.repair_info(p.id)[0]) > 0)
+	if not table.is_empty():
+		UiList.header(list, tr("WORKSHOP_H_TABLE"))
+	for p in table:
+		_add(tr("CRAFT_REPAIR") % [tr(ItemData.ITEMS[p.id].name), p.dur, p.max], table_repair.bind(p.uid), tr("CRAFT_REPAIR_DESC") % tr(ItemData.ITEMS[Craft.repair_info(p.id)[0]].name), p.id)
+
+
+## Záložka Výroba: recepty a lekce.
+func _recipes() -> void:
 	# recepty seskupené podle toho, co vyrobí (suroviny, jídlo, hadrové a kožené vybavení, prsteny)
 	var recipes := Craft.RECIPES.keys().filter(func(id): return Hero.craft_level() >= Craft.RECIPES[id].level)
 	var last := ""
@@ -113,16 +149,9 @@ func _refresh() -> void:
 			var info: String = tr("CRAFT_NEEDS") % ", ".join(ins) + "
 " + (tr(Craft.missing(id)) if Craft.missing(id) != "" else tr("CRAFT_GAME_" + r.game))
 			_add(nm, craft.bind(id), info, _output(id), Craft.missing(id) != "")
-	var table := Gear.owned.filter(func(p): return not Craft.repair_info(p.id).is_empty() and p.max > 0 and p.dur < p.max and Inventory.count(Craft.repair_info(p.id)[0]) > 0)
-	if not table.is_empty():
-		UiList.header(list, tr("WORKSHOP_H_TABLE"))
-	for p in table:
-		_add(tr("CRAFT_REPAIR") % [tr(ItemData.ITEMS[p.id].name), p.dur, p.max], table_repair.bind(p.uid), tr("CRAFT_REPAIR_DESC") % tr(ItemData.ITEMS[Craft.repair_info(p.id)[0]].name), p.id)
 	if lesson_cap() > 0:
 		UiList.header(list, tr("WORKSHOP_H_LESSON"))
 		_add(tr("WORKSHOP_LESSON") % [LESSON_PRICE, LESSON_XP], lesson, tr(lesson_missing()) if lesson_missing() != "" else tr("WORKSHOP_LESSON_DESC") % lesson_cap(), "")
-	if not UiList.keep($Scroll, list, index, scroll_value):
-		detail.text = tr("WORKSHOP_NOTHING")
 
 
 ## Předmět, který recept vyrobí (kus vybavení nebo první výstup).

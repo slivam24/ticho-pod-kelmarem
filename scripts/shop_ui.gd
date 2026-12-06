@@ -1,5 +1,5 @@
 extends CanvasLayer
-## Obrazovka obchodu: nákup zboží, prodej předmětů po kusu nebo všech najednou.
+## Obrazovka obchodu se záložkami Nákup a Prodej (Q / E), prodej po kusu nebo všech najednou. Odevzdání normy je nahoře v obou.
 ## Černý trh (black): jen výkup rudy za vyšší cenu, bez zboží a odevzdání normy.
 
 signal closed
@@ -9,6 +9,8 @@ const BAD := Color(1, 0.45, 0.4)
 
 var speaker := ""
 var black := false
+var tab := 0  ## 0 = Nákup, 1 = Prodej (černý trh jen prodej)
+var _bar: Control
 
 @onready var title: Label = $Title
 @onready var list: VBoxContainer = $Scroll/List
@@ -24,6 +26,8 @@ func _ready() -> void:
 func open(speaker_key: String, black_market := false) -> void:
 	speaker = speaker_key
 	black = black_market
+	tab = 1 if black else 0
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	show()
 	_refresh()
 	item_name.text = tr(speaker)  # uvítání mluví obchodník, popis zboží přijde s pohybem po seznamu
@@ -67,7 +71,17 @@ func _price(id: String) -> int:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if visible and event.is_action_pressed("ui_cancel"):
+	if not visible:
+		return
+	var dir := MenuTabs.direction(event)
+	if dir != 0 and not black:
+		get_viewport().set_input_as_handled()
+		tab = 1 - tab
+		_refresh()
+		var all := UiList.buttons(list)
+		if not all.is_empty():
+			all[0].grab_focus()
+	elif event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		hide()
 		closed.emit()
@@ -84,16 +98,24 @@ func _refresh() -> void:
 	var scroll_value: int = $Scroll.scroll_vertical
 	title.text = tr("SHOP_TITLE") % [tr(speaker), Inventory.gold]
 	UiList.clear(list)
+	if _bar:
+		_bar.queue_free()
+		_bar = null
 	if not black:
+		_bar = MenuTabs.make(self, tab, ["SHOP_TAB_BUY", "SHOP_TAB_SELL"])
 		if not Day.norm_done:
 			UiList.header(list, tr("SHOP_H_NORM"))
 			_add(tr("NORM_DELIVER") % [Day.norm, Inventory.count("ore")], deliver, "ore")
+	if not black and tab == 0:
 		var last := ""
 		for id in ItemData.by_group(Shop.GOODS):
 			if ItemData.group(id) != last:
 				last = ItemData.group(id)
 				UiList.header(list, tr("SHOP_H_BUY") % tr("GROUP_" + last.to_upper()))
 			_add(tr("SHOP_BUY") % [tr(ItemData.ITEMS[id].name), Shop.buy_price(id, Reputation.staff)], buy.bind(id), id)
+	if tab == 0:
+		UiList.keep($Scroll, list, index, scroll_value)
+		return
 	# výkup: předměty a kusy vybavení dohromady, seskupené podle druhu
 	var offers := []
 	for id in (["ore"] if black else Inventory.items.keys()):
@@ -118,8 +140,8 @@ func _refresh() -> void:
 				_add(tr("SHOP_SELL") % [nm, o.n, _price(o.id)], sell.bind(o.id, 1), o.id)
 				if o.n > 1:
 					_add(tr("SHOP_SELL_ALL") % [nm, _price(o.id) * o.n], sell.bind(o.id, o.n), o.id)
-	if not UiList.keep($Scroll, list, index, scroll_value) and black:
-		detail.text = tr("BLACK_NOTHING")
+	if not UiList.keep($Scroll, list, index, scroll_value):
+		detail.text = tr("BLACK_NOTHING" if black else "SHOP_NOTHING_SELL")
 
 
 func _add(text: String, callback: Callable, id: String) -> void:

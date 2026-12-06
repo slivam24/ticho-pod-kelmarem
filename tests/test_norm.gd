@@ -87,8 +87,13 @@ func _initialize() -> void:
 	main._on_player_interact(Vector2i(32, 6))
 	var ui = main.shop_ui
 	var texts: Array = ui.list.get_children().map(func(b): return b.text)
-	check(texts[1] == "Odevzdat normu: 2 rudy (máš 3)" and texts[-1] == "Ruda ×1  (2 zl/ks)" and texts[-2] == "Prodat – Suroviny:", "nabídka s normou: %s" % [texts])
+	check(texts[1] == "Odevzdat normu: 2 rudy (máš 3)" and texts[2] == "Lektvary:", "nabídka s normou: %s" % [texts])
+	ui.tab = 1
+	ui._refresh()
+	texts = ui.list.get_children().map(func(b): return b.text)
+	check(texts[1] == "Odevzdat normu: 2 rudy (máš 3)" and texts[-1] == "Ruda ×1  (2 zl/ks)" and texts[-2] == "Suroviny:", "záložka Prodej s normou: %s" % [texts])
+	ui.tab = 0
 	ui.deliver()
-	check(day.norm_done and ui.detail.text == "Norma převzata. Dobrá práce, vězni." and ui.list.get_child(0).text.begins_with("Koupit"), "odevzdání z obrazovky obchodu")
+	check(day.norm_done and ui.detail.text == "Norma převzata. Dobrá práce, vězni." and ui.list.get_child(0).text == "Lektvary:", "odevzdání z obrazovky obchodu")
 	check(main.hud.day_label.text.begins_with("Den 1, večer   Norma odevzdána"), "HUD po odevzdání: " + main.hud.day_label.text)
 	quit(1 if failed else 0)

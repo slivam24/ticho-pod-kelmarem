@@ -449,3 +449,11 @@ Požadavek uživatele: po spuštění menu s volbou spustit nebo načíst hru. P
 - Šamanský plášť a Kamenný amulet dávají Moudrost +1 místo +2 (rozhodl Claude, lze změnit).
 - Nahrazuje „Vlastnosti rostou o čtvrtinu na úroveň“ v sekci Staty z D&D a dílčí body i strop v design dokumentu (Růst vlastností) a v inventar-a-vyroba (Prsteny, Postava).
 - **Krumpáče zvyšují těžbu.** Pevný +1, Mistrovský +3 k úrovni těžby při kopání (silnější údery do rudy, širší zóna, pomalejší ukazatel). Na vstup do hlubších oblastí a normu se nepočítá (rozhodl Claude, lze změnit). Zelená zóna z krumpáče zůstává.
+
+## Úpravy po třetím hraní (rozhodl uživatel 6. 12. 2026, podrobnosti Claude)
+
+- **Vykřičník nad postavou**, když má nový úkol, splněný úkol k odevzdání, zakázku nebo rozhovor do úkolu. Úkol vybírá stejně jako rozhovor.
+- **Obchod** má záložky Nákup a Prodej (Q / E). Odevzdání normy je nahoře v obou. Černý trh jen výkup.
+- **Dílna** má záložky Výroba (recepty a lekce) a Opravy (u Lubora a na stole).
+- **Záložka Úkoly** ukazuje portrét postavy, za kterou se s úkolem vrátit.
+- **Nový úkol** vyskočí jako okno k odkliknutí s názvem, cílem a komu ho odevzdat. Stejně tak ranní zprávy po spánku (zakázky, reputace, sen, náznaky úkolů); když se v noci nic nestalo, stačí krátká hláška.

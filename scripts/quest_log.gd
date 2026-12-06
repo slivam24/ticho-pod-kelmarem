@@ -9,11 +9,16 @@ const GIVERS := {"q_pickaxe": "NPC_DORGAN", "q_dispute": "NPC_JIRKA", "q_sick": 
 	"q_dungeon": "NPC_VALEK", "q_supports": "NPC_VALEK", "q_pests": "NPC_VALEK", "q_trace": "NPC_DORGAN",
 	"q_s1": "NPC_VALEK", "q_s2": "NPC_VALEK", "q_s3": "NPC_VALEK", "q_s4": "NPC_VALEK", "q_s5": "NPC_VALEK",
 	"q_v1": "NPC_LUBOR", "q_v2": "NPC_LUBOR", "q_v3": "NPC_LUBOR", "q_v4": "NPC_LUBOR", "q_v5": "NPC_LUBOR"}
+## Portrét postavy, za kterou se s úkolem vrátit.
+const FACES := {"NPC_DORGAN": "res://assets/own/dorgan/Faceset.png", "NPC_HANUS": "res://assets/own/hanus/Faceset.png",
+	"NPC_JIRKA": "res://assets/ninja/actors/Boy/Faceset.png", "NPC_LUBOR": "res://assets/own/lubor/Faceset.png",
+	"NPC_PISTIK": "res://assets/own/pistik/Faceset.png", "NPC_VALEK": "res://assets/own/valek/Faceset.png"}
 
 var switch := 0  ## po zavření: 0 = menu zavřít, ±1 = přepnout záložku
 var list: VBoxContainer
 var item_name: Label
 var detail: Label
+var face: TextureRect
 
 
 func _ready() -> void:
@@ -39,8 +44,14 @@ func _ready() -> void:
 	panel.position = Vector2(154, 16)
 	panel.size = Vector2(162, 150)
 	add_child(panel)
-	item_name = _label(Vector2(158, 19), Vector2(154, 12), Color(1, 0.85, 0.4))
-	detail = _label(Vector2(158, 32), Vector2(154, 132), Color(0.85, 0.85, 0.85))
+	face = TextureRect.new()
+	face.position = Vector2(158, 19)
+	face.size = Vector2(28, 28)
+	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	add_child(face)
+	item_name = _label(Vector2(190, 19), Vector2(122, 28), Color(1, 0.85, 0.4))
+	detail = _label(Vector2(158, 50), Vector2(154, 114), Color(0.85, 0.85, 0.85))
 	var hint := _label(Vector2(6, 168), Vector2(308, 10), Color(0.6, 0.6, 0.6))
 	hint.text = tr("QL_HINT")
 	hide()
@@ -63,7 +74,7 @@ func open() -> void:
 	if orders:
 		_header(tr("QL_ORDERS"))
 		for line in orders.split("\n"):
-			_button(line, func(): item_name.text = tr("QL_ORDERS"); detail.text = line, Color(1, 1, 1))
+			_button(line, func(): face.texture = null; item_name.text = tr("QL_ORDERS"); detail.text = line, Color(1, 1, 1))
 	var done := Quests.state.keys().filter(func(id): return Quests.status(id) == "done")
 	if not done.is_empty():
 		_header(tr("QL_DONE"))
@@ -72,6 +83,7 @@ func open() -> void:
 	var first := list.get_children().filter(func(c): return c is Button)
 	if first.is_empty():
 		item_name.text = ""
+		face.texture = null
 		detail.text = tr("QL_NOTHING")
 	else:
 		first[0].grab_focus()
@@ -95,6 +107,8 @@ func describe(id: String) -> String:
 
 
 func _show_quest(id: String) -> void:
+	var who: String = FACES.get(GIVERS.get(id, ""), "")
+	face.texture = load(who) if who else null
 	item_name.text = tr(Quests.QUESTS[id].title)
 	detail.text = describe(id)
 

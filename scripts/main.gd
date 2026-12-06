@@ -421,6 +421,7 @@ func start_battle(enemy_id: String, node: Enemy = null, extra: Array = []) -> vo
 ## robbed = prohra v boji, krysa ukradne polovinu nesené rudy. Z dolů a tunelu ho stráže odnesou do ubikace,
 ## takže stihne snídani (rozhodl uživatel 6. 12. 2026). Co se stalo, řekne dialog, ne jen krátká hláška.
 func collapse(robbed := false) -> void:
+	var before := _active_quests()
 	Sound.sfx("collapse")
 	var lines := PackedStringArray([tr("DAY_COLLAPSE")])
 	var stolen := Inventory.count("ore") / 2
@@ -435,10 +436,27 @@ func collapse(robbed := false) -> void:
 		load_map(map.get_meta("return_map", QUARTERS), map.get_meta("return_cell", QUARTERS_CELL), false)
 	else:
 		load_map(map.scene_file_path, player.cell, false)  # nový den: obnoví žíly a nepřátele
-	autosave_now()
 	lines.append(tr("DAY_COLLAPSE_WAKE") % Day.day)
-	notice(lines + events + _morning_news())
+	lines += events + _morning_news()
+	autosave_now()
+	notice(lines)
 	await dialog.finished
+	await _settle()
+	await announce_quests(before)
+
+
+## Rozpracované úkoly (pro announce_quests).
+func _active_quests() -> Array:
+	return Quests.state.keys().filter(func(id): return Quests.status(id) == "active")
+
+
+## Každý nově přijatý úkol jako okno k odkliknutí: název, co udělat a za kým se vrátit (rozhodl uživatel 6. 12. 2026).
+func announce_quests(before: Array) -> void:
+	for id in _active_quests():
+		if not id in before:
+			notice(PackedStringArray([tr("QUEST_NEW") % tr(Quests.QUESTS[id].title), quest_log.describe(id)]))
+			await dialog.finished
+			await _settle()
 
 
 ## Oznámení bez mluvčího, které hráč odklikne (důležité věci by v krátké hlášce HUD zapadly).
@@ -486,15 +504,18 @@ func offer_steak() -> void:
 
 func sleep_in_bed() -> void:
 	await offer_steak()
+	var before := _active_quests()
 	var events := Day.sleep(true)
 	load_map(map.scene_file_path, player.cell, false)
+	var news := events + _morning_news()
 	autosave_now()
-	var hints: Array = []
-	for key in Quests.morning_starts():
-		hints.append(tr(key))
-	for key in Quests.hints_for_tomorrow():
-		hints.append(tr(key))
-	hud.show_message("\n".join([tr("DAY_WAKE") % Day.day] + Array(events) + hints))
+	if news.is_empty():
+		hud.show_message(tr("DAY_WAKE") % Day.day)
+	else:  # co se v noci stalo, je okno k odkliknutí (rozhodl uživatel 6. 12. 2026)
+		notice(PackedStringArray([tr("DAY_WAKE") % Day.day]) + news)
+		await dialog.finished
+		await _settle()
+	await announce_quests(before)
 	var ev := Reputation.roll_event()
 	if ev:
 		player.busy = true  # uvolní _after_dialog
@@ -667,6 +688,7 @@ func talk_to(npc: Npc) -> void:
 	if npc.next_quest and Quests.status(id) == "done" \
 			and (Quests.status(npc.next_quest) != "new" or Quests.available(npc.next_quest, npc.speaker)):
 		id = npc.next_quest
+	var before := _active_quests()
 	var lines := Quests.talk(id, npc.speaker) if id else PackedStringArray()
 	if lines.is_empty():
 		if npc.recap:
@@ -679,6 +701,10 @@ func talk_to(npc: Npc) -> void:
 	if not choices.is_empty():
 		var i: int = await dialog.chosen
 		dialog.start(npc.speaker, Quests.choose(id, i))
+	if _active_quests().any(func(q): return not q in before):
+		await dialog.finished
+		await _settle()
+		await announce_quests(before)
 
 
 ## Předák zopakuje odpovědi z úvodu (třetí odpověď jiná: Jirka už hrdinu provedl).
@@ -775,9 +801,11 @@ func use_spot(spot: ShamanSpot) -> void:
 func _workshop(npc: Npc) -> void:
 	var id := Quests.pick(npc.quests, npc.speaker)
 	if id != "" and Quests.status(id) != "done":
+		var before := _active_quests()
 		dialog.start(npc.speaker, Quests.talk(id, npc.speaker))
 		await dialog.finished
 		await _settle()  # _after_dialog nejdřív uvolní hráče
+		await announce_quests(before)
 		if not is_instance_valid(npc):
 			return
 		player.busy = true
