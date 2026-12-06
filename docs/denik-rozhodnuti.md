@@ -493,4 +493,4 @@ Požadavek uživatele: po spuštění menu s volbou spustit nebo načíst hru. P
 - **Výroba:** nahoře řádek ikon suroviny × počet → výrobek. Pod ním scénka podle činnosti: kožich na rámu a palička (úder Enterem, kůže se s každým úderem zesvětlí), výheň s kelímkem mědi a měchem (barva mědi a plameny podle žáru), u steaku ohniště s masem na roštu (maso tmavne, při přepálení zčerná), cihla, průvlak a kleště s drátem (drát se chvěje a rudne před prasknutím), kus kůže nebo hadru s křídovou čarou, jehlou a stehy, trn s navíjenými závity. Ukazatele (teploměr, napětí) zůstávají vedle scénky.
 - Nápovědy pojmenovávají činnost (Vydělávání, Tavení, Vaření, Tažení drátu, Navíjení, Šití) místo jména minihry.
 - **Těžba:** nad lištou je ložisko s měděnými krystaly. Praská podle ubrané odolnosti, krumpáč při úderu švihne a zásah odrazí kamínky.
-- Vše je kreslené v kódu, bez cizích assetů. Pravidla miniher se nemění.
+- Scénky jsou pixel art v paletě Ninja Adventure: vlastní sprity (tools/own_minigames.gd, assets/own/minigames) a u těžby ložisko a krumpáč z balíčku. Čísla, barvy žáru a pohyb dopočítává kód. Pravidla miniher se nemění.

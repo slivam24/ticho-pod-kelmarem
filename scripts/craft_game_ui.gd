@@ -20,6 +20,10 @@ var _focus: Control  ## tlačítko, které mělo fokus před minihrou: Enter v m
 
 func _ready() -> void:
 	add_to_group("modal")
+	for s in SPRITES:
+		_sprites[s] = load("res://assets/own/minigames/%s.png" % s)
+	for id in ["rat_meat", "copper_brick", "copper_wire"]:
+		_icons[id] = ItemData.icon(id)
 	layer = 7
 	var bg := ColorRect.new()
 	bg.color = Color(0.08, 0.07, 0.1, 1.0)
@@ -99,7 +103,7 @@ func _end(acc: float) -> void:
 
 
 ## Obrázek: co se vyrábí (suroviny → výrobek) a scénka, na které je vidět, co hráč právě dělá
-## (rozhodl uživatel 6. 12. 2026: abstraktní minihra nesouvisela s výrobou). Kreslí se v kódu, bez cizích assetů.
+## (rozhodl uživatel 6. 12. 2026: abstraktní minihra nesouvisela s výrobou). Sprity kreslí tools/own_minigames.gd.
 func _paint() -> void:
 	if game == null:
 		return
@@ -121,33 +125,42 @@ func _paint() -> void:
 		_: _paint_stitch(c)
 
 
-## Vydělávání: kožich napnutý na rámu, Enter = úder paličkou. Kůže se s každým úderem zesvětlí.
+## Textury se načítají předem: textura načtená poprvé uprostřed kreslení se vykreslí bílá.
+const SPRITES := ["hide_raw", "hide_tanned", "mallet", "flame_1", "flame_2", "crucible", "bellows_open", "bellows_closed",
+		"forge", "logs", "plate", "tongs", "cloth_leather", "cloth_rag", "needle", "mandrel"]
+var _sprites := {}
+var _icons := {}
+
+
+func _tex(name: String) -> Texture2D:
+	return _sprites[name]
+
+
+func _icon(id: String) -> Texture2D:
+	if not _icons.has(id):
+		_icons[id] = ItemData.icon(id)
+	return _icons[id]
+
+
+## Vydělávání: kožich napnutý na rámu, Enter = úder paličkou. Kůže se s každým úderem mění ve vyčiněnou.
 func _paint_drum(c: Control, font: Font) -> void:
 	var d: CraftGames.Drum = game
-	var wood := Color(0.45, 0.3, 0.18)
-	c.draw_rect(Rect2(108, 76, 104, 56), wood, false, 3.0)
-	for p in [Vector2(108, 76), Vector2(212, 76), Vector2(108, 132), Vector2(212, 132)]:
-		c.draw_rect(Rect2(p - Vector2(3, 3), Vector2(6, 6)), wood.darkened(0.3))
-	var done_share := float(d.scores.size()) / CraftGames.Drum.PULSES
-	var hide := Color(0.42, 0.36, 0.32).lerp(Color(0.8, 0.62, 0.4), done_share)
-	c.draw_rect(Rect2(118, 84, 84, 40), hide)
-	for i in 5:  # řemínky z kůže k rámu
-		c.draw_line(Vector2(122 + i * 19, 84), Vector2(122 + i * 19, 77), Color(0.7, 0.6, 0.45))
-		c.draw_line(Vector2(122 + i * 19, 124), Vector2(122 + i * 19, 131), Color(0.7, 0.6, 0.45))
+	var frame := Rect2(132, 84, 56, 36)
+	c.draw_texture(_tex("hide_raw"), frame.position)
+	c.draw_texture(_tex("hide_tanned"), frame.position, Color(1, 1, 1, float(d.scores.size()) / CraftGames.Drum.PULSES))
 	var t := fmod(game.time, CraftGames.Drum.PULSE_TIME)
-	var centre := Vector2(160, 104)
-	c.draw_arc(centre, 9, 0, TAU, 24, Color(1, 1, 1, 0.8), 1.0)
-	c.draw_arc(centre, 9 + 36 * maxf(0.0, 1.0 - t / CraftGames.Drum.CLOSE_AT), 0, TAU, 32, Color(1, 0.7, 0.3), 2.0)
+	var centre := Vector2(160, 102)
+	c.draw_arc(centre, 6, 0, TAU, 20, Color(1, 1, 1, 0.8), 1.0)
+	c.draw_arc(centre, 6 + 30 * maxf(0.0, 1.0 - t / CraftGames.Drum.CLOSE_AT), 0, TAU, 32, Color(1, 0.7, 0.3), 1.0)
 	var down := _since_press < 0.12
-	var head := Vector2(162, 92 if down else 62)
-	c.draw_line(head + Vector2(14, 4), head + Vector2(44, -14 if not down else -6), Color(0.6, 0.42, 0.25), 3.0)
-	c.draw_rect(Rect2(head, Vector2(16, 10)), Color(0.55, 0.38, 0.22))
-	c.draw_rect(Rect2(head, Vector2(16, 3)), Color(0.68, 0.5, 0.3))
+	c.draw_set_transform(centre + Vector2(4, -8) if down else centre + Vector2(14, -34), 0.0 if down else -0.5)
+	c.draw_texture(_tex("mallet"), Vector2(-4, -2))
+	c.draw_set_transform_matrix(Transform2D.IDENTITY)
 	if _since_press < 0.3:  # prach z kůže
-		var s := _since_press * 60.0
+		var s := _since_press * 50.0
 		for k in 4:
-			c.draw_rect(Rect2(centre + Vector2([-1, 1, -1, 1][k] * (4 + s), [-1, -1, 1, 1][k] * (2 + s * 0.5)), Vector2(2, 2)), Color(0.85, 0.8, 0.65, 1.0 - _since_press / 0.3))
-	c.draw_string(font, Vector2(130, 148), "%d / %d" % [d.pulse() + 1, CraftGames.Drum.PULSES], HORIZONTAL_ALIGNMENT_CENTER, 60, 10)
+			c.draw_rect(Rect2(centre + Vector2([-1, 1, -1, 1][k] * (3 + s), [-1, -1, 1, 1][k] * (2 + s * 0.4)), Vector2(1, 1)), Color(0.9, 0.85, 0.7, 1.0 - _since_press / 0.3))
+	c.draw_string(font, Vector2(130, 140), "%d / %d" % [d.pulse() + 1, CraftGames.Drum.PULSES], HORIZONTAL_ALIGNMENT_CENTER, 60, 10)
 
 
 ## Tavení: výheň s kelímkem mědi a měchem (Enter = foukat). Vaření: ohniště s masem na roštu. Vpravo teploměr s pásmem.
@@ -155,31 +168,24 @@ func _paint_heat(c: Control) -> void:
 	var h: float = game.heat
 	var steak := output.begins_with("rat_steak")
 	var held := Input.is_action_pressed("ui_accept")
+	var flame := _tex("flame_1" if int(game.time * 8.0) % 2 == 0 else "flame_2")
 	if steak:
-		for i in 3:  # polena
-			c.draw_line(Vector2(122 + i * 10, 140), Vector2(178 - i * 10, 128), Color(0.4, 0.26, 0.15), 4.0)
+		c.draw_texture(_tex("logs"), Vector2(144, 128))
+		for i in 3:
+			var fh := (10.0 + 18.0 * h) * (0.85 + 0.15 * sin(game.time * 11.0 + i * 2.0))
+			c.draw_texture_rect(flame, Rect2(150 + i * 7, 130 - fh, 8, fh), false)
+		c.draw_line(Vector2(136, 113), Vector2(184, 113), Color(0.35, 0.36, 0.4), 1.0)  # rošt
+		c.draw_line(Vector2(136, 116), Vector2(184, 116), Color(0.35, 0.36, 0.4), 1.0)
+		var meat := Color(1, 1, 1).lerp(Color(0.75, 0.5, 0.35), clampf(h / 0.55, 0, 1)).lerp(Color(0.2, 0.15, 0.12), clampf((h - 0.7) / 0.3, 0, 1))
+		c.draw_texture_rect(_icon("rat_meat"), Rect2(152, 100, 16, 16), false, meat)
 	else:
-		c.draw_rect(Rect2(108, 124, 104, 26), Color(0.38, 0.36, 0.38))
-		for i in 4:
-			c.draw_line(Vector2(108, 130 + i * 6), Vector2(212, 130 + i * 6), Color(0.3, 0.28, 0.3))
-		# měch vlevo: při držení stlačený
-		var bh := 8.0 if held else 18.0
-		c.draw_colored_polygon(PackedVector2Array([Vector2(62, 124 - bh), Vector2(98, 120), Vector2(98, 124), Vector2(62, 124 + bh)]), Color(0.5, 0.34, 0.2))
-		c.draw_line(Vector2(98, 122), Vector2(118, 124), Color(0.3, 0.3, 0.32), 3.0)
-	for i in 7:  # plameny podle žáru
-		var x := 124.0 + i * 12.0
-		var top := 124.0 - (6.0 + 34.0 * h) * (0.75 + 0.25 * sin(game.time * 14.0 + i * 1.7))
-		c.draw_colored_polygon(PackedVector2Array([Vector2(x - 6, 126), Vector2(x, top), Vector2(x + 6, 126)]), Color(1, 0.45 + 0.3 * h, 0.1, 0.9))
-		c.draw_colored_polygon(PackedVector2Array([Vector2(x - 3, 126), Vector2(x, lerpf(126, top, 0.6)), Vector2(x + 3, 126)]), Color(1, 0.9, 0.4, 0.9))
-	if steak:
-		c.draw_line(Vector2(112, 100), Vector2(208, 100), Color(0.5, 0.5, 0.55), 1.0)
-		c.draw_line(Vector2(112, 104), Vector2(208, 104), Color(0.5, 0.5, 0.55), 1.0)
-		var meat := Color(0.85, 0.45, 0.5).lerp(Color(0.55, 0.32, 0.18), clampf(h / 0.55, 0, 1)).lerp(Color(0.12, 0.08, 0.06), clampf((h - 0.7) / 0.3, 0, 1))
-		c.draw_rect(Rect2(140, 90, 40, 12), meat)
-		c.draw_rect(Rect2(144, 92, 10, 3), meat.lightened(0.25))
-	else:
-		c.draw_rect(Rect2(140, 92, 40, 26), Color(0.22, 0.2, 0.22))
-		c.draw_rect(Rect2(144, 92, 32, 8), _glow(h))
+		c.draw_texture(_tex("bellows_closed" if held else "bellows_open"), Vector2(104, 110))
+		for i in 5:
+			var fh := (6.0 + 22.0 * h) * (0.8 + 0.2 * sin(game.time * 13.0 + i * 1.7))
+			c.draw_texture_rect(flame, Rect2(140 + i * 8, 118 - fh, 8, fh), false)
+		c.draw_texture(_tex("crucible"), Vector2(152, 106))
+		c.draw_rect(Rect2(153, 107, 14, 2), _glow(h))  # měď v kelímku
+		c.draw_texture(_tex("forge"), Vector2(128, 116))
 	# teploměr
 	c.draw_rect(Rect2(240, 66, 12, 84), Color(0.2, 0.2, 0.25))
 	c.draw_rect(Rect2(240, 150 - 84 * (0.55 + game.half_width), 12, 168 * game.half_width), Color(0.3, 0.7, 0.3, 0.7))
@@ -196,23 +202,20 @@ static func _glow(h: float) -> Color:
 ## Tažení: cihla vlevo, drát průvlakem, kleště ho táhnou doprava (Enter držet). Vlevo ukazatel napětí.
 func _paint_tension(c: Control) -> void:
 	var g: CraftGames.Tension = game
-	var copper := Color(0.85, 0.5, 0.25)
+	var copper := Color(0.85, 0.51, 0.23)
 	var pull := mini(g.pull(), 2)
-	c.draw_rect(Rect2(70, 96 + 3 * pull, 34, 18 - 6 * pull), copper)  # cihla ubývá
-	c.draw_rect(Rect2(70, 96 + 3 * pull, 34, 3), copper.lightened(0.3))
-	c.draw_line(Vector2(104, 105), Vector2(150, 105), copper, 3.0)
-	c.draw_rect(Rect2(150, 78, 10, 52), Color(0.32, 0.32, 0.36))  # průvlak
-	c.draw_rect(Rect2(150, 103, 10, 4), Color(0.12, 0.12, 0.14))
+	c.draw_texture_rect(_icon("copper_brick"), Rect2(76 + 3 * pull, 88 + 2 * pull, 32 - 6 * pull, 32 - 4 * pull), false)  # cihla ubývá
+	c.draw_line(Vector2(100, 104), Vector2(150, 104), copper, 2.0)
+	c.draw_texture(_tex("plate"), Vector2(148, 90))
 	var stretch := g.tension if g.pulling else 0.0
-	var end := 172.0 + 24.0 * g.scores.size() + 40.0 * stretch
-	var wobble := sin(game.time * 70.0) * 1.5 * stretch * stretch
+	var end := 176.0 + 20.0 * g.scores.size() + 36.0 * stretch
+	var wobble := roundf(sin(game.time * 70.0) * 1.5 * stretch * stretch)
 	var wire := copper.lerp(Color(1, 0.3, 0.2), clampf((stretch - 0.85) / 0.15, 0, 1))
-	c.draw_line(Vector2(160, 105), Vector2(minf(end, 296), 105 + wobble), wire, 1.0)
-	var tong := Vector2(minf(end, 296), 105 + wobble)
-	c.draw_line(tong, tong + Vector2(10, -8), Color(0.55, 0.55, 0.6), 2.0)
-	c.draw_line(tong, tong + Vector2(10, 8), Color(0.55, 0.55, 0.6), 2.0)
-	for i in g.scores.size():  # hotové tahy
-		c.draw_arc(Vector2(190 + i * 16, 138), 5, 0, TAU, 12, copper if g.scores[i] > 0.0 else Color(0.5, 0.3, 0.25), 1.0)
+	var tip := Vector2(minf(end, 290), 104 + wobble)
+	c.draw_line(Vector2(160, 104), tip, wire, 1.0)
+	c.draw_texture(_tex("tongs"), tip - Vector2(6, 7))
+	for i in g.scores.size():  # hotové tahy jako svitky drátu
+		c.draw_texture(_icon("copper_wire"), Vector2(180 + i * 18, 128), Color(1, 1, 1) if g.scores[i] > 0.0 else Color(0.5, 0.4, 0.4))
 	# napětí
 	c.draw_rect(Rect2(30, 66, 12, 84), Color(0.2, 0.2, 0.25))
 	var cz: float = CraftGames.Tension.CENTERS[pull]
@@ -223,40 +226,39 @@ func _paint_tension(c: Control) -> void:
 
 ## Šití: kus kůže nebo hadru, křídou čára švu, jehla jde po ní a za sebou nechává stehy.
 func _paint_stitch(c: Control) -> void:
-	var cloth := Color(0.45, 0.47, 0.55) if inputs.has("rag") else Color(0.55, 0.36, 0.22)
-	c.draw_rect(Rect2(16, 62, 288, 88), cloth)
-	c.draw_rect(Rect2(16, 62, 288, 88), cloth.darkened(0.3), false, 2.0)
-	var guide := PackedVector2Array()
-	for x in range(0, 280, 3):
-		guide.append(Vector2(20 + x, 106 + 30 * sin((game.time + (20 + x - 150) / 50.0) * 1.5 + game.phase)))
-	for i in range(0, guide.size() - 1, 2):  # čárkovaná křída
-		c.draw_line(guide[i], guide[i + 1], Color(1, 1, 1, 0.35), 1.0)
-	var needle := Vector2(150, 106 + 50 * game.y)
+	var cloth := _tex("cloth_rag" if inputs.has("rag") else "cloth_leather")
+	var area := Rect2(16, 58, 288, 96)
+	c.draw_texture_rect(cloth, area, true)
+	c.draw_rect(area, Color(0.08, 0.1, 0.1), false, 1.0)
+	for x in range(0, 284, 4):  # čárkovaná křída
+		var gx := 18.0 + x
+		c.draw_rect(Rect2(gx, roundf(106 + 30 * sin((game.time + (gx - 150) / 50.0) * 1.5 + game.phase)), 2, 1), Color(1, 1, 1, 0.45))
+	var needle := Vector2(150, clampf(106 + 50 * game.y, 60, 152))
 	var prev := Vector2.ZERO
 	for s in _stitches:
-		var p := Vector2(150 - (game.time - s.t) * 50.0, 106 + 50 * s.y)
+		var p := Vector2(roundf(150 - (game.time - s.t) * 50.0), roundf(clampf(106 + 50 * s.y, 60, 152)))
 		if p.x < 18:
 			continue
-		c.draw_line(p + Vector2(-2, -2), p + Vector2(2, 2), Color(0.95, 0.9, 0.75) if s.ok else Color(0.9, 0.35, 0.3), 1.0)
+		c.draw_rect(Rect2(p + Vector2(-2, -1), Vector2(4, 1)), Color(0.95, 0.9, 0.75) if s.ok else Color(0.9, 0.35, 0.3))
 		prev = p
 	if prev != Vector2.ZERO:
 		c.draw_line(prev, needle, Color(0.95, 0.9, 0.75, 0.6), 1.0)
-	c.draw_line(needle + Vector2(-6, 6), needle + Vector2(6, -6), Color(0.85, 0.85, 0.9), 2.0)
-	c.draw_circle(needle + Vector2(5, -5), 1.0, cloth)
-	c.draw_circle(Vector2(150, 106 + 50 * game.target()), 2.0, Color(0.7, 0.9, 0.6, 0.8))
+	c.draw_rect(Rect2(Vector2(149, roundf(106 + 50 * game.target()) - 1), Vector2(3, 3)), Color(0.7, 0.95, 0.6, 0.8))
+	c.draw_texture(_tex("needle"), needle - Vector2(2, 11))
 
 
 ## Navíjení: drát se vine na trn, každá správná šipka je jeden závit, špatná ho zkřiví.
 func _paint_ring(c: Control, font: Font) -> void:
 	var g: CraftGames.Ring = game
 	var shown: bool = g.showing()
-	c.draw_rect(Rect2(84, 112, 20, 12), Color(0.45, 0.3, 0.18))  # rukojeť
-	c.draw_rect(Rect2(104, 115, 120, 6), Color(0.55, 0.55, 0.6))  # trn
+	c.draw_texture(_tex("mandrel"), Vector2(128, 112))
 	for i in g.entered.size():
 		var ok: bool = g.entered[i] == g.sequence[i]
-		var x := 130.0 + i * 18.0
-		var col := Color(0.85, 0.5, 0.25) if ok else Color(0.45, 0.4, 0.35)
-		c.draw_line(Vector2(x, 110), Vector2(x + (0 if ok else 5), 126), col, 3.0)
+		var x := 152.0 + i * 8.0
+		c.draw_rect(Rect2(x, 112, 3, 12), Color(0.85, 0.51, 0.23) if ok else Color(0.45, 0.4, 0.35))
+		c.draw_rect(Rect2(x, 112, 1, 12), Color(0.95, 0.72, 0.5) if ok else Color(0.55, 0.5, 0.45))
+		c.draw_rect(Rect2(x - 1, 111 if ok else 113, 5, 1), Color(0.08, 0.1, 0.1))
+	c.draw_texture(_icon("copper_wire"), Vector2(104, 112))
 	for i in 4:
 		var a: int = g.sequence[i] if shown else (g.entered[i] if i < g.entered.size() else -1)
 		c.draw_string(font, Vector2(98 + i * 32, 96), ["^", ">", "v", "<"][a] if a >= 0 else "_", HORIZONTAL_ALIGNMENT_CENTER, 24, 20)
@@ -281,7 +283,7 @@ func _build_row() -> void:
 			row.add_child(_small_label("→", 12, Color(1, 0.85, 0.4)))
 			continue
 		var icon := TextureRect.new()
-		icon.texture = ItemData.icon(p[0])
+		icon.texture = ItemData.icon("rat_steak_4" if p[0].begins_with("rat_steak") else p[0])  # steak ukázat dobře upečený, ne spálený
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 		icon.custom_minimum_size = Vector2(16, 16)
 		row.add_child(icon)

@@ -4,6 +4,8 @@ extends CanvasLayer
 signal finished
 
 const BAR_W := 200.0
+const ORE := preload("res://assets/ninja/objects/OreRich.png")
+const PICK := preload("res://assets/ninja/objects/Pickaxe.png")
 
 var game: Mining
 var time := 0.0
@@ -83,34 +85,30 @@ func _refresh() -> void:
 	pointer_rect.position.x = -1
 
 
-## Ložisko: kámen s měděnými krystaly, praská podle ubrané odolnosti. Krumpáč při úderu švihne, zásah odrazí kamínky.
+## Ložisko z balíčku (dvojnásobná velikost) praská podle ubrané odolnosti. Krumpáč při úderu švihne, zásah odrazí kamínky.
 func _paint() -> void:
 	if game == null:
 		return
 	var c := art
-	var centre := Vector2(160, 44)
-	var rock := Color(0.42, 0.4, 0.42)
-	c.draw_colored_polygon(PackedVector2Array([centre + Vector2(-22, 12), centre + Vector2(-18, -6), centre + Vector2(-6, -14),
-			centre + Vector2(10, -12), centre + Vector2(22, -2), centre + Vector2(20, 12)]), rock)
-	c.draw_colored_polygon(PackedVector2Array([centre + Vector2(-18, -6), centre + Vector2(-6, -14), centre + Vector2(10, -12), centre + Vector2(0, -6)]), rock.lightened(0.15))
-	for p in [Vector2(-10, 0), Vector2(6, -6), Vector2(12, 6), Vector2(-2, 8)]:  # měď
-		c.draw_rect(Rect2(centre + p, Vector2(4, 3)), Color(0.9, 0.55, 0.25))
-		c.draw_rect(Rect2(centre + p, Vector2(2, 1)), Color(1, 0.8, 0.5))
+	var ore := Rect2(144, 28, 32, 32)
+	c.draw_texture_rect(ORE, ore, false)
 	var broken := 1.0 - clampf(float(game.resistance) / start_resistance, 0.0, 1.0)
-	var cracks := [[Vector2(0, -12), Vector2(-3, -4), Vector2(2, 2), Vector2(-1, 10)], [Vector2(-16, -2), Vector2(-8, 2), Vector2(-4, 8)],
-			[Vector2(18, 0), Vector2(10, 2), Vector2(8, 10)], [Vector2(-6, -12), Vector2(-10, -2)], [Vector2(12, -10), Vector2(6, -2)]]
-	for i in roundi(broken * cracks.size()):
-		var line := PackedVector2Array()
-		for p in cracks[i]:
-			line.append(centre + p)
-		c.draw_polyline(line, Color(0.15, 0.13, 0.15), 1.0)
+	var cracks := [[Vector2i(8, 2), Vector2i(7, 5), Vector2i(9, 8), Vector2i(8, 12)], [Vector2i(2, 8), Vector2i(5, 9), Vector2i(6, 12)],
+			[Vector2i(14, 7), Vector2i(11, 8), Vector2i(11, 12)], [Vector2i(5, 3), Vector2i(4, 6)], [Vector2i(12, 3), Vector2i(10, 5)]]
+	for i in roundi(broken * cracks.size()):  # praskliny po pixelech ložiska (2 × 2)
+		var pts: Array = cracks[i]
+		for k in pts.size() - 1:
+			var a: Vector2i = pts[k]
+			var b: Vector2i = pts[k + 1]
+			for s in maxi(absi(b.x - a.x), absi(b.y - a.y)) + 1:
+				var p := Vector2(a).lerp(Vector2(b), s / maxf(1.0, maxi(absi(b.x - a.x), absi(b.y - a.y)))).round()
+				c.draw_rect(Rect2(ore.position + p * 2.0, Vector2(2, 2)), Color(0.08, 0.1, 0.1))
 	var swing := clampf(since_strike / 0.15, 0.0, 1.0)  # 0 = v kameni, 1 = nahoře
-	var pivot := centre + Vector2(38, 4)
-	var head := pivot + Vector2(-24, -4).rotated(-0.9 * swing)
-	c.draw_line(pivot, head, Color(0.55, 0.38, 0.22), 2.0)
-	c.draw_line(head + Vector2(-2, -5).rotated(-0.9 * swing), head + Vector2(2, 5).rotated(-0.9 * swing), Color(0.7, 0.7, 0.75), 2.0)
+	c.draw_set_transform(Vector2(186, 52), -0.4 - 1.0 * (1.0 - swing) + 0.3, Vector2(2, 2))
+	c.draw_texture(PICK, Vector2(-6, -12))
+	c.draw_set_transform_matrix(Transform2D.IDENTITY)
 	if since_strike < 0.35 and last != "":
 		var n: int = {"hit": 5, "near": 3, "miss": 1}[last]
 		for k in n:
 			var dir := Vector2(1, 0).rotated(-PI * (0.15 + 0.7 * k / maxf(1.0, n - 1)))
-			c.draw_rect(Rect2(centre + Vector2(14, -4) + dir * (4 + since_strike * 60.0), Vector2(2, 2)), Color(0.85, 0.55, 0.3, 1.0 - since_strike / 0.35))
+			c.draw_rect(Rect2(Vector2(172, 40) + dir * (4 + since_strike * 60.0), Vector2(2, 2)), Color(0.85, 0.55, 0.3, 1.0 - since_strike / 0.35))
