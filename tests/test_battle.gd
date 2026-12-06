@@ -150,6 +150,20 @@ func _initialize() -> void:
 	main.player.place(rat_cell + Vector2i.DOWN)
 	main._on_player_moved(rat_cell + Vector2i.DOWN)
 	check(main.battle_ui.visible and main.player.busy, "dojití ke kryse spustí boj")
+	# Rychlý lektvar při plném zdraví: nevypije se a tah zůstane hrdinovi
+	guard = 0
+	while main.battle_ui.menu.get_child_count() == 0 and guard < 50:
+		guard += 1
+		await process_frame
+	var inv = root.get_node("Inventory")
+	inv.add("potion_healing")
+	h.hp = h.max_hp
+	var key := InputEventAction.new()
+	key.action = "potion_heal"
+	key.pressed = true
+	main.battle_ui._unhandled_input(key)
+	check(inv.count("potion_healing") == 1 and main.battle_ui.battle.current().side == 0, "plné zdraví: klávesa 1 lektvar ani tah nespálí")
+	inv.remove("potion_healing")
 	guard = 0
 	while main.battle_ui.visible and guard < 200:
 		guard += 1

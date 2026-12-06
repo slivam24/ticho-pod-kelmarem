@@ -103,6 +103,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	for pair in [["potion_heal", "potion_healing"], ["potion_energy", "potion_energy"], ["potion_mana", "potion_mana"]]:
 		if event.is_action_pressed(pair[0]) and Inventory.count(pair[1]) > 0:  # rychlý lektvar stojí tah jako Předmět
 			get_viewport().set_input_as_handled()
+			if ItemData.is_full(pair[1], battle.current()):  # plno: lektvar ani tah se neztratí
+				_log([tr("ITEM_FULL")])
+				return
 			_act(battle.use_item(pair[1], Inventory), "heal")
 			return
 

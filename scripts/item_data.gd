@@ -95,13 +95,13 @@ static func usable(id: String) -> bool:
 	return ITEMS.has(id) and ITEMS[id].kind == "consumable"
 
 
-## Použije účinek předmětu na bojovníka, vrátí řádky do záznamu. Odebrání z inventáře řeší volající.
 ## Lektvar by nic nepřidal: vše, co doplňuje, je už plné (nevypije se zbytečně).
 static func is_full(id: String, c: Combatant) -> bool:
 	var it: Dictionary = ITEMS[id]
 	return not ((it.has("hp") and c.hp < c.max_hp) or (it.has("energy") and c.energy < c.max_energy) or (it.has("mana") and c.mana < c.max_mana))
 
 
+## Použije účinek předmětu na bojovníka, vrátí řádky do záznamu. Odebrání z inventáře řeší volající.
 static func apply(id: String, target: Combatant, rng: RandomNumberGenerator) -> PackedStringArray:
 	var it: Dictionary = ITEMS[id]
 	var out := PackedStringArray()
