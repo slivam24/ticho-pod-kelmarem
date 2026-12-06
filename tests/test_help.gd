@@ -19,12 +19,12 @@ func _initialize() -> void:
 	# Úder na krysu: d20 + Síla 1 + dovednost 2 − 5 proti 10 → potřeba 12 → 45 %
 	check(help.stat_text("sil").contains("Úder na krysu: 45 %"), "Síla: " + help.stat_text("sil"))
 	check(help.stat_text("odl").contains("Energie max: %d" % hero.c.max_energy), "Odolnost: energie max")
-	hero.points["mdr"] = 3
+	hero.points["mdr"] = 1
 	hero._recompute()
 	var hp: int = hero.c.hp
 	var p: String = help.stat_preview("mdr")
-	check(p.contains("Mana max %d → %d" % [hero.c.max_mana, hero.c.max_mana + 1]) and hero.points.mdr == 3 and hero.c.hp == hp, "náhled Moudrosti bez změny hrdiny: " + p)
-	check(help.stat_preview("sil").contains("chybí ještě 3"), "bod, který nezvýší modifikátor")
+	check(p.contains("Mana max %d → %d" % [hero.c.max_mana, hero.c.max_mana + 1]) and hero.points.mdr == 1 and hero.c.hp == hp, "náhled Moudrosti bez změny hrdiny: " + p)
+	check(help.stat_preview("sil").begins_with("Síla +1 → +2"), "bod je hned +1: " + help.stat_preview("sil"))
 	var t: String = help.ability_text("lightning_bolt")
 	check(t.contains("Zásah: Krysa") and t.contains("průměr") and t.contains("Naučíš se úkolem"), "Blesk zamčený: " + t)
 	check(not help.ability_text("strike").contains("Zamčeno"), "Úder odemčený")
@@ -32,10 +32,16 @@ func _initialize() -> void:
 	gear.add_piece("leather_vest", 4)
 	var vest: Dictionary = gear.bag()[0]
 	check(help.gear_text(vest).contains("Obrana +2") and help.gear_text(vest).contains("zásah v boji"), "vesta: " + help.gear_text(vest))
-	var before: int = hero.partial("odl")
+	var before: int = hero.mod("odl")
 	gear.add_piece("ring_odl", 4)
 	gear.equip(gear.bag().filter(func(p): return p.id == "ring_odl")[0].uid)
-	check(hero.partial("odl") == (before + 1) % 4, "prsten se počítá do dílčích bodů x/4")
+	check(hero.mod("odl") == before + 1, "prsten Odolnosti je hned +1")
+	gear.add_piece("master_pickaxe", 4)
+	var pick: Dictionary = gear.bag().filter(func(p): return p.id == "master_pickaxe")[0]
+	var zone_before: float = help.mining_zone()
+	check(help.gear_text(pick).contains("těžba +3"), "krumpáč: " + help.gear_text(pick))
+	gear.equip(pick.uid)
+	check(gear.mining_bonus() == 3 and help.mining_zone() > zone_before, "Mistrovský krumpáč: těžba +3, širší zóna")
 
 	var main = load("res://scenes/main.tscn").instantiate()
 	root.get_node("Day").intro = 6

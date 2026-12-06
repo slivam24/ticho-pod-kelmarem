@@ -56,7 +56,7 @@ func _initialize() -> void:
 	q.talk("q_s3", "NPC_VALEK")
 	check(q.status("q_s3") == "done", "Š3 dokončen")
 	check(root.get_node("Gear").piece(root.get_node("Gear").equipped.get("cloak", -1)).get("id", "") == "shaman_cloak", "Š3: šamanský plášť rovnou na sobě")
-	check(root.get_node("Hero").c.max_mana == mana_before + 3, "plášť: maximum many +3")
+	check(root.get_node("Hero").c.max_mana == mana_before + 4, "plášť: maximum many +3 a Moudrost +1 (mana celkem +4)")
 
 	# Š4: těžba 4
 	day.day = 11

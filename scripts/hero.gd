@@ -5,15 +5,13 @@ extends Node
 ## Součet zkušeností pro úroveň 1..10.
 const XP_TABLE := [0, 5, 15, 30, 50, 75, 105, 140, 180, 225]
 const BASE_MODS := {"sil": 1, "obr": 2, "odl": 2, "int": 0, "mdr": 3, "cha": 0}
-const POINTS_PER_MOD := 4  ## 4 dílčí body ve stejné vlastnosti = +1 modifikátor
-const MAX_MOD := 5
 ## Schopnosti hrdiny v pořadí nabídky. Hrdina začíná jen s Úderem, ostatní se odemykají (docs: Schopnosti hrdiny).
 const ABILITY_ORDER := ["strike", "cure", "meditate", "lightning_bolt", "thunderstorm"]
 const LOADOUT_SIZE := 4  ## do boje se berou nejvýš 4 schopnosti
 
 var c: Combatant
 var xp := 0
-var points := {}  ## dílčí body podle vlastnosti, např. {"odl": 2}
+var points := {}  ## body za úrovně podle vlastnosti, např. {"odl": 2} = Odolnost +2
 var temp := {}  ## dočasná úprava vlastností do rána (jídlo), např. {"sil": -1}
 var unlocked: Array[String] = []  ## odemčené schopnosti
 
@@ -49,15 +47,10 @@ func level() -> int:
 
 
 func mod(stat: String) -> int:
-	return mini(MAX_MOD, BASE_MODS[stat] + (points.get(stat, 0) + Gear.stat_points(stat)) / POINTS_PER_MOD + temp.get(stat, 0))
+	return BASE_MODS[stat] + points.get(stat, 0) + Gear.stat_points(stat) + temp.get(stat, 0)  # bez stropu (rozhodl uživatel 6. 12. 2026)
 
 
-## Dílčí body k dalšímu +1 (vlastní i z vybavení), např. 3 z 4.
-func partial(stat: String) -> int:
-	return (points.get(stat, 0) + Gear.stat_points(stat)) % POINTS_PER_MOD
-
-
-## Kolik dílčích bodů za nové úrovně ještě hráč nerozdělil (1 za každou úroveň nad 1).
+## Kolik bodů za nové úrovně ještě hráč nerozdělil (1 za každou úroveň nad 1).
 func pending_points() -> int:
 	var used := 0
 	for stat in points:
@@ -76,7 +69,7 @@ func add_xp(amount: int) -> int:
 
 
 func add_point(stat: String) -> bool:
-	if pending_points() <= 0 or not BASE_MODS.has(stat) or mod(stat) >= MAX_MOD:
+	if pending_points() <= 0 or not BASE_MODS.has(stat):
 		return false
 	points[stat] = points.get(stat, 0) + 1
 	_recompute()

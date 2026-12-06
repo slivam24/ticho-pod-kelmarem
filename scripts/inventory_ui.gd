@@ -168,6 +168,8 @@ func gear_info(p: Dictionary) -> String:
 		fx.append(tr("GEAR_DEF") % (it.def + bonus))
 	if it.get("zone", 0) > 0:
 		fx.append(tr("GEAR_ZONE") % (it.zone + bonus))
+	if it.get("mining", 0) > 0:
+		fx.append(tr("GEAR_MINING") % it.mining)
 	if it.get("energy", 0) > 0:
 		fx.append(tr("GEAR_ENERGY") % it.energy)
 	if it.get("mana", 0) > 0:

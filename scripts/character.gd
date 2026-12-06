@@ -97,7 +97,7 @@ func _refresh() -> void:
 			box.remove_child(child)
 			child.queue_free()
 	for stat in Hero.BASE_MODS:
-		var text := "%s %+d  %d/%d" % [tr("STAT_" + stat.to_upper()), Hero.mod(stat), Hero.partial(stat), Hero.POINTS_PER_MOD]
+		var text := "%s %+d" % [tr("STAT_" + stat.to_upper()), Hero.mod(stat)]
 		_button(stats, text, func(): pass, func(): detail.text = Help.stat_text(stat))
 	_equipment()
 	for id in Hero.known():

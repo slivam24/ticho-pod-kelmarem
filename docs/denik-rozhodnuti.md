@@ -442,3 +442,10 @@ Požadavek uživatele: po spuštění menu s volbou spustit nebo načíst hru. P
 - **Ruční ukládání:** jen v ubikaci, přes pauzu na Esc (Zpět do hry, Uložit hru, Načíst hru, Hlavní menu). Mimo ubikaci je Uložit zašedlé s vysvětlením.
 - Zkušební klávesy F5 a F9 jsou zrušené. Tím neplatí dřívější „Ukládání F5 zůstává kdekoli“; platí pravidlo z design dokumentu (ručně jen v ubikaci).
 - Ukládání kdykoli podle obtížnosti zůstává otevřené (otázka 3).
+
+## Celé body vlastností a lepší krumpáče (rozhodl uživatel 6. 12. 2026)
+
+- **Vlastnosti po celých bodech.** Bod za novou úroveň i +1 z vybavení (prsteny, plášť, amulet) zvýší modifikátor hned o +1. Dílčí body (4 = +1) se ruší. Strop +5 se ruší taky; vyvážení až po dohrání (rozhodl uživatel).
+- Šamanský plášť a Kamenný amulet dávají Moudrost +1 místo +2 (rozhodl Claude, lze změnit).
+- Nahrazuje „Vlastnosti rostou o čtvrtinu na úroveň“ v sekci Staty z D&D a dílčí body i strop v design dokumentu (Růst vlastností) a v inventar-a-vyroba (Prsteny, Postava).
+- **Krumpáče zvyšují těžbu.** Pevný +1, Mistrovský +3 k úrovni těžby při kopání (silnější údery do rudy, širší zóna, pomalejší ukazatel). Na vstup do hlubších oblastí a normu se nepočítá (rozhodl Claude, lze změnit). Zelená zóna z krumpáče zůstává.

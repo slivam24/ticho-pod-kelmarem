@@ -157,6 +157,10 @@ func energy_bonus() -> int:
 	return _sum("energy")
 
 
+func mining_bonus() -> int:  ## + úroveň těžby při těžbě (lepší krumpáče: silnější údery, širší zóna)
+	return _sum("mining")
+
+
 func mana_bonus() -> int:  ## maximum many (šamanský plášť)
 	return _sum("mana")
 

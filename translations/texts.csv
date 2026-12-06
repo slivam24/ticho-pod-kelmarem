@@ -54,7 +54,7 @@ LOG_WAIT,%s čeká.
 LOG_WON,Vítězství! Zkušenosti +%d.
 LOG_LOST,Ztrácíš vědomí.
 LOG_ASLEEP,Došla ti energie a usínáš.
-LEVEL_UP,"Úroveň %d! Vyber vlastnost (zbývá bodů: %d). 4 body v jedné vlastnosti = +1."
+LEVEL_UP,"Úroveň %d! Vyber vlastnost, která se zvýší o +1 (zbývá bodů: %d)."
 STAT_SIL,Síla
 STAT_OBR,Obratnost
 STAT_ODL,Odolnost
@@ -494,9 +494,10 @@ GEAR_DURABILITY_INF,Odolnost: nezničitelné
 GEAR_BROKEN,Rozbité: nedává žádný účinek. Dá se opravit.
 GEAR_DEF,Obrana +%d
 GEAR_ZONE,Zelená zóna těžby +%d %%
+GEAR_MINING,Těžba +%d
 GEAR_ENERGY,Maximum energie +%d
 GEAR_MANA,Maximum many +%d
-GEAR_POINT,%s +%d dílčí bod
+GEAR_POINT,%s +%d
 GEAR_SUMMARY,"Obrana %d, zelená zóna +%d %%, maximum energie %d"
 GEAR_CANT,"Nejde nasadit nebo sundat (není místo, plné prsteny, nejvýš 2 prsteny vytrvalosti)."
 IT_PRISON_SHIRT,Vězeňská košile
@@ -522,16 +523,16 @@ IT_LEATHER_GLOVES_DESC,"Kůže na rukou. Lepší úchop a trochu ochrany."
 IT_PRISON_PICKAXE,Věznický krumpáč
 IT_PRISON_PICKAXE_DESC,"Zapůjčený krumpáč. Nelze ho zničit ani vylepšit, aby ses nikdy nezasekl bez nástroje."
 IT_STURDY_PICKAXE,Pevný krumpáč
-IT_STURDY_PICKAXE_DESC,"Vyvážený krumpáč s širší zelenou zónou těžby."
+IT_STURDY_PICKAXE_DESC,"Vyvážený krumpáč. Širší zelená zóna a silnější údery (těžba +1)."
 IT_MASTER_PICKAXE,Mistrovský krumpáč
-IT_MASTER_PICKAXE_DESC,"Nejlepší krumpáč, jaký se dá koupit. Zelená zóna je znatelně širší."
+IT_MASTER_PICKAXE_DESC,"Nejlepší krumpáč, jaký se dá koupit. Znatelně širší zelená zóna a mnohem silnější údery (těžba +3)."
 IT_STONE_AMULET,Kamenný amulet
 IT_STONE_AMULET_DESC,"Hladký kámen na šňůrce. Slyšíš, kdo mluví za kamenem."
 IT_SHAMAN_CLOAK,Šamanský plášť
 IT_SHAMAN_CLOAK_DESC,"Zelený plášť s kožešinovým límcem od Valeka. Duchové v něm šamana poznají a ochotněji mu půjčí sílu."
 IT_RAT_TOOTH,Zub velké krysy
 IT_RAT_TOOTH_DESC,"Žlutý zub jako talisman. Prý odrazí jedno kousnutí."
-IT_RING_DESC,"Měděný prsten ze stočeného drátu. Dá dílčí bod vlastnosti, čtyři body jsou +1."
+IT_RING_DESC,"Měděný prsten ze stočeného drátu. Zvýší jednu vlastnost o +1."
 IT_RING_SIL,Prsten Síly
 IT_RING_OBR,Prsten Obratnosti
 IT_RING_ODL,Prsten Odolnosti
@@ -662,7 +663,7 @@ HELP_MAX_ENERGY,Energie max
 HELP_MAX_MANA,Mana max
 HELP_BOLT_HIT,Blesk na krysu
 HELP_CURE,Léčení
-HELP_STAT_HEAD,"%s %+d   dílčí body %d/%d"
+HELP_STAT_HEAD,"%s %+d"
 HELP_AFFECTS,Ovlivňuje:
 HELP_STAT_SIL,"Úder (zásah a poškození 2d8 + 2× Síla), zelenou zónu těžby (+2 % za bod)."
 HELP_STAT_OBR,"Obranu (10 + Obratnost), pořadí v boji a útěk."
@@ -670,14 +671,13 @@ HELP_STAT_ODL,"Životy (+1 za úroveň za bod) a energii (10 + Odolnost)."
 HELP_STAT_MDR,"Sílu kouzel (Léčení, Blesk, Bouře: zásah a +1 za bod), manu (2 + 2× úroveň + Moudrost)."
 HELP_STAT_INT,"Výrobu a učení. Přesná čísla zatím nejsou."
 HELP_STAT_CHA,"Reputaci, ceny a dialogy. Přesná čísla zatím nejsou."
-HELP_MAXED,Vlastnost je na maximu.
-HELP_POINTS_LEFT,"Do dalšího +1 chybí ještě %d b."
 HELP_PREVIEW,"%s %+d → %+d:"
 HELP_IMPROVES,Zlepšuje:
 HELP_GEAR_DEF,"Obrana +%d (nepřátelé tě trefí asi o %d %% méně)"
 HELP_GEAR_ZONE,"zelená zóna +%d %% (teď %d %%)"
+HELP_GEAR_MINING,"těžba +%d při kopání: silnější údery do rudy (těžíš jako na úrovni %d)"
 HELP_GEAR_ENERGY,"energie max +%d (teď %d)"
-HELP_GEAR_POINT,"%s +%d dílčí bod (máš %d/%d)"
+HELP_GEAR_POINT,"%s +%d (teď %+d)"
 HELP_WEAR_HEAD,Odolnost ubírá každý zásah v boji.
 HELP_WEAR_BODY,Odolnost ubírá každý zásah v boji.
 HELP_WEAR_LEGS,Odolnost ubírá každý zásah v boji.

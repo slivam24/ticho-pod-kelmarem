@@ -1,5 +1,5 @@
 extends CanvasLayer
-## Nová úroveň: hráč rozdělí dílčí body do vlastností (4 body = +1, nejvýš +5).
+## Nová úroveň: hráč dá bod do vlastnosti, ta se rovnou zvýší o +1.
 
 signal done
 
@@ -40,11 +40,9 @@ func _build() -> void:
 		child.queue_free()
 	for stat in STATS:
 		var b := Button.new()
-		b.text = "%s %+d  (%d/%d)" % [tr("STAT_" + stat.to_upper()), Hero.mod(stat),
-				Hero.partial(stat), Hero.POINTS_PER_MOD]
+		b.text = "%s %+d" % [tr("STAT_" + stat.to_upper()), Hero.mod(stat)]
 		b.add_theme_font_size_override("font_size", 8)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.disabled = Hero.mod(stat) >= Hero.MAX_MOD
 		b.pressed.connect(choose.bind(stat))
 		b.focus_entered.connect(func(): stat_name.text = tr("STAT_" + stat.to_upper()); detail.text = tr("HELP_AFFECTS") + " " + tr("HELP_STAT_" + stat.to_upper()) + "\n" + Help.stat_preview(stat))
 		menu.add_child(b)

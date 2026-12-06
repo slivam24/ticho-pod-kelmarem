@@ -41,25 +41,20 @@ static func stat_numbers(stat: String) -> Array:
 
 
 static func mining_zone() -> float:
-	return Mining.new(Hero.mining_level(), Hero.mod("sil"), null, Vector2i(3, 8), Gear.zone_bonus() / 100.0).zone
+	return Mining.new(Hero.mining_level() + Gear.mining_bonus(), Hero.mod("sil"), null, Vector2i(3, 8), Gear.zone_bonus() / 100.0).zone
 
 
 ## Řádek vlastnosti a "Ovlivňuje" s aktuálními čísly.
 static func stat_text(stat: String) -> String:
-	var lines := PackedStringArray([_t("HELP_STAT_HEAD") % [_t("STAT_" + stat.to_upper()), Hero.mod(stat), Hero.partial(stat), Hero.POINTS_PER_MOD],
+	var lines := PackedStringArray([_t("HELP_STAT_HEAD") % [_t("STAT_" + stat.to_upper()), Hero.mod(stat)],
 			_t("HELP_AFFECTS") + " " + _t("HELP_STAT_" + stat.to_upper())])
 	for n in stat_numbers(stat):
 		lines.append("%s: %s" % n)
 	return "\n".join(lines)
 
 
-## Náhled při růstu úrovně: co se změní, když bod do vlastnosti zvýší modifikátor.
+## Náhled při růstu úrovně: co se změní, když bod zvýší vlastnost o +1.
 static func stat_preview(stat: String) -> String:
-	var have: int = Hero.partial(stat)
-	if Hero.mod(stat) >= Hero.MAX_MOD:
-		return _t("HELP_MAXED")
-	if have + 1 < Hero.POINTS_PER_MOD:
-		return _t("HELP_POINTS_LEFT") % (Hero.POINTS_PER_MOD - have - 1)
 	var before := stat_numbers(stat)
 	var c := Hero.c
 	var keep := [c.hp, c.energy, c.mana]
@@ -68,6 +63,8 @@ static func stat_preview(stat: String) -> String:
 	Hero._recompute()
 	var after := stat_numbers(stat)
 	Hero.points[stat] -= 1
+	if Hero.points[stat] == 0:
+		Hero.points.erase(stat)  # náhled nesmí nechat prázdný záznam
 	Hero._recompute()
 	c.hp = keep[0]
 	c.energy = keep[1]
@@ -89,11 +86,12 @@ static func gear_text(p: Dictionary) -> String:
 		fx.append(_t("HELP_GEAR_DEF") % [it.def + bonus, (it.def + bonus) * 5])
 	if it.get("zone", 0) > 0:
 		fx.append(_t("HELP_GEAR_ZONE") % [it.zone + bonus, roundi(mining_zone() * 100)])
+	if it.get("mining", 0) > 0:
+		fx.append(_t("HELP_GEAR_MINING") % [it.mining, Hero.mining_level() + it.mining])
 	if it.get("energy", 0) > 0:
 		fx.append(_t("HELP_GEAR_ENERGY") % [it.energy, Hero.c.max_energy])
 	for stat in it.get("points", {}):
-		var have: int = Hero.partial(stat)
-		fx.append(_t("HELP_GEAR_POINT") % [_t("STAT_" + stat.to_upper()), it.points[stat], have, Hero.POINTS_PER_MOD])
+		fx.append(_t("HELP_GEAR_POINT") % [_t("STAT_" + stat.to_upper()), it.points[stat], Hero.mod(stat)])
 	var lines := PackedStringArray()
 	if not fx.is_empty():
 		lines.append(_t("HELP_IMPROVES") + " " + "; ".join(fx))

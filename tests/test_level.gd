@@ -27,15 +27,15 @@ func _initialize() -> void:
 	check(c.max_hp == 17 and c.hp == 13, "životy +5 + Odolnost (max 17, aktuální 6 + 7)")
 	check(c.max_mana == 9 and c.mana == 5, "mana 2 + 2 × úroveň + Moudrost (max 9, aktuální 3 + 2)")
 	check(c.max_energy == 12 and c.level == 2 and c.prof == 2, "energie beze změny, bonus dovednosti +2")
-	check(hero.pending_points() == 1, "1 dílčí bod k rozdělení")
+	check(hero.pending_points() == 1, "1 bod k rozdělení")
 	check(hero.add_point("odl") and not hero.add_point("odl"), "bod jde přidat jen jednou za úroveň")
-	check(hero.mod("odl") == 2, "1 dílčí bod ještě modifikátor nezvedne")
+	check(hero.mod("odl") == 3 and c.max_energy == 13, "bod do Odolnosti je hned +1 (energie 13)")
 
 	hero.add_xp(45)  # celkem 50 = úroveň 5
 	check(hero.level() == 5 and c.prof == 3 and hero.pending_points() == 3, "úroveň 5: bonus dovednosti +3, 3 body k rozdělení")
 	for i in 3:
-		hero.add_point("odl")
-	check(hero.mod("odl") == 3 and c.max_hp == 11 + 4 * 8 and c.max_energy == 13, "4 body v Odolnosti = +1, životy přepočtené zpětně (43), energie 13")
+		hero.add_point("sil")
+	check(hero.mod("odl") == 3 and hero.mod("sil") == 4 and c.max_hp == 11 + 4 * 8 and c.max_energy == 13, "Síla +3 bodů = +4, životy přepočtené zpětně (43)")
 
 	hero.add_xp(1000)  # úroveň 10, 5 nových bodů
 	for i in 5:
@@ -44,7 +44,7 @@ func _initialize() -> void:
 	hero.add_xp(225)
 	for i in 8:
 		hero.add_point("mdr")
-	check(hero.mod("mdr") == 5 and not hero.add_point("mdr") and hero.pending_points() == 1, "Moudrost nejvýš +5, další bod do ní nejde")
+	check(hero.mod("mdr") == 11 and hero.pending_points() == 1, "Moudrost bez stropu: 3 + 8 bodů = +11")
 	check(hero.add_point("sil") and hero.pending_points() == 0, "zbylý bod jde jinam")
 
 	# Úder 2d8 + 2x Síla, krit 4d8

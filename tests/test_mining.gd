@@ -122,6 +122,8 @@ func _initialize() -> void:
 	await process_frame
 	var veins: Array = main.map.get_children().filter(func(n): return n is Vein)
 	check(veins.size() == 6, "v dolech je 6 žil")
+	for v in veins:
+		v.rich = false  # bohatá žíla (náhoda) by dala o rudu víc
 	check(not main.player.can_walk(Vector2i(18, 3)), "žíla blokuje cestu")
 	var energy: int = hero.c.energy
 	main._on_player_interact(Vector2i(18, 3))

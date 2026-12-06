@@ -82,12 +82,12 @@ func _initialize() -> void:
 	for p in sil:
 		gear.equip(p.uid)
 	check(gear.equipped.has("ring5") and not gear.equip(rings[2].uid), "nejvýš 5 prstenů")
-	check(gear.stat_points("sil") == 3 and hero.mod("sil") == 1, "3 dílčí body Síly ještě nejsou +1 (základ 1)")
+	check(gear.stat_points("sil") == 3 and hero.mod("sil") == 4, "3 prsteny Síly = +3 (základ 1)")
 	gear.equip(sil[3].uid)
-	check(hero.mod("sil") == 1, "pátý prsten je plný, Síla beze změny")
+	check(hero.mod("sil") == 4, "pátý prsten je plný, Síla beze změny")
 	gear.unequip("ring1")
 	gear.equip(sil[3].uid)
-	check(gear.stat_points("sil") == 4 or gear.stat_points("sil") == 3, "dílčí body se skládají")
+	check(gear.stat_points("sil") == 4 or gear.stat_points("sil") == 3, "prsteny se skládají")
 	var pr: Dictionary = gear.piece(gear.equipped.ring3)
 	var before: int = pr.dur
 	gear.wear_night()

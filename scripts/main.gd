@@ -700,11 +700,11 @@ func start_mining(vein: Vein) -> void:
 	Day.pickaxe_hidden = false
 	var game: Mining
 	if map is MineArea:
-		game = Mining.new(Hero.mining_level(), Hero.mod("sil"), null, Vector2i(map.resist_min, map.resist_max), Gear.zone_bonus() / 100.0)
+		game = Mining.new(Hero.mining_level() + Gear.mining_bonus(), Hero.mod("sil"), null, Vector2i(map.resist_min, map.resist_max), Gear.zone_bonus() / 100.0)
 		game.ore_yield = map.ore_yield + (1 if vein.rich else 0)
 		game.rat_base = map.rat_base
 	else:
-		game = Mining.new(Hero.mining_level(), Hero.mod("sil"), null, Vector2i(3, 8), Gear.zone_bonus() / 100.0)
+		game = Mining.new(Hero.mining_level() + Gear.mining_bonus(), Hero.mod("sil"), null, Vector2i(3, 8), Gear.zone_bonus() / 100.0)
 	game.hero = Hero.c
 	mining_ui.start(game)
 	await mining_ui.finished
