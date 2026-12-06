@@ -67,7 +67,8 @@ func open() -> void:
 	_header(tr("QL_ACTIVE"))
 	for id in active:
 		var mark := "[✓] " if Quests.is_complete(id) else "[  ] "
-		_button(mark + tr(Quests.QUESTS[id].title), _show_quest.bind(id), Color(1, 1, 1))
+		var star := "» " if id == Quests.tracked else ""
+		_button(star + mark + tr(Quests.QUESTS[id].title), _show_quest.bind(id), Color(1, 0.85, 0.4) if star else Color(1, 1, 1), track.bind(id))
 	if active.is_empty():
 		_header(tr("HUD_LIST_EMPTY"), Color(0.6, 0.6, 0.6))
 	var orders := Orders.hud_text()
@@ -87,6 +88,17 @@ func open() -> void:
 		detail.text = tr("QL_NOTHING")
 	else:
 		first[0].grab_focus()
+
+
+## Enter na úkolu: sledovat ho (šipka k cíli), znovu Enter sledování zruší.
+func track(id: String) -> void:
+	Quests.tracked = "" if Quests.tracked == id else id
+	Quests.changed.emit()  # HUD dá sledovaný úkol nahoru
+	var i := list.get_children().filter(func(c): return c is Button).find(get_viewport().gui_get_focus_owner())
+	open()
+	var all := list.get_children().filter(func(c): return c is Button)
+	if i >= 0 and i < all.size():
+		all[i].grab_focus()
 
 
 ## Co úkol chce, kde to najít a za kým se vrátit.
@@ -144,7 +156,7 @@ func _header(text: String, color := Color(1, 0.85, 0.4)) -> void:
 	list.add_child(l)
 
 
-func _button(text: String, on_focus: Callable, color: Color) -> void:
+func _button(text: String, on_focus: Callable, color: Color, on_press := Callable()) -> void:
 	var b := Button.new()
 	b.text = text
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -159,5 +171,7 @@ func _button(text: String, on_focus: Callable, color: Color) -> void:
 		style.set_border_width_all(1 if state == "focus" else 0)
 		style.set_content_margin_all(2)
 		b.add_theme_stylebox_override(state, style)
+	if on_press.is_valid():
+		b.pressed.connect(on_press)
 	b.focus_entered.connect(on_focus)
 	list.add_child(b)

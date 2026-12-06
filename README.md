@@ -20,7 +20,15 @@ Příběhové RPG v pixel artu (pohled shora), Godot 4, GDScript. Hra po kapitol
 
 ## Ovládání a testy
 
-- Pohyb: šipky (nebo gamepad), mluvení/potvrzení: Enter nebo mezerník (gamepad A), obrazovka postavy: Tab (gamepad Start), inventář: I (gamepad Select), seznam úkolů a zakázek: J (gamepad RB). Hra běží v 320×180, okno 1280×720.
+- Ovládání (klávesnice / gamepad):
+  - Pohyb: šipky nebo WASD / levá páčka nebo kříž.
+  - Mluvení a potvrzení: Enter nebo mezerník / A. Zpět: Esc / B.
+  - Pauza: Esc / Start. Mapa místa: M / Back.
+  - Obrazovka postavy: Tab / Y. Inventář: I / X.
+  - Záložky v menu, obchodě a dílně: Q a E / LB a RB.
+  - Seznam úkolů a zakázek v HUD: J / RB.
+  - Rychlé lektvary: 1 léčivý, 2 energie, 3 mana / L3 a R3.
+  - Celá obrazovka: F11. Hra běží v 320×180, okno 1280×720.
 - Věznice Kamenná brána: nádvoří, kancelář předáka, sklad, ubikace, jídelna, zamřížovaný tunel a skrytý kout goblina. Postavy: Valek Horn, Grim Taler, Dorgan Kremen, Hruboš Rank, Pištík, Jirka Smola, Hanuš Brt (ubikace). Vchod do dolů je na severu.
 - Těžba: v dolech se postav k ložisku (kámen s oranžovým krystalem) a stiskni Enter. Ložisko má odolnost a každý úder Enterem ji sníží (zásah do zelené těžba + 2, těsně vedle těžba, mimo těžba / 2), každý úder stojí 1 energii. Vytěžené ložisko dá 3 až 5 kusů mědi. Po vytěžení může vylézt krysa, víc chyb = větší šance.
 - Oblasti dolů: začátečnická (vchod z věznice, odolnost 3 až 8, 3 kusy), střední štola od úrovně těžby 4 (odolnost 5 až 10, 4 kusy) a nejlepší oblast od úrovně 7 (odolnost 8 až 13, 5 kusů). Ložiska i krysy se obnoví při každém vstupu do oblasti. Denní norma je 2 × úroveň těžby.

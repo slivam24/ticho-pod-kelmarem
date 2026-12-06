@@ -457,3 +457,19 @@ Požadavek uživatele: po spuštění menu s volbou spustit nebo načíst hru. P
 - **Dílna** má záložky Výroba (recepty a lekce) a Opravy (u Lubora a na stole).
 - **Záložka Úkoly** ukazuje portrét postavy, za kterou se s úkolem vrátit.
 - **Nový úkol** vyskočí jako okno k odkliknutí s názvem, cílem a komu ho odevzdat. Stejně tak ranní zprávy po spánku (zakázky, reputace, sen, náznaky úkolů); když se v noci nic nestalo, stačí krátká hláška.
+
+## Vylepšení hratelnosti (rozhodl uživatel 6. 12. 2026, podrobnosti Claude, lze změnit)
+
+- **Sledovaný úkol a šipka.** V záložce Úkoly Enter vybere jeden sledovaný úkol (» zlatě). Jen u něj ukazuje šipka cíl: nad cílem na této mapě, na okraji obrazovky, když je mimo, a k přechodu, když je cíl jinde. Nový úkol se sám sleduje, když žádný jiný není.
+- **Mapa místa** na M (gamepad Back): průchozí místa, přechody s názvem, postavy (zlatě s vykřičníkem), cíl úkolu a hrdina.
+- **Porovnání vybavení** u kusu v batohu: co se po nasazení změní (obrana, zóna, těžba, energie, mana, vlastnosti).
+- **Rychlé lektvary:** 1 léčivý, 2 energie, 3 mana (gamepad L3 a R3).
+- **Zvuky** pro nový úkol a splněný cíl (vlastní syntéza).
+- **Souboj:** čísla zásahů nad cílem, červený záblesk při zásahu hrdiny, otřes obrazovky při kritickém zásahu.
+- **Události přes den:** v dolech po vytěžení žíly 10 %, na nádvoří při příchodu 15 %, nejvýš jedna denně. Doly: padající kameny (Obratnost), ztracený měšec, uvolněná výdřeva, zbloudilý vězeň. Nádvoří: kostky (Charisma, sázka 5), hladový vězeň, bedna pro stráže.
+- **Deník rozhovorů** jako pátá záložka menu (posledních 80 řádků).
+- **Hlasitost** hudby a zvuků v úvodním menu a v pauze, ukládá se mimo uložené hry.
+- **Gamepad všude:** Y postava, X inventář, LB / RB záložky, RB i seznam úkolů v HUD, Start pauza, Back mapa, A / B potvrdit a zpět.
+- **Nové prsteny:** Havířský (zelená zóna +3 %, výroba úr. 4), Prsten ochrany (obrana +1, úr. 6), Prsten many (mana max +2, úr. 7). Stejně jako ostatní: 4 měděné dráty, minihra Kroužek.
+- **Vlastní ikony** pro všechny prsteny (barva kamene podle vlastnosti), krumpáče podle kvality, oblečení, jídlo, krysí zub a velký ocas.
+- Plynulý přechod dne a noci se nedělá (rozhodl uživatel). Ladicí klávesy se nedělají.

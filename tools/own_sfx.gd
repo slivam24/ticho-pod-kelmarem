@@ -1,6 +1,6 @@
 extends SceneTree
 ## Vlastní zvukové efekty (syntéza, CC0 jako zbytek vlastní práce): godot --headless --path . -s res://tools/own_sfx.gd
-## Vytvoří WAV do assets/own/sfx/: door (dřevěné dveře), locked (zamčeno, cvaknutí závory), talk (oslovení postavy).
+## Vytvoří WAV do assets/own/sfx/: door (dřevěné dveře), locked (zamčeno, cvaknutí závory), talk (oslovení postavy), quest_new (nový úkol), goal_done (splněný cíl).
 
 const RATE := 22050
 
@@ -50,4 +50,22 @@ func _initialize() -> void:
 		var fr := 640.0 if t < 0.05 else 820.0
 		var u := fmod(t, 0.05)
 		return sin(TAU * fr * t) * 0.35 * exp(-u * 45.0) * minf(1.0, u * 400.0))
+	# nový úkol: tři stoupající tóny (zvonek)
+	make("quest_new", 0.42, func(t: float) -> float:
+		var v := 0.0
+		for n in 3:
+			var u: float = t - n * 0.09
+			if u >= 0.0:
+				var fr: float = [523.0, 659.0, 784.0][n]
+				v += (sin(TAU * fr * u) * 0.3 + sin(TAU * fr * 2.0 * u) * 0.08) * exp(-u * 9.0) * minf(1.0, u * 300.0)
+		return v)
+	# splněný cíl úkolu: krátké dvojité cinknutí nahoru
+	make("goal_done", 0.3, func(t: float) -> float:
+		var v := 0.0
+		for n in 2:
+			var u: float = t - n * 0.07
+			if u >= 0.0:
+				var fr: float = [880.0, 1175.0][n]
+				v += sin(TAU * fr * u) * 0.28 * exp(-u * 14.0) * minf(1.0, u * 300.0)
+		return v)
 	quit()

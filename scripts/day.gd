@@ -22,6 +22,7 @@ var mined: Array[String] = []  ## žíly vytěžené dnes ("cesta_mapy:jméno_uz
 const INTRO_DONE := 6  ## hotový úvod
 var intro := 0  ## průběh úvodu prvního dne (viz Intro)
 var pickaxe_hidden := false  ## rival schoval krumpáč: první žíla dne stojí +1 energii
+var field_event := false  ## dnes už byla náhodná událost (FieldEvents)
 
 
 func reset() -> void:
@@ -149,11 +150,12 @@ func _morning() -> void:
 	entered_mine = false
 	mined = []
 	pickaxe_hidden = false
+	field_event = false
 	changed.emit()
 
 
 func to_save() -> Dictionary:
-	return {"day": day, "norm": norm, "norm_done": norm_done, "ate": ate, "hungry": hungry, "snacked": snacked, "stomach": stomach, "lesson_done": lesson_done, "meditated": meditated, "entered_mine": entered_mine, "mined": mined, "pickaxe_hidden": pickaxe_hidden, "intro": intro}
+	return {"day": day, "norm": norm, "norm_done": norm_done, "ate": ate, "hungry": hungry, "snacked": snacked, "stomach": stomach, "lesson_done": lesson_done, "meditated": meditated, "entered_mine": entered_mine, "mined": mined, "pickaxe_hidden": pickaxe_hidden, "field_event": field_event, "intro": intro}
 
 
 ## null = starší uložená hra bez dne. ate, entered_mine a mined chybí v uložených hrách před #37.
@@ -180,6 +182,7 @@ func load_state(d) -> void:
 		meditated = d.get("meditated", false)
 		entered_mine = d.get("entered_mine", false)
 		pickaxe_hidden = d.get("pickaxe_hidden", false)
+		field_event = d.get("field_event", false) == true
 		intro = int(d.get("intro", Day.INTRO_DONE))  # starší uložená hra úvod nehraje
 		mined.assign(d.get("mined", []))
 		changed.emit()

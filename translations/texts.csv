@@ -14,6 +14,10 @@ MENU_SAVE,Uložit hru
 MENU_QUIT,Konec
 MENU_RESUME,Zpět do hry
 MENU_TO_TITLE,Hlavní menu
+MENU_VOLUME,Hlasitost
+VOLUME_MUSIC,Hudba: %d %%
+VOLUME_SFX,Zvuky: %d %%
+VOLUME_HINT,"Enter nebo šipky vlevo a vpravo mění hlasitost · Esc zpět"
 SLOTS_HINT,Enter vybrat · Esc zpět
 SLOT_AUTO,Ranní
 SLOT_N,Pozice %d
@@ -343,6 +347,18 @@ IT_RAT_MEAT_DESC,"Syrové a žilnaté. V dílně z něj usmažíš steak (Výrob
 EN_RAT_GUARDIAN,Krysí strážce
 QUEST_PAID,Zaplaceno %d zlaťáků.
 QUEST_NEW,Nový úkol: %s
+QUICK_NONE,Nemáš %s.
+GOAL_DONE,"Splněno: %s. Vrať se za: %s."
+GOAL_DONE_SHORT,Splněno: %s.
+QUICK_USED,"%s (zbývá %d):"
+CMP_HEAD,Po nasazení:
+CMP_SAME,beze změny.
+CMP_RINGS_FULL,"Po nasazení: všech 5 prstenů je plných, nejdřív jeden sundej."
+CMP_DEF,Obrana
+CMP_ZONE,Zóna
+CMP_MINING,Těžba
+CMP_ENERGY,Energie
+CMP_MANA,Mana
 HINT_Q1,"Dorgan se ráno rozhlíží po nádvoří, jako by někoho hledal."
 HINT_Q2,"Z ubikace je slyšet hádku. Jirka vypadá nervózně."
 HINT_Q3,"Hanuš v ubikaci tiše zakašlal. Vypadá hůř než včera."
@@ -545,6 +561,12 @@ IT_RING_MDR,Prsten Moudrosti
 IT_RING_CHA,Prsten Charismy
 IT_RING_ENDURANCE,Prsten vytrvalosti
 IT_RING_ENDURANCE_DESC,"Dává +1 maximum energie. Na sobě nejvýš dva."
+IT_RING_MANA,Prsten many
+IT_RING_MANA_DESC,Měděný prsten s modrým kamínkem. Dává +2 maximum many.
+IT_RING_GUARD,Prsten ochrany
+IT_RING_GUARD_DESC,Prsten z hustě stočeného drátu. Dává +1 obranu.
+IT_RING_MINER,Havířský prsten
+IT_RING_MINER_DESC,Prsten s kouskem uhlí. Rozšíří zelené pásmo při těžbě o 3 %.
 NPC_LUBOR,Lubor Šik
 LUBOR_1,"Kus je hotový, až drží. Dílna je otevřená večer, až odevzdáš normu."
 LUBOR_2,"Opravuju vybavení za zlaťáky a učím, kdo má zájem a trochu mincí."
@@ -684,6 +706,7 @@ HELP_GEAR_DEF,"Obrana +%d (nepřátelé tě trefí asi o %d %% méně)"
 HELP_GEAR_ZONE,"zelená zóna +%d %% (teď %d %%)"
 HELP_GEAR_MINING,"těžba +%d při kopání: silnější údery do rudy (těžíš jako na úrovni %d)"
 HELP_GEAR_ENERGY,"energie max +%d (teď %d)"
+HELP_GEAR_MANA,"mana max +%d (teď %d)"
 HELP_GEAR_POINT,"%s +%d (teď %+d)"
 HELP_WEAR_HEAD,Odolnost ubírá každý zásah v boji.
 HELP_WEAR_BODY,Odolnost ubírá každý zásah v boji.
@@ -726,6 +749,11 @@ TAB_BAG,Batoh
 TAB_CHARACTER,Postava
 TAB_ABILITIES,Schopnosti
 TAB_QUESTS,Úkoly
+TAB_TALK,Deník
+MAP_HINT,"Žlutý kosočtverec: cíl sledovaného úkolu · modrá: přechody   M nebo Esc: zavřít"
+TALK_HINT,"Šipky nahoru a dolů: posun   Esc: zavřít"
+TALK_EMPTY,Zatím jsi s nikým nemluvil.
+LOG_YOU,Ty
 TAB_HINT,"   Q / E: přepnout"
 QL_ACTIVE,Rozpracované:
 QL_ORDERS,Zakázky:
@@ -735,14 +763,14 @@ QL_RETURN,"Splněno. Vrať se za: %s."
 QL_FINISHED,Úkol je hotový.
 QL_PROGRESS,Postup: %d/%d
 QL_GIVER,Odevzdat: %s
-QL_HINT,"Šipky: vybrat úkol   Esc: zavřít"
+QL_HINT,"Enter: sledovat úkol (šipka k cíli)   Esc: zavřít"
 CHAR_GEAR,Vybavení
 CHAR_INTRO,"Šipkami vyber vybavení, vlastnost nebo schopnost, tady uvidíš její popis."
 CHAR_SLOT_EMPTY,"%s: nic. Nasadit jde v Batohu (Q)."
 CHAR_UNEQUIP,Enter: sundat do batohu.
 CHAR_UNEQUIPPED,Sundáno do batohu.
-HUD_MORE,"  (+%d, J)"
-HUD_LIST_TITLE,Úkoly a zakázky (J: zavřít)
+HUD_MORE,"  (+%d, J / RB)"
+HUD_LIST_TITLE,Úkoly a zakázky (J / RB: zavřít)
 HUD_LIST_EMPTY,Žádné rozpracované úkoly.
 FOOD_ATE,Snědl jsi: %s
 FOOD_FULL,"Dnes už jsi jedl dvakrát, víc se do tebe nevejde."
@@ -764,3 +792,41 @@ GROUP_RINGS,Prsteny
 GROUP_GEAR,Ostatní vybavení
 GROUP_MATERIAL,Suroviny
 GROUP_QUEST,Úkolové předměty
+FE_CANT,"Na to teď nemáš (energie, zlaťáky nebo jídlo)."
+FE_CAVEIN,"Nad hlavou zapraská skála a ze stropu se začne sypat kamení!"
+FE_CAVEIN_DODGE,Uskočit stranou (Obratnost)
+FE_CAVEIN_COVER,Krýt se pod krumpáčem (1 energie)
+FE_CAVEIN_DODGED,"Uskočil jsi včas. Kamení dopadlo tam, kde jsi před chvílí stál."
+FE_CAVEIN_HIT,"Nestihl jsi to. Pár kamenů tě trefilo do ramene (−3 životy)."
+FE_CAVEIN_COVERED,"Schoulil ses pod násadu. Prach se usadil a ty jsi celý."
+FE_POUCH,"V hromadě hlušiny se něco leskne: malý kožený váček s mincemi."
+FE_POUCH_KEEP,Nechat si ho
+FE_POUCH_HAND,Odevzdat ho strážím
+FE_POUCH_KEPT,"Váček zmizel v kapse. Nikdo nic neviděl."
+FE_POUCH_HANDED,"Stráž váček zváží v dlani a kývne. Poctivost si zapamatuje."
+FE_SUPPORT,"Jedna z dřevěných podpěr praská a štola nad ní se nebezpečně prohýbá."
+FE_SUPPORT_FIX,Podepřít ji klínem (1 energie)
+FE_SUPPORT_LEAVE,Nechat být a jít dál
+FE_SUPPORT_FIXED,"Zatloukl jsi klín. Podpěra drží a ostatní horníci si oddechli."
+FE_SUPPORT_LEFT,"Prošel jsi rychle dál. Snad to někdo spraví dřív, než spadne."
+FE_LOST,"V boční chodbě sedí mladý vězeň. Ztratil se a lampa mu dohořívá."
+FE_LOST_LEAD,Odvést ho k východu (1 energie)
+FE_LOST_POINT,Ukázat mu směr
+FE_LOST_LED,"Doprovodil jsi ho až ke světlu. Vězni se o tom večer dozvědí."
+FE_LOST_POINTED,"Ukázal jsi mu cestu. Kývl a zmizel ve tmě."
+FE_DICE,"U zdi hrají vězni kostky. „Vsadíš pět zlaťáků? Vyhraješ deset.“"
+FE_DICE_BET,Vsadit 5 zlaťáků (Charisma)
+FE_DICE_NO,Nehrát
+FE_DICE_WON,"Kostky padly ve tvůj prospěch. Ostatní bručí, ale platí."
+FE_DICE_LOST,"Prohrál jsi. Hráči se smějí a sázka je pryč."
+FE_DICE_PASSED,"Pokrčil jsi rameny a šel dál."
+FE_BEG,"Starý vězeň u studny natahuje ruku: „Nemáš kousek jídla? Od rána nic.“"
+FE_BEG_GIVE,Dát mu jídlo z batohu
+FE_BEG_NO,Odmítnout
+FE_BEG_GIVEN,"Stařec jídlo schová pod košili a dlouze ti děkuje."
+FE_BEG_REFUSED,"Stařec svěsí ruku a dívá se do země."
+FE_CRATE,"Stráž stojí nad těžkou bednou: „Ty! Pomoz mi s tím do skladu.“"
+FE_CRATE_HELP,Pomoct (1 energie)
+FE_CRATE_EXCUSE,Vymluvit se na normu
+FE_CRATE_HELPED,"Bednu jste odnesli spolu. Stráž ti poprvé řekla jménem."
+FE_CRATE_EXCUSED,"Stráž si tě změří pohledem a zavolá někoho jiného."

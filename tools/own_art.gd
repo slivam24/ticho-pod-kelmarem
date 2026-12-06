@@ -375,19 +375,254 @@ const ART := {
 }
 
 
+## Šablony ikon předmětů: velká písmena a "i", "t", "T" jsou barvy, které dává varianta (jinak TEMPLATE_COLORS).
+const TEMPLATES := {
+	"ring": [
+		"................",
+		"................",
+		"......oooo......",
+		".....oGGGHo.....",
+		"....oGiGGHHo....",
+		"....oHGGGHHo....",
+		".....oHHHHo.....",
+		"....oottttoo....",
+		"...otTo..oTto...",
+		"..otTo....oTto..",
+		"..otTo....oTto..",
+		"..otTo....oTto..",
+		"...otTo..oTto...",
+		"....oTTttTTo....",
+		".....oooooo.....",
+		"................"],
+	"pick": [
+		"................",
+		"....oooooo......",
+		"...oSMMMMMoo....",
+		"..oSMMMMMMMMo...",
+		".oSMooooooMMMo..",
+		".oMo....obo.MNo.",
+		"..o....obdo..oNo",
+		"......obdo....oo",
+		".....obdo.......",
+		"....obdo........",
+		"...obdo.........",
+		"..obdo..........",
+		".obdo...........",
+		"obdo............",
+		"odo.............",
+		".o.............."],
+	"cap": [
+		"................",
+		"................",
+		"................",
+		"......oooo......",
+		"....ooPPPPoo....",
+		"...oPPiPPPPQo...",
+		"..oPPiPPPPPPQo..",
+		"..oPPPPPPPPPQo..",
+		"..oPPPPPPPPQQo..",
+		".oQQQQQQQQQQQQo.",
+		".oooooooooooooo.",
+		"................",
+		"................",
+		"................",
+		"................",
+		"................"],
+	"helmet": [
+		"................",
+		"................",
+		".....oooooo.....",
+		"....oPPPPPQo....",
+		"...oPiPPPPPQo...",
+		"..oPiPPPPPPPQo..",
+		"..oPPPPPPPPPQo..",
+		"..oQPPPPPPPPQo..",
+		"..oQQQQQQQQQQo..",
+		"..oQo......oQo..",
+		"..oQo......oQo..",
+		"...o........o...",
+		"................",
+		"................",
+		"................",
+		"................"],
+	"minehelmet": [
+		"................",
+		".......oo.......",
+		".....oyyyyo.....",
+		"....oPoyyoPo....",
+		"...oPiPooPPQo...",
+		"..oPiPPPPPPPQo..",
+		"..oPPPPPPPPPQo..",
+		"..oQPPPPPPPPQo..",
+		".oQQQQQQQQQQQQo.",
+		".oooooooooooooo.",
+		"..oQo......oQo..",
+		"...o........o...",
+		"................",
+		"................",
+		"................",
+		"................"],
+	"tunic": [
+		"................",
+		"...ooo....ooo...",
+		"..oPPPoooPPPPo..",
+		".oPPPPPiiPPPPPo.",
+		".oPPQPPPPPPQPPo.",
+		".oPQoPPPPPPoQPo.",
+		"..oo.oPPPPo.oo..",
+		".....oSSSSo.....",
+		".....oPPPPo.....",
+		".....oPPPPo.....",
+		".....oPPPPo.....",
+		".....oQPPQo.....",
+		".....oQQQQo.....",
+		".....oooooo.....",
+		"................",
+		"................"],
+	"boots": [
+		"................",
+		"................",
+		"................",
+		"...oooo..oooo...",
+		"...oPPo..oPPo...",
+		"...oPPo..oPPo...",
+		"...oPPo..oPPo...",
+		"...oPPo..oPPo...",
+		"...oPQo..oPQo...",
+		"..oPPQo.oPPQo...",
+		".oPPPQo.oPPPQo..",
+		".oPPPQo.oPPPQo..",
+		".oQQQQo.oQQQQo..",
+		".oooooo.oooooo..",
+		"................",
+		"................"],
+	"gloves": [
+		"................",
+		".....o.o.o......",
+		"....oPoPoPo.....",
+		"....oPoPoPoo....",
+		"....oPPPPPPo....",
+		"..o.oPPPPPPo....",
+		".oPooPPPPPPo....",
+		".oPPoPPPPPQo....",
+		"..oPPPPPPQQo....",
+		"...oPPPPPQo.....",
+		"....oSSSSSo.....",
+		"....oQQQQQo.....",
+		"....oooooo......",
+		"................",
+		"................",
+		"................"],
+	"bread": [
+		"................",
+		"................",
+		"................",
+		"....oooooo......",
+		"..ooPPPPPPoo....",
+		".oPPiPPPPPPPo...",
+		".oPiPPPPPPPQo...",
+		".oPPPPPPPPQQoooo",
+		"..oQQQQQQQQoyyyo",
+		"...ooooooooyyyYo",
+		"..........oyYyYo",
+		"..........oYYYYo",
+		"..........oooooo",
+		"................",
+		"................",
+		"................"],
+	"bowl": [
+		"................",
+		"................",
+		"......o..o......",
+		".......o..o.....",
+		"......o..o......",
+		"................",
+		"..oooooooooooo..",
+		".oGGiGGHGGGHGGo.",
+		".oPPPPPPPPPPPPo.",
+		"..oPiPPPPPPPQo..",
+		"..oPPPPPPPPPQo..",
+		"...oPPPPPPPQo...",
+		"....oQQQQQQo....",
+		".....oooooo.....",
+		"................",
+		"................"],
+	"tooth": [
+		"................",
+		"....o......o....",
+		"....oo....oo....",
+		".....oo..oo.....",
+		"......oooo......",
+		".....oPPPPo.....",
+		".....oPiPQo.....",
+		".....oPiPQo.....",
+		".....oPPPQo.....",
+		"......oPPQo.....",
+		"......oPQo......",
+		".......oQo......",
+		".......oo.......",
+		"................",
+		"................",
+		"................"],
+}
+const TEMPLATE_COLORS := {"i": "fff8e0", "t": "f2c25a", "T": "b07a2a", "S": "8d977f", "M": "b6beb0", "N": "5f7160"}
+## Ikony předmětů do assets/own/items/: název -> [šablona (TEMPLATES nebo ART), barvy podle písmen].
+const VARIANTS := {
+	"ring_sil": ["ring", {"G": "e0504a", "H": "8e2a2a"}],
+	"ring_obr": ["ring", {"G": "5fd06a", "H": "2d7a3a"}],
+	"ring_odl": ["ring", {"G": "d98a3a", "H": "84501e"}],
+	"ring_int": ["ring", {"G": "5a8cff", "H": "2a4a9e"}],
+	"ring_mdr": ["ring", {"G": "b06ae0", "H": "5e3290"}],
+	"ring_cha": ["ring", {"G": "ff8fc8", "H": "b04a82"}],
+	"ring_endurance": ["ring", {"G": "fff3a0", "H": "d0a020"}],
+	"ring_mana": ["ring", {"G": "6ee8f0", "H": "2a8a9e"}],
+	"ring_guard": ["ring", {"G": "d8dde0", "H": "6e7a80", "t": "b6beb0", "T": "5f7160"}],
+	"ring_miner": ["ring", {"G": "3a3a40", "H": "141b1b", "i": "8d977f"}],
+	"old_pickaxe": ["pick", {"S": "b08a60", "M": "8a6a48", "N": "5a4030"}],
+	"prison_pickaxe": ["pick", {}],
+	"sturdy_pickaxe": ["pick", {"S": "d8dde0", "M": "9aa4ac", "N": "4e5860"}],
+	"master_pickaxe": ["pick", {"S": "c8f0ff", "M": "6ab0e0", "N": "2a5a8e", "b": "3a2f8f", "d": "141b1b"}],
+	"cloth_cap": ["cap", {"P": "a8a090", "Q": "6e6858"}],
+	"leather_helmet": ["helmet", {"P": "965340", "Q": "6e3b2c", "i": "f2ad7d"}],
+	"mine_helmet": ["minehelmet", {"P": "9aa4ac", "Q": "4e5860"}],
+	"prison_shirt": ["tunic", {"P": "8c96a8", "Q": "5a6478", "S": "5a6478", "i": "c0c8d8"}],
+	"leather_vest": ["tunic", {"P": "965340", "Q": "6e3b2c", "S": "6e3b2c", "i": "f2ad7d"}],
+	"sturdy_vest": ["tunic", {"P": "7a4430", "Q": "4a2a1c", "S": "f2c25a", "i": "c08060"}],
+	"wooden_clogs": ["boots", {"P": "c89860", "Q": "8a6038"}],
+	"leather_boots": ["boots", {"P": "965340", "Q": "6e3b2c"}],
+	"rag_gloves": ["gloves", {"P": "a8a090", "Q": "6e6858", "S": "6e6858"}],
+	"leather_gloves": ["gloves", {"P": "965340", "Q": "6e3b2c", "S": "f2ad7d"}],
+	"rat_tooth": ["tooth", {"P": "f4ecd0", "Q": "b0a080"}],
+	"bread_cheese": ["bread", {"P": "d8a050", "Q": "9a6a30", "y": "ffe070", "Y": "d0a020"}],
+	"stew": ["bowl", {"P": "965340", "Q": "6e3b2c", "G": "c06030", "H": "8a3a1a", "i": "5fd06a"}],
+	"rat_steak_1": ["rat_meat", {"b": "3a2a24", "d": "141b1b", "p": "5a4030"}],  # spálený
+	"rat_steak_2": ["rat_meat", {"b": "7a3a28", "d": "4a2218", "p": "a86048"}],
+	"rat_steak_3": ["rat_meat", {"b": "b0603a", "d": "7a3a20", "p": "e0a070"}],
+	"rat_steak_4": ["rat_meat", {"b": "c87838", "d": "8a4a1a", "p": "ffd080"}],  # dozlatova
+	"big_rat_tail": ["rat_tail", {"p": "c8a0a0", "b": "5a4a4a", "d": "3a2a2a"}],
+}
+
+
 func _initialize() -> void:
 	var failed := false
 	for name in ART:
-		var rows: Array = ART[name]
-		var img := Image.create(16, 16, false, Image.FORMAT_RGBA8)
-		for y in 16:
-			var row: String = rows[y]
-			if row.length() != 16 or rows.size() != 16:
-				printerr("%s: řádek %d nemá 16 znaků" % [name, y])
-				failed = true
-				continue
-			for x in 16:
-				if row[x] in PALETTE:
-					img.set_pixel(x, y, Color(PALETTE[row[x]]))
-		img.save_png("res://assets/own/%s.png" % name)
+		failed = not _save(ART[name], {}, "res://assets/own/%s.png" % name) or failed
+	for name in VARIANTS:
+		var v: Array = VARIANTS[name]
+		failed = not _save(TEMPLATES.get(v[0], ART.get(v[0])), v[1], "res://assets/own/items/%s.png" % name) or failed
 	quit(1 if failed else 0)
+
+
+func _save(rows: Array, colors: Dictionary, path: String) -> bool:
+	var img := Image.create(16, 16, false, Image.FORMAT_RGBA8)
+	for y in 16:
+		var row: String = rows[y]
+		if row.length() != 16 or rows.size() != 16:
+			printerr("%s: řádek %d nemá 16 znaků" % [path, y])
+			return false
+		for x in 16:
+			var hex: String = colors.get(row[x], TEMPLATE_COLORS.get(row[x], PALETTE.get(row[x], "")))
+			if hex:
+				img.set_pixel(x, y, Color(hex))
+	img.save_png(path)
+	return true

@@ -9,6 +9,8 @@ var lines: PackedStringArray
 var choice_keys: PackedStringArray
 var index := 0
 var portrait: Texture2D  ## portrét mluvčího (nastaví main před start), null = bez portrétu
+var history: Array = []  ## [mluvčí, text] všech řádků, nejnovější na konci (záložka Deník)
+const HISTORY_MAX := 80
 
 @onready var name_label: Label = $Panel/Name
 @onready var text_label: Label = $Panel/Text
@@ -23,6 +25,8 @@ func _ready() -> void:
 func start(speaker: String, keys: PackedStringArray, choices := PackedStringArray()) -> void:
 	lines = _pages(keys)
 	choice_keys = choices
+	for page in lines:
+		_remember(tr(speaker), page)
 	index = 0
 	name_label.text = tr(speaker)
 	$Portrait.texture = portrait
@@ -53,6 +57,8 @@ func advance() -> void:
 
 
 func choose(i: int) -> void:
+	if i < choice_keys.size():
+		_remember(tr("LOG_YOU"), "› " + tr(choice_keys[i]))
 	for child in choice_box.get_children():
 		choice_box.remove_child(child)
 		child.queue_free()
@@ -64,6 +70,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if visible and event.is_action_pressed("ui_accept"):
 		get_viewport().set_input_as_handled()
 		advance()
+
+
+func _remember(who: String, text: String) -> void:
+	history.append([who, text])
+	if history.size() > HISTORY_MAX:
+		history.remove_at(0)
 
 
 ## Dlouhé věty rozdělí na stránky po větách, ať se vejdou do okna (asi 110 znaků).

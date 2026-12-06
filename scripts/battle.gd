@@ -10,6 +10,8 @@ var outcome := ""  ## "" = boj běží, "won", "lost" (0 života), "asleep" (0 e
 var xp_gain := 0
 var rng: RandomNumberGenerator
 
+signal damaged(target: Combatant, amount: int, crit: bool)  ## pro obrazovku boje (čísla, probliknutí, třesení)
+
 
 func _init(heroes: Array, enemies: Array, rng_: RandomNumberGenerator = null) -> void:
 	rng = rng_ if rng_ else RandomNumberGenerator.new()
@@ -145,6 +147,7 @@ func enemy_turn() -> PackedStringArray:
 func _damage(t: Combatant, dmg: int, out: PackedStringArray, crit: bool) -> void:
 	t.hits_taken += 1
 	t.hp = maxi(0, t.hp - dmg)
+	damaged.emit(t, dmg, crit)
 	out.append(tr("LOG_CRIT" if crit else "LOG_HIT") % [tr(t.name_key), dmg])
 	if not t.alive():
 		out.append(tr("LOG_DOWN") % tr(t.name_key))

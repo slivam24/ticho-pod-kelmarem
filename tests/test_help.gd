@@ -52,7 +52,7 @@ func _initialize() -> void:
 	root.get_node("Orders").accept("o1")
 	root.get_node("Quests").state["q_pickaxe"] = {"status": "active", "progress": 0, "since": 1, "alt": false}
 	root.get_node("Quests").changed.emit()
-	check(main.hud.label.text.ends_with("(+1, J)") and not main.hud.label.text.contains("
+	check(main.hud.label.text.ends_with("(+1, J / RB)") and not main.hud.label.text.contains("
 "), "HUD: jeden řádek cíle a počet dalších: " + main.hud.label.text)
 	main.hud.toggle_quests()
 	await process_frame

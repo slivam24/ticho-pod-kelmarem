@@ -291,6 +291,7 @@ func _initialize() -> void:
 	rng.seed = 1
 	main = load("res://scenes/main.tscn").instantiate()
 	root.add_child(main)
+	main.field_events = true  # náhodné události v dolech a na nádvoří (volí první možnost)
 	await process_frame
 	main.battle_ui.delay = 0.0
 	main.mining_ui.delay = 0.0

@@ -152,7 +152,8 @@ func _show_item(id: String) -> void:
 func _show_gear(p: Dictionary) -> void:
 	item_name.text = tr(ItemData.ITEMS[p.id].name)
 	item_name.add_theme_color_override("font_color", QUALITY_COLORS[clampi(p.q - 1, 0, 9)])
-	detail.text = gear_info(p) + "\n" + tr("INV_ENTER_EQUIP")
+	var cmp := Help.gear_compare(p) if Gear.slot_of(p.uid) == "" else ""
+	detail.text = gear_info(p) + ("\n" + cmp if cmp else "") + "\n" + tr("INV_ENTER_EQUIP")
 
 
 

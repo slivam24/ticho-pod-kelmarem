@@ -99,6 +99,7 @@ func _main_page() -> void:
 			_button(tr("MENU_CONTINUE"), func(): picked.emit(["continue", latest_slot()]))
 		_button(tr("MENU_NEW"), func(): picked.emit(["new", -1]))
 		_button(tr("MENU_LOAD"), _slots_page.bind("load"))
+		_button(tr("MENU_VOLUME"), _volume_page)
 		if not OS.has_feature("web"):
 			_button(tr("MENU_QUIT"), func(): picked.emit(["quit", -1]))
 	else:
@@ -106,6 +107,7 @@ func _main_page() -> void:
 		var save := _button(tr("MENU_SAVE"), _slots_page.bind("save"))
 		save.disabled = not can_save
 		_button(tr("MENU_LOAD"), _slots_page.bind("load"))
+		_button(tr("MENU_VOLUME"), _volume_page)
 		_button(tr("MENU_TO_TITLE"), func(): picked.emit(["title", -1]))
 	_focus_first()
 
@@ -124,6 +126,30 @@ func _slots_page(action: String) -> void:
 	_focus_first()
 
 
+## Hlasitost hudby a zvuků: Enter přidá 10 % (po 100 % zpět na 0), šipky vlevo a vpravo ubírají a přidávají.
+func _volume_page(focus := 0) -> void:
+	_on_slots = true  # Esc vrátí na hlavní stránku
+	title.text = tr("MENU_VOLUME")
+	subtitle.text = ""
+	note.text = tr("VOLUME_HINT")
+	_clear()
+	_button(tr("VOLUME_MUSIC") % roundi(Sound.music_volume * 100), _step_volume.bind(0, 0.1, true))
+	_button(tr("VOLUME_SFX") % roundi(Sound.sfx_volume * 100), _step_volume.bind(1, 0.1, true))
+	_button(tr("MENU_BACK"), _main_page)
+	list.get_child(focus).grab_focus()
+
+
+func _step_volume(which: int, step: float, wrap := false) -> void:
+	var v: Array = [Sound.music_volume, Sound.sfx_volume]
+	v[which] += step
+	if wrap and v[which] > 1.05:
+		v[which] = 0.0
+	Sound.set_volume(v[0], v[1])
+	if which == 1:
+		Sound.sfx("coin")  # ukázka hlasitosti zvuků
+	_volume_page(which)
+
+
 func _slot_pressed(action: String, i: int) -> void:
 	if action == "save" and not slot_info(i).is_empty() and _confirm != i:
 		_confirm = i  # obsazená pozice: druhý Enter ji přepíše
@@ -133,6 +159,12 @@ func _slot_pressed(action: String, i: int) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if visible and title.text == tr("MENU_VOLUME") and (event.is_action_pressed("ui_left") or event.is_action_pressed("ui_right")):
+		var i := list.get_children().find(get_viewport().gui_get_focus_owner())
+		if i in [0, 1]:
+			get_viewport().set_input_as_handled()
+			_step_volume(i, 0.1 if event.is_action_pressed("ui_right") else -0.1)
+			return
 	if not visible or not event.is_action_pressed("ui_cancel"):
 		return
 	get_viewport().set_input_as_handled()

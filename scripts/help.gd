@@ -90,6 +90,8 @@ static func gear_text(p: Dictionary) -> String:
 		fx.append(_t("HELP_GEAR_MINING") % [it.mining, Hero.mining_level() + it.mining])
 	if it.get("energy", 0) > 0:
 		fx.append(_t("HELP_GEAR_ENERGY") % [it.energy, Hero.c.max_energy])
+	if it.get("mana", 0) > 0:
+		fx.append(_t("HELP_GEAR_MANA") % [it.mana, Hero.c.max_mana])
 	for stat in it.get("points", {}):
 		fx.append(_t("HELP_GEAR_POINT") % [_t("STAT_" + stat.to_upper()), it.points[stat], Hero.mod(stat)])
 	var lines := PackedStringArray()
@@ -163,3 +165,43 @@ static func _miss_text(qid: String, key: String) -> String:
 
 static func _t(key: String) -> String:
 	return TranslationServer.translate(key)
+
+
+## Porovnání kusu z batohu s tím, co je teď nasazené: co se změní, když ho hrdina nasadí (rozhodl uživatel 6. 12. 2026).
+## Spočítá se nanečisto: kus se na chvíli nasadí místo současného a pak se vše vrátí.
+static func gear_compare(p: Dictionary) -> String:
+	var slot: String = ItemData.ITEMS[p.id].slot
+	if slot == "ring":
+		slot = ""
+		for r in Gear.RINGS:
+			if not Gear.equipped.has(r):
+				slot = r
+				break
+		if slot == "":
+			return _t("CMP_RINGS_FULL")
+	var c := Hero.c
+	var keep := [c.hp, c.energy, c.mana]
+	var before := _snapshot()
+	var saved: Dictionary = Gear.equipped.duplicate()
+	Gear.equipped[slot] = p.uid
+	Hero._recompute()
+	var after := _snapshot()
+	Gear.equipped = saved
+	Hero._recompute()
+	c.hp = keep[0]
+	c.energy = keep[1]
+	c.mana = keep[2]
+	var parts := PackedStringArray()
+	for key in before:
+		if before[key] != after[key]:
+			parts.append("%s %s → %s" % [key, before[key], after[key]])
+	return _t("CMP_HEAD") + " " + (", ".join(parts) if not parts.is_empty() else _t("CMP_SAME"))
+
+
+static func _snapshot() -> Dictionary:
+	var c := Hero.c
+	var out := {_t("CMP_DEF"): c.defense, _t("CMP_ZONE"): "%d %%" % roundi(mining_zone() * 100),
+		_t("CMP_MINING"): Hero.mining_level() + Gear.mining_bonus(), _t("CMP_ENERGY"): c.max_energy, _t("CMP_MANA"): c.max_mana}
+	for stat in Hero.BASE_MODS:
+		out[_t("STAT_" + stat.to_upper())] = "%+d" % Hero.mod(stat)
+	return out

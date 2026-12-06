@@ -31,7 +31,11 @@ var group_rng := RandomNumberGenerator.new()
 var hunger_warned := 0  ## den, kdy Jirka naposledy upozornil na jídlo
 var intro: Node  ## Intro (scripts/intro.gd)
 var game_menu: Node  ## úvodní menu a pauza (scripts/game_menu.gd)
+var dialog_log: Node  ## záložka Deník (scripts/dialog_log.gd)
+var tracker: Node2D  ## šipka k cíli sledovaného úkolu (scripts/tracker.gd)
+var map_view: CanvasLayer  ## mapa na M (scripts/map_view.gd)
 var autosave := false  ## ranní automatické uložení; v testech vypnuté, ať nepřepíšou hráčovu hru
+var field_events := false  ## náhodné události přes den (FieldEvents); testy bez okna je mají vypnuté, robot zapnuté
 
 ## Osvětlení (docs: mapa-tabora-a-dolu, Osvětlení): barva mapy podle scény, nádvoří večer modré, v tmavých oblastech světlo kolem hrdiny.
 const LIGHTS := {"mine2.tscn": Color(0.72, 0.7, 0.8), "mine3.tscn": Color(0.3, 0.28, 0.38), "dungeon.tscn": Color(0.26, 0.24, 0.32)}
@@ -42,11 +46,7 @@ var torch := PointLight2D.new()
 
 func _ready() -> void:
 	player.moved.connect(_on_player_moved)
-	for pair in [["ui_up", KEY_W], ["ui_left", KEY_A], ["ui_down", KEY_S], ["ui_right", KEY_D]]:  # WASD vedle šipek
-		var key := InputEventKey.new()
-		key.physical_keycode = pair[1]
-		if not InputMap.action_has_event(pair[0], key):
-			InputMap.action_add_event(pair[0], key)
+	bind_inputs()
 	player.interact.connect(_on_player_interact)
 	dialog.finished.connect(_after_dialog)
 	intro = preload("res://scripts/intro.gd").new(self)
@@ -66,11 +66,19 @@ func _ready() -> void:
 	torch.energy = 0.9
 	player.add_child(torch)
 	Day.changed.connect(apply_light)
+	Quests.goal_done.connect(_on_goal_done)
+	tracker = preload("res://scripts/tracker.gd").new(self)
+	add_child(tracker)
+	map_view = preload("res://scripts/map_view.gd").new(self)
+	add_child(map_view)
+	dialog_log = preload("res://scripts/dialog_log.gd").new()
+	add_child(dialog_log)
 	game_menu = preload("res://scripts/game_menu.gd").new()
 	add_child(game_menu)
 	load_map(start_map, start_cell)
 	if DisplayServer.get_name() != "headless":  # testy menu i úvod přeskočí, hraje je test_menu a test_intro
 		autosave = true
+		field_events = true
 		title_screen()
 
 
@@ -122,6 +130,35 @@ func pause_menu() -> void:
 func autosave_now() -> void:
 	if autosave:
 		save_game(game_menu.slot_path(0))
+
+
+## Ovládání klávesnicí i gamepadem na jednom místě (rozhodl Claude, lze změnit):
+## A potvrdit, B zpět, X batoh, Y postava, LB / RB záložky, Start pauza, Back mapa, L3 / R3 lektvar života / energie.
+const BINDINGS := {
+	"ui_up": [[KEY_W], []], "ui_left": [[KEY_A], []], "ui_down": [[KEY_S], []], "ui_right": [[KEY_D], []],
+	"menu": [[], [JOY_BUTTON_Y]], "inventory": [[], [JOY_BUTTON_X]], "quests": [[], [JOY_BUTTON_RIGHT_SHOULDER]],
+	"tab_prev": [[KEY_Q], [JOY_BUTTON_LEFT_SHOULDER]], "tab_next": [[KEY_E], [JOY_BUTTON_RIGHT_SHOULDER]],
+	"pause": [[KEY_ESCAPE], [JOY_BUTTON_START]], "map": [[KEY_M], [JOY_BUTTON_BACK]],
+	"potion_heal": [[KEY_1], [JOY_BUTTON_LEFT_STICK]], "potion_energy": [[KEY_2], [JOY_BUTTON_RIGHT_STICK]], "potion_mana": [[KEY_3], []],
+}
+
+
+static func bind_inputs() -> void:
+	for action in BINDINGS:
+		if not InputMap.has_action(action):
+			InputMap.add_action(action)
+		var events: Array[InputEvent] = []
+		for k in BINDINGS[action][0]:
+			var e := InputEventKey.new()
+			e.physical_keycode = k
+			events.append(e)
+		for b in BINDINGS[action][1]:
+			var e := InputEventJoypadButton.new()
+			e.button_index = b
+			events.append(e)
+		for e in events:
+			if not InputMap.action_has_event(action, e):
+				InputMap.action_add_event(action, e)
 
 
 ## Po dialogu: když odměna za úkol přinesla novou úroveň, rovnou nabídne rozdělení bodu.
@@ -186,6 +223,8 @@ func load_map(path: String, cell: Vector2i, report := true) -> void:
 		if map is MineArea:
 			Day.enter_mine()
 			intro.on_mine_entered()
+		if map.scene_file_path.get_file() == "prison.tscn" and Day.intro >= Day.INTRO_DONE:
+			field_event.call_deferred("yard")
 
 
 const RAT_SPACING := 5  ## skupiny krys stojí aspoň tolik dlaždic od sebe
@@ -267,6 +306,7 @@ func save_game(path := SAVE_PATH) -> bool:
 		"reputation": Reputation.to_save(),
 		"gear": Gear.to_save(),
 		"orders": Orders.to_save(),
+		"tracked": Quests.tracked,
 		"meta": {"day": Day.day, "level": Hero.level(),"place": map.scene_file_path.get_file().get_basename(),
 			"time": Time.get_datetime_string_from_system(false, true).left(16), "unix": Time.get_unix_time_from_system()},  # jen pro seznam pozic
 	}
@@ -304,6 +344,8 @@ func load_game(path := SAVE_PATH) -> bool:
 	Reputation.load_state(data.get("reputation"))
 	Day.load_state(data.get("day"))  # po hrdinovi: bez uloženého dne se norma spočítá z jeho úrovně těžby
 	Orders.load_state(data.get("orders"))
+	var tr_id = data.get("tracked", "")
+	Quests.tracked = tr_id if tr_id is String and Quests.status(tr_id) == "active" else ""
 	load_map(map_path, cell, false)
 	player.facing = facing
 	return true
@@ -334,9 +376,22 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		open_menu(0)
 		return
-	if event.is_action_pressed("ui_cancel") and not player.blocked():
+	if (event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")) and not player.blocked():
 		get_viewport().set_input_as_handled()
 		pause_menu()
+		return
+	if event.is_action_pressed("map") and not player.blocked():
+		get_viewport().set_input_as_handled()
+		player.busy = true
+		map_view.open()
+		await map_view.closed
+		player.busy = false
+		return
+	for pair in [["potion_heal", "potion_healing"], ["potion_energy", "potion_energy"], ["potion_mana", "potion_mana"]]:
+		if event.is_action_pressed(pair[0]) and not player.blocked():
+			get_viewport().set_input_as_handled()
+			quick_potion(pair[1])
+			return
 
 
 func _on_player_moved(cell: Vector2i) -> void:
@@ -454,6 +509,9 @@ func _active_quests() -> Array:
 func announce_quests(before: Array) -> void:
 	for id in _active_quests():
 		if not id in before:
+			Sound.sfx("quest_new")
+			if Quests.status(Quests.tracked) != "active":
+				Quests.tracked = id  # nic se nesleduje: nový úkol dostane šipku
 			notice(PackedStringArray([tr("QUEST_NEW") % tr(Quests.QUESTS[id].title), quest_log.describe(id)]))
 			await dialog.finished
 			await _settle()
@@ -550,7 +608,7 @@ func eat() -> void:
 func open_menu(tab: int) -> void:
 	player.busy = true
 	while true:
-		var screen: CanvasLayer = [inventory_ui, character, character, quest_log][tab]
+		var screen: CanvasLayer = [inventory_ui, character, character, quest_log, dialog_log][tab]
 		if screen == character:
 			character.open("abilities" if tab == 2 else "stats")
 		else:
@@ -562,7 +620,7 @@ func open_menu(tab: int) -> void:
 			continue
 		if screen.switch == 0:
 			break
-		tab = wrapi(tab + screen.switch, 0, 4)
+		tab = wrapi(tab + screen.switch, 0, 5)
 	player.busy = false
 
 
@@ -752,6 +810,8 @@ func start_mining(vein: Vein) -> void:
 		collapse()
 	else:
 		hud.show_message(msg)
+		if map is MineArea:
+			await field_event("mine")
 	player.busy = false
 
 
@@ -815,3 +875,37 @@ func _workshop(npc: Npc) -> void:
 	workshop_ui.open()
 	await workshop_ui.closed
 	player.busy = false
+
+
+## Rychlý lektvar mimo boj (1, 2, 3 nebo L3 / R3). V boji ho řeší obrazovka boje.
+func quick_potion(id: String) -> void:
+	var name := tr(ItemData.ITEMS[id].name)
+	if Inventory.count(id) == 0:
+		hud.show_message(tr("QUICK_NONE") % name)
+		return
+	var out := Inventory.use(id, Hero.c)
+	Sound.sfx("heal")
+	hud.show_message(tr("QUICK_USED") % [name, Inventory.count(id)] + "  " + " ".join(out))
+
+
+## Cíl úkolu splněný: zvuk a hláška, za kým se vrátit.
+func _on_goal_done(id: String) -> void:
+	Sound.sfx("goal_done")
+	var giver: String = quest_log.GIVERS.get(id, "")
+	hud.show_message(tr("GOAL_DONE") % [tr(Quests.QUESTS[id].title), tr(giver)] if giver else tr("GOAL_DONE_SHORT") % tr(Quests.QUESTS[id].title))
+
+
+## Náhodná událost v dolech nebo na nádvoří: dialog s volbou, nejvýš jedna za den.
+func field_event(where: String) -> void:
+	if not field_events or (where == "yard" and player.blocked()):  # po těžbě je hrdina ještě zaneprázdněný
+		return
+	var id := FieldEvents.roll(where, group_rng)
+	if id == "":
+		return
+	player.busy = true
+	dialog.portrait = null
+	dialog.start("", PackedStringArray(FieldEvents.EVENTS[id].lines), FieldEvents.choices(id))
+	var i: int = await dialog.chosen
+	dialog.start("", FieldEvents.choose(id, i, group_rng))
+	await dialog.finished
+	await _settle()

@@ -4,6 +4,7 @@ extends Node
 ## Úkoly kapitoly 1 rozhodnuté 4. 12. 2026 (docs: pribeh-kapitola-1, Úkoly).
 
 signal changed
+signal goal_done(id: String)  ## cíl úkolu právě splněný (zbývá odevzdat)
 
 ## Texty jsou klíče z translations/texts.csv. "event" je jméno události z report(), "count" kolikrát.
 ## Volitelné:
@@ -212,6 +213,7 @@ const RELEASE_QUESTS := ["q_pickaxe", "q_dispute", "q_sick", "q_package", "q_s1"
 var state := {}  ## id -> {"status": "active"|"done", "progress": int}
 var rng := RandomNumberGenerator.new()
 var gates := true  ## false = testy, které nechtějí čekat na dny a podmínky spouštěčů
+var tracked := ""  ## sledovaný úkol: k jeho cíli ukazuje šipka (vybírá se v záložce Úkoly, Enter)
 
 
 func status(id: String) -> String:
@@ -413,6 +415,8 @@ func report(event: String, amount := 1) -> bool:
 		if s.status == "active" and QUESTS[id].event == event and s.progress < QUESTS[id].count:
 			s.progress = mini(QUESTS[id].count, s.progress + amount)
 			counted = true
+			if s.progress >= QUESTS[id].count:
+				goal_done.emit(id)
 			changed.emit()
 	return counted
 
@@ -420,7 +424,11 @@ func report(event: String, amount := 1) -> bool:
 ## Text pro ukazatel: aktivní úkoly s průběhem.
 func active_text() -> String:
 	var out := PackedStringArray()
-	for id in state:
+	var ids := state.keys()
+	if ids.has(tracked):  # sledovaný úkol první
+		ids.erase(tracked)
+		ids.push_front(tracked)
+	for id in ids:
 		if state[id].status == "active":
 			out.append(("%s (%d/%d)" % [tr(QUESTS[id].title), state[id].progress, QUESTS[id].count]) if QUESTS[id].count > 0 else tr(QUESTS[id].title))
 	return "\n".join(out)
@@ -437,6 +445,7 @@ func load_state(data) -> bool:
 				and (s.get("progress") is float or s.get("progress") is int):
 			loaded[id] = {"status": s.status, "progress": int(s.progress), "since": int(s.get("since", 0)), "alt": bool(s.get("alt", false))}
 	state = loaded
+	tracked = ""  # nastaví main.load_game z uložené hry
 	changed.emit()
 	return true
 

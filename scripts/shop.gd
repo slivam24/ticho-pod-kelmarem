@@ -9,7 +9,8 @@ const BLACK_ORE := 3  ## rudu Pištík vykupuje dráž než obchodník
 const BLACK_ORE_FRIEND := 4  ## při reputaci u vězňů 30+
 ## Hodnota hotových kusů (základ prodeje i zakázek, docs: Prodej vyrobených kusů).
 const PIECE_VALUE := {"cloth_cap": 6, "rag_gloves": 6, "leather_boots": 15, "leather_gloves": 18, "leather_helmet": 24, "leather_vest": 36, "sturdy_vest": 60,
-		"ring_sil": 24, "ring_obr": 24, "ring_odl": 24, "ring_int": 24, "ring_mdr": 24, "ring_cha": 24, "ring_endurance": 24}
+		"ring_sil": 24, "ring_obr": 24, "ring_odl": 24, "ring_int": 24, "ring_mdr": 24, "ring_cha": 24, "ring_endurance": 24,
+		"ring_miner": 24, "ring_guard": 30, "ring_mana": 30}
 const QUALITY_COEF := [0.25, 0.5, 0.75, 1.0]  ## Zmetek, Špatná, Slabá, Normální a výš
 
 

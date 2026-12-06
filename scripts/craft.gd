@@ -22,6 +22,9 @@ const RECIPES := {
 	"ring_obr": {"game": "ring", "level": 5, "in": {"copper_wire": 4}, "piece": "ring_obr"},
 	"ring_mdr": {"game": "ring", "level": 6, "in": {"copper_wire": 4}, "piece": "ring_mdr"},
 	"ring_int": {"game": "ring", "level": 7, "in": {"copper_wire": 4}, "piece": "ring_int"},
+	"ring_miner": {"game": "ring", "level": 4, "in": {"copper_wire": 4}, "piece": "ring_miner"},
+	"ring_guard": {"game": "ring", "level": 6, "in": {"copper_wire": 4}, "piece": "ring_guard"},
+	"ring_mana": {"game": "ring", "level": 7, "in": {"copper_wire": 4}, "piece": "ring_mana"},
 	"ring_cha": {"game": "ring", "level": 8, "in": {"copper_wire": 4}, "piece": "ring_cha"},
 }
 ## Materiál a minihra opravy u stolu (kus bez záznamu opravuje jen Lubor za zlaťáky).
@@ -31,6 +34,7 @@ const REPAIR := {
 	"leather_gloves": ["tanned_leather", "stitch"], "sturdy_vest": ["tanned_leather", "stitch"],
 	"ring_odl": ["copper_wire", "ring"], "ring_sil": ["copper_wire", "ring"], "ring_endurance": ["copper_wire", "ring"],
 	"ring_obr": ["copper_wire", "ring"], "ring_mdr": ["copper_wire", "ring"], "ring_int": ["copper_wire", "ring"], "ring_cha": ["copper_wire", "ring"],
+	"ring_miner": ["copper_wire", "ring"], "ring_guard": ["copper_wire", "ring"], "ring_mana": ["copper_wire", "ring"],
 }
 ## Událost stopy V: recept -> [událost, nejmenší kvalita]. Zpracování (cihla) se počítá podle přesnosti stejně.
 const EVENTS := {"cloth_cap": "craft_cap", "smelt": "craft_brick", "leather_gloves": "craft_gloves", "ring_endurance": "craft_ring"}
