@@ -3,6 +3,33 @@ MSG_SAVED,Uloženo
 MSG_SAVE_FAILED,Uložení se nepovedlo
 MSG_LOADED,Načteno
 MSG_NO_SAVE,Žádná uložená hra
+GAME_TITLE,Ticho pod Kelmarem
+GAME_SUBTITLE,Šachty volají
+PAUSE_TITLE,Pauza
+PAUSE_SAVE_WHERE,Uložit jde jen v ubikaci. Hra se sama ukládá každé ráno.
+MENU_CONTINUE,Pokračovat
+MENU_NEW,Nová hra
+MENU_LOAD,Načíst hru
+MENU_SAVE,Uložit hru
+MENU_QUIT,Konec
+MENU_RESUME,Zpět do hry
+MENU_TO_TITLE,Hlavní menu
+SLOTS_HINT,Enter vybrat · Esc zpět
+SLOT_AUTO,Ranní
+SLOT_N,Pozice %d
+SLOT_EMPTY,prázdná
+SLOT_INFO,"den %d, úr. %d, %s (%s)"
+SLOT_OVERWRITE,Pozice %d je obsazená. Enter znovu ji přepíše.
+PLACE_OFFICE,kancelář
+PLACE_YARD,nádvoří
+PLACE_QUARTERS,ubikace
+PLACE_CANTEEN,jídelna
+PLACE_WORKSHOP,dílna
+PLACE_CORNER,koutek
+PLACE_MINE1,doly 1
+PLACE_MINE2,doly 2
+PLACE_MINE3,doly 3
+PLACE_TUNNEL,tunel
 HERO_NAME,Šaman
 EN_RAT,Krysa
 AB_CURE,Léčení

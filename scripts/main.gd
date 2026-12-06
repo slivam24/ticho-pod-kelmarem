@@ -30,6 +30,8 @@ var map: Node2D
 var group_rng := RandomNumberGenerator.new()
 var hunger_warned := 0  ## den, kdy Jirka naposledy upozornil na jídlo
 var intro: Node  ## Intro (scripts/intro.gd)
+var game_menu: Node  ## úvodní menu a pauza (scripts/game_menu.gd)
+var autosave := false  ## ranní automatické uložení; v testech vypnuté, ať nepřepíšou hráčovu hru
 
 ## Osvětlení (docs: mapa-tabora-a-dolu, Osvětlení): barva mapy podle scény, nádvoří večer modré, v tmavých oblastech světlo kolem hrdiny.
 const LIGHTS := {"mine2.tscn": Color(0.72, 0.7, 0.8), "mine3.tscn": Color(0.3, 0.28, 0.38), "dungeon.tscn": Color(0.26, 0.24, 0.32)}
@@ -64,9 +66,62 @@ func _ready() -> void:
 	torch.energy = 0.9
 	player.add_child(torch)
 	Day.changed.connect(apply_light)
+	game_menu = preload("res://scripts/game_menu.gd").new()
+	add_child(game_menu)
 	load_map(start_map, start_cell)
-	if Day.intro == 0 and DisplayServer.get_name() != "headless":  # testy úvod přeskočí, hraje ho test_intro
+	if DisplayServer.get_name() != "headless":  # testy menu i úvod přeskočí, hraje je test_menu a test_intro
+		autosave = true
+		title_screen()
+
+
+## Úvodní menu. Načíst jde i rozbitou pozici zkusit, při chybě se menu vrátí.
+func title_screen() -> void:
+	player.busy = true
+	while true:
+		var r: Array = await game_menu.run("title")
+		match r[0]:
+			"new":
+				new_game()
+				return
+			"continue", "load":
+				if load_game(game_menu.slot_path(r[1])):
+					player.busy = false
+					return
+				hud.show_message(tr("MSG_NO_SAVE"))
+			"quit":
+				get_tree().quit()
+				return
+
+
+## Nová hra: vše od začátku a úvod v kanceláři.
+func new_game() -> void:
+	Quests.load_state({})
+	for n in [Gear, Hero, Inventory, Reputation, Day, Orders]:  # Gear před Hero: maxima z vybavení
+		n.reset()
+	load_map(start_map, start_cell, false)
+	player.busy = false
+	if Day.intro == 0:
 		intro.start()
+
+
+## Pauza na Esc: uložit jde jen v ubikaci (docs: design-dokument, Ukládání).
+func pause_menu() -> void:
+	player.busy = true
+	var r: Array = await game_menu.run("pause", map.scene_file_path == QUARTERS)
+	player.busy = false
+	match r[0]:
+		"save":
+			hud.show_message(tr("MSG_SAVED" if save_game(game_menu.slot_path(r[1])) else "MSG_SAVE_FAILED"))
+		"load":
+			hud.show_message(tr("MSG_LOADED" if load_game(game_menu.slot_path(r[1])) else "MSG_NO_SAVE"))
+		"title":
+			title_screen()
+
+
+## Každé ráno (po spánku i kolapsu) se hra uloží do automatické pozice.
+func autosave_now() -> void:
+	if autosave:
+		save_game(game_menu.slot_path(0))
 
 
 ## Po dialogu: když odměna za úkol přinesla novou úroveň, rovnou nabídne rozdělení bodu.
@@ -212,6 +267,8 @@ func save_game(path := SAVE_PATH) -> bool:
 		"reputation": Reputation.to_save(),
 		"gear": Gear.to_save(),
 		"orders": Orders.to_save(),
+		"meta": {"day": Day.day, "level": Hero.level(),"place": map.scene_file_path.get_file().get_basename(),
+			"time": Time.get_datetime_string_from_system(false, true).left(16), "unix": Time.get_unix_time_from_system()},  # jen pro seznam pozic
 	}
 	# Zápis přes dočasný soubor: výpadek uprostřed zápisu nepoškodí poslední uloženou hru.
 	var tmp := path + ".tmp"
@@ -277,13 +334,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		open_menu(0)
 		return
-	if not (event is InputEventKey and event.pressed and not event.echo):
-		return
-	match event.keycode:
-		KEY_F5:
-			hud.show_message(tr("MSG_SAVED" if save_game() else "MSG_SAVE_FAILED"))
-		KEY_F9:
-			hud.show_message(tr("MSG_LOADED" if load_game() else "MSG_NO_SAVE"))
+	if event.is_action_pressed("ui_cancel") and not player.blocked():
+		get_viewport().set_input_as_handled()
+		pause_menu()
 
 
 func _on_player_moved(cell: Vector2i) -> void:
@@ -382,6 +435,7 @@ func collapse(robbed := false) -> void:
 		load_map(map.get_meta("return_map", QUARTERS), map.get_meta("return_cell", QUARTERS_CELL), false)
 	else:
 		load_map(map.scene_file_path, player.cell, false)  # nový den: obnoví žíly a nepřátele
+	autosave_now()
 	lines.append(tr("DAY_COLLAPSE_WAKE") % Day.day)
 	notice(lines + events + _morning_news())
 	await dialog.finished
@@ -434,6 +488,7 @@ func sleep_in_bed() -> void:
 	await offer_steak()
 	var events := Day.sleep(true)
 	load_map(map.scene_file_path, player.cell, false)
+	autosave_now()
 	var hints: Array = []
 	for key in Quests.morning_starts():
 		hints.append(tr(key))

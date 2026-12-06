@@ -431,3 +431,14 @@ Uživatel zadal opravy, podrobnosti rozhodl Claude a lze je změnit.
 - Hra se jmenuje **Ticho pod Kelmarem**. Původní pracovní název se už nepoužívá a zmizel ze hry, dokumentů, exe i repozitáře.
 - Název vychází z vlastního světa: hory Kelmaru a duch ticha, nejstarší z duchů.
 - Repo na GitHubu je `ticho-pod-kelmarem` a bude veřejné, aby šel sdílet odkaz na stažení exe.
+
+## Úvodní menu a ukládání (6. 12. 2026)
+
+Požadavek uživatele: po spuštění menu s volbou spustit nebo načíst hru. Podrobnosti rozhodl Claude, lze změnit.
+
+- **Úvodní menu:** Pokračovat (nejnovější uložená hra), Nová hra, Načíst hru, Konec. Ve webové verzi Konec chybí.
+- **Pozice:** jedna ranní (automatická) a tři ruční. U každé je den, úroveň, místo a čas uložení. Obsazenou pozici přepíše až druhé potvrzení.
+- **Automatické ukládání:** každé ráno, po spánku v posteli i po kolapsu.
+- **Ruční ukládání:** jen v ubikaci, přes pauzu na Esc (Zpět do hry, Uložit hru, Načíst hru, Hlavní menu). Mimo ubikaci je Uložit zašedlé s vysvětlením.
+- Zkušební klávesy F5 a F9 jsou zrušené. Tím neplatí dřívější „Ukládání F5 zůstává kdekoli“; platí pravidlo z design dokumentu (ručně jen v ubikaci).
+- Ukládání kdykoli podle obtížnosti zůstává otevřené (otázka 3).
