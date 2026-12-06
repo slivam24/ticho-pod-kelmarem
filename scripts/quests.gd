@@ -156,7 +156,7 @@ const QUESTS := {
 		"progress": ["Q8_PROGRESS"],
 		"turn_in": ["Q8_TURN_IN"],
 		"done": ["Q8_DONE"],
-		"reward": {"xp": 8, "rep": {"inmates": 4}, "items": {"sturdy_pickaxe": 1}},
+		"reward": {"xp": 8, "rep": {"inmates": 4}, "items": {"past_pickaxe": 1}},
 	},
 	## Stopa výrobce V1 až V5 (docs: pribeh-kapitola-1, Mistr Lubor Šik). Nepovinná, vlastní limit jednoho rozpracovaného. Události hlásí výroba (C3).
 	"q_v1": {

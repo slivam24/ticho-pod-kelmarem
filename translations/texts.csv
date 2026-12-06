@@ -459,8 +459,8 @@ IT_COPPER_BRICK,Měděná cihla
 IT_COPPER_BRICK_DESC,"Přetavená měď, těžká jako kámen. Takové se dávají pod podpěry štol."
 IT_SEAL_FRAGMENT,Zlomek pečeti
 IT_SEAL_FRAGMENT_DESC,"Kus vosku s polovinou znaku. Znak jsi už někde viděl, na složce od Valeka."
-IT_STURDY_PICKAXE,Pevný krumpáč
-IT_STURDY_PICKAXE_DESC,"Starý, ale vyrobený na jisto. Patřil člověku, jehož tělo teď neseš ty."
+IT_PAST_PICKAXE,Pevný krumpáč
+IT_PAST_PICKAXE_DESC,"Starý, ale vyrobený na jisto. Patřil člověku, jehož tělo teď neseš ty. Širší zelená zóna a silnější údery (těžba +1)."
 HINT_Q6,"Valek si v dole prohlížel podpěry a netvářil se spokojeně."
 HINT_Q7,"U Valeka na stole přibyl list papíru s čárkami. Asi počty krys."
 HINT_Q8,"Dorgan se na tebe zadíval, jako by chtěl něco říct o tvé minulosti."
@@ -774,6 +774,7 @@ HUD_LIST_TITLE,Úkoly a zakázky (J / RB: zavřít)
 HUD_LIST_EMPTY,Žádné rozpracované úkoly.
 FOOD_ATE,Snědl jsi: %s
 FOOD_FULL,"Dnes už jsi jedl dvakrát, víc se do tebe nevejde."
+ITEM_FULL,"Teď by to nic nepřidalo, máš plno. Lektvar si schováš."
 FOOD_HEAVY_MORNING,Těžký žaludek: ráno o %d energie méně
 
 GUARD_1,"Stráž tě sleduje: „Do dolů projdeš bránou. A nezdržuj.“"

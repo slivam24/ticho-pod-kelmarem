@@ -81,7 +81,7 @@ func _initialize() -> void:
 	q.talk("q_trace")
 	q.report("find_seal")
 	q.talk("q_trace")
-	check(q.status("q_trace") == "done" and inv.count("sturdy_pickaxe") == 1 and rep.inmates == inm + 4, "úkol 8: Pevný krumpáč, vězni +4")
+	check(q.status("q_trace") == "done" and inv.count("past_pickaxe") == 1 and rep.inmates == inm + 4, "úkol 8: Pevný krumpáč, vězni +4")
 
 	# Uložení příznaku alt
 	q.state.q_pests = {"status": "active", "progress": 0, "alt": true}

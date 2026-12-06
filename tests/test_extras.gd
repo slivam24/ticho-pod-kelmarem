@@ -51,7 +51,9 @@ func _initialize() -> void:
 		gear.equip(p.uid)
 	check(gear.defense() == 1 and gear.mana_bonus() == 2 and gear.zone_bonus() == 3, "prsteny: obrana 1, mana 2, zóna 3")
 	for id in ["ring_guard", "ring_mana", "ring_miner"]:
-		check(root.get_node("Craft").RECIPES.has(id) and root.get_node("Craft").REPAIR.has(id), "recept a oprava " + id)
+		check(root.get_node("Craft").RECIPES.has(id) and root.get_node("Craft").repair_info(id) == ["copper_wire", "ring"], "recept a oprava " + id)
+	var craft = root.get_node("Craft")
+	check(craft.repair_info("sturdy_vest") == ["tanned_leather", "stitch"] and craft.repair_info("cloth_cap") == ["rag", "stitch"] and craft.repair_info("past_pickaxe").is_empty(), "oprava podle receptu, krumpáč jen u Lubora")
 	var missing := ItemData.ITEMS.keys().filter(func(id): return not ResourceLoader.exists(ItemData.ITEMS[id].icon))
 	check(missing.is_empty(), "všechny ikony existují " + str(missing))
 
@@ -60,6 +62,10 @@ func _initialize() -> void:
 	hero.c.hp = 1
 	main.quick_potion("potion_healing")
 	check(hero.c.hp > 1 and inv.count("potion_healing") == 0, "lektvar na klávesu 1")
+	inv.add("potion_healing")
+	hero.c.hp = hero.c.max_hp
+	main.quick_potion("potion_healing")
+	check(inv.count("potion_healing") == 1, "při plném zdraví se lektvar nevypije")
 
 	# Deník rozhovorů
 	main.dialog.start("NPC_DORGAN", PackedStringArray(["DORGAN_1"]))
@@ -85,4 +91,33 @@ func _initialize() -> void:
 	inv.gold = 0
 	fe.choose("fe_pouch", 0, rng)
 	check(inv.gold == 6, "nechat si měšec: +6 zlaťáků")
+
+	# Událost při vstupu na nádvoří: ukáže volby a po nich hrdinu pustí
+	day.intro = day.INTRO_DONE
+	day.field_event = false
+	main.field_events = true
+	main.group_rng.seed = 3
+	for attempt in 60:  # 15 % na vstup, pevný seed: padne vždy ve stejném pokusu
+		main.player.busy = false
+		main.load_map(YARD, Vector2i(10, 10))
+		for i in 3:
+			await process_frame
+		if main.dialog.visible:
+			break
+	var shown: bool = main.dialog.visible
+	main.dialog.advance()  # volby se ukážou po textu
+	var n_choices: int = main.dialog.choice_box.get_child_count()
+	check(shown and n_choices == 2 and day.field_event, "na nádvoří vyskočí událost s volbou")
+	main.dialog.choose(n_choices - 1)
+	await process_frame
+	while main.dialog.visible:
+		main.dialog.advance()
+		await process_frame
+	for i in 5:
+		await process_frame
+	check(not main.player.blocked(), "po události se hrdina může hýbat")
+	main.load_map(YARD, Vector2i(10, 10))
+	for i in 5:
+		await process_frame
+	check(not main.dialog.visible, "druhá událost ten den nepřijde")
 	quit(1 if failed else 0)

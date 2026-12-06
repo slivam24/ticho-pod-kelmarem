@@ -42,6 +42,7 @@ const ITEMS := {
 	"leather_gloves": {"name": "IT_LEATHER_GLOVES", "desc": "IT_LEATHER_GLOVES_DESC", "kind": "gear", "group": "leather", "slot": "hands", "zone": 3, "def": 1, "dur": 30, "icon": "res://assets/own/items/leather_gloves.png"},
 	"prison_pickaxe": {"name": "IT_PRISON_PICKAXE", "desc": "IT_PRISON_PICKAXE_DESC", "kind": "gear", "group": "metal", "slot": "tool", "icon": "res://assets/own/items/prison_pickaxe.png"},
 	"sturdy_pickaxe": {"name": "IT_STURDY_PICKAXE", "desc": "IT_STURDY_PICKAXE_DESC", "kind": "gear", "group": "metal", "slot": "tool", "zone": 5, "mining": 1, "dur": 40, "buy": 100, "icon": "res://assets/own/items/sturdy_pickaxe.png"},
+	"past_pickaxe": {"name": "IT_PAST_PICKAXE", "desc": "IT_PAST_PICKAXE_DESC", "kind": "gear", "group": "metal", "slot": "tool", "zone": 5, "mining": 1, "dur": 40, "icon": "res://assets/own/items/sturdy_pickaxe.png"},  # odměna úkolu 8, jinak stejný jako Pevný
 	"master_pickaxe": {"name": "IT_MASTER_PICKAXE", "desc": "IT_MASTER_PICKAXE_DESC", "kind": "gear", "group": "metal", "slot": "tool", "zone": 8, "mining": 3, "dur": 60, "buy": 300, "icon": "res://assets/own/items/master_pickaxe.png"},
 	"stone_amulet": {"name": "IT_STONE_AMULET", "desc": "IT_STONE_AMULET_DESC", "kind": "gear", "slot": "talisman", "points": {"mdr": 1}, "icon": "res://assets/own/gear_amulet.png"},
 	"rat_tooth": {"name": "IT_RAT_TOOTH", "desc": "IT_RAT_TOOTH_DESC", "kind": "gear", "slot": "talisman", "def": 1, "icon": "res://assets/own/items/rat_tooth.png"},
@@ -95,6 +96,12 @@ static func usable(id: String) -> bool:
 
 
 ## Použije účinek předmětu na bojovníka, vrátí řádky do záznamu. Odebrání z inventáře řeší volající.
+## Lektvar by nic nepřidal: vše, co doplňuje, je už plné (nevypije se zbytečně).
+static func is_full(id: String, c: Combatant) -> bool:
+	var it: Dictionary = ITEMS[id]
+	return not ((it.has("hp") and c.hp < c.max_hp) or (it.has("energy") and c.energy < c.max_energy) or (it.has("mana") and c.mana < c.max_mana))
+
+
 static func apply(id: String, target: Combatant, rng: RandomNumberGenerator) -> PackedStringArray:
 	var it: Dictionary = ITEMS[id]
 	var out := PackedStringArray()

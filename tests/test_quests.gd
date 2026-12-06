@@ -46,6 +46,8 @@ func _initialize() -> void:
 	root.get_node("Quests").gates = false
 	main = load("res://scenes/main.tscn").instantiate()
 	root.add_child(main)
+	for r in [main.group_rng, root.get_node("Quests").rng, root.get_node("Reputation").rng]:  # pevné losování: test nepadá náhodou
+		r.seed = 7
 	await process_frame
 	q = root.get_node("Quests")
 	hero = root.get_node("Hero")

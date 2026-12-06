@@ -883,7 +883,11 @@ func quick_potion(id: String) -> void:
 	if Inventory.count(id) == 0:
 		hud.show_message(tr("QUICK_NONE") % name)
 		return
+	var before := Inventory.count(id)
 	var out := Inventory.use(id, Hero.c)
+	if Inventory.count(id) == before:  # plno: lektvar zůstal v batohu
+		hud.show_message(" ".join(out))
+		return
 	Sound.sfx("heal")
 	hud.show_message(tr("QUICK_USED") % [name, Inventory.count(id)] + "  " + " ".join(out))
 

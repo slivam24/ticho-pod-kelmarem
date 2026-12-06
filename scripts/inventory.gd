@@ -75,6 +75,8 @@ func use(id: String, target: Combatant) -> PackedStringArray:
 			return PackedStringArray([tr("FOOD_FULL")])
 		remove(id)
 		return Day.eat_food(id)
+	if ItemData.usable(id) and count(id) > 0 and ItemData.is_full(id, target):
+		return PackedStringArray([tr("ITEM_FULL")])
 	if not ItemData.usable(id) or not remove(id):
 		return PackedStringArray()
 	return ItemData.apply(id, target, RandomNumberGenerator.new())

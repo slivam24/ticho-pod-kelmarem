@@ -27,15 +27,6 @@ const RECIPES := {
 	"ring_mana": {"game": "ring", "level": 7, "in": {"copper_wire": 4}, "piece": "ring_mana"},
 	"ring_cha": {"game": "ring", "level": 8, "in": {"copper_wire": 4}, "piece": "ring_cha"},
 }
-## Materiál a minihra opravy u stolu (kus bez záznamu opravuje jen Lubor za zlaťáky).
-const REPAIR := {
-	"cloth_cap": ["rag", "stitch"], "rag_gloves": ["rag", "stitch"],
-	"leather_boots": ["tanned_leather", "stitch"], "leather_helmet": ["tanned_leather", "stitch"], "leather_vest": ["tanned_leather", "stitch"],
-	"leather_gloves": ["tanned_leather", "stitch"], "sturdy_vest": ["tanned_leather", "stitch"],
-	"ring_odl": ["copper_wire", "ring"], "ring_sil": ["copper_wire", "ring"], "ring_endurance": ["copper_wire", "ring"],
-	"ring_obr": ["copper_wire", "ring"], "ring_mdr": ["copper_wire", "ring"], "ring_int": ["copper_wire", "ring"], "ring_cha": ["copper_wire", "ring"],
-	"ring_miner": ["copper_wire", "ring"], "ring_guard": ["copper_wire", "ring"], "ring_mana": ["copper_wire", "ring"],
-}
 ## Událost stopy V: recept -> [událost, nejmenší kvalita]. Zpracování (cihla) se počítá podle přesnosti stejně.
 const EVENTS := {"cloth_cap": "craft_cap", "smelt": "craft_brick", "leather_gloves": "craft_gloves", "ring_endurance": "craft_ring"}
 const MIN_QUALITY_EVENT := 3  ## Slabá
@@ -94,16 +85,18 @@ func finish(id: String, accuracy: float) -> Dictionary:
 	return out
 
 
+## Materiál a minihra opravy u stolu: první surovina a minihra receptu kusu. Kus bez receptu opravuje jen Lubor za zlaťáky.
 func repair_info(piece_id: String) -> Array:
-	return REPAIR.get(piece_id, [])
+	var r: Dictionary = RECIPES.get(piece_id, {})
+	return [r.in.keys()[0], r.game] if r.get("piece") == piece_id else []
 
 
 ## Oprava u stolu: 1 materiál a 1 energie, obnoví odolnost podle přesnosti. Maximum klesne o 10 % (po V3 o 5 %).
 func repair(uid: int, accuracy: float) -> bool:
 	var p := Gear.piece(uid)
-	if p.is_empty() or not REPAIR.has(p.id) or p.dur >= p.max or Hero.c.energy < ENERGY + 1:
+	if p.is_empty() or repair_info(p.id).is_empty() or p.dur >= p.max or Hero.c.energy < ENERGY + 1:
 		return false
-	var mat: String = REPAIR[p.id][0]
+	var mat: String = repair_info(p.id)[0]
 	if not Inventory.remove(mat):
 		return false
 	Hero.c.energy -= ENERGY
