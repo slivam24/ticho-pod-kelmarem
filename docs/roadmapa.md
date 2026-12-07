@@ -1,6 +1,6 @@
 # Ticho pod Kelmarem: roadmapa kapitoly 1 (doly)
 
-Stav: návrh v0.1 (3. 12. 2026), odškrtnuto podle stavu hry 6. 12. 2026. Bez termínů, pořadí je důležitější než datum. Až bude repozitář, každý bod se stane úkolem v GitHub Projects.
+Stav: návrh v0.1 (3. 12. 2026), odškrtnuto podle stavu hry 6. 12. 2026. Bez termínů, pořadí je důležitější než datum.
 
 ## M0: Příprava
 - [x] Nainstalovat Godot 4

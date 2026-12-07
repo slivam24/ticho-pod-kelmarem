@@ -12,7 +12,7 @@ Příběhové RPG v pixel artu (pohled shora), Godot 4, GDScript. Hra po kapitol
 - `scenes/` scény (.tscn)
 - `scripts/` skripty (.gd)
 - `assets/` grafika a zvuk (každý asset zapsat do `ASSETS.md`). Grafika je z balíčku Ninja Adventure (CC0) v `assets/ninja/`: dlaždice map, postavy, předměty, hudba a zvuky (`audio/`, přehrává autoload `Sound`). Co v balíčku chybí, je vlastní pixel art v `assets/own/`, vytváří ho `godot --headless --path . -s res://tools/own_art.gd`. Tilesety map (`assets/ninja/tiles`) skládá `tools/build_tiles.gd` z listů balíčku v `tools/ninja_src` a vlastních kreseb (po změně velikosti atlasu `--import` a spustit znovu), vlastní zvuky (`assets/own/sfx`) dělá `tools/own_sfx.gd`.
-- `docs/` design dokument, roadmapa, deník rozhodnutí (kopie z Claude Projectu)
+- `docs/` design dokument, roadmapa, deník rozhodnutí a další podklady (udržované podle stavu hry)
 
 ## Úkoly
 

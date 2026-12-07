@@ -229,10 +229,6 @@ Nejnovější nahoře. Zapisujeme, co jsme se rozhodli a proč.
 - **Úkoly 6 až 8 ve hře (6. 12. 2026, rozhodl Claude, lze změnit):** ocasy odevzdává Grim (velké krysy dávají vlastní předmět Ocas velké krysy, který počítá úkol 7). Úkol 6 nemá zatím limit 6 dní a cihly se do Výroby dostávají jen koupí od Lubora (15 zlaťáků při přijetí). Pevný krumpáč z úkolu 8 je odměna (kapsa dává zlomek pečeti), jeho kvalita přijde s inventářem (C1). Bylinka úkolu 3 leží zatím v oblasti 1.
 
 
-## Čeká na rozhodnutí (staré, většina rozhodnuta v dalších kolech výše, platí novější záznam)
-
-Pravidla denní normy a prodeje rudy, obtížnosti, vlastní schopnosti ducha blesků, konkrétní hodnoty nákladů schopností a těžby, potvrzení návrhů obnovy energie a many, co krysa při prohře ukradne, vzorec útěku z boje, pravidla reputací (včetně prahu pro dungeon), čísla minihry těžby, staty bosse, vzhled postav, zkušební doba v kapitole 2. Viz Otevřené otázky v design dokumentu.
-
 ## C4: prodej, zakázky, vaření, hlad (rozhodl Claude na pokyn uživatele, lze změnit)
 
 - Steak se vaří v menu dílny (Lubor) jako ostatní recepty, ne u zvláštního ohniště; minihra Žár má stejnou šířku jako u tavby. Jirka dává skutečný steak (Slabá za 4 zl, od +40 Normální zdarma) a hrdina ho hned sní.
@@ -546,3 +542,9 @@ Podle dokumentu další plány (v0.2). Co není rozhodnuté výslovně, rozhodl 
 - **Šipka k dalšímu kroku** ukáže po dokončení kroku pracoviště, kde řetězec pokračuje. Vypíná se v nastavení (pauza, Nastavení).
 - **Interiéry přepracované** (zadal uživatel: chudé a nudné): vlastní kreslená sada dlaždic a nové rozmístění všech pěti místností. Polohy postav, dveří a míst zůstaly.
 - **Žlutá záře** (zadal uživatel): pracoviště, postel, jídlo, podložku, ložiska, nálezy a stopy šamana obklopuje pulzující žlutý rámeček. Postavy mají dál své značky.
+
+## Správa podkladů (rozhodl uživatel 7. 12. 2026)
+
+- Podklady v `docs/` udržuje Claude Code aktuální podle hry, Claude Project už není zdroj pravdy. Výjimka: `dalsi-plany.md` píše uživatel, Claude z něj jen odebírá zapracované body.
+- Zastaralé podklady se smějí zkrátit, ale zůstane, co se rozhodlo a proč. Proč: podklady mají popisovat hru, jaká je, a deník vysvětlovat, jak k tomu došlo.
+- Zkrácen rozpis-dnu: odhadové tabulky z 5. 12. 2026 nahradil robot, zůstal záměr dnů, rozhodnutí a otevřené body. Z deníku odebrán starý seznam „Čeká na rozhodnutí“, jeho body jsou rozhodnuté výše nebo v otevřených otázkách design dokumentu.
