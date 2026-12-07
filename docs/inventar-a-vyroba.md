@@ -58,7 +58,7 @@ Zadal uživatel: hráč má vědět, na co která vlastnost působí (silnějš�
 - **Řetězec kůže:** **syrový kožich** → **vyčiněná kůže** (vydělávání, **1 kožich → 1 kůže**, rozhodl Claude 5. 12. 2026: dřív to byly 2 kožichy na 1 kůži, ale Kožená přilba by pak chtěla 6 kožichů, tedy asi 20 krys). Z vyčiněné kůže se **šitím** dělá zbroj. Hadry (z rozbitého vybavení a z ubikace) jdou ke šití jednoduchých látkových věcí.
 - **Houby z dolů** (od 7. 12. 2026): Jeskynní hřib a Svítivka, viz Houby.
 - **Maso z krys** se zpracovává vařením (viz Vaření a krysí maso). Z krys tedy padá ocas (odevzdává se Grimovi, stráže), kožich (kůže) a maso (jídlo).
-- **Výroba stojí energii: 1 za každý krok** (zpracování, hotový kus, vaření, oprava u stolu). Rozhodl uživatel 5. 12. 2026, původně byla zdarma. Důvod: energie je hlavní zdroj hry a nahrazuje čas, takže hráč nestihne za den všechno (viz design-dokument, Energie a mana). **Výroba se nezačne, pokud by energie klesla na 0**, protože u stolu hrdina neusíná, kolaps hrozí jen v dolech a v boji. Oprava u mistra Lubora energii nestojí, platí se zlaťáky.
+- **Výroba stojí energii: 1 za každý krok** (zpracování, hotový kus, vaření, oprava u stolu). Rozhodl uživatel 5. 12. 2026, původně byla zdarma. Důvod: energie je hlavní zdroj hry a nahrazuje čas, takže hráč nestihne za den všechno (viz design-dokument, Energie, den a jídlo). **Výroba se nezačne, pokud by energie klesla na 0**, protože u stolu hrdina neusíná, kolaps hrozí jen v dolech a v boji. Oprava u mistra Lubora energii nestojí, platí se zlaťáky.
 - **Kdy a kde se vyrábí:** v **dílně**, každý krok u svého pracoviště, i vaření (u pece). Od dne 2 je dílna otevřená celý den, i ráno před normou (rozhodl uživatel 7. 12. 2026, dřív jen večer po normě). Hráč sám volí, kam energii dá: ráno do výroby a pak do dolů, nebo naopak. Zakázané věci (zbraně) hrdina vyrábět nesmí. Viz Dílna a mistr Lubor Šik.
 
 ## Vybavení kapitoly 1 (rozhodl uživatel + Claude)
@@ -291,7 +291,7 @@ Přesný popis těžby je v design-dokument, sekce Těžba. Změny z 5. 12. 2026
 
 1. Přesná velikost zelené zóny a rychlost ukazatele u minihry Buben, Žár, Napětí, Kroužek a Steh (rozhodl uživatel 5. 12. 2026: zatím necháme, první odhad při programování).
 2. Počty krys za kapitolu: kožich padá z krysy v 50 % a z velké krysy vždy (dřív 30 % a 50 %, rozhodl Claude 5. 12. 2026). Ověřit hraním, jestli kůže vystačí na vlastní vybavení i zakázky.
-3. (Uzavřeno 5. 12. 2026: ložiska se obnoví při každém vstupu do oblasti, takže strop 6 ložisek neplatí a rudu omezuje energie. Nový odhad příjmu viz design-dokument, otevřená otázka 13.)
+3. (Uzavřeno 5. 12. 2026: ložiska se obnoví při každém vstupu do oblasti, takže strop 6 ložisek neplatí a rudu omezuje energie. Nový odhad příjmu viz design-dokument, otevřená otázka 3.)
 4. Ceny krumpáčů po zrychlení těžby: úroveň 1 vydělá asi 16 zlaťáků čistého denně, Pevný krumpáč (100) tedy asi 6 dní, Mistrovský (300) asi 12 dní. Doladit po testu.
 5. Energie 12 a výroba: zbývá večer jen pár bodů a to je záměr (uživatel 5. 12. 2026: vězeň prochází rutinou a nemá mít za 10 dní všechno vyrobené). Energii zvedá Odolnost a Prsten vytrvalosti. Ověřit hraním, jestli hráče nenutí k jediné činnosti za den.
 6. Vzhled ikon vybavení v balíčku Ninja Adventure.

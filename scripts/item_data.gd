@@ -1,8 +1,8 @@
 class_name ItemData
 ## Předměty. kind: material (suroviny), consumable (dá se použít). hp: [počet kostek, stěny, bonus].
 ## icon: obrázek do inventáře, obchodu a na mapu (Ninja Adventure nebo vlastní assets/own).
-## buy: cena u obchodníka, sell: výkup (zlaťáky, rozhodnuto 4. 12. 2026, docs: Denní cyklus a ekonomika).
-## energy, mana: pevná obnova (rozhodnuto 4. 12. 2026, docs: Energie a mana).
+## buy: cena u obchodníka, sell: výkup (zlaťáky, rozhodnuto 4. 12. 2026, docs: Ekonomika a norma).
+## energy, mana: pevná obnova (rozhodnuto 4. 12. 2026, docs: Energie, den a jídlo).
 
 const ITEMS := {
 	"ore": {"name": "IT_ORE", "desc": "IT_ORE_DESC", "kind": "material", "sell": 2, "icon": "res://assets/ninja/objects/GemYellow.png"},

@@ -1,6 +1,6 @@
 class_name Mining
 extends RefCounted
-## Logika těžby jednoho ložiska bez UI. Čísla rozhodnutá 5. 12. 2026 (docs: Těžba, Přepracování těžby, issue #41).
+## Logika těžby jednoho ložiska bez UI. Čísla rozhodnutá 5. 12. 2026 (docs: Těžba, Těžba, issue #41).
 ## Pozice na liště jsou 0..1. Zóna je zelená, "těsně vedle" je pásmo široké jako polovina zóny po obou stranách.
 ## Ložisko má odolnost, každý úder ji sníží, při 0 se vytěží. Každý úder stojí 1 energii.
 

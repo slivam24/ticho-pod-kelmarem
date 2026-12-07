@@ -552,7 +552,7 @@ func start_battle(enemy_id: String, node: Enemy = null, extra: Array = []) -> vo
 	player.busy = false
 
 
-## Kolaps (energie 0) nebo prohra: hrdina usne, ráno má vše nejvýš do poloviny (docs: Průběh dne).
+## Kolaps (energie 0) nebo prohra: hrdina usne, ráno má vše nejvýš do poloviny (docs: Energie, den a jídlo).
 ## robbed = prohra v boji, krysa ukradne polovinu nesené rudy. Z dolů a tunelu ho stráže odnesou do ubikace,
 ## takže stihne snídani (rozhodl uživatel 6. 12. 2026). Co se stalo, řekne dialog, ne jen krátká hláška.
 func collapse(robbed := false) -> void:

@@ -63,7 +63,7 @@ static func roll_drops(enemy_ids: Array, rng: RandomNumberGenerator) -> Dictiona
 	return out
 
 
-## Skupiny nepřátel podle oblasti dolů: [váha, [nepřátelé]] (docs: Těžební oblasti a nepřátelé, 5. 12. 2026).
+## Skupiny nepřátel podle oblasti dolů: [váha, [nepřátelé]] (docs: Oblasti dolů a nepřátelé, 5. 12. 2026).
 const GROUPS := {
 	1: [[80, ["rat"]], [20, ["rat", "rat"]]],
 	2: [[30, ["big_rat"]], [25, ["rat", "rat", "rat"]], [25, ["big_rat", "rat", "rat"]], [20, ["big_rat", "big_rat"]]],

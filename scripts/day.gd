@@ -1,5 +1,5 @@
 extends Node
-## Den, jeho části a denní norma rudy (autoload "Day"). Rozhodnuto 4. 12. 2026 (docs: Denní cyklus a ekonomika).
+## Den, jeho části a denní norma rudy (autoload "Day"). Rozhodnuto 4. 12. 2026 (docs: Ekonomika a norma).
 ## Den nemá hodiny: ráno od probuzení, těžba od vstupu do dolů, večer od odevzdání normy, spánek začne nový den.
 ## Norma se určí ráno podle úrovně těžby a odevzdává se celá najednou u vedoucího směny.
 

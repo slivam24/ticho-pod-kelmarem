@@ -40,7 +40,7 @@ Hrdina zemřel v reálném světě a probudil se v těle vězně v dolech fantas
   - Dorgan a Hruboš postávají na nádvoří.
   - Pištík zatím jen mluví. Černý trh otevře úkol 4 (balík pro pašeráka).
   - Dialogy jsou zatím pevné. Na reputaci a úkolech začnou záviset s úkoly (#23).
-  - Ukládání: ručně jen v ubikaci přes pauzu na Esc, automaticky každé ráno (od 6. 12. 2026, viz denik-rozhodnuti, Úvodní menu a ukládání). Klávesy F5 a F9 jsou zrušené.
+  - Ukládání: ručně jen v ubikaci přes pauzu na Esc, automaticky každé ráno (od 6. 12. 2026, viz design-dokument, Ovládání, menu a ukládání). Klávesy F5 a F9 jsou zrušené.
 
 ## Úvod: první den (rozpracování 5. 12. 2026)
 
@@ -94,7 +94,7 @@ Hrdina na začátku **není šaman** a nemá šamanské schopnosti. Šamanem ho 
 - Š1 až Š5 jsou povinné pro propuštění (Š5 je podmínka úkolu 5, protože Krysí matku bez Bouře hráč skoro neporazí).
 - Léčení z Š1 je podmínka ranní události „Zraněný vězeň“ a úkolu 3 (Nemocný spoluvězeň). Do dne 3 volba s kouzlem v události chybí a nabídne se jen zavolání stráží.
 - **Výklad vlastností od Valeka (zadal uživatel 5. 12. 2026, text Claude):** po naučení Léčení a Meditace v Š1 Valek řekne: „Duchové neposlouchají sílu, ale moudrost. Čím víc ji máš, tím silnější kouzla a víc many. Síla jde do Úderu a těžby, obratnost do úhybu a útěku, odolnost do životů a energie. Každou úroveň dáš jeden bod, kam chceš.“ Pak hra na chvíli zvýrazní záložku Postava s popisem vlastností (viz inventar-a-vyroba, Nápověda v menu).
-- První dny (2 až 4) hraje hráč jen s Úderem, viz design-dokument, sekce Duchové a schopnosti, odstavec Boj bez ducha.
+- První dny (2 až 4) hraje hráč jen s Úderem, viz design-dokument, sekce Schopnosti, odstavec Boj.
 
 ## Mistr Lubor Šik: dílna a výroba (zadal uživatel 5. 12. 2026, obsah a čísla rozhodl Claude, lze změnit)
 
