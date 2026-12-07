@@ -15,6 +15,7 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 **Robot: průběžné hlášení a pevná náhoda** (uživatel navrhl hlášení, Claude náhodu)
 - Každé páté ráno vypíše úroveň, těžbu, výrobu, splněné úkoly, zlato, rudu, reputaci, souboje, kolapsy a pokusy o bosse.
 - Boje, těžba, výroba a rozmístění krys mají pevné semínko. Proč: stejná verze dřív vycházela 20 až 76 dní (boss 1 až 53 pokusů), změny šly porovnat jen náhodou. Teď dva běhy dají totéž, s dnešními změnami 22 dní.
+- Jiný průběh: proměnná BOT_SEED. Šest semínek ukázalo chybu robota (uživatel si všiml, že ostatní bosse porazí napoprvé): po prohře šel další ráno znovu zraněný a bez lektvarů, protože prohra ukončí den dřív, než dojde k obchodníkovi a do postele (38 a 70 pokusů). Teď jde na bosse jen s aspoň 80 % životů, jinak těží. Výsledek 22 až 28 dní, boss na 1. nebo 2. pokus. Kolaps cestou (přesun k posteli) robot dřív hlásil jako chybu cesty.
 
 **Levnější ruda** (uživatel: „sniž cenu rudy a uvidíme“): výkup u Grima 2 → 1 zl, u Pištíka 3 → 2 zl (od vězňů +30 4 → 3). Proč: Mistrovský krumpáč šel koupit už 10. den. Reputace u stráží výkup rudy po zaokrouhlení nemění. Původní důvod pro 2 zl (1 by prodej zbavil smyslu) se ověří hrou. S rudou zlevnilo, co z ní vychází (uživatel): prsten 24 → 12 (Strážce a Many 30 → 15), Pevná vesta 60 → 54 (drát), 3 cihly od Lubora 15 → 8 zl, Jirkovy 3 rudy 6 → 3 zl. Odměny úkolů a ceny u Grima zůstaly, z rudy se nepočítají.
 

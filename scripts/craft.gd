@@ -193,7 +193,7 @@ func finish(id: String, accuracy: float, count := 1) -> Dictionary:
 		if q == Gear.NORMAL and accuracy >= MASTER_ACC and rng.randf() < master_chance():  # Mistrovské dílo
 			q += 1
 			out.quality = q
-			out.bonus.append("CRAFT_BONUS_MASTER_DONE")
+			out.bonus.append(tr("CRAFT_BONUS_MASTER_DONE"))
 		for i in made:  # kus si pamatuje, co do něj šlo (rozebírání vrací polovinu)
 			var src: Dictionary = r["in"].duplicate()
 			if i == 0 and back != "":
@@ -207,7 +207,7 @@ func finish(id: String, accuracy: float, count := 1) -> Dictionary:
 		for item in r.out:
 			Inventory.add(item, r.out[item] * made + extra)
 		if extra:
-			out.bonus.append("CRAFT_BONUS_SPIRIT_DONE")
+			out.bonus.append(tr("CRAFT_BONUS_SPIRIT_DONE"))
 		Hero.add_craft_xp(made)
 		out.item = r.out.keys()[0]
 	if EVENTS.has(id) and q >= MIN_QUALITY_EVENT:

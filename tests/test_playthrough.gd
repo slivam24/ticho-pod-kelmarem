@@ -1,6 +1,6 @@
 extends SceneTree
 ## Robot projde celou kapitolu 1 od nové hry až po závěrečnou obrazovku (bez okna):
-## godot --headless --path . -s res://tests/test_playthrough.gd
+## godot --headless --path . -s res://tests/test_playthrough.gd   (jiný průběh: proměnná BOT_SEED=číslo)
 ## Hraje jako průměrný hráč: těží s chybou, každé ráno obejde postavy, odevzdá normu, spí v posteli.
 ## Vypíše, kolik herních dní co trvalo (podklad pro ladění čísel).
 ## BOT=hunter: hraje lovce, který krysy vyhledává (ocasy pro reputaci). Bez něj hraje těžaře, který se bojům vyhýbá.
@@ -199,7 +199,10 @@ func to_yard() -> void:
 		if main.map.scene_file_path == PRISON:
 			return
 		var back: String = "res://scenes/maps/mine%s.tscn" % ("" if main.map.name == "Mine2" else "2") if main.map.name in ["Mine2", "Mine3"] else PRISON
+		var from = main.map
 		if not await warp_to(back):
+			if main.map != from:
+				continue  # cestou kolaps nebo jiný přesun (k posteli), zkusí to odtud
 			check(false, "návrat z %s %s, den %d" % [main.map.name, main.player.cell, day().day])
 			return
 
@@ -280,6 +283,9 @@ func dungeon() -> void:
 		return
 	var mother = node("RatMother")
 	if mother:
+		var c: Combatant = hero().c
+		if OS.has_environment("BOT_LOG"):
+			print("boss den %d: hp %d/%d, mana %d, energie %d, lektvary %d/%d, zlato %d, schopnosti %s" % [day().day, c.hp, c.max_hp, c.mana, c.energy, inv().count("potion_healing"), inv().count("potion_energy"), inv().gold, c.abilities])
 		await go(mother.cell())
 		await settle()
 	if main.map.name == "Dungeon":
@@ -288,7 +294,8 @@ func dungeon() -> void:
 
 func _initialize() -> void:
 	TranslationServer.set_locale("cs")
-	rng.seed = 1
+	var bot_seed := int(OS.get_environment("BOT_SEED")) if OS.has_environment("BOT_SEED") else 0  # jiný průběh: BOT_SEED=5
+	rng.seed = 1 + bot_seed
 	main = load("res://scenes/main.tscn").instantiate()
 	root.add_child(main)
 	main.field_events = true  # náhodné události v dolech a na nádvoří (volí první možnost)
@@ -298,10 +305,10 @@ func _initialize() -> void:
 	for a in ["Quests", "Reputation", "Day", "Craft"]:
 		var n = root.get_node(a)
 		if "rng" in n:
-			n.rng.seed = 2
+			n.rng.seed = 2 + bot_seed
 	main.fixed_rng = RandomNumberGenerator.new()  # boje a těžba: stejný běh pokaždé
-	main.fixed_rng.seed = 3
-	main.group_rng.seed = 4
+	main.fixed_rng.seed = 3 + bot_seed
+	main.group_rng.seed = 4 + bot_seed
 	var last_day := 0
 	while day().day <= MAX_DAYS and not ended:
 		if day().day == last_day:
@@ -331,7 +338,8 @@ func _initialize() -> void:
 		if day().can_eat():
 			await visit("Food")  # bez jídla by spánek doplnil jen polovinu energie
 		var today: int = day().day
-		if q().wants("q_dungeon") and hero().level() >= 5:
+		# po prohře s bossem se hráč nejdřív vyspí a nakoupí lektvary (den těžby končí u obchodníka a v posteli)
+		if q().wants("q_dungeon") and hero().level() >= 5 and hero().c.hp >= hero().c.max_hp * 0.8:
 			await dungeon()
 		else:
 			await mine_day()

@@ -169,6 +169,20 @@ func _initialize() -> void:
 	ws.close_result()
 	ws.hide()
 
+	# Texty bonusů v okně výsledku jsou přeložené (Dar ducha a Mistrovské dílo dřív ukázaly klíč)
+	hero.points["mdr"] = 30
+	hero.points["int"] = 30
+	var seen := []
+	for i in 30:
+		inv.add("copper_brick")
+		inv.add("tanned_leather", 2)
+		c.energy = 20
+		seen.append_array(craft.finish("draw", 0.95).get("bonus", []))
+		seen.append_array(craft.finish("leather_boots", 0.95).get("bonus", []))  # plný batoh: prázdný výsledek
+	check(seen.has(tr("CRAFT_BONUS_SPIRIT_DONE")) and seen.has(tr("CRAFT_BONUS_MASTER_DONE")) and not seen.any(func(t): return t.begins_with("CRAFT_")), "bonusy ve výsledku přeložené")
+	hero.points.erase("mdr")
+	hero.points.erase("int")
+
 	# Moudrost: meditace +1 energie za 2 body
 	c.energy = 5
 	c.meditated = false
