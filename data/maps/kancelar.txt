@@ -1,32 +1,36 @@
-// Kancelář předáka 12×9
+// Kancelář předáka 12×9 (přepracováno 7. 12. 2026, vlastní interiérová sada)
 scene: res://scenes/maps/kancelar.tscn
-tileset: res://assets/ninja/tiles/prison.tres
+tileset: res://assets/ninja/tiles/interior.tres
 legend:
-# tile 4 look=iwall
-. tile 3 look=floor
-D deco desk
+# tile 4 look=pwall
+. tile 3 look=wood detail=70
+D deco bigdesk
 s deco bookshelf
+c deco cabinet
 k deco stove
-// lavice: tady se hrdina v úvodu probudí (main.start_cell), proto průchozí
+j deco firewood
+// lavice: tady se hrdina v úvodu probudí (intro.BENCH), proto průchozí
 b deco seat
+R deco rug
+C deco chair
+p deco plant
+w deco washstand
+l deco water
 V node Valek
 + warp res://scenes/maps/prison.tscn 6,6
-// jen pro oko (E, rozhodl Claude 6. 12. 2026, lze změnit)
-p deco pot_gray
-j deco jar
-c deco candles
-w deco cobweb
 at:
-2,0 deco painting
-5,0 deco window
+3,0 deco sconce
+4,0 deco window
+6,0 deco wallmap
 8,0 deco window
+9,0 deco keys
 map:
 ############
-#p...V...ss#
-#...DDDD...#
-#.........c#
-#..........#
+#ss..V.DDDc#
+#.....CDDDp#
+#..RRR.....#
+#..RRR....k#
 #.........j#
-#bb.......k#
-#w.........#
+#bb.......w#
+#.........l#
 ######+#####

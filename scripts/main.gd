@@ -34,6 +34,7 @@ var game_menu: Node  ## úvodní menu a pauza (scripts/game_menu.gd)
 var dialog_log: Node  ## záložka Deník (scripts/dialog_log.gd)
 var stats_ui: Node  ## záložka Staty (scripts/stats_ui.gd)
 var tracker: Node2D  ## šipka k cíli sledovaného úkolu (scripts/tracker.gd)
+var craft_next := ""  ## pracoviště, kde řetězec výroby pokračuje (šipka po hotovém kroku), "" = žádné
 var map_view: CanvasLayer  ## mapa na M (scripts/map_view.gd)
 var autosave := false  ## ranní automatické uložení; v testech vypnuté, ať nepřepíšou hráčovu hru
 var field_events := false  ## náhodné události přes den (FieldEvents); testy bez okna je mají vypnuté, robot zapnuté
@@ -75,6 +76,9 @@ func _ready() -> void:
 	Quests.goal_done.connect(_on_goal_done)
 	tracker = preload("res://scripts/tracker.gd").new(self)
 	add_child(tracker)
+	workshop_ui.crafted.connect(func(item: String):
+		var nxt := Craft.next_station(item)
+		craft_next = nxt if nxt != workshop_ui.station else "")
 	map_view = preload("res://scripts/map_view.gd").new(self)
 	add_child(map_view)
 	dialog_log = preload("res://scripts/dialog_log.gd").new()
@@ -189,6 +193,8 @@ func _settle() -> void:
 func load_map(path: String, cell: Vector2i, report := true) -> void:
 	if map == null or map.scene_file_path != path:
 		Day.glow = false  # svítivka svítí do odchodu z oblasti
+	if not path.ends_with("dilna.tscn"):
+		craft_next = ""  # šipka k dalšímu pracovišti jen v dílně
 	if map:
 		remove_child(map)  # hned pryč ze stromu, jinak by se nová kopie stejné mapy přejmenovala
 		map.queue_free()
@@ -214,6 +220,11 @@ func load_map(path: String, cell: Vector2i, report := true) -> void:
 			node.free()  # úkol neběží nebo už je splněný (věc nalezená, boss poražen)
 	add_child(map)
 	move_child(map, 0)
+	for node in map.get_children():
+		if node is Spot:
+			Glow.around(node, Vector2i(node.width if node.width > 0 else Spot.WIDTH.get(node.action, 1), node.height))
+		elif node is Vein or node is Pickup or node is ShamanSpot:
+			Glow.around(node)
 	var ground: TileMapLayer = map.get_node("Ground")
 	player.map = ground
 	player.deco = map.get_node_or_null("Deco")
@@ -472,7 +483,7 @@ func _on_player_moved(cell: Vector2i) -> void:
 			hud.show_message(tr("KOUT_LOCKED"))
 			Sound.sfx("locked")
 			return
-		if node is Warp and node.cell() == cell and node.evening_only and not Day.norm_done and not Day.tour():
+		if node is Warp and node.cell() == cell and node.evening_only and Day.day == 1 and not Day.tour():
 			hud.show_message(tr("WORKSHOP_CLOSED"))
 			Sound.sfx("locked")
 			return
@@ -718,6 +729,7 @@ func _on_player_interact(cell: Vector2i) -> void:
 				"bed": sleep_in_bed()
 				"food": eat()
 				"meditate": meditate()
+				"station": open_station(node)
 			return
 
 
@@ -952,10 +964,17 @@ func _workshop(npc: Npc) -> void:
 		if not is_instance_valid(npc):
 			return
 		player.busy = true
-	if not Day.norm_done:
-		dialog.start(npc.speaker, PackedStringArray(["LUBOR_EVENING"]))
-		return
 	workshop_ui.open()
+	await workshop_ui.closed
+	player.busy = false
+
+
+## Pracoviště v dílně: jeho recepty, u pracovního stolu opravy a zakázky (docs: inventar-a-vyroba, Pracoviště).
+func open_station(spot: Spot) -> void:
+	if craft_next == spot.station:
+		craft_next = ""
+	player.busy = true
+	workshop_ui.open(spot.station)
 	await workshop_ui.closed
 	player.busy = false
 

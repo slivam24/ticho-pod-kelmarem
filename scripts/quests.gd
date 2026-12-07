@@ -203,7 +203,7 @@ const QUESTS := {
 	## Stopa výrobce V1 až V5 (docs: pribeh-kapitola-1, Mistr Lubor Šik). Nepovinná, vlastní limit jednoho rozpracovaného. Události hlásí výroba (C3).
 	"q_v1": {
 		"title": "V1_TITLE", "track": "v",
-		"gate": {"day": 2, "evening": true}, "hint": "HINT_V1", "event": "craft_cap", "count": 1,
+		"gate": {"day": 2}, "hint": "HINT_V1", "event": "craft_cap", "count": 1,
 		"offer": ["V1_OFFER_1", "V1_OFFER_2"], "progress": ["V1_PROGRESS"], "turn_in": ["V1_TURN_IN"], "done": ["V1_DONE"],
 		"give": {"rag": 4},
 		"reward": {"xp": 2, "craft_xp": 5, "rep": {"staff": 1}},

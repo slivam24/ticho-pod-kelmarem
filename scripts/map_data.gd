@@ -4,7 +4,8 @@ class_name MapData
 ## a "map:" s mřížkou znaků. Řádky začínající "//" jsou komentáře.
 ##
 ## Druhy v legendě: "tile N" (dlaždice N), "vein" (ložisko), "enemy" (strážní bod skupiny), "node Jméno" (pojmenovaný
-## uzel scény, přesune se na dlaždici; víc dlaždic = kopie Jméno2, Jméno3...), "marker Jméno" (Marker2D, např. kde stojí postava).
+## uzel scény, přesune se na dlaždici; víc dlaždic = kopie Jméno2, Jméno3...), "marker Jméno" (Marker2D, např. kde stojí postava),
+## "station jméno [š,v]" (pracoviště v dílně, generuje se Spot přes š × v dlaždic od buňky doprava a dolů).
 ## "warp scéna x,y [level=N] [quest=úkol] [evening]" (přechod na jinou mapu, generuje se).
 ## Pod každým objektem je dlaždice podlahy (znak "."), pokud legenda neurčí "on N" (číslo dlaždice) nebo "on X" (znak legendy).
 ##
@@ -20,6 +21,7 @@ const TILE := 16
 const VEIN_SCENE := "res://scenes/vein.tscn"
 const ENEMY_SCENE := "res://scenes/enemy.tscn"
 const WARP_SCRIPT := "res://scripts/warp.gd"
+const SPOT_SCENE := "res://scenes/spot.tscn"
 const DETAIL := 12  ## výchozí procento dlaždic s variantou (drobnost na podlaze, jiné čelo zdi); "detail=N" v legendě
 
 
@@ -124,6 +126,11 @@ static func _entry(p: PackedStringArray) -> Dictionary:
 			if p.size() < 2:
 				return {}
 			e.arg = p[1]
+		"station":  # station jméno [šířka,výška]: pracoviště v dílně (Spot), Enter kdekoli na jeho dlaždicích
+			if p.size() < 2:
+				return {}
+			e.arg = p[1]
+			e.span = Vector2i(int(p[2].split(",")[0]), int(p[2].split(",")[1])) if p.size() > 2 and p[2].split(",").size() == 2 else Vector2i.ONE
 		_:
 			return {}
 	var on := Array(p).find("on")
@@ -345,10 +352,10 @@ static func _buildings(d: Dictionary, ground: TileMapLayer, names: Dictionary) -
 
 static func _place(root: Node2D, cell: Vector2i, e: Dictionary, counts: Dictionary) -> void:
 	var node: Node2D
-	var base: String = {"vein": "Vein", "enemy": "Rat", "warp": "Warp"}.get(e.kind, e.arg)
+	var base: String = {"vein": "Vein", "enemy": "Rat", "warp": "Warp", "station": "Station"}.get(e.kind, e.arg)
 	counts[base] = counts.get(base, 0) + 1
 	var n: int = counts[base]
-	var nm := base + (str(n) if e.kind in ["vein", "enemy"] or n > 1 else "")
+	var nm := base + (str(n) if e.kind in ["vein", "enemy", "station"] or n > 1 else "")
 	match e.kind:
 		"vein", "enemy":
 			node = load(VEIN_SCENE if e.kind == "vein" else ENEMY_SCENE).instantiate()
@@ -369,6 +376,12 @@ static func _place(root: Node2D, cell: Vector2i, e: Dictionary, counts: Dictiona
 			node.min_mining_level = e.get("level", 1)
 			node.needs_quest = e.get("quest", "")
 			node.evening_only = e.get("evening", false)
+		"station":
+			node = load(SPOT_SCENE).instantiate()
+			node.action = "station"
+			node.station = e.arg
+			node.width = e.span.x
+			node.height = e.span.y
 	node.position = Vector2(cell * TILE)
 	if node.get_parent() == null:
 		node.name = nm

@@ -59,6 +59,31 @@ const MASTER_ACC := 0.95
 var rng := RandomNumberGenerator.new()
 
 
+## Pracoviště v dílně (docs: inventar-a-vyroba, Pracoviště): káď a rám, šicí stůl, výheň, kovadlina, pec.
+## Pracovní stůl (bench) drží opravy na stole a tabuli zakázek, Lubor (lubor) opravy za zlaťáky a lekce.
+const STATIONS := ["tanning", "sewing", "forge", "anvil", "oven", "bench"]
+const GAME_STATION := {"drum": "tanning", "stitch": "sewing", "tension": "anvil", "ring": "anvil"}
+
+
+## Vaří se v peci (steak, houby), ne taví ve výhni.
+func is_cooking(id: String) -> bool:
+	return RECIPES[id].game == "heat" and not RECIPES[id]["in"].has("ore")
+
+
+func station(id: String) -> String:
+	if RECIPES[id].game == "heat":
+		return "oven" if is_cooking(id) else "forge"
+	return GAME_STATION[RECIPES[id].game]
+
+
+## Kde řetězec pokračuje po výrobě předmětu (vydělaná kůže → šicí stůl, cihla → kovadlina), "" když nikde.
+func next_station(item: String) -> String:
+	for id in RECIPES:
+		if RECIPES[id]["in"].has(item) and Hero.craft_level() >= RECIPES[id].level:
+			return station(id)
+	return ""
+
+
 ## Zpracování suroviny (ne jídlo, ne hotový kus).
 func is_process(id: String) -> bool:
 	return RECIPES[id].has("out") and not RECIPES[id].has("food")

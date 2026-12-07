@@ -84,12 +84,12 @@ func _initialize() -> void:
 					missing.append(key)
 	check(missing.is_empty(), "všechny texty postav existují %s" % [missing])
 
-	# Rozvrh: ráno dílna zavřená a Jirka v jídelně, večer (po normě) Jirka u studny a nádvoří modré
+	# Rozvrh: den 1 dílna zavřená a Jirka v jídelně, večer (po normě) Jirka u studny a nádvoří modré
 	var day = root.get_node("Day")
 	var workshop := warp_to("dilna.tscn").cell()
 	main._on_player_moved(workshop)
 	await process_frame
-	check(main.map.name == "Prison" and main.hud.message.text.contains("Dílna je zavřená"), "ráno je dílna zavřená")
+	check(main.map.name == "Prison" and main.hud.message.text.contains("Dílna je dnes zavřená"), "den 1 je dílna zavřená")
 	check(not main.map.get_node("Jirka").visible and not p.can_walk(Vector2i(4, 12)) and p.can_walk(main.map.get_node("Jirka").cell()), "ráno Jirka u studny není (ani neblokuje)")
 	check(not main.map.get_node("TunnelGuard").visible, "bez úkolu 5 u mříže stráž nestojí")
 	check(main.shade.color == Color.WHITE and not main.torch.enabled, "ráno je nádvoří světlé")
@@ -97,7 +97,8 @@ func _initialize() -> void:
 	day.changed.emit()
 	check(main.map.get_node("Jirka").visible and main.shade.color == main.EVENING, "večer: Jirka u studny, nádvoří modré")
 
-	# Dveře: tam a zpět, uvnitř jde dojít ke všem
+	# Dveře: tam a zpět, uvnitř jde dojít ke všem (od dne 2 je dílna otevřená celý den)
+	day.day = 2
 	var rooms := {
 		"kancelar.tscn": ["Kancelar", ["Valek"]],
 		"ubikace.tscn": ["Ubikace", ["Bed", "Mat", "Hanus"]],

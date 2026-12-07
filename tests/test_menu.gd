@@ -29,7 +29,7 @@ func _initialize() -> void:
 	check(menu.latest_slot() == -1 and menu.slot_text(1) == "Pozice 1: prázdná", "bez uložených her")
 	menu.run("title")
 	var labels: Array = menu.list.get_children().map(func(b): return b.text)
-	check(labels == ["Nová hra", "Načíst hru", "Hlasitost", "Konec"], "úvod bez uložené hry: " + str(labels))
+	check(labels == ["Nová hra", "Načíst hru", "Nastavení", "Konec"], "úvod bez uložené hry: " + str(labels))
 	check(main.player.blocked(), "hrdina se za menu nehýbe")
 
 	# Ranní automatické uložení a pozice v seznamu

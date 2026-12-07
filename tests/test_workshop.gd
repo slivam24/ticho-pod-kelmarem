@@ -30,11 +30,11 @@ func _initialize() -> void:
 	check(hero.craft_level() == 1 and hero.add_craft_xp(15) == 1 and hero.craft_level() == 2, "Výroba 2 od 15 bodů")
 	hero.craft_xp = 0
 
-	# Stopa V1: večer po normě, 4 hadry
+	# Stopa V1: od dne 2 kdykoli (dílna je otevřená celý den), 4 hadry
+	check(not q.available("q_v1", "NPC_LUBOR"), "V1 ne dřív než den 2")
 	day.day = 2
-	check(not q.available("q_v1", "NPC_LUBOR"), "V1 jen večer po normě")
+	check(q.available("q_v1", "NPC_LUBOR"), "V1 ráno dne 2, i před normou")
 	day.norm_done = true
-	check(q.available("q_v1", "NPC_LUBOR"), "V1 večer dne 2")
 	q.talk("q_v1", "NPC_LUBOR")
 	check(inv.count("rag") == 4 and q.status("q_v1") == "active", "Lubor dá 4 hadry")
 	var xp: int = hero.craft_xp
@@ -93,21 +93,15 @@ func _initialize() -> void:
 	# Lubor ve hře
 	main.load_map("res://scenes/maps/dilna.tscn", Vector2i(7, 2))
 	await process_frame
-	day.norm_done = false
-	main._on_player_interact(Vector2i(7, 3))
-	await process_frame
-	check(main.dialog.visible and main.dialog.text_label.text.begins_with("Dílna je otevřená až po"), "před normou Lubor posílá na večer")
-	while main.dialog.visible:
-		main.dialog.advance()
-		await process_frame
-	day.norm_done = true
+	day.norm_done = false  # dílna je od dne 2 otevřená celý den, i před normou
 	q.state.q_v1 = {"status": "done", "progress": 1}
 	for id in ["q_v2", "q_v3", "q_v4", "q_v5"]:
 		q.state[id] = {"status": "done", "progress": 1}
 	main._on_player_interact(Vector2i(7, 3))
 	await process_frame
 	await process_frame
-	check(ui.visible and main.player.busy, "po normě se otevře dílna")
+	check(ui.visible and main.player.busy, "Lubor otevře svou nabídku i před normou")
+	check(ui.station == "lubor", "u Lubora jeho nabídka")
 	ui.hide()
 	ui.closed.emit()
 	await process_frame
@@ -115,7 +109,11 @@ func _initialize() -> void:
 	# Minihra: Enter během minihry nesmí znovu stisknout tlačítko receptu (restartovalo by tavení donekonečna)
 	hero.add_craft_xp(30)
 	inv.add("ore", 3)
-	ui.open()
+	var forge: Spot = main.map.get_children().filter(func(n): return n is Spot and n.station == "forge").front()
+	main._on_player_interact(forge.cell())
+	await process_frame
+	check(ui.visible and ui.station == "forge", "výheň otevře svou nabídku")
+	check(forge.has_node("Glow"), "pracoviště má žlutou záři")
 	var smelt: Button = null
 	for b in ui.list.get_children():
 		if smelt == null and b.text.contains(tr("SMELT_NAME")):
@@ -140,6 +138,21 @@ func _initialize() -> void:
 	check(cg.visible and cg.game == first, "Enter v minihře ji nespustí znovu")
 	cg._end(-1.0)
 	check(root.get_viewport().gui_get_focus_owner() == smelt, "po minihře se fokus vrátí na recept")
+	ui.hide()
+	ui.closed.emit()
+	await process_frame
+	# Pracoviště: každý recept má své místo, šipka ukáže další krok řetězce
+	var cr = root.get_node("Craft")
+	check(cr.station("tan") == "tanning" and cr.station("smelt") == "forge" and cr.station("steak") == "oven" and cr.station("draw") == "anvil", "recepty patří k pracovištím")
+	check(cr.RECIPES.keys().all(func(id): return cr.station(id) in cr.STATIONS), "každý recept má pracoviště")
+	check(cr.next_station("copper_brick") == "anvil" and cr.next_station("tanned_leather") == "sewing", "další krok: cihla na kovadlinu, kůže na šicí stůl")
+	var stations: Array = main.map.get_children().filter(func(n): return n is Spot).map(func(n): return n.station)
+	check(cr.STATIONS.all(func(st): return st in stations), "dílna má všechna pracoviště: %s" % [stations])
+	main.craft_next = "anvil"
+	var anvil: Spot = main.map.get_children().filter(func(n): return n is Spot and n.station == "anvil").front()
+	main._on_player_interact(anvil.cell())
+	await process_frame
+	check(main.craft_next == "" and ui.station == "anvil", "u kovadliny šipka zhasne")
 	ui.hide()
 	ui.closed.emit()
 	quit(1 if failed else 0)

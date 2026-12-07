@@ -45,7 +45,7 @@ func _initialize() -> void:
 	main.intro.card_next.emit()
 	await process_frame
 	await process_frame
-	check(main.map.name == "Kancelar" and main.player.cell == main.map.get_node("Valek").cell() + Vector2i(0, 2) and main.player.facing == Vector2i.UP, "probuzení v kanceláři, hrdina stojí naproti Valkovi před stolem")
+	check(main.map.name == "Kancelar" and main.player.cell == main.map.get_node("Valek").cell() + Vector2i.DOWN and main.player.facing == Vector2i.UP, "probuzení v kanceláři, hrdina stojí naproti Valkovi")
 	check(main.dialog.visible and main.dialog.name_label.text == "Valek Horn" and main.dialog.choice_box.get_child_count() == 0, "Valek mluví")
 	var picks := await settle()
 	check(picks == 3, "hráč musí položit všechny tři otázky (%d)" % picks)

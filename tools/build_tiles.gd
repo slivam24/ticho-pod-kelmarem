@@ -687,6 +687,7 @@ func save(name: String) -> void:
 func _initialize() -> void:
 	prison()
 	mine()
+	interior()
 	# ložiska: bohaté (oranžová a bílá) a chudé (jen oranžová), viz scripts/vein.gd
 	cut("TilesetNature", 4, 14).save_png("res://assets/ninja/objects/OreRich.png")
 	cut("TilesetNature", 5, 14).save_png("res://assets/ninja/objects/OrePoor.png")
@@ -712,3 +713,701 @@ func guard_look() -> void:
 					c.h = 0.99
 				img.set_pixel(x, y, c)
 		img.save_png("res://assets/ninja/actors/Guard/%s.png" % f)
+
+
+# --- interiéry (vlastní kresby, zadal uživatel 7. 12. 2026: místnosti bohatší a čitelnější) -----------------
+
+const WD := Color("9a6a44")  # dřevo
+const WL := Color("c48e5c")  # světlé dřevo
+const WK := Color("6a4430")  # tmavé dřevo
+const WKK := Color("4a2e22")
+
+
+## Obdélník se světlou horní a tmavou dolní hranou (prkno, deska).
+func slab(img: Image, x: int, y: int, w: int, h: int, c: Color) -> void:
+	rect(img, x, y, w, h, c)
+	rect(img, x, y, w, 1, c.lightened(0.16))
+	rect(img, x, y + h - 1, w, 1, c.darkened(0.25))
+
+
+## Výřez dílu ze širšího obrázku (stůl, lavice): obrys se kreslí na celku, díly pak navazují bez švu.
+func part(img: Image, x: int, y: int) -> Image:
+	return img.get_region(Rect2i(x * 16, y * 16, 16, 16))
+
+
+## Ztmaví pixely v elipse (skvrna, saze): ellipse() barvu nahrazuje, průhledná by udělala díru.
+func shade(img: Image, cx: float, cy: float, rx: float, ry: float, amount: float) -> void:
+	for y in img.get_height():
+		for x in img.get_width():
+			if pow((x + 0.5 - cx) / rx, 2) + pow((y + 0.5 - cy) / ry, 2) <= 1.0:
+				img.set_pixel(x, y, img.get_pixel(x, y).darkened(amount))
+
+
+## Prkenná podlaha: vodorovná prkna po 4 px, spáry, konce prken a léta, každá varianta jinak.
+func wood_floor(base: Color, seed_: int, extra := "") -> Image:
+	rng.seed = seed_
+	var img := blank()
+	for row in 4:
+		var c := base.darkened(rng.randf_range(0.0, 0.08)) if row % 2 else base.lightened(rng.randf_range(0.0, 0.05))
+		rect(img, 0, row * 4, 16, 4, c)
+		rect(img, 0, row * 4, 16, 1, c.lightened(0.08))
+		rect(img, 0, row * 4 + 3, 16, 1, c.darkened(0.3))
+		var j := rng.randi_range(1, 14)
+		rect(img, j, row * 4, 1, 3, c.darkened(0.3))
+		for k in 3:
+			rect(img, rng.randi_range(0, 13), row * 4 + rng.randi_range(1, 2), rng.randi_range(2, 4), 1, c.darkened(0.09))
+	match extra:
+		"knot":
+			ellipse(img, 9, 6, 2, 1.2, 0.0, base.darkened(0.35), base.darkened(0.35))
+			px(img, 9, 6, base.darkened(0.5))
+		"nails":
+			for p in [[3, 1], [3, 5], [12, 9], [12, 13]]:
+				px(img, p[0], p[1], Color("3a3030"))
+		"stain":
+			shade(img, 7, 9, 4, 2.5, 0.14)
+	return img
+
+
+## Kamenná dlažba: dvě řady kamenů různé šířky, spáry, světlá hrana a stín.
+func flagstones(base: Color, mortar: Color, seed_: int, extra := "") -> Image:
+	rng.seed = seed_
+	var img := blank()
+	img.fill(mortar)
+	for row in 2:
+		var x := -rng.randi_range(0, 4)
+		while x < 16:
+			var w := rng.randi_range(5, 9)
+			var c := base.darkened(rng.randf_range(-0.06, 0.1))
+			rect(img, x + 1, row * 8 + 1, w - 1, 7, c)
+			rect(img, x + 1, row * 8 + 1, w - 1, 1, c.lightened(0.12))
+			rect(img, x + 1, row * 8 + 7, w - 1, 1, c.darkened(0.14))
+			if rng.randf() < 0.3:
+				px(img, x + rng.randi_range(2, w - 2), row * 8 + rng.randi_range(3, 5), c.darkened(0.18))
+			x += w
+	match extra:
+		"crack":
+			for p in [[4, 3], [5, 4], [5, 5], [6, 6], [7, 6], [8, 7]]:
+				px(img, p[0], p[1], mortar.darkened(0.2))
+		"soot":
+			shade(img, 8, 8, 6, 4, 0.18)
+	return img
+
+
+## Udusaná hlína se slámou (goblinův kout).
+func dirt_floor(seed_: int, straw := 3) -> Image:
+	rng.seed = seed_
+	var img := blank()
+	img.fill(Color("7a5a3e"))
+	for i in 14:
+		px(img, rng.randi_range(0, 15), rng.randi_range(0, 15), Color("6a4c34") if i % 2 else Color("8a6a4a"))
+	for i in straw:
+		var x := rng.randi_range(0, 12)
+		var y := rng.randi_range(1, 14)
+		var d := 1 if rng.randf() < 0.5 else -1
+		for k in 4:
+			px(img, x + k, y + (k * d) / 2, Color("d8b85a") if k % 2 else Color("b8984a"))
+	return img
+
+
+## Čelo zdi: omítka nahoře, trám, dřevěný obklad dole. extra: prasklina, skvrna.
+func plaster_wall(seed_: int, extra := "") -> Image:
+	rng.seed = seed_
+	var plaster := Color("e2d2b2")
+	var img := blank()
+	img.fill(plaster)
+	for i in 10:
+		px(img, rng.randi_range(0, 15), rng.randi_range(3, 8), plaster.darkened(rng.randf_range(0.04, 0.1)))
+	rect(img, 0, 0, 16, 2, WK)
+	rect(img, 0, 2, 16, 1, plaster.darkened(0.22))
+	rect(img, 0, 9, 16, 7, WD)
+	for x in range(0, 16, 4):
+		rect(img, x, 10, 1, 5, WD.darkened(0.25))
+		rect(img, x + 1, 10, 1, 5, WD.lightened(0.08))
+	rect(img, 0, 9, 16, 1, WL)
+	rect(img, 0, 14, 16, 2, WKK)
+	match extra:
+		"crack":
+			for p in [[10, 3], [10, 4], [11, 5], [11, 6], [12, 7]]:
+				px(img, p[0], p[1], plaster.darkened(0.35))
+		"stain":
+			ellipse(img, 5, 6, 3, 2, 0.0, Color("c8b48c"), Color("bba67c"))
+	return img
+
+
+## Čelo zdi z kamene se sazemi (dílna).
+func stone_wall(seed_: int) -> Image:
+	var img := bricks(Color("8e8378"), Color("4e4640"), Color("aa9e90"), seed_)
+	rect(img, 0, 0, 16, 2, WK)
+	for y in range(2, 7):
+		for x in 16:
+			var c := img.get_pixel(x, y)
+			img.set_pixel(x, y, c.darkened(0.22 - (y - 2) * 0.04))
+	return img
+
+
+## Čelo zdi ze srubu (kout goblina): vodorovné kmeny se suky.
+func log_wall(seed_: int) -> Image:
+	rng.seed = seed_
+	var img := blank()
+	for row in 4:
+		var c := Color("7a5236").darkened(rng.randf_range(0.0, 0.1))
+		rect(img, 0, row * 4, 16, 4, c)
+		rect(img, 0, row * 4, 16, 1, c.lightened(0.15))
+		rect(img, 0, row * 4 + 3, 16, 1, c.darkened(0.4))
+		if rng.randf() < 0.5:
+			px(img, rng.randi_range(2, 13), row * 4 + 2, c.darkened(0.35))
+	rect(img, 0, 14, 16, 2, Color("2e1e16"))
+	return img
+
+
+## Temeno zdi v interiéru: tmavé s jemnou kresbou, ať nepůsobí jako díra.
+func wall_top(base: Color) -> Image:
+	var img := blank()
+	img.fill(base)
+	rect(img, 0, 0, 16, 1, base.lightened(0.12))
+	rect(img, 0, 0, 1, 16, base.lightened(0.06))
+	for p in [[4, 5], [11, 10], [7, 13]]:
+		px(img, p[0], p[1], base.lightened(0.08))
+	return img
+
+
+## Jídelní stůl 3×2 (horní řada deska, spodní deska s čelem a nohami). Díly .l/.m/.r se natahují.
+func long_table() -> Image:
+	var img := blank(48, 32)
+	rect(img, 1, 4, 46, 20, WL)
+	for y in range(6, 24, 3):
+		rect(img, 1, y, 46, 1, WL.darkened(0.12))
+	rect(img, 1, 4, 46, 1, WL.lightened(0.2))
+	rect(img, 1, 24, 46, 3, WD.darkened(0.15))
+	rect(img, 2, 27, 3, 4, WK)
+	rect(img, 43, 27, 3, 4, WK)
+	rect(img, 6, 27, 36, 2, Color(0, 0, 0, 0.18))
+	return outline(img)
+
+
+## Předmět na stůl (miska s kaší, hrnek, chléb, svíčka) přes díl desky.
+func on_table(base: Image, what: String) -> Image:
+	var img := base.duplicate()
+	match what:
+		"bowl":
+			ellipse(img, 8, 9, 4, 2.6, 0.0, Color("8a8a8a"), Color("8a8a8a"))
+			ellipse(img, 8, 8.5, 3, 1.6, 0.0, Color("e8d8a8"), Color("e8d8a8"))
+			px(img, 7, 8, Color("fff4d0"))
+		"mug":
+			rect(img, 6, 6, 4, 5, Color("8a5a3a"))
+			rect(img, 6, 6, 4, 1, Color("d8c8a0"))
+			rect(img, 10, 7, 1, 3, Color("6a4430"))
+		"bread":
+			ellipse(img, 8, 9, 5, 2.8, 0.0, Color("b8783a"), Color("d89a50"))
+			rect(img, 6, 8, 1, 2, Color("8a5a2a"))
+			rect(img, 9, 8, 1, 2, Color("8a5a2a"))
+		"candle":
+			rect(img, 7, 5, 3, 6, Color("f0e8d0"))
+			px(img, 8, 3, Color("f6c453"))
+			px(img, 8, 4, Color("e8742c"))
+			ellipse(img, 8.5, 11, 3, 1.2, 0.0, Color("8d977f"), Color("8d977f"))
+		"papers":
+			rect(img, 3, 6, 7, 6, Color("efe6cf"))
+			rect(img, 4, 8, 5, 1, Color("9a8a70"))
+			rect(img, 4, 10, 4, 1, Color("9a8a70"))
+			rect(img, 8, 5, 6, 5, Color("e2d6b8"))
+			rect(img, 9, 7, 4, 1, Color("9a8a70"))
+	return outline(img)
+
+
+## Lavice 3×1 (sedák z prken, nohy, stín).
+func long_bench() -> Image:
+	var img := blank(48, 16)
+	slab(img, 1, 5, 46, 5, WD)
+	rect(img, 1, 7, 46, 1, WD.darkened(0.12))
+	rect(img, 3, 10, 2, 4, WK)
+	rect(img, 43, 10, 2, 4, WK)
+	rect(img, 6, 11, 36, 1, Color(0, 0, 0, 0.18))
+	return outline(img)
+
+
+## Výdejní pult 3×1: deska a prkenné čelo.
+func counter_img() -> Image:
+	var img := blank(48, 16)
+	rect(img, 0, 6, 48, 10, WD.darkened(0.1))
+	for x in range(0, 48, 4):
+		rect(img, x, 8, 1, 8, WD.darkened(0.35))
+	slab(img, 0, 2, 48, 5, WL)
+	rect(img, 0, 15, 48, 1, WKK)
+	return outline(img)
+
+
+func on_counter(base: Image, what: String) -> Image:
+	var img := base.duplicate()
+	match what:
+		"pot":
+			ellipse(img, 8, 3, 5, 2.5, 0.0, Color("3c4146"), Color("5a6066"))
+			ellipse(img, 8, 2.6, 3.6, 1.4, 0.0, Color("c8a060"), Color("e0c080"))
+			px(img, 6, 0, Color("e8e8e8"))
+			px(img, 10, 0, Color("e8e8e8"))
+		"bowls":
+			for i in 3:
+				ellipse(img, 4 + i * 4, 3.5, 2.2, 1.4, 0.0, Color("9a9a9a"), Color("c0c0c0"))
+		"loaves":
+			ellipse(img, 5, 3, 3.5, 2, 0.0, Color("b8783a"), Color("d89a50"))
+			ellipse(img, 11, 3.5, 3.5, 2, 0.0, Color("b8783a"), Color("d89a50"))
+	return outline(img)
+
+
+## Velký psací stůl 3×2 (Valek): deska s papíry, kalamářem a svíčkou, šuplíky na čele.
+func big_desk() -> Image:
+	var img := blank(48, 32)
+	rect(img, 1, 3, 46, 20, WK.lightened(0.1))
+	for y in range(5, 23, 3):
+		rect(img, 1, y, 46, 1, WK)
+	rect(img, 1, 3, 46, 1, WD)
+	rect(img, 1, 23, 46, 7, WK.darkened(0.15))
+	for x in [4, 34]:
+		rect(img, x, 24, 10, 5, WK)
+		rect(img, x + 4, 26, 2, 1, Color("d8b060"))
+	rect(img, 5, 6, 10, 8, Color("efe6cf"))
+	rect(img, 6, 8, 7, 1, Color("9a8a70"))
+	rect(img, 6, 10, 6, 1, Color("9a8a70"))
+	rect(img, 6, 12, 5, 1, Color("9a8a70"))
+	rect(img, 9, 9, 9, 9, Color("e6dcc2"))
+	rect(img, 11, 11, 5, 1, Color("9a8a70"))
+	rect(img, 11, 13, 4, 1, Color("9a8a70"))
+	ellipse(img, 15, 15, 2, 1.5, 0.0, Color("b8483a"), Color("d0604a"))  # pečeť
+	rect(img, 25, 8, 4, 4, Color("2a2a3a"))
+	rect(img, 26, 5, 1, 4, Color("e8e8e8"))
+	rect(img, 38, 6, 3, 7, Color("f0e8d0"))
+	px(img, 39, 4, Color("f6c453"))
+	px(img, 39, 5, Color("e8742c"))
+	rect(img, 30, 15, 8, 5, Color("6a4430"))  # kniha
+	rect(img, 31, 16, 6, 3, Color("8a5a3a"))
+	return outline(img)
+
+
+func chair() -> Image:
+	var img := blank()
+	slab(img, 4, 1, 8, 6, WD)
+	rect(img, 4, 7, 8, 1, WK)
+	slab(img, 3, 8, 10, 4, WL)
+	rect(img, 4, 12, 1, 3, WK)
+	rect(img, 11, 12, 1, 3, WK)
+	return outline(img)
+
+
+func stool() -> Image:
+	var img := blank()
+	ellipse(img, 8, 8, 5, 3, 0.0, WD, WL)
+	rect(img, 5, 11, 1, 3, WK)
+	rect(img, 10, 11, 1, 3, WK)
+	return outline(img)
+
+
+## Koberec 3×2 (neblokuje): okraj se vzorem, střed s ornamentem.
+func rug(base: Color, border: Color) -> Image:
+	var img := blank(48, 32)
+	rect(img, 1, 2, 46, 28, border)
+	rect(img, 3, 4, 42, 24, base)
+	for x in range(5, 44, 4):
+		px(img, x, 3, base.lightened(0.3))
+		px(img, x, 28, base.lightened(0.3))
+	ellipse(img, 24, 16, 10, 7, 0.6, border, base.darkened(0.15))
+	ellipse(img, 24, 16, 4, 3, 0.0, Color("e8c060"), Color("e8c060"))
+	for c in [[8, 9], [40, 9], [8, 23], [40, 23]]:
+		rect(img, c[0] - 1, c[1] - 1, 3, 3, border)
+	return img
+
+
+## Pec 2×2 (vysoké díly, horní půlka přes zeď): cihlový klenutý ústí s ohněm, komín.
+func oven_img() -> Image:
+	var img := blank(32, 32)
+	rect(img, 11, 0, 10, 8, Color("6e675f"))
+	rect(img, 11, 0, 10, 1, Color("9c948a"))
+	ellipse(img, 16, 20, 15, 13, 0.0, Color("b0563a"), Color("b0563a"))
+	rect(img, 1, 20, 30, 12, Color("b0563a"))
+	for y in range(9, 32, 3):
+		for x in range(1 + 3 * ((y / 3) % 2), 31, 6):
+			rect(img, x, y, 5, 1, Color("8a3e2a"))
+	ellipse(img, 16, 24, 7, 6, 0.0, Color("2a1410"), Color("2a1410"))
+	rect(img, 9, 24, 14, 7, Color("2a1410"))
+	rect(img, 10, 25, 12, 6, Color("e8742c"))
+	rect(img, 12, 27, 8, 4, Color("f6c453"))
+	ellipse(img, 16, 28, 3, 1.5, 0.0, Color("b8783a"), Color("d89a50"))
+	rect(img, 6, 30, 20, 2, Color("6e675f"))
+	return outline(img)
+
+
+## Káď na vydělávání: dřevěné škopky s obručemi a kůží v louhu.
+func vat() -> Image:
+	var img := blank()
+	ellipse(img, 8, 9, 7, 6, 0.0, WD, WD)
+	for x in range(2, 15, 3):
+		rect(img, x, 6, 1, 8, WD.darkened(0.25))
+	rect(img, 1, 8, 14, 1, Color("5a6066"))
+	rect(img, 1, 12, 14, 1, Color("5a6066"))
+	ellipse(img, 8, 6, 6, 3, 0.0, WK, Color("6e7a4a"))
+	rect(img, 5, 5, 5, 2, Color("d2ac6c"))
+	return outline(img)
+
+
+## Šicí stůl 2×1: látka, kůže, cívky, nůžky.
+func sewing_table() -> Image:
+	var img := blank(32, 16)
+	slab(img, 1, 2, 30, 9, WL)
+	rect(img, 1, 11, 30, 2, WD.darkened(0.1))
+	rect(img, 2, 13, 2, 3, WK)
+	rect(img, 28, 13, 2, 3, WK)
+	rect(img, 3, 3, 11, 7, Color("b8483a"))
+	rect(img, 3, 3, 11, 1, Color("d0604a"))
+	for x in range(4, 13, 2):
+		px(img, x, 7, Color("f0e0c0"))
+	rect(img, 16, 4, 7, 6, Color("d2ac6c"))
+	for s in [[25, 4, "5f8a4a"], [28, 5, "4a6a9a"]]:
+		rect(img, s[0], s[1], 2, 3, Color(s[2]))
+		px(img, s[0], s[1] - 1, Color("d8c8a0"))
+	px(img, 20, 8, Color("c0c0c8"))
+	px(img, 21, 9, Color("c0c0c8"))
+	px(img, 22, 8, Color("c0c0c8"))
+	return outline(img)
+
+
+## Pracovní stůl hrdiny 2×1: svěrák, kladivo, pilka, hobliny.
+func workbench() -> Image:
+	var img := blank(32, 16)
+	slab(img, 1, 2, 30, 9, WD)
+	for y in [5, 8]:
+		rect(img, 1, y, 30, 1, WD.darkened(0.15))
+	rect(img, 1, 11, 30, 2, WK)
+	rect(img, 2, 13, 2, 3, WKK)
+	rect(img, 28, 13, 2, 3, WKK)
+	rect(img, 3, 2, 6, 5, Color("5a6066"))
+	rect(img, 4, 3, 4, 1, Color("8d977f"))
+	rect(img, 12, 5, 8, 1, WK)
+	rect(img, 19, 3, 3, 4, Color("8d977f"))
+	rect(img, 23, 7, 7, 2, Color("b6beb0"))
+	for x in range(23, 30, 2):
+		px(img, x, 9, Color("8d977f"))
+	for p in [[14, 8], [16, 9], [11, 9]]:
+		px(img, p[0], p[1], Color("e8c890"))
+	return outline(img)
+
+
+## Tabule zakázek 2×1 na zdi: rám, korek, papíry se špendlíky.
+func notice_board() -> Image:
+	var img := blank(32, 16)
+	rect(img, 2, 2, 28, 11, WK)
+	rect(img, 3, 3, 26, 9, Color("b88a58"))
+	for p in [[5, 4, 6, 6], [13, 3, 7, 7], [22, 5, 5, 6]]:
+		rect(img, p[0], p[1], p[2], p[3], Color("efe6cf"))
+		rect(img, p[0] + 1, p[1] + 2, p[2] - 2, 1, Color("9a8a70"))
+		rect(img, p[0] + 1, p[1] + 4, p[2] - 3, 1, Color("9a8a70"))
+		px(img, p[0] + p[2] / 2, p[1], Color("d0403a"))
+	return outline(img)
+
+
+## Nářadí na zdi: prkno s kladivem, kleštěmi a pilou.
+func tool_rack() -> Image:
+	var img := blank()
+	rect(img, 1, 3, 14, 2, WK)
+	rect(img, 3, 5, 1, 7, WD)
+	rect(img, 2, 5, 3, 2, Color("8d977f"))
+	rect(img, 7, 5, 1, 8, Color("8d977f"))
+	rect(img, 9, 5, 1, 8, Color("8d977f"))
+	px(img, 8, 9, Color("5a6066"))
+	rect(img, 11, 5, 3, 7, Color("b6beb0"))
+	rect(img, 11, 5, 3, 2, WD)
+	return outline(img)
+
+
+## Police na zdi s hrnky a miskami.
+func wall_shelf(seed_: int) -> Image:
+	rng.seed = seed_
+	var img := blank()
+	slab(img, 0, 9, 16, 2, WD)
+	var x := 1
+	while x < 14:
+		var c: Color = [Color("8a5a3a"), Color("9a9a9a"), Color("5f8a4a"), Color("c8a060"), Color("4a6a9a")][rng.randi() % 5]
+		var h := rng.randi_range(3, 5)
+		rect(img, x, 9 - h, 3, h, c)
+		rect(img, x, 9 - h, 3, 1, c.lightened(0.25))
+		x += 4
+	return outline(img)
+
+
+## Zavěšené pánve (kuchyně).
+func pans() -> Image:
+	var img := blank()
+	rect(img, 1, 2, 14, 1, WK)
+	for p in [[4, 4.0], [11, 3.0]]:
+		rect(img, p[0], 3, 1, 3, Color("5a6066"))
+		ellipse(img, p[0] + 0.5, 6 + p[1], p[1] + 1, p[1] + 1, 0.4, Color("3c4146"), Color("5a6066"))
+	return outline(img)
+
+
+## Mapa dolů na zdi.
+func wall_map() -> Image:
+	var img := blank()
+	rect(img, 2, 2, 12, 10, Color("e2d0a0"))
+	for p in [[4, 4], [5, 5], [6, 5], [7, 6], [8, 6], [9, 7], [10, 8], [5, 9], [6, 9]]:
+		px(img, p[0], p[1], Color("8a5a3a"))
+	px(img, 10, 9, Color("d0403a"))
+	rect(img, 2, 2, 12, 1, Color("c8b07a"))
+	return outline(img)
+
+
+## Klíče na háčcích.
+func keys() -> Image:
+	var img := blank()
+	rect(img, 2, 3, 12, 3, WK)
+	for x in [4, 8, 12]:
+		px(img, x, 6, Color("8d977f"))
+		ellipse(img, x + 0.5, 8.5, 1.5, 1.5, 0.3, Color("d8b060"), Color(0, 0, 0, 0))
+		rect(img, x, 10, 1, 3, Color("d8b060"))
+	return outline(img)
+
+
+## Lucerna na zdi (svícen).
+func sconce() -> Image:
+	var img := blank()
+	rect(img, 7, 8, 2, 4, WK)
+	rect(img, 5, 3, 6, 6, Color("3c4146"))
+	rect(img, 6, 4, 4, 4, Color("f6c453"))
+	px(img, 7, 5, Color("fff4c0"))
+	return outline(img)
+
+
+## Hromada polen.
+func firewood() -> Image:
+	var img := blank()
+	for p in [[3, 9], [8, 9], [13, 9], [5.5, 5], [10.5, 5]]:
+		ellipse(img, p[0], p[1] + 2, 3, 3, 0.35, Color("7a5236"), Color("c8a070"))
+	return outline(img)
+
+
+## Brus (kámen na kozlíku).
+func grindstone() -> Image:
+	var img := blank()
+	rect(img, 3, 11, 10, 2, WD)
+	rect(img, 3, 11, 1, 4, WK)
+	rect(img, 12, 11, 1, 4, WK)
+	ellipse(img, 8, 7, 5, 5, 0.45, Color("8e8378"), Color("aaa090"))
+	rect(img, 8, 6, 5, 1, WK)
+	return outline(img)
+
+
+## Bedna s rudou.
+func ore_crate() -> Image:
+	var img := blank()
+	slab(img, 1, 5, 14, 10, WD)
+	rect(img, 1, 9, 14, 1, WK)
+	for p in [[4, 3], [7, 2], [10, 3], [6, 4]]:
+		rect(img, p[0], p[1], 3, 3, Color("d07a3a"))
+		px(img, p[0], p[1], Color("f0a060"))
+	return outline(img)
+
+
+## Umyvadlo: stojan s mísou a džbánem.
+func washstand() -> Image:
+	var img := blank()
+	slab(img, 2, 7, 12, 3, WD)
+	rect(img, 3, 10, 1, 5, WK)
+	rect(img, 12, 10, 1, 5, WK)
+	ellipse(img, 7, 6, 4, 2, 0.4, Color("c0c0c8"), Color("6d9ab8"))
+	rect(img, 11, 2, 3, 5, Color("b0563a"))
+	return outline(img)
+
+
+## Truhla u postele.
+func locker() -> Image:
+	var img := blank()
+	slab(img, 2, 5, 12, 9, WD)
+	rect(img, 2, 8, 12, 1, WK)
+	rect(img, 7, 9, 2, 2, Color("d8b060"))
+	return outline(img)
+
+
+## Sláma s dekou 2×1 (goblinovo lože).
+func straw_bed() -> Image:
+	var img := blank(32, 16)
+	ellipse(img, 16, 9, 15, 6, 0.0, Color("c8a050"), Color("d8b860"))
+	for i in 12:
+		px(img, 3 + i * 2, 5 + (i * 7) % 8, Color("a8803a"))
+	rect(img, 12, 5, 15, 8, Color("5f7a4a"))
+	rect(img, 12, 5, 15, 1, Color("7f9a6a"))
+	for x in range(13, 27, 3):
+		px(img, x, 9, Color("4a5f3a"))
+	return outline(img)
+
+
+## Hromádka lupu: mince, pohár, šperk.
+func loot() -> Image:
+	var img := blank()
+	ellipse(img, 8, 11, 6, 3, 0.0, Color("c89a30"), Color("e8c050"))
+	for p in [[5, 9], [9, 8], [11, 10]]:
+		px(img, p[0], p[1], Color("fff0a0"))
+	rect(img, 3, 3, 4, 4, Color("b0b8c0"))
+	rect(img, 4, 7, 2, 2, Color("b0b8c0"))
+	rect(img, 10, 5, 3, 3, Color("4a9ad0"))
+	return outline(img)
+
+
+## Rostlina v květináči.
+func plant() -> Image:
+	var img := blank()
+	rect(img, 5, 10, 6, 5, Color("b0563a"))
+	rect(img, 5, 10, 6, 1, Color("d07050"))
+	for p in [[8, 3], [5, 5], [11, 5], [6, 8], [10, 8], [8, 6]]:
+		ellipse(img, p[0], p[1], 2.2, 1.6, 0.0, Color("4a7a3a"), Color("6a9a4a"))
+	return outline(img)
+
+
+## Skříň s šuplíky (vysoká 1×2).
+func cabinet() -> Image:
+	var img := blank(16, 32)
+	rect(img, 1, 6, 14, 25, WK.lightened(0.08))
+	rect(img, 1, 6, 14, 1, WD)
+	for y in [9, 16, 23]:
+		rect(img, 2, y, 12, 6, WD)
+		rect(img, 2, y, 12, 1, WL)
+		rect(img, 7, y + 3, 2, 1, Color("d8b060"))
+	return outline(img)
+
+
+## Sud s vodou a naběračkou.
+func water_barrel() -> Image:
+	var img := blank()
+	ellipse(img, 8, 9, 6, 6, 0.0, WD, WD)
+	rect(img, 2, 7, 12, 1, Color("5a6066"))
+	rect(img, 2, 12, 12, 1, Color("5a6066"))
+	ellipse(img, 8, 5, 5, 2.5, 0.0, WK, Color("4a7aa8"))
+	rect(img, 10, 1, 1, 5, WK)
+	return outline(img)
+
+
+## Hrnec na ohni (kuchyně jídelny).
+func kettle_fire() -> Image:
+	var img := blank()
+	for f in [[3, 11], [7, 12], [11, 11]]:
+		rect(img, f[0], f[1], 2, 3, Color("e8742c"))
+		px(img, f[0], f[1] - 1, Color("f6c453"))
+	ellipse(img, 8, 8, 6, 4, 0.0, Color("3c4146"), Color("5a6066"))
+	ellipse(img, 8, 5.5, 5, 1.6, 0.0, Color("3c4146"), Color("c8a060"))
+	px(img, 7, 2, Color("e8e8e8"))
+	px(img, 9, 1, Color("e8e8e8"))
+	return outline(img)
+
+
+func interior() -> void:
+	tiles.clear()
+	base_row("base_prison")
+	# podlahy: prkna (kancelář, ubikace), světlejší prkna (jídelna), dlažba (dílna), hlína se slámou (kout)
+	add("wood", wood_floor(Color("a0703e"), 1))
+	for v in [[2, ""], [3, ""], [4, "knot"], [5, "nails"], [6, ""], [7, "stain"]]:
+		add("wood", wood_floor(Color("a0703e"), v[0], v[1]))
+	add("pine", wood_floor(Color("c09060"), 11))
+	for v in [[12, ""], [13, ""], [14, "knot"], [15, "nails"], [16, ""]]:
+		add("pine", wood_floor(Color("c09060"), v[0], v[1]))
+	add("flag", flagstones(Color("9c948a"), Color("5e5852"), 21))
+	for v in [[22, ""], [23, ""], [24, "crack"], [25, "soot"], [26, ""]]:
+		add("flag", flagstones(Color("9c948a"), Color("5e5852"), v[0], v[1]))
+	add("dirt", dirt_floor(31))
+	for s in [32, 33, 34, 35]:
+		add("dirt", dirt_floor(s, 2 + s % 3))
+	# zdi: omítka s obkladem, kámen (dílna), srub (kout)
+	add("pwall", wall_top(Color("3b2c2a")), true)
+	add("pwall_face", plaster_wall(1), true)
+	add("pwall_face", plaster_wall(2, "crack"), true)
+	add("pwall_face", plaster_wall(3, "stain"), true)
+	add("swall", wall_top(Color("33302e")), true)
+	for s in [4, 5, 6]:
+		add("swall_face", stone_wall(s), true)
+	add("lwall", wall_top(Color("2e221c")), true)
+	for s in [7, 8]:
+		add("lwall_face", log_wall(s), true)
+	common_props()
+	# nábytek
+	var t := long_table()
+	for i in 3:
+		var nm: String = ["l", "m", "r"][i]
+		add("dtable." + nm, part(t, i, 0), true)
+		add("dtable_f." + nm, part(t, i, 1), true)
+	for w in ["bowl", "mug", "bread", "candle"]:
+		add("dtable.m", on_table(part(t, 1, 0), w), true)
+	var be := long_bench()
+	for i in 3:
+		add("bench2." + ["l", "m", "r"][i], part(be, i, 0), true)
+	var co := counter_img()
+	for i in 3:
+		add("counter." + ["l", "m", "r"][i], part(co, i, 0), true)
+	for w in ["pot", "bowls", "loaves"]:
+		add("counter.m", on_counter(part(co, 1, 0), w), true)
+	add_parts("bigdesk", big_desk())
+	add("chair", chair(), true)
+	add("stool", stool(), true)
+	add_parts("rug", rug(Color("8a3a32"), Color("c8a050")), false)
+	add_parts("rug_g", rug(Color("4a6a4a"), Color("b89a60")), false)
+	var ov := oven_img()
+	add("oven.l", ov.get_region(Rect2i(0, 0, 16, 32)), true)
+	add("oven.r", ov.get_region(Rect2i(16, 0, 16, 32)), true)
+	add("vat", vat(), true)
+	var st := sewing_table()
+	add("sewing.l", part(st, 0, 0), true)
+	add("sewing.r", part(st, 1, 0), true)
+	var wb := workbench()
+	add("workbench.l", part(wb, 0, 0), true)
+	add("workbench.r", part(wb, 1, 0), true)
+	var nb := notice_board()
+	add("board.l", part(nb, 0, 0), true)
+	add("board.r", part(nb, 1, 0), true)
+	add("tools", tool_rack(), true)
+	add("shelf", wall_shelf(1), true)
+	add("shelf", wall_shelf(2), true)
+	add("shelf", wall_shelf(3), true)
+	add("pans", pans(), true)
+	add("wallmap", wall_map(), true)
+	add("keys", keys(), true)
+	add("sconce", sconce(), true)
+	add("firewood", firewood(), true)
+	add("grindstone", grindstone(), true)
+	add("ore_crate", ore_crate(), true)
+	add("washstand", washstand(), true)
+	add("locker", locker(), true)
+	var sb := straw_bed()
+	add("strawbed.l", part(sb, 0, 0), true)
+	add("strawbed.r", part(sb, 1, 0), true)
+	add("loot", loot(), true)
+	add("plant", plant(), true)
+	add("water", water_barrel(), true)
+	add("kettle", kettle_fire(), true)
+	# převzato z původní sady věznice
+	var fo := forge()
+	add("forge.l", fo.get_region(Rect2i(0, 0, 16, 32)), true)
+	add("forge.r", fo.get_region(Rect2i(16, 0, 16, 32)), true)
+	var a := anvil()
+	add("anvil.l", a.get_region(Rect2i(0, 0, 16, 16)), true)
+	add("anvil.r", a.get_region(Rect2i(16, 0, 16, 16)), true)
+	var hf := hide_frame()
+	add("hide_frame.l", hf.get_region(Rect2i(0, 0, 16, 16)), true)
+	add("hide_frame.r", hf.get_region(Rect2i(16, 0, 16, 16)), true)
+	var h := hearth()
+	add("hearth.l", h.get_region(Rect2i(0, 0, 16, 16)), true)
+	add("hearth.r", h.get_region(Rect2i(16, 0, 16, 16)), true)
+	add("stove", stove(), true)
+	add("bed_a.l", cut("tileset_bed", 9, 5), true)
+	add("bed_a.r", cut("tileset_bed", 10, 5), true)
+	add("bed_b.l", cut("tileset_bed", 4, 2), true)
+	add("bed_b.r", cut("tileset_bed", 5, 2), true)
+	add("bed_c.l", cut("tileset_bed", 2, 5), true)
+	add("bed_c.r", cut("tileset_bed", 3, 5), true)
+	add("mat.l", cut("tileset_bed", 4, 8))
+	add("mat.r", cut("tileset_bed", 5, 8))
+	add("seat.l", cut("tileset_camp", 0, 7))
+	add("seat.r", cut("tileset_camp", 2, 7))
+	add("painting", cut("TilesetElement", 8, 10))
+	add("candles", cut("TilesetElement", 2, 0), true)
+	add("bookshelf", cut("TilesetElement", 3, 7, 1, 2), true)
+	add("bookshelf", cut("TilesetElement", 4, 7, 1, 2), true)
+	add("cabinet", cabinet(), true)
+	add("banner", cut("TilesetHouse", 23, 20, 1, 2))
+	var win := blank()
+	window_(win, 4, 4)
+	add("window", win, true)
+	save("interior")

@@ -135,6 +135,10 @@ func _volume_page(focus := 0) -> void:
 	_clear()
 	_button(tr("VOLUME_MUSIC") % roundi(Sound.music_volume * 100), _step_volume.bind(0, 0.1, true))
 	_button(tr("VOLUME_SFX") % roundi(Sound.sfx_volume * 100), _step_volume.bind(1, 0.1, true))
+	_button(tr("ARROW_CRAFT") % tr("ARROW_ON" if Sound.craft_arrow else "ARROW_OFF"), func():
+		Sound.craft_arrow = not Sound.craft_arrow
+		Sound.save_settings()
+		_volume_page(2))
 	_button(tr("MENU_BACK"), _main_page)
 	list.get_child(focus).grab_focus()
 

@@ -1,34 +1,49 @@
-// Dílna 16×10
+// Dílna 16×10 (přepracováno 7. 12. 2026: pracoviště, vlastní interiérová sada)
 scene: res://scenes/maps/dilna.tscn
-tileset: res://assets/ninja/tiles/prison.tres
+tileset: res://assets/ninja/tiles/interior.tres
 legend:
-# tile 4 look=iwall
-. tile 3 look=floor
-// šicí stůl, rám na kůže, výheň, kovadlina, Luborův stůl, pracovní stůl, police
-S deco table
+# tile 4 look=swall
+. tile 3 look=flag detail=60
+// pracoviště: pracovní stůl hrdiny, rám a káď na kůži, šicí stůl, výheň, pec, kovadlina
+W deco workbench
 U deco hide_frame
-V deco forge
+v deco vat
+S deco sewing
+F deco forge
+O deco oven
 K deco anvil
-M deco desk
-T deco desk
-s deco rack
+// Luborův stůl s knihou zakázek
+D deco bigdesk
+g deco grindstone
+x deco ore_crate
+e deco water
+l deco firewood
+o deco stool
 + warp res://scenes/maps/prison.tscn 24,17
-// jen pro oko (E, rozhodl Claude 6. 12. 2026, lze změnit)
+// jen pro oko
 b deco barrel_small
 c deco clutter mix
-w deco bucket
-l deco logs
 at:
 7,3 node Lubor
-4,0 deco window
+1,1 station bench 2,1
+1,4 station tanning 3,1
+1,7 station sewing 2,1
+11,1 station forge 2,1
+13,1 station oven 2,1
+11,4 station anvil 2,1
+1,0 deco board
+3,0 deco tools
+5,0 deco window
+9,0 deco sconce
+14,0 deco tools
 map:
 ########+#######
-#c..........VVw#
-#.SS...........#
-#.............s#
-#......MM.....s#
-#...........KK.#
-#.UU...........#
-#.....TTT......#
-#ll...........b#
+#WW.g......FFOO#
+#.............x#
+#.............l#
+#UUv..DDD..KK.e#
+#.....DDD......#
+#.............b#
+#SS...........c#
+#o...........cc#
 ################

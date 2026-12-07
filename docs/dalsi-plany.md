@@ -1,6 +1,6 @@
 # Ticho pod Kelmarem: další plány
 
-Stav: v0.5 (7. 12. 2026). Jen to, co ještě není ve hře ani v jiných dokumentech. Hotové věci a rozhodnutí jsou v deníku (7. 12. 2026) a v ostatních podkladech. Označení: [NÁPAD] čeká na rozhodnutí uživatele, čísla jsou první odhad pro ladění.
+Stav: v0.9 (7. 12. 2026). Bod 4 (výroba po pracovištích a volný vstup do dílny) je hotový, viz deník 7. 12. 2026 a inventar-a-vyroba, Dílna. Jen to, co ještě není ve hře ani v jiných dokumentech. Hotové věci a rozhodnutí jsou v deníku (7. 12. 2026) a v ostatních podkladech. Označení: [NÁPAD] čeká na rozhodnutí uživatele, čísla jsou první odhad pro ladění.
 
 ## 1. Vlastnosti a dovednosti: co zbývá [NÁPAD]
 
@@ -61,52 +61,120 @@ Pravidla kontrol a hotové alternativy jsou v design-dokumentu a pribeh-kapitola
 - **Pištík vykupuje houby** (svítivka 3 zl, hřib 2 zl). Dnes vykupuje jen Grim.
 - **Červenka** (jedovatá houba) a otrava jako stav: kapitola 2.
 
-## 4. Výroba po pracovištích a volný vstup do dílny [NÁPAD]
+## 4. Další kapitoly: šamanský strom, elementy a drak [NÁPAD]
 
-Zadal uživatel 7. 12. 2026: kromě dne 1 má hrdina smět do dílny kdykoli a výroba se má rozdělit na pracoviště (výheň, pec, pracovní stůl, kovadlina a další). Obsah a čísla Claude, lze změnit. Rozpracované věci v kódu se nemění, tento návrh na ně navazuje.
+Zadal uživatel 7. 12. 2026: od kapitoly 2 (případně později) strom šamanských schopností, do kterého hráč rozděluje body. Základ jsou elementy: hráč si otevře třeba slabého elementála vody, a když má jeho schopnost nasazenou, dostane odolnost proti vodě a může ji v boji použít jako vodní útok elementála. Stejně ostatní elementy. Po šamanské zkoušce v kapitole 2 dostane hráč svůj **spirituální odraz, draka**, který bude jeho spojencem v boji. Kapitola 1 se tím nemění. Podrobnosti a čísla Claude, lze změnit.
 
-### 4.1 Volný vstup
+### 4.1 Jak by to fungovalo
 
-- **Od dne 2 je dílna otevřená celý den**, i ráno před odevzdáním normy. Lubor je v ní celý den (dosud jen večer). Zmizí zámek s hláškou „Večer“.
-- **Den 1** zůstává jako dnes: dílnu otevře jen úvodní prohlídka s Jirkou. Mimo prohlídku je zavřená, hráč na den 1 nemá co vyrábět (nemá suroviny ani energii navíc). Potvrdil uživatel 7. 12. 2026.
-- **Důsledek:** výroba už není „večerní činnost po normě“. Hráč si sám volí, kam energii dá: ráno do výroby a pak do dolů, nebo naopak. Energie zůstává hlavní měnou, takže ranní výroba ubírá těžbě a norma hlídá, aby hráč na důl nezapomněl. Zakázky s limitem ve dnech se stihnou snáz, protože hráč nemusí čekat na večer.
-- Pokyn pro Claude Code: rozvrh postav (D4) a tabulka poloh v mapa-tabora-a-dolu se mění jen u dílny a Lubora, ostatní postavy beze změny.
+- **Schopnost elementu má dvě části.** Pasivní: dokud je nasazená, dává odolnost proti svému živlu. Aktivní: v boji ji hráč použije jako útok elementála (animace, živel, poškození).
+- **Strom má větve podle elementů a v každé stupně:** slabý, obyčejný, mocný elementál. Body se dávají do stupně a odemykají další. Příklad pro Vodu: slabý vodní elementál (odolnost proti vodě +10 %, útok 1d6 + Moudrost) → vodní elementál (+20 %, 2d6) → mocný (+30 %, 3d6 a zpomalení). Čísla jsou ilustrace.
+- **Živly se otevírají podle volby hráče, ne podle kapitoly** (rozhodl uživatel 7. 12. 2026): hráč si smí otevřít kterýkoli živel kdykoli, aby si se stromem mohl hrát a stavět si vlastní styl. Omezují ho jen body. První stupeň nové větve stojí víc bodů než další (například 2), aby otevřít všechno najednou nebylo zadarmo. Příběh (duchové nejsou služebníci) se projeví v textech a vzhledu elementálů, ne v zámku.
+- **Body do stromu:** 1 za každou novou úroveň od úrovně 2 (vedle bodu vlastností) a pár za šamanské úkoly. Přesné množství je otázka 1.
 
-### 4.2 Pracoviště
+### 4.2 Obsáhlejší větve: role schopností
 
-Pět pracovišť podle řetězce suroviny → výrobek. Většinu zařízení dílna už má nakreslenou (mapa-tabora-a-dolu, Dílna), nově přibývá pec. Minihry se nemění, jen se přiřadí ke zařízení.
+Cílem je, aby větve nedávaly jen útoky. Každý element má víc rolí a všechny se odemykají body:
 
-| Pracoviště | Co se tu dělá | Minihra a vlastnost | Vstup → výstup |
-|---|---|---|---|
-| **Káď a rám na kůži** | vydělávání | Buben, Moudrost | syrový kožich → vyčiněná kůže |
-| **Šicí stůl** | šití oděvů a zbroje | Steh, Obratnost | hadry a kůže → čapka, boty, rukavice, přilba, vesty |
-| **Výheň** | tavení | Žár, Odolnost | 3 rudy → měděná cihla |
-| **Kovadlina** | tažení drátu, navíjení prstenů | Napětí (Síla), Kroužek (Inteligence) | cihla → 2 dráty, 4 dráty → prsten |
-| **Pec** (nová) | vaření | Žár s užším pásmem, Odolnost | maso → steak, hřiby a svítivky → polévka, odvar, nálev |
-| **Pracovní stůl** | opravy vlastní rukou, tabule zakázek | kolo minihry materiálu | opravený kus (−10 %, po V3 −5 %), odevzdání zakázky |
+| Role | Voda | Bouře (vzduch) | Oheň | Země |
+|---|---|---|---|---|
+| Útok na jednoho | vodní proud | blesk (dnes Blesk) | ohnivá střela | kamenná střela |
+| Hromadný útok | příval | Bouře (dnes) | ohnivý kruh | zemětřesení |
+| Obrana | vodní štít (odolnost, odražení) | vítr (úhyb) | žár (odrazí kontakt) | kamenná kůže (Obrana) |
+| Léčení sebe | léčivá voda (dnes Léčení) | nic | spálení (zastaví krvácení) | nic |
+| Léčení spojenců | léčivá voda na cíl | nic | nic | pevnost (štít pro spojence) |
+| Ochromení | zpomalení | šok (omráčení na tah) | oslepení kouřem | zpomalení kamenem |
 
-- **Pec** stojí vedle výhně (10 až 11, 1), obě mají společný komín. Vaření se tím přesouvá z menu dílny k peci, účinky receptů i dávky zůstávají. Ohniště v ubikaci zůstává jen jako výzdoba.
-- **Pracovní stůl** (vlastní stůl hrdiny, potvrdil uživatel 7. 12. 2026) drží všechny opravy vlastní rukou bez ohledu na materiál, jak je to dnes, a nově tabuli zakázek (přehled a odevzdání kusu), ať si hráč nemusí pro zakázky chodit k zadavateli, když ji vyrobil v dílně. Odevzdání zakázky u zadavatele zůstává.
-- **Oprava za zlaťáky** zůstává u Lubora, stejně jako lekce.
+- **Role mají živlový ráz:** léčení je hlavně Voda, obrana Země, ochromení Bouře a Oheň. Hráč tak nevybírá jen sílu, ale i styl, jaký sbírá.
+- **Léčení spojenců** předpokládá výběr cíle v boji, tedy spojence (drak, později totem). V kapitole 1 hrdina bojuje sám a cíl se nevybírá.
+- **Kombinace elementů:** dva živly dohromady dávají třetí schopnost. Odemkne se, když má hráč obě větve aspoň na stupni 2. K použití v boji musí mít schopnosti obou živlů i kombinaci nasazené mezi svými sloty (viz 4.4), takže kombinace zabere tři sloty. Hráč tak platí za sílu volným místem.
 
-### 4.3 Jak to hráč používá
+| Kombinace | Schopnost | Účinek |
+|---|---|---|
+| Voda + Bouře | Výboj | hromadný útok, cíle zasažené vodou berou navíc |
+| Voda + Oheň | Pára | ochromení: nepřátelé minou častěji, hrdina je hůř vidět |
+| Oheň + Země | Láva | poškození v čase na jednoho |
+| Země + Bouře | Písečná bouře | hromadné snížení přesnosti, mírné poškození |
+| Voda + Země | Bahno | zpomalení všech |
+| Oheň + Bouře | Ohnivá bouře | největší hromadný útok, drahá |
 
-- U zařízení se otevře **jen jeho nabídka**: recepty tohoto pracoviště, dávka šipkami ←/→, náhled surovin a bonusů a scénka minihry. Dnešní jedno velké menu Výroba a Opravy odpadá, hráč vidí, co se kde dělá.
-- **Šipka k dalšímu kroku:** po dokončení kroku ukáže stejná žlutá šipka jako u sledovaného úkolu pracoviště, kde řetězec pokračuje (vydělaná kůže → šicí stůl, cihla → kovadlina). Vypíná se v nastavení.
-- Lubor dál nabízí lekce, opravy za zlaťáky a zakázky. Hráč do dílny chodí i kvůli zakázkám a lekcím, ne jen vyrábět.
-- Žádný nový krok ani surovina nevzniká, energie, dávky, bonusy a kvalita se počítají jako dnes.
+- Šest dvojic ze čtyř živlů je hodně. Stačí 2 až 3 na začátek, ostatní se mohou přidat později.
 
-### 4.4 Vylepšení pracovišť
+### 4.3 Elementy a vazba na kapitolu 1
 
-V kapitole 1 se pracoviště nevylepšují (rozhodl uživatel 7. 12. 2026). Nápad na pozdější kapitoly: vylepšení u Lubora za zlaťáky (měch, napínák, průvlak), ale okna miniher už rostou z vlastností, úrovně Výroby a dávek, takže čtvrtý zdroj by byl nepřehledný.
+Existující duchové zapadnou do větví a nic se nezahazuje:
 
-### 4.5 Co se změní v podkladech po schválení
+| Větev | Dnešní schopnosti | Nové v kapitole 2 a dál |
+|---|---|---|
+| **Voda** | Léčení, Meditace (duch léčení) | vodní elementál, vodní útok, léčivá voda |
+| **Bouře** (vzduch, blesk) | Blesk, Bouře (duch blesků) | větrný elementál, rozšíření Bouře |
+| **Oheň** | nic | ohnivý elementál |
+| **Země** | nic | kamenný elementál |
+| **Ticho** | nic (duch ticha, nejstarší, Orin) | zvláštní větev: omráčení, utišení, odolnost proti všem živlům; až na konci strany příběhu |
 
-- inventar-a-vyroba: sekce Dílna, Kdy a kde se vyrábí a Vaření (pec místo menu), Opravy.
-- mapa-tabora-a-dolu: Dílna (plánek s pecí, dveře otevřené, Lubor celý den), tabulka poloh.
-- pribeh-kapitola-1: Úvod a Mistr Lubor Šik (ranní vstup, Lubor celý den).
-- design-dokument a deník: rozhodnutí o volném vstupu.
+- **Živly a odolnost:** poškození dostane typ (fyzické, voda, oheň, země, vzduch). Bez nasazené schopnosti živlu hráč žádnou odolnost nemá, tak vzniká volba, co nasadit proti jakému nepříteli.
+- **Slabiny:** protilehlé živly zvyšují poškození o 25 % (voda proti ohni, země proti vzduchu). Víc vazeb ne.
+- **Nepřátelé:** od kapitoly 2 musí mít typ poškození a nejméně dva druhy na kapitolu s prvkem, jinak odolnost nemá smysl. V kapitole 1 jsou krysy fyzické.
+- **Kritická poznámka:** pasivní část platí jen po nasazení, takže hráč musí před bojem vědět, s kým bojuje. V dolech to jde (skupiny jsou na mapě vidět a mohou ukázat typ).
+
+### 4.4 Sloty
+
+- **Žádné zvláštní sloty pro elementály** (rozhodl uživatel 7. 12. 2026). Schopnost elementála je jako každá jiná a bere obyčejný slot.
+- **Počet slotů schopností se zvýší na 6** (dnes 4 z pěti). Od kdy: otázka 2 (návrh: od kapitoly 2, po šamanské zkoušce, s drakem).
+- **Pasivní odolnost** platí, dokud je schopnost elementu mezi nasazenými. Víc schopností téhož živlu se počítá jen jednou (nejvyšší), jinak by hráč skládal odolnost jedním živlem.
+- **Cena slotu:** kombinace zabere tři sloty (dva živly a kombinaci), takže zbudou tři na Úder, Léčení a další. Elementy tak soutěží se schopnostmi duchů o stejné místo a Bouře už není automatická volba. To pomáhá i řešení z 4.6.
+- **Pozor na sílu odolnosti:** víc nasazených živlů dává víc odolností a útoků. Číslo odolnosti za jeden živel je proto lepší držet nízko (například +10 % na stupni 1). Ladit podle počtu slotů.
+- Plných 6 slotů je hodně pro ovládání na gamepadu. Boj musí mít přehlednou nabídku (skupiny podle živlu, oblíbené nahoře), viz otázka 4.
+
+### 4.5 Drak: spirituální odraz a spojenec
+
+- **Co to je:** po šamanské zkoušce v kapitole 2 dostane hráč svůj **spirituální odraz v podobě malého draka**. Může ho vyvolat a v boji pak jako spojenec bojuje po jeho boku (varianta B z původního nástřelu: skutečný spojenec s vlastním tahem, životy a cílem).
+- **Je malý a roste pomalu.** Má vlastní úroveň, která roste mnohem pomaleji než hráčova.
+- **V kapitole 2 se do bitev neberou** (rozhodl uživatel 7. 12. 2026): drak by umíral a přicházel o zkušenosti. Je zatím jen vyvolatelný mimo boj.
+- **Smrt draka (návrh):** drak na nule životů neumírá napořád, ustoupí zpět do odrazu, ztratí část zkušeností své úrovně (například čtvrtinu) a do rána ho hráč nevyvolá. Hráč se tak bojí o něj, ale nepřijde o něj. Přesná ztráta je otázka 3.
+- **K čemu je v kapitole 2 mimo boj (nápad):** malé užitky, které nestojí energii hrdiny: svítí v dolech (jako Svítivka), upozorní na bohatou žílu. Ukáže hráči, co drak umí, a dá mu důvod ho mít.
+- **Jak roste bez boje (nápad):** zkušenosti dostává z šamanských úkolů, z krmení (steaky a houby z dílny, vaření by tak dostalo další smysl) a později z boje. Krmení je volitelný nápad, ne podmínka.
+- **Drak a elementy (nápad):** drakův dech bere živly nasazených elementálů a při dvou nasazených (kombinaci) vznikne silnější dech. Tím se drak propojí se stromem a není to další izolovaný systém. Vazba na pozdější proměnu hrdiny v drakorozeného (postavy-a-nestvury) je otevřená: drak a hrdina se mohou jednou spojit.
+
+### 4.6 Bouře a zastínění
+
+Uživatel se obává, že Bouře je tak silná, že ji hráč bude používat pořád a elementy ji nezastíní. Bouře dnes dává 3d8 + Moudrost všem nepřátelům za 5 many a cooldown 3. Tohle je skutečné riziko a návrhy jsou:
+
+1. **Bouře neroste.** V kapitole 1 je silná proti krysám s 4 až 20 životy. Když Moudrost nezvedá poškození (nebo jen málo) a nepřátelé v kapitole 2 mají víc životů, Bouře přirozeně zeslábne a elementální schopnosti rostou s body. Je to nejlevnější úprava a netýká se kapitoly 1.
+2. **Bouře je ve větvi vzduchu a stupně ji nahrazují.** Nejde o nové kouzlo vedle, ale první stupeň větve. Elementální stupně jsou její vylepšení (silnější, širší, s ochromením), hráč tak sám volí, kam body dává.
+3. **Nepřátelé s odolností proti blesku a vzduchu** (kamenní, zemní). Hráč musí sáhnout po jiném živlu. Tím se Bouře nezakazuje, ale přestane být univerzální odpovědí.
+4. **Cena roste.** Po Bouři hrdina ztrácí energii na další tah, nebo Bouře stojí víc many s každým stupněm hráče. Dnes stojí 5 many a to je hodně i bez toho.
+5. **Nezastiňovat, ale odlišit.** Bouře zůstane silný hromadný zásah, který se použije párkrát za boj. Elementály jsou levné, trvalé a dají se kombinovat. Hráč nemusí jedno nahradit druhým.
+
+- **Rozhodnuto (uživatel 7. 12. 2026, souhlas s doporučením):** 1 a 3 spolu (Bouře neroste a v kapitole 2 přibydou nepřátelé odolní proti blesku a vzduchu), volitelně 5. Hráče nelze donutit, aby silnou schopnost nepoužíval, ale lze nastavit svět tak, aby nebyla vždy nejlepší. Chtít, aby elementy Bouři zcela zastínily, je těžké a zbytečné.
+
+### 4.7 K čemu budou vlastnosti v dalších kapitolách (nástřel)
+
+| Vlastnost | Využití ve stromu a v dalších kapitolách |
+|---|---|
+| Moudrost | síla elementálů (poškození, odolnost), maximum many, jediná vlastnost, která dává živlu smysl |
+| Odolnost | část odolnosti proti živlům navíc (například +1 % za bod), životy |
+| Síla | Úder a těžba, zemní elementál (obrana) |
+| Obratnost | útěk a plížení, úhyb u vzdušných a vodních útoků |
+| Inteligence | body ducha navíc nebo rychlejší učení stromu, výroba |
+| Charisma | rozhovory s postavami a s duchy, ceny, zakázky; možná vazba na draka (poslouchá) |
+
+- Inteligence a Charisma mají místo i v dalších kapitolách, ale slabé. Raději jim nic nevymýšlet násilím a počkat, co kapitola 2 přinese (vesnice, zkušební doba, noví lidé).
+
+### 4.8 Pořadí kapitol
+
+Živly se neodemykají podle kapitoly (4.1). Kapitoly určují jen příběh a nepřátele:
+
+- **Kapitola 2:** strom a první živly (hráč si otevře, který chce), šamanská zkouška a drak (mimo boj), 6 slotů, nepřátelé s prvkem a odolní proti blesku, vazba na vesnici a zkušební dobu.
+- **Kapitola 3:** drak jako spojenec v boji se zvýšenou úrovní, další nepřátelé s prvkem.
+- **Později:** Ticho (nejstarší duch, vazba na Orina a jméno z pečeti) jako příběhová větev, která se odemkne až v příběhu, totem a spojení s drakem.
+- Pozor: nepřátelé s prvkem musí být ve hře tak, aby šlo každý živel zkoušet. Když kapitola 2 nemá ohnivé nepřátele, Oheň nemá na čem ukázat odolnost. Návrh: každý živel má v kapitole 2 aspoň jednoho nepřítele nebo místo (prostředí, past).
 
 ## 5. Otevřené otázky
 
-Žádné k bodům 1 až 3.
+1. Kolik bodů do stromu za úroveň a za šamanské úkoly? Návrh 1 za úroveň od úrovně 2 a 2 body na první stupeň nového živlu.
+2. 6 slotů: od kapitoly 2 najednou (návrh), nebo 5 a pak 6 podle úrovně?
+3. Smrt draka: kolik zkušeností ztratí a jak dlouho ho nelze vyvolat?
+4. Boj s 6 schopnostmi: jak bude vypadat nabídka (skupiny podle živlu, oblíbené nahoře)?
+5. Smí Léčení a Meditace patřit do větve Vody, nebo má duch léčení zůstat zvlášť?
+6. Drak mimo boj v kapitole 2: stačí malé užitky (světlo, upozornění na žílu), nebo má zatím jen existovat?

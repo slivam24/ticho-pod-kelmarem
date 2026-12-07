@@ -14,7 +14,7 @@ MENU_SAVE,Uložit hru
 MENU_QUIT,Konec
 MENU_RESUME,Zpět do hry
 MENU_TO_TITLE,Hlavní menu
-MENU_VOLUME,Hlasitost
+MENU_VOLUME,Nastavení
 VOLUME_MUSIC,Hudba: %d %%
 VOLUME_SFX,Zvuky: %d %%
 VOLUME_HINT,"Enter nebo šipky vlevo a vpravo mění hlasitost · Esc zpět"
@@ -398,7 +398,7 @@ INTRO_J_FOOD,"Snídaně je zdarma a jednou za den. Kdo nejí, ráno nemá sílu 
 INTRO_G_1,"Ty jsi ten nový. Tady máš Věznický krumpáč. Zničit se nedá, tak se o něj neboj."
 INTRO_G_2,"Normu odevzdáváš mně. Co vytěžíš navíc, vykoupím za dva zlaťáky kus."
 INTRO_G_3,"A až nějaké budeš mít, nos mi večer krysí ocasy. Za každý ti stráže zapíšou plus."
-INTRO_J_WORKSHOP,"Dílnu pro vězně vede mistr Lubor Šik. Dnes je zavřená, ale večer ti ji ukážu. Teď k šachtě."
+INTRO_J_WORKSHOP,"Dílnu pro vězně vede mistr Lubor Šik. Dnes je zavřená, od zítřka tam smíš kdykoli. Teď k šachtě."
 INTRO_J_MINE_1,"Ložisko mědi poznáš podle oranžového krystalu. Stoupni k němu a stiskni Enter. Ukazatel běhá po liště, udeř, když je v zelené. Každý úder stojí energii a ubere z odolnosti ložiska."
 INTRO_J_MINE_2,"Čím jsi silnější, tím líp trefíš a tím větší je zelená zóna. Krumpáč je i zbraň: Úder stojí dvě energie a trefíš ho hůř, než si myslíš. Zatím je to jediné, co umíš."
 INTRO_J_MINE_3,"Krysy nech být. Než jednu zabiješ, nemáš sílu na těžbu. Když nějakou uvidíš, zdrhej, před krysou ti to vyjde skoro vždycky."
@@ -582,9 +582,8 @@ IT_RING_GUARD_DESC,Prsten z hustě stočeného drátu.
 IT_RING_MINER,Havířský prsten
 IT_RING_MINER_DESC,Prsten s kouskem uhlí.
 NPC_LUBOR,Lubor Šik
-LUBOR_1,"Kus je hotový, až drží. Dílna je otevřená večer, až odevzdáš normu."
+LUBOR_1,"Kus je hotový, až drží. Dílna je otevřená celý den a každé řemeslo má svoje místo: výheň, pec, kovadlina, šicí stůl."
 LUBOR_2,"Opravuju vybavení za zlaťáky a učím, kdo má zájem a trochu mincí."
-LUBOR_EVENING,"Dílna je otevřená až po odevzdání normy. Přijď večer."
 IT_RAG,Hadry
 IT_RAG_DESC,"Zbytky látky. Na šití jednoduchých věcí."
 REWARD_CRAFT_XP,Výroba +%d
@@ -594,7 +593,7 @@ HINT_V3,"Na Luborově stole leží rozbitá čapka."
 HINT_V4,"Lubor se ptá, co umíš z kůže."
 HINT_V5,"U Lubora se válí svitek drátu."
 V1_TITLE,První steh
-V1_OFFER_1,"Přijď večer, říkal jsem. Tady máš čtyři hadry. Ušij z nich čapku."
+V1_OFFER_1,"Tak jsi přišel. Tady máš čtyři hadry. Ušij z nich čapku."
 V1_OFFER_2,"Aspoň Slabá, aby držela. Stůl na šití je tamhle."
 V1_PROGRESS,"Čapka z hadrů, aspoň Slabá. Kus je hotový, až drží."
 V1_TURN_IN,"Drží. Od teď tě můžu učit za pár mincí, jednou za den."
@@ -624,16 +623,39 @@ V5_PROGRESS,"Prsten vytrvalosti, aspoň Slabá."
 V5_TURN_IN,"Prsten drží. Od teď ti opravy zlevním na polovinu."
 V5_DONE,"Dobrá práce, kolego."
 WORKSHOP_TITLE,"%s · %d zl · Výroba %d (%d)"
-WORKSHOP_TAB_MAKE,Výroba
-WORKSHOP_TAB_REPAIR,Opravy
-WORKSHOP_NOTHING_REPAIR,Nic nepotřebuje opravit.
 WORKSHOP_HINT,"Enter: vyrobit / opravit   Esc: zavřít"
 WORKSHOP_H_REPAIR,Oprava u Lubora:
 WORKSHOP_H_MAKE,%s:
 WORKSHOP_H_TABLE,Oprava na stole:
 WORKSHOP_H_LESSON,Lekce:
 CRAFT_NEEDS,Potřeba: %s
-WORKSHOP_WELCOME,"Co vyrobíme? Opravy najdeš na druhé záložce (E): u mě 1 zlaťák za chybějící bod, maximum odolnosti klesne o 10 %."
+STATION_LUBOR_WELCOME,"Opravím ti cokoli za 1 zlaťák za chybějící bod, maximum odolnosti ale klesne o 10 %. A když budeš chtít, něco tě naučím."
+STATION_LUBOR_NOTHING,"Nic k opravě a lekce zatím nejsou."
+STATION_TANNING,Káď a rám na kůži
+STATION_TANNING_WELCOME,"Tady se vydělávají kožichy na kůži."
+STATION_TANNING_NOTHING,"Tady zatím nic neumíš."
+STATION_SEWING,Šicí stůl
+STATION_SEWING_WELCOME,"Tady se šije z hadrů a kůže: čapky, rukavice, boty, přilby i vesty."
+STATION_SEWING_NOTHING,"Tady zatím nic neumíš."
+STATION_FORGE,Výheň
+STATION_FORGE_WELCOME,"Tady se taví ruda na měděné cihly."
+STATION_FORGE_NOTHING,"Tavit se naučíš na Výrobě 2."
+STATION_ANVIL,Kovadlina
+STATION_ANVIL_WELCOME,"Tady se z cihel táhne drát a z drátu navíjejí prsteny."
+STATION_ANVIL_NOTHING,"Tahat drát se naučíš na Výrobě 2."
+STATION_OVEN,Pec
+STATION_OVEN_WELCOME,"Tady se vaří: steak z krysího masa a jídla a odvary z hub."
+STATION_OVEN_NOTHING,"Vařit se naučíš na Výrobě 2."
+STATION_BENCH,Pracovní stůl
+STATION_BENCH_WELCOME,"Tvůj stůl. Tady si opravíš vybavení sám a na tabuli vidíš zakázky."
+STATION_BENCH_NOTHING,"Nic k opravě a žádná zakázka."
+STATION_H_ORDERS,Zakázky na tabuli:
+STATION_ORDER,"Odevzdat: %s"
+STATION_ORDER_DESC,"Zadal: %s. Nejmíň %s, zbývá %d dní, odměna až %d zl."
+STATION_ORDER_MISSING,"Ještě nemáš hotové nové kusy dost dobré kvality."
+ARROW_CRAFT,"Šipka k dalšímu kroku výroby: %s"
+ARROW_ON,zapnutá
+ARROW_OFF,vypnutá
 WORKSHOP_REPAIR,"Opravit: %s (%d/%d) za %d zl"
 WORKSHOP_REPAIR_DESC,"Obnoví odolnost na maximum. Maximum se tím sníží o 10 %."
 WORKSHOP_REPAIRED,"%s opraveno za %d zl."
@@ -645,7 +667,6 @@ WORKSHOP_NO_LESSONS,"Lekce nabízí Lubor, až dokončíš První steh."
 WORKSHOP_LESSON_TODAY,"Dnes už lekce byla."
 WORKSHOP_LESSON_CAP,"Víc tě zatím Lubor nenaučí. Dokonči jeho další úkol."
 WORKSHOP_NO_GOLD,"Na lekci nemáš dost zlaťáků."
-WORKSHOP_NOTHING,"Zatím neumíš nic vyrobit a lekce nejsou."
 IT_TANNED_LEATHER,Vyčiněná kůže
 IT_TANNED_LEATHER_DESC,"Kůže vydělaná z krysího kožichu. Z ní se šije zbroj."
 IT_COPPER_WIRE,Měděný drát
@@ -833,7 +854,7 @@ NPC_GUARD,Stráž
 KOUT_LOCKED,"Ulička je zatarasená bednami. Někdo tu má skrýš, jen zatím ne pro tebe."
 RUBBLE_NAME,Sesuv
 RUBBLE_1,"Chodbu zavalil sesuv kamení. Bez důvodu se tím prokopávat nebudeš."
-WORKSHOP_CLOSED,"Dílna je zavřená. Lubor otvírá večer, až odevzdáš normu."
+WORKSHOP_CLOSED,"Dílna je dnes zavřená. Lubor ji otevře zítra ráno."
 GROUP_POTIONS,Lektvary
 GROUP_FOOD,Jídlo
 GROUP_RAG,Hadrové vybavení

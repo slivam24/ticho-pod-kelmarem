@@ -1,25 +1,30 @@
-// Skrytý kout goblina 10×8
+// Skrytý kout goblina 10×8 (přepracováno 7. 12. 2026, vlastní interiérová sada)
 scene: res://scenes/maps/kout_goblina.tscn
-tileset: res://assets/ninja/tiles/prison.tres
+tileset: res://assets/ninja/tiles/interior.tres
 legend:
-# tile 4 look=iwall
-. tile 3 look=floor
+# tile 4 look=lwall
+. tile 3 look=dirt detail=60
+S deco strawbed
+L deco loot
+T deco dtable mix
+F deco dtable_f
+x deco stool
 b deco clutter mix
-T deco table
 + warp res://scenes/maps/prison.tscn 30,21
-// jen pro oko (E, rozhodl Claude 6. 12. 2026, lze změnit): goblinův poklad a pavučiny
+// jen pro oko: goblinův poklad
 c deco candles
 j deco jar
-w deco cobweb
 a deco apples
 at:
 5,2 node Pistik
+2,0 deco sconce
+7,0 deco shelf
 map:
 ##########
-#.bb...b.#
-#......b.#
+#bb.L.SS.#
+#.......c#
 +...TT...#
-#........#
-#j......c#
-#.bbw...a#
+#..xFF...#
+#j......a#
+#.bb...LL#
 ##########

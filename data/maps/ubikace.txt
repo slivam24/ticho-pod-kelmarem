@@ -1,37 +1,45 @@
-// Ubikace 22×12
+// Ubikace 22×12 (přepracováno 7. 12. 2026, vlastní interiérová sada)
 scene: res://scenes/maps/ubikace.tscn
-tileset: res://assets/ninja/tiles/prison.tres
+tileset: res://assets/ninja/tiles/interior.tres
 legend:
-# tile 4 look=iwall
-. tile 3 look=floor
+# tile 4 look=pwall
+. tile 3 look=wood detail=70
 L deco bed_a
 h deco bed_c
 l deco bed_b
-T deco table
+t deco locker
 o deco hearth
 m deco mat
+T deco dtable mix
+F deco dtable_f
+x deco stool
+R deco rug_g
+w deco washstand
+f deco firewood
 + warp res://scenes/maps/prison.tscn 6,17
-// jen pro oko (E, rozhodl Claude 6. 12. 2026, lze změnit)
+// jen pro oko
 b deco bucket_wood
 s deco sack
-w deco cobweb
 k deco barrel
 at:
 2,2 node Bed
 4,5 node Hanus
 18,9 node Mat
 4,0 deco window
+8,0 deco sconce
+13,0 deco sconce
 16,0 deco window
+19,0 deco shelf
 map:
 ##########+###########
-#w..................k#
-#.LL....ll......oo..k#
-#....................#
-#....................#
-#.hh......TTT........#
-#....................#
-#...................b#
-#.ll....ll...........#
-#.................mm.#
-#s..................s#
+#t..................k#
+#LL.t.ll.t..hh.t.oo.w#
+#...................f#
+#...........x.x......#
+#...........TTT......#
+#...........FFF......#
+#..RRR......x.x.....b#
+#..RRR...............#
+#LL..ll..hh..ll...mm.#
+#t...t...t...t......s#
 ######################

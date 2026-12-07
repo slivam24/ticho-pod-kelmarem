@@ -30,12 +30,20 @@ func _process(delta: float) -> void:
 
 ## Buňka na aktuální mapě, kam má šipka ukazovat (cíl nebo přechod k němu), nebo (-1, -1).
 func find_target() -> Vector2i:
-	var id: String = Quests.tracked
-	if id == "" or Quests.status(id) != "active" or main.map == null:
+	if main.map == null:
 		return Vector2i(-1, -1)
+	if main.craft_next != "" and Sound.craft_arrow:  # po kroku výroby: pracoviště, kde řetězec pokračuje
+		return _route(["station:" + main.craft_next])
+	var id: String = Quests.tracked
+	if id == "" or Quests.status(id) != "active":
+		return Vector2i(-1, -1)
+	return _route(target_keys(id))
+
+
+## Klíče podle pořadí (zadavatel až nakonec): nejdřív živé uzly na této mapě, pak nejkratší cesta přes přechody.
+func _route(keys: Array) -> Vector2i:
 	var here: String = main.map.scene_file_path
-	# klíče podle pořadí (zadavatel až nakonec): nejdřív živé uzly na této mapě, pak nejkratší cesta přes přechody
-	for k in target_keys(id):
+	for k in keys:
 		var local := _live_targets([k])
 		if not local.is_empty():
 			return _nearest(local)
@@ -99,6 +107,8 @@ func _keys_of(n: Node) -> Array:
 			out.append("tails")
 	elif n is Spot and n.action == "meditate":
 		out.append("meditate")
+	elif n is Spot and n.action == "station":
+		out.append("station:" + n.station)
 	return out
 
 

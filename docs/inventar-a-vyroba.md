@@ -1,6 +1,6 @@
 # Ticho pod Kelmarem: UI, inventář, vybavení a výroba
 
-Stav: návrh v0.3 (5. 12. 2026), srovnáno se stavem hry 6. 12. 2026 (třetí kolo: výroba stojí energii; druhé kolo: zakázky, prodej, maso a vaření, poloviční odolnost ložisek). Označení: **(rozhodl uživatel)** zadal Michal, **(rozhodl Claude)** vymyslel Claude na pokyn "vymysli to", lze změnit. Položky [OTEVŘENÉ] čekají na rozhodnutí. Číselné hodnoty jsou první odhad pro ladění při hraní.
+Stav: návrh v0.3 (5. 12. 2026), srovnáno se stavem hry 7. 12. 2026 (čtvrté kolo: pracoviště a dílna celý den) (třetí kolo: výroba stojí energii; druhé kolo: zakázky, prodej, maso a vaření, poloviční odolnost ložisek). Označení: **(rozhodl uživatel)** zadal Michal, **(rozhodl Claude)** vymyslel Claude na pokyn "vymysli to", lze změnit. Položky [OTEVŘENÉ] čekají na rozhodnutí. Číselné hodnoty jsou první odhad pro ladění při hraní.
 
 ## UI mimo boj (rozhodl Claude)
 
@@ -59,7 +59,7 @@ Zadal uživatel: hráč má vědět, na co která vlastnost působí (silnějš�
 - **Houby z dolů** (od 7. 12. 2026): Jeskynní hřib a Svítivka, viz Houby.
 - **Maso z krys** se zpracovává vařením (viz Vaření a krysí maso). Z krys tedy padá ocas (odevzdává se Grimovi, stráže), kožich (kůže) a maso (jídlo).
 - **Výroba stojí energii: 1 za každý krok** (zpracování, hotový kus, vaření, oprava u stolu). Rozhodl uživatel 5. 12. 2026, původně byla zdarma. Důvod: energie je hlavní zdroj hry a nahrazuje čas, takže hráč nestihne za den všechno (viz design-dokument, Energie a mana). **Výroba se nezačne, pokud by energie klesla na 0**, protože u stolu hrdina neusíná, kolaps hrozí jen v dolech a v boji. Oprava u mistra Lubora energii nestojí, platí se zlaťáky.
-- **Kdy a kde se vyrábí:** v **dílně** (stůl, výheň, kovadlina), večer po odevzdání normy (rozhodl Claude, od 5. 12. 2026 v dílně, dřív u stolu v ubikaci). Den se tím nezkracuje. Vaření steaků zůstává u ohniště v ubikaci. Zakázané věci (zbraně) hrdina vyrábět nesmí. Viz Dílna a mistr Lubor Šik.
+- **Kdy a kde se vyrábí:** v **dílně**, každý krok u svého pracoviště, i vaření (u pece). Od dne 2 je dílna otevřená celý den, i ráno před normou (rozhodl uživatel 7. 12. 2026, dřív jen večer po normě). Hráč sám volí, kam energii dá: ráno do výroby a pak do dolů, nebo naopak. Zakázané věci (zbraně) hrdina vyrábět nesmí. Viz Dílna a mistr Lubor Šik.
 
 ## Vybavení kapitoly 1 (rozhodl uživatel + Claude)
 
@@ -127,7 +127,24 @@ Deset stupňů, aby bylo kam růst v dalších kapitolách. **V kapitole 1 hrá�
 
 Dílna je na jižní zdi nádvoří a hrdinovi ji ve dni 1 ukáže Jirka (viz pribeh-kapitola-1, Úvod). Vede ji **Lubor Šik**, zaměstnanec věznice (reputace u stráží). Příběh a stopa úkolů V1 až V5 jsou v pribeh-kapitola-1, sekce Mistr Lubor Šik.
 
-- **Místo výroby:** všechny kroky kromě vaření (zpracování, hotový kus, oprava u stolu) se dělají v dílně, večer po odevzdání normy.
+- **Otevírací doba:** od dne 2 celý den, Lubor je v dílně celý den (rozhodl uživatel 7. 12. 2026, dřív jen večer po normě). Den 1 je dílna zavřená, otevře ji jen úvodní prohlídka s Jirkou (hrdina nemá suroviny ani energii navíc). Důsledek: výroba už není večerní činnost po normě, ranní výroba ubírá těžbě a norma hlídá, aby hráč na důl nezapomněl.
+- **Pracoviště** (zadal uživatel 7. 12. 2026, obsah Claude, lze změnit): každý krok Výroby se dělá u svého zařízení. U zařízení se otevře jen jeho nabídka (recepty, dávka šipkami ←/→, náhled surovin a bonusů, minihra). Minihry, energie, dávky, bonusy a kvalita se nezměnily.
+
+| Pracoviště | Co se tu dělá | Minihra a vlastnost | Vstup → výstup |
+|---|---|---|---|
+| **Káď a rám na kůži** | vydělávání | Buben, Moudrost | syrový kožich → vyčiněná kůže |
+| **Šicí stůl** | šití oděvů a zbroje | Steh, Obratnost | hadry a kůže → čapka, boty, rukavice, přilba, vesty |
+| **Výheň** | tavení | Žár, Odolnost | 3 rudy → měděná cihla |
+| **Kovadlina** | tažení drátu, navíjení prstenů | Napětí (Síla), Kroužek (Inteligence) | cihla → 2 dráty, 4 dráty → prsten |
+| **Pec** | vaření | Žár s užším pásmem, Odolnost | maso → steak, hřiby a svítivky → polévka, odvar, nálev |
+| **Pracovní stůl** (vlastní stůl hrdiny) | opravy vlastní rukou, tabule zakázek | kolo minihry materiálu | opravený kus (−10 %, po V3 −5 %), odevzdání zakázky |
+
+- **Pec** stojí vedle výhně. Vaření se z ohniště v ubikaci přesunulo k peci, ohniště zůstává jako výzdoba.
+- **Pracovní stůl** drží všechny opravy vlastní rukou bez ohledu na materiál a tabuli zakázek: přehled aktivních zakázek a odevzdání hotového kusu, ať hráč nemusí k zadavateli. Odevzdání u zadavatele zůstává.
+- **Lubor** nabízí opravy za zlaťáky a lekce (a úkoly V1 až V5).
+- **Šipka k dalšímu kroku:** po dokončení kroku ukáže žlutá šipka (stejná jako u sledovaného úkolu) pracoviště, kde řetězec pokračuje (vyčiněná kůže → šicí stůl, cihla → kovadlina). Zhasne u toho pracoviště nebo po odchodu z dílny. Vypíná se v nastavení (Esc, Nastavení, Šipka k dalšímu kroku).
+- **Vylepšení pracovišť** v kapitole 1 nejsou (rozhodl uživatel 7. 12. 2026). Nápad na pozdější kapitoly: vylepšení u Lubora za zlaťáky (měch, napínák, průvlak).
+- **Záře:** pracoviště, postel, jídlo, podložka, ložiska, nálezy a stopy šamana obklopuje pulzující žlutá záře, ať hráč pozná, s čím jde něco udělat (zadal uživatel 7. 12. 2026). Postavy mají vlastní značky.
 - **Oprava za zlaťáky** se přesunula od Grima k Luborovi (viz Odolnost a oprava). Grim dál prodává a vykupuje, krumpáče kupuje hráč u něj.
 - **Lekce za zlaťáky:** od úkolu V1 jednou za den, **10 zlaťáků za 5 bodů zkušeností Výroby**, bez energie. Lekce nepřekročí **strop** podle postupu ve stopě V: do V1 nejsou, po V1 do úrovně Výroby 3, po V2 do 5, po V4 do 7. Důvod: zlaťáky nahrazují energii, hotový kus dá 3 až 7 bodů za 1 až 5 energie, lekce 5 bodů za 10 zlaťáků. Čisté příjmy hráče v prvních dnech jsou 6 až 16 zlaťáků denně, takže lekce je vždy volba mezi lekcí a nákupem.
 - **Úkoly V1 až V5:** nepovinné, odměna zkušenosti postavy, zkušenosti Výroby, Pečlivá oprava (V3) a sleva oprav na polovinu (V5). Dohromady asi 41 bodů Výroby navíc.
@@ -220,7 +237,7 @@ Stráže a spoluvězni zadávají hráči výrobu konkrétních kusů s časový
 
 - **Kořist z krys:** krysí maso padá z krysy v 40 % a z velké krysy v 80 %. Krysí matka maso nedává. Maso nejde prodat (jako ocasy a kožichy) a **nehnije**. Zvažovali jsme zkažení po několika dnech, ale to by chtělo evidovat stáří každého kusu v inventáři.
 - **Vaření je krok Výroby** (stejná dovednost, stejné zkušenosti, 2 body za steak), ne samostatná dovednost. Důvod: malé systémy (pilíř 3), jedna dovednost a jedna minihra Žár navíc. Samostatné Vaření jde přidat v další kapitole.
-- **Recept Krysí steak:** 1 krysí maso → 1 steak, odemkne se Výrobou 2. Vaří se večer u ohniště v ubikaci jako ostatní výroba, za 1 energii. Kvalita podle přesnosti stejně jako u ostatních kusů.
+- **Recept Krysí steak:** 1 krysí maso → 1 steak, odemkne se Výrobou 2. Vaří se u pece v dílně (do 7. 12. 2026 u ohniště v ubikaci), za 1 energii. Kvalita podle přesnosti stejně jako u ostatních kusů.
 - **Steak je jídlo z inventáře** (viz Jídlo a hlad, druhé jídlo dne): nasytí a podle kvality dá energii do spánku, nebo naopak Těžký žaludek (rozhodl uživatel 6. 12. 2026): jednorázová ztráta energie, která se projeví až ráno po probuzení (nejvýš do 1 energie).
 
 | Kvalita steaku | Bonus do spánku |

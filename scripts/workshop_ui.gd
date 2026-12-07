@@ -1,14 +1,16 @@
 extends CanvasLayer
-## Dílna mistra Lubora Šika: záložky Výroba (recepty, lekce) a Opravy (u Lubora za zlaťáky, na stole), přepíná Q / E (docs: inventar-a-vyroba, Dílna a mistr Lubor Šik).
+## Dílna mistra Lubora Šika po pracovištích (docs: inventar-a-vyroba, Pracoviště): u zařízení jen jeho recepty,
+## u pracovního stolu opravy na stole a tabule zakázek, u Lubora opravy za zlaťáky a lekce.
 
 signal closed
 
 const LESSON_PRICE := 10
 const LESSON_XP := 5
 
-var tab := 0  ## 0 = Výroba, 1 = Opravy
+var station := "lubor"  ## "lubor", "bench" nebo pracoviště receptů (Craft.STATIONS)
 var counts := {}  ## recept -> zvolená velikost dávky (←/→ na receptu)
-var _bar: Control
+
+signal crafted(item: String)  ## hotový krok výroby (šipka k dalšímu pracovišti)
 
 @onready var title: Label = $Title
 @onready var list: VBoxContainer = $Scroll/List
@@ -21,13 +23,19 @@ func _ready() -> void:
 	hide()
 
 
-func open() -> void:
-	tab = 0
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+func open(station_ := "lubor") -> void:
+	station = station_
 	show()
 	_refresh()
-	item_name.text = tr("NPC_LUBOR")
-	detail.text = tr("WORKSHOP_WELCOME")
+	var all := UiList.buttons(list)
+	if not all.is_empty():
+		all[0].grab_focus()
+	item_name.text = _station_name()
+	detail.text = tr("STATION_%s_WELCOME" % station.to_upper())
+
+
+func _station_name() -> String:
+	return tr("NPC_LUBOR") if station == "lubor" else tr("STATION_" + station.to_upper())
 
 
 ## Cena opravy: 1 zlaťák za chybějící bod, po V5 za 2 body, reputace u zaměstnanců mění cenu jako v obchodu.
@@ -88,7 +96,7 @@ func lesson() -> bool:
 
 ## ←/→ na receptu mění velikost dávky (docs: další plány 2.3). Přes _input, ať šipky nepřesunou fokus.
 func _input(event: InputEvent) -> void:
-	if not visible or tab != 0 or get_node("../CraftGame").visible:
+	if not visible or get_node("../CraftGame").visible:
 		return
 	var step := -1 if event.is_action_pressed("ui_left") else (1 if event.is_action_pressed("ui_right") else 0)
 	var b := get_viewport().gui_get_focus_owner()
@@ -108,14 +116,7 @@ func batch(id: String) -> int:
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
 		return
-	if MenuTabs.direction(event) != 0:
-		get_viewport().set_input_as_handled()
-		tab = 1 - tab
-		_refresh()
-		var all := UiList.buttons(list)
-		if not all.is_empty():
-			all[0].grab_focus()
-	elif event.is_action_pressed("ui_cancel"):
+	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		hide()
 		closed.emit()
@@ -124,26 +125,32 @@ func _unhandled_input(event: InputEvent) -> void:
 func _refresh() -> void:
 	var index := UiList.buttons(list).find(get_viewport().gui_get_focus_owner())
 	var scroll_value: int = $Scroll.scroll_vertical
-	title.text = tr("WORKSHOP_TITLE") % [tr("NPC_LUBOR"), Inventory.gold, Hero.craft_level(), Hero.craft_xp]
+	title.text = tr("WORKSHOP_TITLE") % [_station_name(), Inventory.gold, Hero.craft_level(), Hero.craft_xp]
 	UiList.clear(list)
-	if _bar:
-		_bar.queue_free()
-	_bar = MenuTabs.make(self, tab, ["WORKSHOP_TAB_MAKE", "WORKSHOP_TAB_REPAIR"])
-	if tab == 1:
-		_repairs()
-	else:
-		_recipes()
+	match station:
+		"lubor":
+			_gold_repairs()
+			_lesson()
+		"bench":
+			_table_repairs()
+			_orders()
+		_:
+			_recipes()
 	if not UiList.keep($Scroll, list, index, scroll_value):
-		detail.text = tr("WORKSHOP_NOTHING_REPAIR" if tab == 1 else "WORKSHOP_NOTHING")
+		detail.text = tr("STATION_%s_NOTHING" % station.to_upper())
 
 
-## Záložka Opravy: u Lubora za zlaťáky a na stole se surovinou.
-func _repairs() -> void:
+## Lubor: oprava za zlaťáky.
+func _gold_repairs() -> void:
 	var repairs := Gear.owned.filter(func(p): return repair_cost(p) > 0)
 	if not repairs.is_empty():
 		UiList.header(list, tr("WORKSHOP_H_REPAIR"))
 	for p in repairs:
 		_add(tr("WORKSHOP_REPAIR") % [tr(ItemData.ITEMS[p.id].name), p.dur, p.max, repair_cost(p)], repair.bind(p.uid), tr("WORKSHOP_REPAIR_DESC"), p.id)
+
+
+## Pracovní stůl: oprava vlastní rukou se surovinou.
+func _table_repairs() -> void:
 	var table := Gear.owned.filter(func(p): return not Craft.repair_info(p.id).is_empty() and p.max > 0 and p.dur < p.max and Inventory.count(Craft.repair_info(p.id)[0]) > 0)
 	if not table.is_empty():
 		UiList.header(list, tr("WORKSHOP_H_TABLE"))
@@ -151,10 +158,35 @@ func _repairs() -> void:
 		_add(tr("CRAFT_REPAIR") % [tr(ItemData.ITEMS[p.id].name), p.dur, p.max], table_repair.bind(p.uid), tr("CRAFT_REPAIR_DESC") % tr(ItemData.ITEMS[Craft.repair_info(p.id)[0]].name), p.id)
 
 
-## Záložka Výroba: recepty a lekce.
+## Pracovní stůl: tabule zakázek. Hotovou zakázku jde odevzdat rovnou tady.
+func _orders() -> void:
+	if Orders.active.is_empty():
+		return
+	UiList.header(list, tr("STATION_H_ORDERS"))
+	for id in Orders.active:
+		var o: Dictionary = Orders.ORDERS[id]
+		var fits: bool = not Orders._pick(id).is_empty()
+		var info: String = tr("STATION_ORDER_DESC") % [tr(o.giver), tr(Gear.QUALITY[o.min - 1].name), Orders.active[id], Orders.reward(id, [])]
+		_add(tr("STATION_ORDER") % Orders.order_text(id), deliver_order.bind(id), info + ("" if fits else "
+" + tr("STATION_ORDER_MISSING")), o["items"].keys()[0], not fits)
+
+
+func deliver_order(id: String) -> bool:
+	var text := Orders.order_text(id)
+	var gold := Orders.deliver(id)
+	if gold < 0:
+		_say(tr("STATION_ORDER_MISSING"), Color(1, 0.45, 0.4))
+		return false
+	Sound.sfx("coin")
+	Day.changed.emit()
+	_refresh()
+	_say(tr("ORDER_DELIVERED") % [text, gold], Color(0.5, 1, 0.5))
+	return true
+
+
+## Recepty tohoto pracoviště, seskupené podle toho, co vyrobí.
 func _recipes() -> void:
-	# recepty seskupené podle toho, co vyrobí (suroviny, jídlo, hadrové a kožené vybavení, prsteny)
-	var recipes := Craft.RECIPES.keys().filter(func(id): return Hero.craft_level() >= Craft.RECIPES[id].level)
+	var recipes := Craft.RECIPES.keys().filter(func(id): return Hero.craft_level() >= Craft.RECIPES[id].level and Craft.station(id) == station)
 	var last := ""
 	for g in ItemData.GROUPS:
 		for id in recipes.filter(func(r): return ItemData.group(_output(r)) == g):
@@ -171,6 +203,9 @@ func _recipes() -> void:
 " + (tr(Craft.missing(id)) if Craft.missing(id) != "" else _batch_text(id, n))
 			var b := _add(nm + (" ×%d" % n if n > 1 else ""), craft.bind(id), info, _output(id), Craft.missing(id) != "")
 			b.set_meta("recipe", id)
+
+
+func _lesson() -> void:
 	if lesson_cap() > 0:
 		UiList.header(list, tr("WORKSHOP_H_LESSON"))
 		_add(tr("WORKSHOP_LESSON") % [LESSON_PRICE, LESSON_XP], lesson, tr(lesson_missing()) if lesson_missing() != "" else tr("WORKSHOP_LESSON_DESC") % lesson_cap(), "")
@@ -245,6 +280,7 @@ func finish_craft(id: String, acc: float, n := 1) -> void:
 		lines.append(tr("CRAFT_BATCH_PART") % [res.count, n])
 	for b in res.bonus:
 		lines.append(tr(b))
+	crafted.emit(res.item)
 	_say("
 ".join(lines), Color(0.5, 1, 0.5))
 

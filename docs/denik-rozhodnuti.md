@@ -538,3 +538,11 @@ Podle dokumentu další plány (v0.2). Co není rozhodnuté výslovně, rozhodl 
 - **Alternativy Š1, Š2 a Š4 se nedělají** (rozhodl uživatel 7. 12. 2026), nic by neušetřily. Zbývá Š5 (Moudrost 13, o 2 Blesky méně).
 - **Volby schopností v těžbě a výrobě přijdou až v kapitole 2** (rozhodl uživatel 7. 12. 2026), spolu s lektvarem na jejich změnu.
 - **Jméno z pečeti: Orlan Vesk, správce Horní celnice pod Kelmarem** (vymyslel Claude na pokyn uživatele 7. 12. 2026: v kapitole 1 ho hrdina nepotká). Celník podepsal obvinění z pašování. Úkol 8 má při odevzdání volbu „Poskládat písmena“ (Inteligence 13): úspěch +1 zkušenost a hra si zapamatuje, že hrdina jméno zná, neúspěch nic nestojí.
+
+## Pracoviště, dílna celý den, nové interiéry a záře (7. 12. 2026)
+
+- **Dílna je od dne 2 otevřená celý den** a Lubor je v ní celý den (rozhodl uživatel, dřív jen večer po normě). Den 1 zůstává zavřená, kromě úvodní prohlídky. Hráč sám volí, jestli energii dá ráno do výroby, nebo do dolů.
+- **Výroba po pracovištích** (zadal uživatel, obsah Claude): káď a rám na kůži, šicí stůl, výheň, kovadlina, nová pec (vaření se přesunulo z ohniště v ubikaci) a pracovní stůl hrdiny (opravy vlastní rukou a tabule zakázek s odevzdáním). U Lubora opravy za zlaťáky a lekce. Jedno velké menu dílny se záložkami zmizelo. Pracoviště se v kapitole 1 nevylepšují (rozhodl uživatel).
+- **Šipka k dalšímu kroku** ukáže po dokončení kroku pracoviště, kde řetězec pokračuje. Vypíná se v nastavení (pauza, Nastavení).
+- **Interiéry přepracované** (zadal uživatel: chudé a nudné): vlastní kreslená sada dlaždic a nové rozmístění všech pěti místností. Polohy postav, dveří a míst zůstaly.
+- **Žlutá záře** (zadal uživatel): pracoviště, postel, jídlo, podložku, ložiska, nálezy a stopy šamana obklopuje pulzující žlutý rámeček. Postavy mají dál své značky.

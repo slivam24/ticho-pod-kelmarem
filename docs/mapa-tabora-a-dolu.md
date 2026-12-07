@@ -74,7 +74,7 @@ Legenda: `#` zeď, `.` dlažba, `K` kancelář předáka, `S` sklad vedoucího s
 | Okénko skladu | (32, 5) | Grim stojí před ním na (32, 6), sklad nemá interiér |
 | Dveře ubikace | (6, 18) | vchod z nádvoří o řadu výš na (6, 17) |
 | Dveře jídelny | (16, 18) | |
-| Dveře dílny | (24, 18) | ráno zavřené, otevřené večer po odevzdání normy (výjimka: při úvodní prohlídce ve dni 1 je otevřená a Jirka tam hrdinu zavede) |
+| Dveře dílny | (24, 18) | od dne 2 otevřené celý den; den 1 zavřené (výjimka: úvodní prohlídka, Jirka tam hrdinu zavede) |
 | Průchod do kouta goblina | (31, 21) | ulička x 29 až 30 vede z nádvoří, průchod je zablokovaný bednami, dokud Pištík neotevře černý trh (po úkolu 4) |
 | Brána do dolů | x 18 až 21, y 0 | po obou stranách stojí stráž na (17, 1) a (22, 1) |
 | Mříž tunelu | (39, 11) a (39, 12) | zavřená, otevře se při aktivním úkolu 5 |
@@ -85,91 +85,91 @@ Legenda: `#` zeď, `.` dlažba, `K` kancelář předáka, `S` sklad vedoucího s
 
 ## Interiéry budov
 
-Interiér je samostatná scéna a jeho velikost nesouvisí s velikostí budovy na nádvoří. Dveře vedou vždy do nádvoří, hrdina se po vstupu objeví o dlaždici před dveřmi.
+Interiér je samostatná scéna a jeho velikost nesouvisí s velikostí budovy na nádvoří. Interiéry mají od 7. 12. 2026 vlastní kreslenou sadu dlaždic (`interior`: prkna, dlažba, hlína, omítka s obkladem, kámen, srub a nábytek), plánky níž odpovídají `data/maps`. Dveře vedou vždy do nádvoří, hrdina se po vstupu objeví o dlaždici před dveřmi.
 
 ### Kancelář předáka (kancelar, 12 x 9)
 
 ```
 ############
-#....V...ss#
-#...DDDD...#
-#..........#
-#..........#
-#..........#
-#bb.......k#
-#..........#
+#ss..V.DDDc#
+#.....CDDDp#
+#..RRR.....#
+#..RRR....k#
+#.........j#
+#bb.......w#
+#.........l#
 ######+#####
 ```
 
-`D` stůl, `V` Valek (stojí za stolem na (5, 1)), `b` lavice, na které se hrdina v úvodu probudí (na (1, 6)), `s` police se složkami, `k` kamna, `+` dveře (6, 8). Valek je tu po celý den a je to jediné místo, kde šamanský výklad probíhá (úkoly Š1 až Š5, kromě obřadů u Hřmotného kamene).
+`V` Valek (stojí u stolu na (5, 1)), `D` velký psací stůl s papíry a pečetí (7 až 9, 1 až 2), `C` židle, `s` police s knihami, `c` skříň se šuplíky, `p` květina, `R` koberec, `k` kamna, `j` polena, `w` umyvadlo, `l` sud s vodou, `b` lavice, na které se hrdina v úvodu probudí (na (1, 6)), na zdi svícen, okna, mapa dolů a klíče, `+` dveře (6, 8). Valek je tu po celý den a je to jediné místo, kde šamanský výklad probíhá (úkoly Š1 až Š5, kromě obřadů u Hřmotného kamene).
 
 ### Ubikace (ubikace, 22 x 12)
 
 ```
 ##########+###########
-#....................#
-#.LL....ll......oo...#
-#....................#
-#....................#
-#.hh......TTT........#
-#....................#
-#....................#
-#.ll....ll.....c.....#
-#.................mm.#
-#....................#
+#t..................k#
+#LL.t.ll.t..hh.t.oo.w#
+#...................f#
+#...........x.x......#
+#...........TTT......#
+#...........FFF......#
+#..RRR......x.x.....b#
+#..RRR...............#
+#LL..ll..hh..ll...mm.#
+#t...t...t...t......s#
 ######################
 ```
 
-`L` hrdinovo lůžko (2 až 3, 2), `h` Hanušovo lůžko (2 až 3, 5, leží tu od dne 5), `l` lůžka ostatních vězňů, `T` stůl, `o` ohniště (vaření steaků, 16 až 17, 2), `m` podložka na meditaci (18 až 19, 9, funguje od Š1), `c` truhla (ozdoba, hrdinovy věci jsou v inventáři), `+` dveře (10, 0). U lůžka se spí (spánek doplní vše, ráno je nový den) a ukládá ručně. Ohniště je jediné místo, kde se vaří.
+`L` lůžka (hrdinovo je vlevo nahoře, 1 až 2, 2), `h` a `l` lůžka ostatních vězňů (Hanuš leží od dne 5 na (4, 5)), `t` truhly u lůžek (ozdoba, hrdinovy věci jsou v inventáři), `T` stůl se stoličkami `x`, `R` koberec, `o` ohniště (jen výzdoba, vaří se u pece v dílně), `m` podložka na meditaci (18 až 19, 9, funguje od Š1), `w` umyvadlo, `f` polena, `+` dveře (10, 0). U lůžka se spí (spánek doplní vše, ráno je nový den) a ukládá ručně.
 
 ### Jídelna (jidelna, 18 x 10)
 
 ```
 #########+########
-#..hhhhh.........#
+#kwCCCCC....s.fbb#
 #................#
 #................#
-#..TTTTTTTTTTTT..#
-#................#
-#................#
-#..TTTTTTTTTTTT..#
-#................#
+#.BBBBBB..BBBBBB.#
+#.TTTTTT..TTTTTT.#
+#.FFFFFF..FFFFFF.#
+#.BBBBBB..BBBBBB.#
+#a.n............w#
 ##################
 ```
 
-`h` výdejní okénko (3 až 7, 1, jednou denně ráno jídlo zdarma, nemá postavu), `T` dlouhé stoly, `+` dveře (9, 0). Jirka sedí ráno u druhého stolu (7, 4). Jídelna je ráno otevřená a večer prázdná (okénko zavřené).
+`C` výdejní pult s hrncem, miskami a chleby (3 až 7, 1, jednou denně ráno jídlo zdarma na (5, 1), nemá postavu), `k` kotel na ohni, `w` sud s vodou, `T` a `F` dva dlouhé stoly s miskami, hrnky, chlebem a svíčkami, `B` lavice, na zdi police, pánve, okna a svícen, `+` dveře (9, 0). Jirka sedí ráno u pultu (7, 3). Jídelna je ráno otevřená a večer prázdná (okénko zavřené).
 
 ### Dílna (dilna, 16 x 10)
 
 ```
 ########+#######
-#...........VV.#
-#.SS...........#
-#.............s#
-#......MM.....s#
-#...........KK.#
-#.UU...........#
-#.....TTT......#
-#..............#
+#WW.g......FFOO#
+#.............x#
+#.............l#
+#UUv..DDD..KK.e#
+#.....DDD......#
+#.............b#
+#SS...........c#
+#o...........cc#
 ################
 ```
 
-`S` šicí stůl (2 až 3, 2), `U` káď a rám na vydělávání kůže (2 až 3, 6), `V` výheň (12 až 13, 1, tavení), `K` kovadlina (12 až 13, 5, tažení drátu a navíjení prstenů), `M` Lubor (7 až 8, 4, uprostřed u dlouhého stolu), `T` pracovní stůl pro opravy (6 až 8, 7), `s` police s hadry a materiálem (14, 3 až 4), `+` dveře (8, 0). Dílna je otevřená jen večer po odevzdání normy (kromě úvodní prohlídky ve dni 1). Ráno jsou dveře zavřené s hláškou „Večer“ a Lubor uvnitř není. Každý krok Výroby se dělá u příslušného zařízení, ne z menu, takže hráč vidí, co se děje (viz inventar-a-vyroba).
+Kamenná dlažba a kamenné zdi. Pracoviště (viz inventar-a-vyroba, Dílna): `W` pracovní stůl hrdiny (1 až 2, 1, opravy a tabule zakázek, tabule visí na zdi nad ním), `U` rám a `v` káď na vydělávání kůže (1 až 3, 4), `S` šicí stůl (1 až 2, 7), `F` výheň (11 až 12, 1), `O` pec (13 až 14, 1, vaření, společný komín s výhní), `K` kovadlina (11 až 12, 4, tažení drátu a navíjení prstenů). Dál `D` Luborův stůl s knihou zakázek (6 až 8, 4 až 5), Lubor stojí za ním na (7, 3), `g` brus, `x` bedna s rudou, `l` polena, `e` sud s vodou, `o` stolička, na zdi nářadí, okno a svícen, `+` dveře (8, 0). Od dne 2 je dílna otevřená celý den a Lubor je v ní celý den (rozhodl uživatel 7. 12. 2026). Den 1 jsou dveře zavřené, kromě úvodní prohlídky. Enter u pracoviště otevře jeho nabídku.
 
 ### Skrytý kout goblina (kout_goblina, 10 x 8)
 
 ```
 ##########
-#.bb...b.#
-#......b.#
+#bb.L.SS.#
+#.......c#
 +...TT...#
-#........#
-#........#
-#.bb.....#
+#..xFF...#
+#j......a#
+#.bb...LL#
 ##########
 ```
 
-`b` bedny a pytle, `T` stůl s vahami, Pištík stojí na (5, 2), `+` dveře (0, 3) vedou do uličky vedle dílny. Kout je zavřený do úkolu 4 (Pištík ho otevře po předání balíku). Od té doby je otevřený a nabízí výkup rudy.
+Udusaná hlína se slámou a stěny ze srubu. `S` Pištíkovo lože ze slámy, `L` hromádky lupu, `T` a `F` stolek se stoličkou `x`, `b` bedny a pytle, `c` svíčky, `j` džbán, `a` jablka, Pištík stojí na (5, 2), `+` dveře (0, 3) vedou do uličky vedle dílny. Kout je zavřený do úkolu 4 (Pištík ho otevře po předání balíku). Od té doby je otevřený a nabízí výkup rudy.
 
 ## Pohyb postav podle části dne
 
@@ -182,7 +182,7 @@ Den nemá hodiny, rozlišují se dvě části: **ráno** (od probuzení do vstup
 | Jirka | jídelna (7, 4), po úvodu u studny | nádvoří u studny (17, 12) |
 | Dorgan | lavička (4, 12) | lavička (4, 12) |
 | Hruboš | východ nádvoří (32, 14) | (32, 14) |
-| Lubor | není vidět (dílna zavřená), kromě úvodní prohlídky dne 1 | dílna (7, 4) |
+| Lubor | dílna (7, 3) od dne 2, den 1 jen při úvodní prohlídce | dílna (7, 3) |
 | Hanuš | ubikace, lůžko (3, 5), od dne 5 | ubikace |
 | Pištík | skrytý kout (5, 2), po úkolu 4; při úkolu 4 stojí v zapadlém koutě v oblasti 1 (13, 25) | skrytý kout |
 | Stráže | (17, 1) a (22, 1) u brány, jedna u mříže tunelu (38, 10) při úkolu 5 | totéž |

@@ -184,9 +184,10 @@ func _initialize() -> void:
 	main.shop_ui.open("NPC_MERCHANT_NAME", false)
 	await sweep(main.shop_ui, "obchod")
 	main.shop_ui.hide()
-	main.workshop_ui.open()
-	await sweep(main.workshop_ui, "dílna")
-	main.workshop_ui.hide()
+	for st in ["lubor"] + root.get_node("Craft").STATIONS:  # každé pracoviště dílny
+		main.workshop_ui.open(st)
+		await sweep(main.workshop_ui, "dílna " + st)
+		main.workshop_ui.hide()
 
 	var cg = main.get_node("CraftGame")  # minihry výroby: nápověda a řádek surovin
 	for r in [["drum", "tan"], ["heat", "smelt"], ["heat", "steak"], ["tension", "draw"], ["ring", "ring_mdr"], ["stitch", "sturdy_vest"]]:

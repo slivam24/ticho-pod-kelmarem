@@ -194,7 +194,7 @@ func _paint_heat(c: Control) -> void:
 
 ## Vaří se na ohništi (steak, houby), ne taví ve výhni.
 func _cooking() -> bool:
-	return kind == "heat" and (output.begins_with("rat_steak") or output in ["mushroom_soup", "mushroom_brew", "glow_tonic"])
+	return kind == "heat" and output != "copper_brick"
 
 
 ## Barva mědi podle žáru: tmavá, rudá, oranžová, žlutobílá.
