@@ -195,6 +195,7 @@ Hrdina večer smí do dolů znovu (obřady Š2 a Š5). Oblast se při vstupu obn
 - **Rozmístění ložisek:** 6 v každé oblasti, nejméně 6 dlaždic od vstupu, rozprostřená po různých částech (ne všechna u sebe), každé u stěny s volnou dlaždicí vedle.
 - **Skupiny nepřátel na mapě:** 2 v oblasti 1, 3 v oblasti 2, 4 v oblasti 3. Každá stojí v prostoru, ne v úzké chodbě, takže se dá obejít. Složení skupiny se losuje při vstupu podle tabulky (design-dokument). Do Blesku jen 1 nepřítel.
 - **Obnova:** při každém vstupu do oblasti se obnoví všechna ložiska a všechny skupiny na výchozích místech.
+- **Houby (od 7. 12. 2026):** sběrné Jeskynní hřiby a Svítivky rostou na volné podlaze, každý den jinde, sebraná houba vyroste až další den. Dekorativní houby v dolech nejsou (viz inventar-a-vyroba, Houby).
 - **Vstup a výstup:** místo příchodu je označené `@`. Hráč tam stojí hned po vstupu a výstupem je krok na dlaždice `@` zpět.
 - **Úkolové body:** vidět jen při aktivním úkolu (tabulka v sekci Úkolové body a přechody).
 

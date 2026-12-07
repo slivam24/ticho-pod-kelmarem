@@ -21,14 +21,22 @@ const FRIEND_FREE := 40  ## steak zdarma
 const STEAK_PRICE := 4
 const DUNGEON_STAFF := 50  ## předák nabídne dungeon
 const DUNGEON_INMATES := 40  ## starý trpaslík mluví o dungeonu
+const CHA_GAIN := 0.1  ## kladné zisky reputace +10 % za bod Charismy (rozhodl uživatel 7. 12. 2026), zbytky se sčítají
 
 var staff := 0
 var inmates := 0
 var notes := PackedStringArray()  ## hlášky o změně stupně, které ještě nikdo neukázal
 var rng := RandomNumberGenerator.new()
+var _carry := {"staff": 0.0, "inmates": 0.0}  ## nevyplacené zlomky bonusu z Charismy
 
 
-func add(who: String, amount: int) -> void:
+## Změní reputaci a vrátí skutečnou změnu (kladný zisk zvětší Charisma).
+func add(who: String, amount: int) -> int:
+	if amount > 0 and Hero.mod("cha") > 0:
+		var extra: float = amount * CHA_GAIN * Hero.mod("cha") + _carry[who]
+		var whole := floori(extra + 0.000001)  # 0,1 × 10 nesmí vyjít 0,999…
+		_carry[who] = maxf(0.0, extra - whole)
+		amount += whole
 	var before := tier(who)
 	set(who, clampi(get(who) + amount, MIN, MAX))
 	var after := tier(who)
@@ -36,6 +44,7 @@ func add(who: String, amount: int) -> void:
 		notes.append(tier_text(who, after))
 		tier_changed.emit(who, after)
 	changed.emit()
+	return amount
 
 
 func act(action: String) -> void:
@@ -114,6 +123,7 @@ func meal() -> Array:
 func reset() -> void:
 	staff = 0
 	inmates = 0
+	_carry = {"staff": 0.0, "inmates": 0.0}
 	notes = PackedStringArray()
 	changed.emit()
 
@@ -198,7 +208,6 @@ func event_choose(id: String, index: int) -> PackedStringArray:
 		Inventory.add(item, c.items[item])
 	var out := PackedStringArray(c.lines)
 	for who in c.get("rep", {}):
-		add(who, c.rep[who])
-		var s: String = tr("REWARD_REP_" + who.to_upper()) % c.rep[who]
+		var s: String = tr("REWARD_REP_" + who.to_upper()) % add(who, c.rep[who])
 		out.append(s.left(1).to_upper() + s.substr(1))
 	return out

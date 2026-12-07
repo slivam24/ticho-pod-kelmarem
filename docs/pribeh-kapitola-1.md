@@ -177,6 +177,7 @@ Valek vypráví příběh v Š3 jako jeden večer, jinak se o duších nemluví.
      - Odměna je 30 zlaťáků a 4 zkušenosti.
      - Při předání je 25% riziko, že si toho všimne stráž (stráže −5).
      - Pak se otevře černý trh. Pištík vykupuje rudu za 3 zlaťáky, od +30 u vězňů za 4. Při každé návštěvě je 10% riziko, že si toho všimne stráž (stráže −5).
+     - Od 7. 12. 2026 lze balík místo předání odnést strážím (viz Alternativní řešení úkolů). Pištík pak s hrdinou neobchoduje, dokud reputace u vězňů nestoupne o 20 (rozhodl uživatel).
      - Norma se ani tady prodat nedá.
   - Nalezené věci z úkolů leží v dolech, jen dokud je úkol aktivní a věc není nalezená. Úkolové předměty nejdou prodat.
   - **Zakázky na výrobu** (zadal uživatel 5. 12. 2026, podrobnosti v inventar-a-vyroba): vedlejší opakovaná práce pro Grima, Valeka, Dorgana a Jirku, 7 zakázek s limitem ve dnech, platí lépe než prodej a mění reputaci (splnění +2 až +3, nesplnění −2). Nejsou součástí úkolů 1 až 5 a propuštění je nevyžaduje.
@@ -212,6 +213,7 @@ Zadal uživatel: dosud hrdina mohl dostat všechny úkoly první den a hotové j
 | 8 | Stopa po předchozím vězni | Dorgan | den 12 | vězni ≥ +30 **nebo** 30 zlaťáků Pištíkovi za informaci, těžba 7 (oblast 3 je bez Bouře nehratelná, viz design-dokument) | Dorgan prozradí, že tělo hrdiny mělo skrýš |
 | V5 | Prsten z drátu | Lubor | den 12 | Výroba 5, V4 hotový | Lubor vytáhne svitek drátu |
 | Š5 | Zkouška bouře | Valek | den 13 | úroveň postavy 5, 10 seslaných Blesků (od dne 15 stačí 5), Š4 hotový | Valek: „Je čas.“ |
+| LP | Lepší polévka (vedlejší) | Jirka | den 5 | úkol 2 hotový, vězni ≥ +10 | Jirka si v jídelně stěžuje na břečku |
 | 5 | Krysí hnízdo v tunelu | Valek nebo Dorgan | den 14 | úroveň postavy 5, stráže ≥ +50 nebo vězni ≥ +40, úkol 1 hotový, Š5 hotový | rozhovor (viz Dungeon a boss) |
 
 Nejdřívější možné dokončení kapitoly je kolem **dne 15** (Š3 je jeden večer, takže Š4 přijde den 11, Š5 den 13 a úkol 5 den 14). Běžný hráč ji podle modelu (rozpis-dnu) dohraje za **18 až 22 dní**, což sedí na 3 až 4 hodiny hraní (rozhodl uživatel 5. 12. 2026).
@@ -233,6 +235,26 @@ Nejsou alternativou nic z toho, co je technické omezení (těžba 4 pro středn
 - Úkoly 6 až 8 a V1 až V5 nejsou nutné k propuštění (nutné jsou 1 až 5 a Š1 až Š5). Reputace z nich pomůže k prahu +50 u stráží.
 - **Dostupnost:** úkol 3 chce úroveň 3 a Léčení z Š1 (Léčení ukončí otravu), úkol 5 úroveň 5. Hráč, který chce spěchat, musí hodně bojovat.
 - Do úkolů 3 a 8 se dá vrátit, kdykoli se podmínky splní.
+
+## Alternativní řešení úkolů (zadal uživatel 7. 12. 2026, čísla Claude, lze změnit)
+
+Jiná cesta ke splnění samotného cíle úkolu, hlavně přes vlastnosti. Pravidla kontrol jsou v design-dokument (Postava a staty): volba ukazuje šanci, neúspěch něco stojí a zkusit to znovu jde až další den. Alternativy nabízí zadavatel, když s ním hráč mluví a cíl ještě není splněný. První volba je vždy „Zatím nic“. Alternativy výše za zlaťáky (Alternativní splnění podmínek) platí dál.
+
+| # | Alternativa | Úspěch | Neúspěch |
+|---|---|---|---|
+| 1 Ztracený krumpáč | Charisma 11: vyptat se vězňů | Jirka krumpáč vrátí, hned se odevzdává | −1 energie |
+| 2 Rozepře | Moudrost 12: vycítit, kdo lže (jednou), pak se volí dál. Nebo koupit Jirkovi rudy za 6 zlaťáků | Moudrost: vězni +1 navíc. Zlato: rozepře končí, vězni +1 | volba naslepo |
+| 3 Nemocný spoluvězeň | Inteligence 11 (1 energie): poznat jedlé houby a uvařit odvar. Nebo předat Houbový odvar | bez bylinky a Léčení, 5 zkušeností (s odvarem plné) | −3 životy |
+| 4 Balík | při předání: nepozorovaně (Obratnost 12, riziko 5 %), nebo odnést strážím (8 zl, 2 zk., stráže +2, vězni −3, bez rizika, Pištík zavře černý trh do +20 u vězňů) | | riziko zůstane 25 % |
+| 5 Krysí hnízdo | Síla nebo Inteligence 13: past z trámů (Matka −15 životů). Obratnost 13: proklouznout kolem strážců | lehčí boss, nebo bez dvou soubojů | −5 životů, nebo −1 energie |
+| 6 Podpěry | Inteligence 12: přepočítat zatížení | stačí 2 cihly | −1 energie |
+| 7 Škůdci | Charisma 13 (od 3 ocasů): Valek přehání | stačí 3 ocasy | −1 energie |
+
+- Alternativa úkolu 3 nahrazuje bylinku a Léčení, ne podmínku Těžba 4 pro nabídnutí úkolu.
+- Úkol 8 a Š1 až Š5 alternativy zatím nemají (jméno z pečeti je rozhodnutí příběhu kapitoly 2).
+- Kus kvality Dobrá ve stopě V dá +1 zkušenost Výroby navíc.
+
+**Lepší polévka** (vedlejší úkol, Jirka): jídelna vaří břečku. Hrdina odevzdá 6 Jeskynních hřibů. Odměna 3 zkušenosti a vězni +3, snídaně pak dává +3 energie místo +2. Počítá se do limitu rozpracovaných hlavních úkolů, k propuštění není potřeba.
 
 ## Dungeon a boss (rozhodnuto 3. 12. 2026)
 

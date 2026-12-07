@@ -56,6 +56,7 @@ Zadal uživatel: hráč má vědět, na co která vlastnost působí (silnějš�
 - **Kůže se musí před použitím upravit** (rozhodl uživatel). Zdroj: krysí kožichy z krys (viz design-dokument, sekce Reputace).
 - **Řetězec mědi** (rozhodl uživatel, čísla Claude): 3 rudy → 1 **měděná cihla** (tavení) → 2 **měděné dráty** (tažení) → 4 dráty → 1 **drátěný prsten** (navíjení).
 - **Řetězec kůže:** **syrový kožich** → **vyčiněná kůže** (vydělávání, **1 kožich → 1 kůže**, rozhodl Claude 5. 12. 2026: dřív to byly 2 kožichy na 1 kůži, ale Kožená přilba by pak chtěla 6 kožichů, tedy asi 20 krys). Z vyčiněné kůže se **šitím** dělá zbroj. Hadry (z rozbitého vybavení a z ubikace) jdou ke šití jednoduchých látkových věcí.
+- **Houby z dolů** (od 7. 12. 2026): Jeskynní hřib a Svítivka, viz Houby.
 - **Maso z krys** se zpracovává vařením (viz Vaření a krysí maso). Z krys tedy padá ocas (odevzdává se Grimovi, stráže), kožich (kůže) a maso (jídlo).
 - **Výroba stojí energii: 1 za každý krok** (zpracování, hotový kus, vaření, oprava u stolu). Rozhodl uživatel 5. 12. 2026, původně byla zdarma. Důvod: energie je hlavní zdroj hry a nahrazuje čas, takže hráč nestihne za den všechno (viz design-dokument, Energie a mana). **Výroba se nezačne, pokud by energie klesla na 0**, protože u stolu hrdina neusíná, kolaps hrozí jen v dolech a v boji. Oprava u mistra Lubora energii nestojí, platí se zlaťáky.
 - **Kdy a kde se vyrábí:** v **dílně** (stůl, výheň, kovadlina), večer po odevzdání normy (rozhodl Claude, od 5. 12. 2026 v dílně, dřív u stolu v ubikaci). Den se tím nezkracuje. Vaření steaků zůstává u ohniště v ubikaci. Zakázané věci (zbraně) hrdina vyrábět nesmí. Viz Dílna a mistr Lubor Šik.
@@ -77,8 +78,8 @@ Odolnost (viz níže) je základ pro kvalitu Normální. Efekty jsou malá čís
 | Ruce | Hadrové rukavice | zelená zóna těžby +2 % | šití z hadrů, Výroba 1 | 20 |
 | Ruce | Kožené rukavice | zelená zóna +3 %, Obrana +1 | šití, 2 vyčiněné kůže, Výroba 4 | 30 |
 | Nástroj | Věznický krumpáč | žádný bonus | start, nezničitelný | ∞ |
-| Nástroj | Pevný krumpáč | zelená zóna +5 %, těžba +1 při kopání | **jen koupit, 100 zlaťáků** | 40 |
-| Nástroj | Mistrovský krumpáč | zelená zóna +8 %, těžba +3 při kopání | **jen koupit, 300 zlaťáků** | 60 |
+| Nástroj | Pevný krumpáč | zelená zóna +5 %, těžba +1 při kopání, Síla při Úderu +1 | **jen koupit, 100 zlaťáků** | 40 |
+| Nástroj | Mistrovský krumpáč | zelená zóna +8 %, těžba +3 při kopání, Síla při Úderu +2 | **jen koupit, 300 zlaťáků** | 60 |
 | Talisman | Kamenný amulet | Moudrost +1 | odměna za úkol 3 | nemá |
 | Talisman | Zub velké krysy | Obrana +1 | kořist z dungeonu | nemá |
 | Prsten | Měděný prsten (6 druhů) | +1 k vlastnosti | navíjení z drátů | 30 |
@@ -95,7 +96,7 @@ Odolnost (viz níže) je základ pro kvalitu Normální. Efekty jsou malá čís
 
 ## Kvalita (rozhodl uživatel, stupně a čísla Claude)
 
-Deset stupňů, aby bylo kam růst v dalších kapitolách. **V kapitole 1 hráč vyrobí nejvýš Normální**, vyšší stupně jsou zatím jen v pravidlech.
+Deset stupňů, aby bylo kam růst v dalších kapitolách. **V kapitole 1 hráč vyrobí nejvýš Normální**, jedinou výjimkou je vzácná **Dobrá** z bonusu Mistrovské dílo (rozhodl uživatel 7. 12. 2026, viz Dávky a bonusy). Vyšší stupně jsou zatím jen v pravidlech.
 
 | Stupeň | Název | Odolnost | Efekt |
 |---|---|---|---|
@@ -152,10 +153,37 @@ Dílna je na jižní zdi nádvoří a hrdinovi ji ve dni 1 ukáže Jirka (viz pr
 
 - **Oprava** používá jedno kolo příslušné minihry (viz Odolnost).
 
+## Vlastnosti v minihrách, dávky a bonusy (zadal uživatel 6. a 7. 12. 2026, čísla Claude, lze změnit)
+
+- **Každá minihra má svou vlastnost:** okno roste o 2 % za bod modifikátoru (záporný ho zmenšuje, nejméně na polovinu). Buben Moudrost, Žár Odolnost, Napětí Síla, Kroužek Inteligence, Steh Obratnost. Těžba: Síla zónu, Obratnost rychlost ukazatele (viz design-dokument).
+- **Dávky:** v dílně šipkami ←/→ na receptu hráč zvolí, kolik kusů udělá jednou minihrou za 1 energii. Popis receptu ukáže náhled („Dávka 2 z 3: 4× Měděný drát“) a suroviny na celou dávku.
+
+| Úroveň Výroby | Dávka zpracování (cihla, drát, kůže, vaření z hub) | Dávka hotových kusů |
+|---|---|---|
+| 1 | 1 | 1 |
+| 2 až 3 | 2 | 1 |
+| 4 až 6 | 3 | 2 |
+| 7 a víc | 5 | 3 |
+
+- Zpracování má výchozí plnou dávku, hotové kusy po jednom. Steak se vaří po jednom.
+- **Zpracování:** přesnost od 80 % dá všechny kusy, pod 80 % poměrnou část (aspoň 1). Nepovedené vstupy se vrátí.
+- **Hotové kusy:** každý další kus v dávce zúží okno o 10 % a všechny kusy mají stejnou kvalitu. Užší okno stačí jako hlídač, denní strop ušetřené energie není (rozhodl uživatel 7. 12. 2026).
+- Zkušenosti Výroby se dávají za každý vyrobený kus.
+- **Bonusy po kroku:** každý se losuje zvlášť, šance 5 % za kladný bod vlastnosti, strop 30 %. Šance jsou vidět v popisu receptu, výsledek v hlášce po kroku.
+
+| Bonus | Co dělá | Vlastnost | Kde |
+|---|---|---|---|
+| Hladký krok | krok nestojí energii | Inteligence | všude |
+| Bez odpadu | vrátí 1 kus první suroviny receptu | Obratnost | zpracování a šití |
+| Dar ducha | +1 kus výstupu | Moudrost | jen zpracování |
+| Mistrovské dílo | kus Normální se změní na Dobrou | Inteligence (10 % + 5 % za bod, strop 30 %) | jen hotové kusy při přesnosti od 95 % |
+
+- Kus kvality Dobrá dá +1 zkušenost Výroby navíc, u zakázky +25 % odměny a +1 reputaci, ve výkupu koeficient 125 %.
+
 ## Prodej vyrobených kusů (rozhodl uživatel: ano, ale levně, čísla Claude)
 
 - Vedoucí směny vykoupí **hotové kusy** (zbroj, oblečení, prsteny). Nevykoupí polotovary (cihla, drát, vyčiněná kůže), kožichy, ocasy, maso ani steaky.
-- **Cena = 50 % hodnoty kusu × koeficient kvality × stav.** Koeficient kvality: Zmetek 25 %, Špatná 50 %, Slabá 75 %, Normální 100 %. Stav = aktuální odolnost / maximální odolnost. Výkupní cena se zaokrouhluje dolů, nejméně 1 zlaťák. Reputace u zaměstnanců ji mění jako u rudy (±5 % za 10 bodů).
+- **Cena = 50 % hodnoty kusu × koeficient kvality × stav.** Koeficient kvality: Zmetek 25 %, Špatná 50 %, Slabá 75 %, Normální 100 %, Dobrá 125 %. **Charisma** zvedne výkup vyrobených kusů o 3 % za kladný bod (od 7. 12. 2026). Stav = aktuální odolnost / maximální odolnost. Výkupní cena se zaokrouhluje dolů, nejméně 1 zlaťák. Reputace u zaměstnanců ji mění jako u rudy (±5 % za 10 bodů).
 - **Hodnota kusu** (základ pro prodej i zakázky): Látková čapka 6, Hadrové rukavice 6, Kožené boty 15, Kožené rukavice 18, Kožená přilba 24, Kožená vesta 36, Pevná vesta 60, Měděný prsten 24.
 - **Prodej Normálního kusu:** čapka 3, hadrové rukavice 3, boty 7, kožené rukavice 9, přilba 12, vesta 18, Pevná vesta 30, prsten 12.
 - Prsten se prodává za cenu svého materiálu (6 rud po 2 zlaťácích), takže prodej prstenů nic nevydělá a ještě stojí 5 energie. Vydělat se dá na zakázkách. To je záměr: prodej je nouzová cesta, zakázky jsou odměna za dobrou práci.
@@ -165,11 +193,11 @@ Dílna je na jižní zdi nádvoří a hrdinovi ji ve dni 1 ukáže Jirka (viz pr
 Stráže a spoluvězni zadávají hráči výrobu konkrétních kusů s časovým limitem. Platí lépe než prodej a mění reputaci.
 
 **Pravidla:**
-- **Zadání v rozhovoru** s postavou. Hráč smí mít **nejvýš 2 aktivní zakázky**. Nabídku může odmítnout a nic ho to nestojí. Zakázka se objeví v menu Úkoly, podzáložka Zakázky (zadavatel, kus, minimální kvalita, zbývající dny, odměna).
+- **Zadání v rozhovoru** s postavou. Hráč smí mít **nejvýš 2 aktivní zakázky**, od Charismy +3 tři (od 7. 12. 2026). Nabídku může odmítnout a nic ho to nestojí. Zakázka se objeví v menu Úkoly, podzáložka Zakázky (zadavatel, kus, minimální kvalita, zbývající dny, odměna).
 - **Limit se počítá ve dnech**, ubývá při každém spánku v posteli. Zbývající dny jsou vidět v menu.
 - **Odevzdá se nový, nenošený kus** zadavateli osobně (ne při odevzdání normy).
 - **Kvalita:** kus pod požadovanou minimální kvalitou zadavatel odmítne a kus zůstane hráči (limit běží dál). **Normální kvalita platí plnou hodnotu kusu, Slabá 75 %.** Odolnost nehraje roli, kvalita ji už obsahuje.
-- **Odměna:** zlaťáky podle hodnoty kusu (viz Prodej). To je asi dvojnásobek toho, co by dal prodej.
+- **Odměna:** zlaťáky podle hodnoty kusu (viz Prodej). To je asi dvojnásobek toho, co by dal prodej. Charisma přidá 3 % za kladný bod, kus kvality Dobrá +25 % a +1 reputaci (od 7. 12. 2026).
 - **Reputace u skupiny zadavatele:** splnění v limitu **+2**, kus kvality Normální navíc **+1** (celkem +3), **nesplnění −2** (stejně jako zisk, aby limit měl váhu). Nesplněná zakázka zanikne při spánku, po kterém zbývá 0 dní. Kus hráči zůstane a může ho prodat.
 - **Další zakázka** od téhož zadavatele přijde nejdřív druhý den po vyřízení. Každý zadavatel má v kapitole 1 pevný seznam zakázek, které si hráč nemůže naklonovat.
 - Důvod: reputace z výroby se nedá nabrat bez rizika. Zisk je stejně velký jako ztráta a stropem je pevný seznam sedmi zakázek (asi +17 reputace za kapitolu, k prahu +50 to je užitečný přídavek, ale ne samostatná cesta).
@@ -202,14 +230,29 @@ Stráže a spoluvězni zadávají hráči výrobu konkrétních kusů s časový
 | 3 Slabá | jen nasytí |
 | 4 Normální | +3 energie (jako Chléb se sýrem, ale zdarma) |
 
+## Houby (zadal uživatel 7. 12. 2026, čísla Claude, lze změnit)
+
+- **Jeskynní hřib** (oblast 1: 4, oblast 2: 3) a **Svítivka** (oblast 2: 2, oblast 3: 4) rostou na volné podlaze dolů, **každý den jinde**. Sebraná houba se objeví až další den. Dekorativní houby v dolech nejsou, aby se nepletly se sběrnými (rozhodl uživatel 7. 12. 2026). Sběr nestojí energii, houby neblokují cestu. Nehnijí.
+- **Recepty** (Výroba 2, minihra Žár, 1 energie, jdou v dávce):
+
+| Výrobek | Suroviny | Účinek |
+|---|---|---|
+| Houbová polévka | 3 hřiby | druhé jídlo dne: +2 energie a +4 životy |
+| Houbový odvar | 2 hřiby | léčí 1d4 + 1 životů, vyléčí Hanuše v úkolu 3 místo bylinky a Léčení |
+| Svítivkový nálev | 3 svítivky | +4 many (jako lektvar many) |
+
+- **Svítivka jako světlo:** použitá z batohu zvětší kruh světla o 30 px do odchodu z oblasti.
+- **Výkup:** jen Grim (hřib 1 zl, svítivka 2 zl). Pištík bere jen rudu.
+- **Lepší polévka:** vedlejší úkol od Jirky (viz pribeh-kapitola-1), po něm dává snídaně +3 energie místo +2.
+
 ## Jídlo a hlad (rozhodl Claude)
 
 Dosavadní pravidlo: spánek doplní život, energii i manu úplně, takže jídlo je zbytečné. Nově:
 
 - **Dvě jídla denně (rozhodl uživatel 6. 12. 2026):** snídaně v jídelně a nepovinné druhé jídlo z inventáře. Aspoň jedno jídlo za den hrdinu nasytí.
 - **Hladový:** když hrdina za celý den nejedl (ani snídani, ani jídlo z inventáře), ráno mu spánek doplní život a manu, ale **energii jen na polovinu**. Stav drží, dokud se nenají.
-- **Snídaně v jídelně:** jednou denně, jen ráno, zdarma: **+2 energie i nad maximum** (do spánku, jako meditace) a +2 životy. Proto se vyplatí i hráči, který má plnou energii.
-- **Druhé jídlo z inventáře:** nejvýš jedno za den, kdykoli mimo boj, bonus platí do spánku a energie jde i nad maximum: Chléb se sýrem 3 zlaťáky (+3 energie), Dušené maso 8 zlaťáků (+2 energie a +1 Síla), krysí steak podle kvality (Zmetek −3, Špatná −1, Slabá 0, Normální +3 energie). Kdo snídani zmešká, nasytí se tímto jídlem. Důvod: jídlo nejde spamovat jako levná energie, snídaně má smysl a hráč si druhé jídlo vybírá podle toho, co ten den chystá.
+- **Snídaně v jídelně:** jednou denně, jen ráno, zdarma: **+2 energie i nad maximum** (do spánku, jako meditace) a +2 životy. Po úkolu Lepší polévka +3 energie (schválil uživatel 7. 12. 2026). Proto se vyplatí i hráči, který má plnou energii.
+- **Druhé jídlo z inventáře:** nejvýš jedno za den, kdykoli mimo boj, bonus platí do spánku a energie jde i nad maximum: Chléb se sýrem 3 zlaťáky (+3 energie), Dušené maso 8 zlaťáků (+2 energie a +1 Síla), krysí steak podle kvality (Zmetek −3, Špatná −1, Slabá 0, Normální +3 energie), Houbová polévka (+2 energie a +4 životy). Kdo snídani zmešká, nasytí se tímto jídlem. Důvod: jídlo nejde spamovat jako levná energie, snídaně má smysl a hráč si druhé jídlo vybírá podle toho, co ten den chystá.
 - **Ukáže se na HUD:** štítek Hladový vedle pruhů.
 - **Kamarád a hlad (zadal uživatel, podrobnosti Claude):** kamarád ze spoluvězňů je zatím **Jirka Smola** (rozhodl Claude, může být jiná postava). Událost se spustí podle reputace u spoluvězňů:
   - **Od +10, ranní upozornění:** když hrdina dnes nejedl a míří k vchodu do dolů, Jirka ho osloví: "Zapomněl ses najíst?" Hláška bez ceny, hráč se může vrátit do jídelny. Jednou za den. Důvod: hlad se projeví až po spánku a hráč na něj může zapomenout.
@@ -237,4 +280,4 @@ Přesný popis těžby je v design-dokument, sekce Těžba. Změny z 5. 12. 2026
 6. Vzhled ikon vybavení v balíčku Ninja Adventure.
 7. Jméno a role kamaráda: zatím Jirka Smola. Pištík jako zadavatel riskantních zakázek.
 8. Lubor Šik (5. 12. 2026): cena lekcí (10 zlaťáků za 5 bodů Výroby), stropy lekcí, cena oprav a odměny V1 až V5 jsou první odhad. Ověřit hraním, jestli se lekce nevyplatí příliš (hráč by kupoval úrovně místo výroby) nebo vůbec.
-9. Vliv Inteligence a Charismy (zadal uživatel 5. 12. 2026 jen obecně): Inteligence má působit na výrobu a učení, Charisma na reputaci a ceny, ale konkrétní čísla zatím nejsou. Návrh k potvrzení: Inteligence +1 % k oknům minihry výroby za bod, Charisma ±1 % cen a +1 k testům v dialozích za bod. Do rozhodnutí hra u obou ukáže jen obecný popis bez čísel.
+9. (Uzavřeno 7. 12. 2026: Inteligence a Charisma mají čísla, viz Vlastnosti v minihrách, dávky a bonusy, a design-dokument, Postava a staty.)

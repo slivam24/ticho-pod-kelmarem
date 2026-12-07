@@ -25,6 +25,7 @@ var meditated := false  ## dnes už použil Meditaci (první použití za den d�
 var casts := {}  ## kolikrát použil schopnost (odemykání Bouře)
 var hits_taken := 0  ## zásahy, které dostal od posledního opotřebení vybavení
 var strikes_used := 0  ## Údery od posledního opotřebení krumpáče
+var strike_sil := 0  ## Síla navíc při Úderu z krumpáče (zásah i poškození)
 
 
 func mod(stat: String) -> int:

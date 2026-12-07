@@ -257,6 +257,7 @@ PICKUP_FOUND,Našel jsi: %s
 BLACK_WELCOME,"Rudu beru, víc nechci vědět. A rychle, než se někdo podívá."
 BLACK_NOTHING,"Nemáš rudu navíc. Normu ti nevezmu, to by si všimli."
 BLACK_CAUGHT,Stráž si všimla tvého obchodu s Pištíkem.
+BLACK_SHUT,"S donašečem neobchoduju. Až o tobě budou vězni zase mluvit dobře, možná si to rozmyslím."
 EN_BIG_RAT,Velká krysa
 EN_RAT_MOTHER,Krysí matka
 AB_CLAW,Drápy
@@ -363,6 +364,7 @@ CMP_RINGS_FULL,"Po nasazení: všech 5 prstenů je plných, nejdřív jeden sund
 CMP_DEF,Obrana
 CMP_ZONE,Zóna
 CMP_MINING,Těžba
+CMP_STRIKE,Síla Úderu
 CMP_ENERGY,Energie
 CMP_MANA,Mana
 HINT_Q1,"Dorgan se ráno rozhlíží po nádvoří, jako by někoho hledal."
@@ -521,6 +523,7 @@ GEAR_BROKEN,Rozbité: nedává žádný účinek. Dá se opravit.
 GEAR_DEF,Obrana +%d
 GEAR_ZONE,Zóna těžby +%d %%
 GEAR_MINING,Těžba +%d
+GEAR_STRIKE,Síla při Úderu +%d
 GEAR_ENERGY,Energie max +%d
 GEAR_MANA,Mana max +%d
 GEAR_POINT,%s +%d
@@ -706,7 +709,7 @@ HELP_STAT_OBR,"Obranu (10 + Obratnost), pořadí v boji, útěk, plížení, pom
 HELP_STAT_ODL,"Životy (8 + Odolnost + 7 za každou další úroveň), energii (10 + Odolnost) a minihru Žár (+2 % za bod)."
 HELP_STAT_MDR,"Sílu kouzel (Léčení, Blesk, Bouře: zásah a +1 za bod), manu (2 + 2× úroveň + Moudrost), minihru Buben a bonus Dar ducha."
 HELP_STAT_INT,"Minihru Kroužek (+2 % za bod), bonusy Hladký krok a Mistrovské dílo ve výrobě (5 % za bod, nejvýš 30 %)."
-HELP_STAT_CHA,"Odměnu zakázek a výkup vyrobených kusů (+3 % za bod), od +3 tři zakázky najednou. Rozhovory a kostky."
+HELP_STAT_CHA,"Zisk reputace (+10 % za bod), odměnu zakázek a výkup vyrobených kusů (+3 % za bod), od +3 tři zakázky, rozhovory."
 HELP_PREVIEW,"%s %+d → %+d:"
 HELP_IMPROVES,Zlepšuje:
 HELP_GEAR_DEF,"Obrana +%d (nepřátelé tě trefí asi o %d %% méně)"
@@ -894,7 +897,7 @@ Q4_CHOICE_SNEAK,Předat ho nepozorovaně
 Q4_CHOICE_GUARDS,Odnést balík strážím
 Q4_SNEAK_OK,"Počkáš, až stráž odejde za roh, a balík mu podáš jedním pohybem. Nikdo nic neviděl."
 Q4_SNEAK_FAIL,"Čekáš na vhodnou chvíli, ale ta nepřijde. Musíš to risknout jako obvykle."
-Q4_GUARDS,"Řekneš Pištíkovi, že balík nemáš, a odneseš ho strážím. Dostaneš pár mincí za poctivost. Vězni se to brzy dozví."
+Q4_GUARDS,"Řekneš Pištíkovi, že balík nemáš, a odneseš ho strážím. Dostaneš pár mincí za poctivost. Vězni se to brzy dozví a Pištík s tebou přestane obchodovat."
 Q5_ALT_TRAP,Nachystat v hnízdě past z trámů
 Q5_TRAP_OK,"Najdeš nad hnízdem trouchnivé trámy a podřízneš je. Až Matka vyleze, strop ji pořádně potluče."
 Q5_TRAP_FAIL,"Trám povolí dřív, než jsi čekal, a zasáhne tebe (−5 životů). Zkusit to můžeš zase zítra."

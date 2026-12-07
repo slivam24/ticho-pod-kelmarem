@@ -18,7 +18,7 @@ static func avg(dice: Array, add: int) -> float:
 
 static func _attack_bonus(id: String) -> int:
 	var ab: Dictionary = CombatData.ABILITIES[id]
-	return Hero.c.mod(ab.stat) + Hero.c.prof + ab.get("hit", 0)
+	return Hero.c.mod(ab.stat) + (Hero.c.strike_sil if id == "strike" else 0) + Hero.c.prof + ab.get("hit", 0)
 
 
 ## Čísla, která vlastnost ovlivňuje: [[popis, hodnota], ...]. Inteligence a Charisma zatím čísla nemají (docs, otevřená otázka 9).
@@ -27,7 +27,7 @@ static func stat_numbers(stat: String) -> Array:
 	match stat:
 		"sil":
 			return [[_t("HELP_STRIKE_HIT"), "%d %%" % hit_chance(_attack_bonus("strike"), CombatData.ENEMIES.rat.defense)],
-					[_t("HELP_STRIKE_DMG"), "2d8 %+d" % (2 * c.mod("sil"))],
+					[_t("HELP_STRIKE_DMG"), "2d8 %+d" % (2 * (c.mod("sil") + c.strike_sil))],
 					[_t("HELP_ZONE"), "%d %%" % roundi(mining_zone() * 100)]]
 		"obr":
 			return [[_t("HELP_DEFENSE"), str(c.defense)], [_t("HELP_FLEE"), "%d %%" % hit_chance(c.mod("obr"), CombatData.ENEMIES.rat.flee_dc)]]
@@ -108,6 +108,8 @@ static func effects(id: String, p := {}) -> PackedStringArray:
 			fx.append(_t("GEAR_ZONE") % (it.zone + bonus))
 		if it.get("mining", 0) > 0:
 			fx.append(_t("GEAR_MINING") % it.mining)
+		if it.get("strike", 0) > 0:
+			fx.append(_t("GEAR_STRIKE") % it.strike)
 		if it.get("energy", 0) > 0:
 			fx.append(_t("GEAR_ENERGY") % it.energy)
 		if it.get("mana", 0) > 0:
@@ -234,7 +236,7 @@ static func gear_compare(p: Dictionary) -> String:
 static func _snapshot() -> Dictionary:
 	var c := Hero.c
 	var out := {_t("CMP_DEF"): c.defense, _t("CMP_ZONE"): "%d %%" % roundi(mining_zone() * 100),
-		_t("CMP_MINING"): Hero.mining_level() + Gear.mining_bonus(), _t("CMP_ENERGY"): c.max_energy, _t("CMP_MANA"): c.max_mana}
+		_t("CMP_MINING"): Hero.mining_level() + Gear.mining_bonus(), _t("CMP_STRIKE"): "%+d" % c.strike_sil, _t("CMP_ENERGY"): c.max_energy, _t("CMP_MANA"): c.max_mana}
 	for stat in Hero.BASE_MODS:
 		out[_t("STAT_" + stat.to_upper())] = "%+d" % Hero.mod(stat)
 	return out

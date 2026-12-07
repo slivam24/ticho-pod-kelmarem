@@ -99,7 +99,7 @@ const QUESTS := {
 		"outcomes": [
 			{"lines": ["Q4_TURN_IN"]},
 			{"check": {"stat": "obr", "dc": 12}, "success": {"lines": ["Q4_SNEAK_OK", "Q4_TURN_IN"], "risk": 0.05}, "fail": {"lines": ["Q4_SNEAK_FAIL", "Q4_TURN_IN"]}},
-			{"lines": ["Q4_GUARDS"], "risk": 0.0, "reward": {"xp": 2, "gold": 8}, "rep": {"staff": 2, "inmates": -3}},
+			{"lines": ["Q4_GUARDS"], "risk": 0.0, "reward": {"xp": 2, "gold": 8}, "rep": {"staff": 2, "inmates": -3}, "shut_market": true},
 		],
 		"risk": {"chance": 0.25, "action": "black_market_caught", "line": "Q4_CAUGHT"},
 		"reward": {"xp": 4, "gold": 30},
@@ -247,6 +247,7 @@ const QUESTS := {
 }
 
 ## Úkoly potřebné k propuštění (docs: úkoly 1 až 4 a dungeon).
+const MARKET_REOPEN := 20  ## o kolik musí reputace u vězňů vzrůst, než Pištík zase obchoduje (rozhodl uživatel 7. 12. 2026)
 const RELEASE_QUESTS := ["q_pickaxe", "q_dispute", "q_sick", "q_package", "q_s1", "q_s2", "q_s3", "q_s4", "q_s5", "q_dungeon"]
 
 var state := {}  ## id -> {"status": "active"|"done", "progress": int}
@@ -643,8 +644,15 @@ func _finish(id: String, extra_rep: Dictionary, choice := {}) -> PackedStringArr
 		rep[who] = rep.get(who, 0) + extra_rep[who]
 	reward.rep = rep
 	out.append_array(_give_reward(reward))
+	if choice.get("shut_market", false):
+		_flags(id).market_at = Reputation.inmates + MARKET_REOPEN
 	changed.emit()
 	return out
+
+
+## Černý trh je otevřený po úkolu, po donesení balíku strážím až od reputace u vězňů o MARKET_REOPEN vyšší.
+func market_open(id: String) -> bool:
+	return status(id) == "done" and Reputation.inmates >= int(state[id].get("flags", {}).get("market_at", Reputation.MIN))
 
 
 ## Dá odměnu za úkol a vrátí řádek do dialogu (prázdné pole, když odměna není).
@@ -670,8 +678,7 @@ func _give_reward(reward: Dictionary) -> PackedStringArray:
 		Inventory.changed.emit()
 		parts.append(tr("REWARD_GOLD") % reward.gold)
 	for who in reward.get("rep", {}):
-		Reputation.add(who, reward.rep[who])
-		parts.append(tr("REWARD_REP_" + who.to_upper()) % reward.rep[who])
+		parts.append(tr("REWARD_REP_" + who.to_upper()) % Reputation.add(who, reward.rep[who]))
 	return PackedStringArray([tr("QUEST_REWARD") % ", ".join(parts)]) if parts else PackedStringArray()
 
 

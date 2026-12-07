@@ -93,7 +93,7 @@ Staty z D&D SRD 5.2.1 (ověřeno), použijeme jako výchozí hodnoty:
 - Vedoucí směny (Grim Taler, rozhodnuto 3. 12. 2026): také strážný, přebírá normu a krysí ocasy (od 5. 12. 2026, původně je bral Valek), vykupuje přebytky a prodává vybavení (obchodník). Reputace u zaměstnanců.
 - Starý spoluvězeň, trpaslík Dorgan Kremen (rozhodnuto 3. 12. 2026): může prozradit dungeon, radí s těžbou a učí práci s mědí.
 - Rival Hruboš Rank (rozhodnuto 3. 12. 2026): hrubý vězeň, příkoří při nízké reputaci u spoluvězňů.
-- Goblin pašerák Pištík (rozhodnuto 3. 12. 2026): černý trh vedle vedoucího směny.
+- Goblin pašerák Pištík (rozhodnuto 3. 12. 2026): černý trh vedle vedoucího směny. Kdo mu odnese balík strážím, s tím neobchoduje, dokud reputace u vězňů nestoupne o 20 (od 7. 12. 2026).
 - Dílenský mistr Lubor Šik (zadal uživatel 5. 12. 2026): zaměstnanec věznice, vede dílnu na jižní zdi nádvoří, opravuje vybavení za zlaťáky (nahradil Grima) a zaučuje hrdinu ve Výrobě (stopa V1 až V5 a lekce). Suchý, trpělivý řemeslník, bez tajemství. Viz pribeh-kapitola-1, sekce Mistr Lubor Šik.
 - Podrobnosti: soubor pribeh-kapitola-1.
 - Boss dungeonu: Krysí matka (rozhodnuto 4. 12. 2026).

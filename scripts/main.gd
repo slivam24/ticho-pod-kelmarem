@@ -244,58 +244,61 @@ func load_map(path: String, cell: Vector2i, report := true) -> void:
 const RAT_SPACING := 5  ## skupiny krys stojí aspoň tolik dlaždic od sebe
 const RAT_FROM_ENTRY := 7  ## a aspoň tolik od hrdiny a od přechodů
 
-## Skupiny krys stojí při každém vstupu jinde (rozhodl uživatel 6. 12. 2026): na místě dosažitelném od vstupu,
-## uprostřed prostoru (všech 8 sousedů volných, dá se obejít), ne u ložiska ani jiné věci, dál od vstupu i od sebe.
-## Když vhodné místo není, skupina zůstane na výchozím místě z mapy.
-## Sběrné houby (docs: další plány 4.1): při každém vstupu se losují znovu, nejdřív na hubách, které v oblasti rostou,
-## pak na volné podlaze (dekorativních hub je málo). Neblokují cestu.
+## Sběrné houby (docs: další plány 4.1, upřesnil uživatel 7. 12. 2026): dekorativní houby nejsou, sběrné rostou
+## na volné podlaze, každý den jinde (los podle dne a mapy). Sebraná houba se objeví až další den. Neblokují cestu.
 func spawn_mushrooms(area_map: MineArea) -> void:
 	var ground: TileMapLayer = area_map.get_node_or_null("Ground")
 	var deco: TileMapLayer = area_map.get_node_or_null("Deco")
-	var want: Dictionary = MUSHROOMS.get(area_map.area, {})
-	if ground == null or deco == null or want.is_empty():
+	if ground == null or deco == null:
 		return
+	for c in deco.get_used_cells():
+		var d := deco.get_cell_tile_data(c)
+		if d != null and d.get_custom_data("name") == "mushrooms":
+			deco.erase_cell(c)
+	var want: Dictionary = MUSHROOMS.get(area_map.area, {})
 	var taken := {}
 	for node in area_map.get_children():
 		if node is Node2D and not node is TileMapLayer:
 			taken[Vector2i(node.position / TILE)] = true
-	var grown := []
 	var free := []
 	for c in ground.get_used_cells():
 		var g := ground.get_cell_tile_data(c)
-		var d := deco.get_cell_tile_data(c)
-		if taken.has(c) or g == null or g.get_custom_data("solid"):
-			continue
-		if d != null and d.get_custom_data("name") == "mushrooms":
-			grown.append(c)
-		elif d == null:
+		if not taken.has(c) and g != null and not g.get_custom_data("solid") and deco.get_cell_tile_data(c) == null:
 			free.append(c)
-	_shuffle(grown)
-	_shuffle(free)
-	var cells: Array = grown + free
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("%s:%d" % [area_map.scene_file_path, Day.day])
+	_shuffle(free, rng)
 	var k := 0
 	for item in want:
 		for n in want[item]:
-			if k >= cells.size():
+			if k >= free.size():
 				return
-			var p: Pickup = PICKUP.instantiate()
-			p.item = item
-			p.blocks = false
-			p.name = "Mushroom%d" % k
-			p.position = Vector2(cells[k] * TILE)
-			area_map.add_child(p)
+			var key := mushroom_key(area_map, "Mushroom%d" % k)
+			if not key in Day.picked:
+				var p: Pickup = PICKUP.instantiate()
+				p.item = item
+				p.blocks = false
+				p.name = "Mushroom%d" % k
+				p.position = Vector2(free[k] * TILE)
+				area_map.add_child(p)
 			k += 1
 
 
-## Zamíchá pole losovačem hry (testy ho nastavují).
-func _shuffle(a: Array) -> void:
+func mushroom_key(area_map: Node, node_name: String) -> String:
+	return "%s:%s" % [area_map.scene_file_path, node_name]
+
+
+func _shuffle(a: Array, rng: RandomNumberGenerator) -> void:
 	for i in range(a.size() - 1, 0, -1):
-		var j := group_rng.randi_range(0, i)
+		var j := rng.randi_range(0, i)
 		var t = a[i]
 		a[i] = a[j]
 		a[j] = t
 
 
+## Skupiny krys stojí při každém vstupu jinde (rozhodl uživatel 6. 12. 2026): na místě dosažitelném od vstupu,
+## uprostřed prostoru (všech 8 sousedů volných, dá se obejít), ne u ložiska ani jiné věci, dál od vstupu i od sebe.
+## Když vhodné místo není, skupina zůstane na výchozím místě z mapy.
 func scatter_rats(entry: Vector2i) -> void:
 	var rats: Array = map.get_children().filter(func(n): return n is Enemy and not n.quest_id)
 	if rats.is_empty():
@@ -699,6 +702,8 @@ func _on_player_interact(cell: Vector2i) -> void:
 			Sound.sfx("pickup")
 			Inventory.add(node.item)
 			Quests.report(node.event)
+			if node.name.begins_with("Mushroom"):
+				Day.picked.append(mushroom_key(map, node.name))
 			node.queue_free()
 			hud.show_message(tr("PICKUP_FOUND") % tr(ItemData.ITEMS[node.item].name))
 			return
@@ -761,11 +766,12 @@ func talk_to(npc: Npc) -> void:
 		var tails := Inventory.count("rat_tail") + big
 		Inventory.remove("rat_tail", Inventory.count("rat_tail"))
 		Inventory.remove("big_rat_tail", big)
+		var gained := 0
 		for i in tails:
-			Reputation.act("help_guards")
+			gained += Reputation.add("staff", Reputation.ACTIONS.help_guards.staff)
 		if big > 0:
 			Quests.report("big_tails", big)
-		dialog.start(npc.speaker, PackedStringArray(["TAILS_GIVEN", tr("TAILS_REP") % tails]))
+		dialog.start(npc.speaker, PackedStringArray(["TAILS_GIVEN", tr("TAILS_REP") % gained]))
 		await dialog.finished
 		await _settle()  # _after_dialog nejdřív uvolní hráče, pak rozhovor pokračuje (obchod, úkol, propuštění)
 		if not is_instance_valid(npc):
@@ -774,7 +780,10 @@ func talk_to(npc: Npc) -> void:
 	await _orders(npc)
 	if not is_instance_valid(npc):
 		return
-	if npc.shop or (npc.black_market_quest and Quests.status(npc.black_market_quest) == "done"):
+	if npc.black_market_quest and Quests.status(npc.black_market_quest) == "done" and not Quests.market_open(npc.black_market_quest):
+		dialog.start(npc.speaker, PackedStringArray(["BLACK_SHUT"]))  # donesl balík strážím
+		return
+	if npc.shop or (npc.black_market_quest and Quests.market_open(npc.black_market_quest)):
 		if npc.shop:
 			await intro.on_merchant()
 		var black := not npc.shop

@@ -161,6 +161,11 @@ func mining_bonus() -> int:  ## + úroveň těžby při těžbě (lepší krump�
 	return _sum("mining")
 
 
+## Síla navíc při Úderu (lepší krumpáče, rozhodl uživatel 7. 12. 2026): Pevný +1, Mistrovský +2.
+func strike_bonus() -> int:
+	return _sum("strike")
+
+
 func mana_bonus() -> int:  ## maximum many (šamanský plášť)
 	return _sum("mana")
 

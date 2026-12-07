@@ -61,6 +61,7 @@ func _initialize() -> void:
 	gear.add_piece("sturdy_pickaxe")
 	gear.equip(gear.bag()[-1].uid)
 	check(gear.zone_bonus() == 5, "Pevný krumpáč: zelená zóna +5 %")
+	check(hero.c.strike_sil == 1 and gear.strike_bonus() == 1, "Pevný krumpáč: Síla při Úderu +1")
 	gear.wear_mine()
 	check(gear.piece(gear.equipped.tool).dur == 39, "těžba −1 krumpáč")
 	c.strikes_used = 4

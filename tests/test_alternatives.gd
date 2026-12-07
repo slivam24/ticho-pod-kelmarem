@@ -101,6 +101,24 @@ func _initialize() -> void:
 	inv.gold = 0
 	out = q.choose("q_package", 2)
 	check(rep.staff == 2 and rep.inmates == -3 and inv.gold == 8 and inv.count("package") == 0, "strážím: stráže +2, vězni −3, 8 zl")
+	check(not q.market_open("q_package"), "Pištík po donesení strážím neobchoduje")
+	rep.add("inmates", 19)
+	check(not q.market_open("q_package"), "o 19 víc ještě ne")
+	rep.add("inmates", 1)
+	check(q.market_open("q_package"), "o 20 víc zase obchoduje")
+	q.state["q_package"].erase("flags")
+	check(q.market_open("q_package"), "po předání Pištíkovi obchoduje hned")
+
+	# Charisma zvětšuje kladný zisk reputace (+10 % za bod, zlomky se sčítají), ztráty ne
+	rep.reset()
+	hero.points = {"cha": 3 - hero.BASE_MODS.get("cha", 0)}
+	check(rep.add("staff", 10) == 13 and rep.add("inmates", -5) == -5, "Charisma +3: +10 → +13, ztráta beze změny")
+	var sum := 0
+	for i in 10:
+		sum += rep.add("inmates", 1)
+	check(sum == 13, "deset zisků po 1 dá s Charismou +3 celkem 13 (%d)" % sum)
+	hero.points = {}
+	rep.reset()
 
 	# Úkol 5: past (Matka −15 životů) a plížení kolem strážců
 	q.state = {"q_dungeon": {"status": "active", "progress": 0}}
@@ -164,6 +182,7 @@ func _initialize() -> void:
 	await process_frame
 	var shrooms: Array = main.map.get_children().filter(func(n): return n is Pickup and n.item == "cave_bolete")
 	check(shrooms.size() == 4, "oblast 1: 4 jeskynní hřiby (%d)" % shrooms.size())
+	var picked_at: Vector2 = shrooms[0].position
 	main._on_player_interact(shrooms[0].cell())
 	check(inv.count("cave_bolete") == 1, "hřib sebraný bez energie")
 	main.load_map("res://scenes/maps/mine2.tscn", Vector2i(51, 30))
@@ -179,6 +198,12 @@ func _initialize() -> void:
 	check(main.torch.texture_scale > 1.0, "kruh světla je větší")
 	main.load_map("res://scenes/maps/mine.tscn", Vector2i(23, 26))
 	check(not day.glow, "po odchodu z oblasti zhasne")
+	var again: Array = main.map.get_children().filter(func(n): return n is Pickup and n.item == "cave_bolete")
+	check(again.size() == 3 and again.all(func(n): return n.position != picked_at), "sebraný hřib dnes znovu nevyroste (%d)" % again.size())
+	check(not main.map.get_node("Deco").get_used_cells().any(func(c): return main.map.get_node("Deco").get_cell_tile_data(c).get_custom_data("name") == "mushrooms"), "dekorativní houby nejsou")
+	day.sleep(true)
+	main.load_map("res://scenes/maps/mine.tscn", Vector2i(23, 26))
+	check(main.map.get_children().filter(func(n): return n is Pickup and n.item == "cave_bolete").size() == 4, "další den rostou zase 4")
 	# vaření a jídlo
 	hero.craft_xp = 15
 	hero.c.energy = 10

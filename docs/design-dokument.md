@@ -104,6 +104,8 @@ Rozhodnuto 3. 12. 2026 (tabulka žebříčku: Sheets artifact "Ticho pod Kelmare
 - **Jídlo a spoluvězni:** −40 a méně otrava do rána (stav otrava), −20 pokažené jídlo (−1 k náhodné vlastnosti do rána), +20 někdo hlídá vaše jídlo a zabrání sabotáži, +40 kamarád dá lepší jídlo (+1 k vlastnosti do rána).
 - **Propuštění:** potřeba +50 u zaměstnanců a dokončené úkoly 1 až 4 (od 5. 12. 2026 navíc šamanské úkoly Š1 až Š5, viz pribeh-kapitola-1). Reputace u spoluvězňů propuštění neovlivní. Ve hře navíc úkol 5 (projít dungeon), rozhodnuto 4. 12. 2026, viz pribeh-kapitola-1.
 - **Dungeon:** informace přijde od předáka při +50 u zaměstnanců, nebo od starého trpaslíka při +40 u spoluvězňů.
+- **Charisma zvětšuje kladný zisk reputace (rozhodl uživatel 7. 12. 2026, číslo Claude):** +10 % za bod, zlomky se sčítají (s Charismou +3 dá deset zisků po 1 bodu celkem 13). Ztráty Charisma nemění. Hláška ukazuje skutečný zisk.
+- **Černý trh a donášení (rozhodl uživatel 7. 12. 2026):** když hrdina v úkolu 4 odnese balík strážím (vězni −3), Pištík s ním přestane obchodovat, dokud reputace u vězňů nestoupne o 20 nad hodnotu po donesení.
 
 Upřesnění pro hru: rozhodnuto 4. 12. 2026 (rozhodl Claude na pokyn "když chybí rozhodnutí, rozhodni", lze změnit):
 
@@ -129,7 +131,14 @@ Upřesnění pro hru: rozhodnuto 4. 12. 2026 (rozhodl Claude na pokyn "když chy
 Rozhodnuto 3. 12. 2026: bereme z D&D SRD 5.2.1 vše, co jde, a čísla případně později zmenšíme a předěláme.
 
 - **Šest vlastností:** Síla, Obratnost, Odolnost, Inteligence, Moudrost, Charisma. Hráč vidí jen modifikátor (skóre minus 10, děleno 2 dolů), tedy malá čísla od −1 do +5.
-- **Význam vlastností:** Síla (zásah a poškození Úderu krumpáčem, těžba), Obratnost (pořadí tahů, úhyb, útěk z boje), Odolnost (život, energie), Moudrost (mana a síla ducha léčení), Inteligence (alchymie, výroba, rychlost učení schopností), Charisma (reputace, ceny, dialogy).
+- **Význam vlastností (od 7. 12. 2026 každá dává jiný druh užitku, viz další plány a inventar-a-vyroba):**
+  - Síla: zásah a poškození Úderu, zelená zóna těžby, minihra Napětí.
+  - Obratnost: Obrana, pořadí tahů, útěk, pomalejší ukazatel těžby (−3 % rychlosti za kladný bod), plížení (krysy si všimnou z 3 dlaždic, od +4 z 2, od +6 z 1), minihra Steh, bonus Bez odpadu.
+  - Odolnost: životy, energie, minihra Žár.
+  - Moudrost: mana a síla kouzel, minihra Buben, bonus Dar ducha.
+  - Inteligence: minihra Kroužek, bonusy Hladký krok a Mistrovské dílo.
+  - Charisma: zisk reputace (+10 % za bod), odměny zakázek a výkup vyrobených kusů (+3 % za bod), od +3 tři zakázky najednou.
+  - Všechny vlastnosti: kontroly v dialozích (viz níže).
 - **Duch blesků:** [NÁVRH] Moudrost (stejně jako Call Lightning u druida a Tempest u kněze v D&D). Čeká na potvrzení.
 - **Bonus dovednosti** podle úrovně (jako v D&D): +2 na úrovních 1 až 4, +3 na 5 až 8, +4 od 9.
 - **Testy:** zásah v boji, útěk z boje a kontroly v dialozích se rozhodují hodem d20 plus modifikátor proti obtížnosti. Těžba se nehází, je to minihra.
@@ -143,7 +152,8 @@ Rozhodnuto 3. 12. 2026: bereme z D&D SRD 5.2.1 vše, co jde, a čísla případn
 - **Tabulka zkušeností** (součet bodů pro úroveň 2 až 10): 5, 15, 30, 50, 75, 105, 140, 180, 225 (rozhodnuto 3. 12. 2026). Každá úroveň chce o 5 bodů víc než předchozí. Důvod: rostoucí náročnost jako v D&D a úroveň 10 je dosažitelná s odměnami za úkoly. Tvar z D&D vydělený 60 by pro úroveň 10 chtěl 1067 bodů, v kapitole 1 nedosažitelné. Lineární růst po 5 by pozdní úrovně dával moc snadno.
 - **Růst vlastností (rozhodl uživatel 6. 12. 2026):** každou úroveň získá hráč 1 bod do vybrané vlastnosti a ten zvýší modifikátor hned o +1. Stejně tak +1 z vybavení (prsteny, plášť, amulet). Dílčí body (4 = +1) ani strop +5 už neplatí.
 - **Počáteční vlastnosti hrdiny: Moudrost +3, Odolnost +2, Obratnost +2, Síla +1, Inteligence 0, Charisma 0** (rozhodnuto 3. 12. 2026, "bojový šaman"). Zatím pevně, obrazovka, kde sadu +3, +2, +2, +1, 0, 0 rozdělí hráč, může přijít později. Důvod: silná kouzla, víc života a energie, dobrý útěk a těžba. Cenou je slabší reputace a ceny (Charisma 0). Zvažovali jsme "společenského šamana" s Charismou +2 (rychlejší reputace, ale horší útěk a těžba).
-- Obtížnosti testů mimo boj (dialogy): [OTEVŘENÉ], vezmeme z SRD.
+- **Kontroly vlastností mimo boj (zadal uživatel 7. 12. 2026, čísla Claude):** d20 + modifikátor ≥ obtížnost 11 až 14. Volba v dialogu ukazuje vlastnost, obtížnost a šanci pro aktuální postavu, například „Usmířit je [Charisma 12: 45 %]“. Šance = (21 − obtížnost + modifikátor) × 5 %, od 0 do 100 %. Neúspěch nikdy nezavře hlavní cestu, jen něco stojí (energie, životy) a zkusit to znovu jde až další den. Kontroly mají úkoly 1 až 7 (viz pribeh-kapitola-1) a ranní a denní události.
+- **Specializace (rozhodl uživatel 7. 12. 2026):** nemusí být důležitá, kapitola jde dohrát s jakýmkoli rozdělením bodů, ale hráč ji má pocítit. Proto obtížnosti 11 až 14 a bonusy vlastností v těžbě, výrobě a u zakázek.
 
 ## Duchové a schopnosti
 
@@ -164,10 +174,10 @@ Přepracováno 5. 12. 2026 (zadal uživatel, čísla a pravidla odemykání rozh
 | **Bouře** | duch blesků (Moudrost) | 1 | 5 | 3 | 3d8 + Moudrost všem nepřátelům, test na polovinu | od Š5: úroveň 5, 10 seslaných Blesků, obřad u Valeka |
 
 **Úder (rozhodl uživatel: silný, stojí energii, nízká šance na zásah):**
-- Zásah: d20 + Síla + bonus dovednosti **− 5** + bonus krumpáče ≥ Obrana cíle. Hrdina úrovně 1 (Síla +1) tak trefí krysu (Obrana 10) v 45 %, velkou krysu (13) ve 30 % a Krysí matku (14) ve 25 %. Hod 20 je kritický zásah (kostky dvakrát).
+- Zásah: d20 + Síla (s bonusem krumpáče) + bonus dovednosti **− 5** ≥ Obrana cíle. Hrdina úrovně 1 (Síla +1) tak trefí krysu (Obrana 10) v 45 %, velkou krysu (13) ve 30 % a Krysí matku (14) ve 25 %. Hod 20 je kritický zásah (kostky dvakrát).
 - Poškození: **2d8 + 2 × Síla** (průměr 11 se Sílou +1). Krysu (4 životy) zabije vždy, když zasáhne, velkou krysu (7) skoro vždy.
 - Stojí **2 energie**. Je to nejdražší schopnost a nejhůř trefuje, dává ale jedinou útočnou volbu bez many.
-- **Krumpáč se Úderem opotřebovává:** −1 odolnost za každé použití, i při minutí. Věznický krumpáč se nikdy nerozbije. Rozbitý krumpáč Úder nedovolí. Bonus krumpáče k zásahu: Pevný +1, Mistrovský +2 (bonus zóny těžby děleno 4, dolů); **ve hře zatím není** (stav 6. 12. 2026), Úder počítá jen Sílu a bonus dovednosti. Rukavice a prsteny na Úder nepůsobí, zato Síla ano (zásah i dvojnásobek poškození), a tak se zvedá spolu s těžbou.
+- **Krumpáč se Úderem opotřebovává:** −1 odolnost za každé použití, i při minutí. Věznický krumpáč se nikdy nerozbije. Rozbitý krumpáč Úder nedovolí. **Krumpáč přidá Sílu při Úderu (rozhodl uživatel 7. 12. 2026):** Pevný a Krumpáč z minulosti +1, Mistrovský +2. Platí pro zásah i poškození (2 × Síla), takže Pevný krumpáč dá +1 k zásahu a +2 k poškození. Rozbitý krumpáč nic nedává. Rukavice a prsteny na Úder nepůsobí, zato Síla ano, a tak se zvedá spolu s těžbou.
 - Důvod: spojuje těžbu a boj. Síla je teď vidět na liště těžby i na Úderu, krumpáč má smysl i v boji a hráč zvažuje, jestli kvůli boji riskuje drahý krumpáč.
 
 **Blesk, Léčení:** Blesk trefí v 80 % krysu, v 65 % velkou krysu a v 60 % Krysí matku (d20 + Moudrost + bonus dovednosti, hrdina úrovně 1 má +5, úrovně 5 má +7). Na energii je mnohem výhodnější než Úder, ale limituje ho mana. Léčení se sesílá i mimo boj a stojí energii a manu, takže po boji si hráč musí vybrat, jestli se vyléčí, nebo šetří energii na těžbu.
@@ -283,6 +293,7 @@ Rozhodnuto 3. 12. 2026: minihra "úder na správném místě".
 Čísla minihry (rozhodnuto 4. 12. 2026, u každého důvod a zvažované varianty):
 
 - **Zóna a rychlost:** zelená zóna 10 % lišty na úrovni těžby 1 až 25 % na úrovni 10 (lineárně), ukazatel přejede lištu za 1,0 s na úrovni 1 až 1,6 s na úrovni 10 a běhá tam a zpět. "Těsně vedle" je pásmo široké jako polovina zóny po obou stranách. Důvod: návrh z docs, začátek chce trochu cviku a růst je vidět. Zvažovali jsme lehčí 15 → 30 % a 1,5 → 2,0 s (růst méně cítit) a těžší 8 → 20 % a 0,8 → 1,2 s (frustrující pro denní činnost).
+- **Obratnost: ukazatel je o 3 % pomalejší za každý kladný bod** (od 7. 12. 2026, číslo Claude). Síla dává zónu, Obratnost rychlost, každá dělá něco jiného.
 - **Síla: +2 % zóny za každý bod modifikátoru Síly** (hrdina se Sílou +1 má na úrovni 1 zónu 12 %). Důvod: vlastnost je vidět hned na liště. Na úrovni 10 tak může zóna přesáhnout 25 % (se Sílou +5 až 35 %). Zvažovali jsme bonus kusů rudy za Sílu (na liště nevidět) a Sílu bez vlivu.
 - **Krysa po žíle: 5 % + 20 % za každou chybu** (úder mimo, úder těsně vedle chybou není). Žíla bez chyby 5 %, po 3 chybách 65 %. Důvod: dobrá těžba je skoro bezpečná a boj může přijít i znenadání. Zvažovali jsme 0 % + 25 % za chybu (žádné překvapení) a 10 % + 10 % (hluk má malý vliv).
 - **Úroveň těžby roste zkušenostmi těžby:** každý vytěžený kus dá 1 bod. Úroveň 2 chce 10 bodů a každá další o 10 víc než předchozí, tedy součty 10, 30, 60, 100, 150, 210, 280, 360, 450 pro úroveň 2 až 10 (rozhodl uživatel 5. 12. 2026: dvojnásobná rychlost růstu oproti původním součtům 20, 60, 120, 200, 300, 420, 560, 720, 900). Důvod: samostatný růst, který odměňuje dobrou těžbu, a rychlejší odemykání oblastí (těžba 4 po 60 kusech, těžba 7 po 210). Zvažovali jsme +1 úroveň za každých 10 žil (kvalita úderů nehraje roli) a úroveň těžby rovnou úrovni postavy (těžba by rostla bojem).
@@ -402,7 +413,7 @@ Každá skupina na mapě je jeden boj. Po vytěžení ložiska se k šanci na ú
 9. Boss na konci kapitoly: staty a průběh souboje rozhodnuty 4. 12. 2026 (viz postavy-a-nestvury, pribeh-kapitola-1), vyvážení po testu hraní.
 10. (Uzavřeno 4. 12. 2026: hodnoty obnovy, viz Energie a mana a Průběh dne.)
 11. (Uzavřeno 4. 12. 2026: krysa ukradne polovinu nesené rudy, probuzení jako po kolapsu, viz Průběh dne.)
-12. Staty: potvrdit Moudrost pro ducha blesků (ve hře se zatím počítá s Moudrostí) a obtížnosti testů mimo boj. Počáteční vlastnosti, zkušenosti a životy jsou rozhodnuté (viz Postava a staty).
+12. Staty: potvrdit Moudrost pro ducha blesků (ve hře se zatím počítá s Moudrostí). Obtížnosti testů mimo boj jsou od 7. 12. 2026 rozhodnuté (11 až 14, viz Postava a staty). Počáteční vlastnosti, zkušenosti a životy jsou rozhodnuté (viz Postava a staty).
 13. Příjem rudy po obnově ložisek při každém vstupu: od úrovně 7 poroste výnos dál (odhad 35 až 50 kusů za den na úrovni 9 a 10, norma je jen 18 až 20). Ověřit hrou, případně zvednout normu (třeba 2 × úroveň + 2), snížit výkup rudy nebo zvednout ceny krumpáčů.
 14. Valek jako tajný šaman (zadal uživatel 5. 12. 2026): proč se skrývá a zda zná tělo, které hrdina zdědil, je otevřené a patří do kapitoly 2 (háček: zlomek pečeti, složka). První krysa zůstává ve dni 2 (uživatel 5. 12. 2026: v pořádku, místo toho vyšší šance na útěk a Jirkova rada).
 15. Dílenský mistr Lubor Šik (zadal uživatel 5. 12. 2026): ceny lekcí (10 zlaťáků za 5 bodů Výroby), opravy a stopa V1 až V5 jsou první odhad, viz inventar-a-vyroba a pribeh-kapitola-1. Omezení na 1 nepřítele platí do Blesku (Š2), ne do Léčení (Š1), ověřit, zda to hráči vyhovuje.

@@ -485,7 +485,7 @@ Požadavek uživatele: po spuštění menu s volbou spustit nebo načíst hru. P
 - **Záložka Staty** v menu mezi Postavou a Schopnostmi. Ukazuje všechny hodnoty hrdiny: tělo (život, energie, mana, obrana, dovednost), vlastnosti, práci (těžba, zóna těžby, výroba) a reputaci. Po najetí na hodnotu: z čeho se skládá (základ, vlastnost, úrovně, body, vybavení, jídlo) a co dělá. Těžba a výroba dřív nebyly vidět nikde.
 - **Šablona popisu předmětu:** „Účinek“ (statistiky, které předmět mění), u kusu v batohu porovnání s nasazeným, kvalita a odolnost, nakonec krátký popis bez čísel. Platí v batohu, na postavě i v obchodě. Čísla hra skládá z dat předmětu, v textech popisů nejsou.
 - **Texty se musí vejít:** test `test_text_fit` otevře všechny obrazovky, projde všechna tlačítka a každý text z překladové tabulky (i jako řeč v dialogu) a v pixelech hlídá, že se vejde na své místo, do rámečku a na obrazovku. Pouští se po každé změně textů nebo rozhraní. Měří se v pixelech, ne podle počtu znaků, protože písmo je proporcionální (každé písmeno má jinou šířku).
-- **Podklady srovnané se stavem hry** (zadal uživatel 6. 12. 2026): design dokument, inventář a výroba, postavy, příběh, mapa, rozpis dnů a roadmapa odpovídají hře k 6. 12. 2026. Zjištěno při srovnání: bonus krumpáče k zásahu Úderu (Pevný +1, Mistrovský +2) v design dokumentu ve hře není. [OTEVŘENÉ] doplnit do hry, nebo z dokumentu vyškrtnout.
+- **Podklady srovnané se stavem hry** (zadal uživatel 6. 12. 2026): design dokument, inventář a výroba, postavy, příběh, mapa, rozpis dnů a roadmapa odpovídají hře k 6. 12. 2026. Zjištěno při srovnání: bonus krumpáče k zásahu Úderu (Pevný +1, Mistrovský +2) v design dokumentu ve hře není. Vyřešeno 7. 12. 2026: krumpáč přidá Sílu při Úderu (viz níže).
 
 ## Obrázky k minihrám (zadal uživatel 6. 12. 2026, podoba Claude, lze změnit)
 
@@ -505,7 +505,7 @@ Podle dokumentu další plány (v0.2). Co není rozhodnuté výslovně, rozhodl 
 - **Úkol 1:** Charisma 11 u Dorgana, Jirka krumpáč vrátí a hned se odevzdává.
 - **Úkol 2:** Moudrost 12 (jednou) a pak znovu volba ze všech možností, po úspěchu vězni +1 navíc. Koupit Jirkovi rudy za 6 zlaťáků: vězni +1.
 - **Úkol 3:** Inteligence 11 u Hanuše za 1 energii: houbový odvar, bez bylinky a bez Léčení, 5 zkušeností místo 6. Odchylka od plánu: alternativa nejde použít místo podmínky Těžba 4 pro přijetí úkolu, jen místo cesty pro bylinku a kouzla. Houby jako předmět (bod 4) zatím nejsou, odvar se uvaří rovnou.
-- **Úkol 4:** při odevzdání se Pištík zeptá a nabídne tři volby: předat (riziko 25 %), předat nepozorovaně (Obratnost 12, riziko 5 %), nebo odnést strážím (8 zl, 2 zk., stráže +2, vězni −3, bez rizika). Černý trh po donesení strážím zůstává otevřený, protože otázka 11 je otevřená.
+- **Úkol 4:** při odevzdání se Pištík zeptá a nabídne tři volby: předat (riziko 25 %), předat nepozorovaně (Obratnost 12, riziko 5 %), nebo odnést strážím (8 zl, 2 zk., stráže +2, vězni −3, bez rizika). Po donesení strážím Pištík neobchoduje, dokud reputace u vězňů nestoupne o 20 (rozhodl uživatel, viz níže).
 - **Úkol 5:** u Valeka nebo Dorgana: past z trámů (Síla nebo Inteligence 13, Matka začne s −15 životy) a proklouznutí (Obratnost 13, strážci v průchodech zmizí, dokud úkol běží). Obě jdou získat.
 - **Úkol 6:** Inteligence 12 u Valeka, když hráč nemá 3 cihly: pak stačí 2.
 - **Úkol 7:** Charisma 13 u Valeka, nejdřív se 3 ocasy: pak 3 stačí. Nákup ocasů u Pištíka se nedělal.
@@ -513,13 +513,25 @@ Podle dokumentu další plány (v0.2). Co není rozhodnuté výslovně, rozhodl 
 - **Události:** zraněný vězeň nově Odolnost 11 (odtáhnout na ošetřovnu: vězni +2, neúspěch −1 energie a vězni +1), hladový vězeň Charisma 11 (přemluvit jiné: vězni +3 bez vlastního jídla, neúspěch = dáš své jídlo, když nějaké máš), zbloudilý vězeň Moudrost 11 (vyvést bez energie, neúspěch −1 energie).
 - **Minihry a vlastnosti (bod 2.1):** okno roste o 2 % za bod: Buben Moudrost, Žár Odolnost, Napětí Síla, Kroužek Inteligence, Steh Obratnost. Záporný modifikátor okno zmenšuje (nejméně na polovinu). Obratnost zpomalí ukazatel těžby o 3 % za kladný bod (číslo Claude).
 - **Plížení:** skupina krys si hrdiny všimne na 3 dlaždice, s Obratností +4 a +5 na 2, od +6 na 1 (prahy Claude). Boj dál začíná až dotykem.
-- **Dávky (bod 2.3, schválil uživatel):** v dílně šipkami ←/→ na receptu. Zpracování je výchozí plná dávka, hotové kusy po jednom. Steak se v dávce nevaří. Zkušenosti za každý vyrobený kus. Denní strop ušetřené energie zatím není (otázka 9).
+- **Dávky (bod 2.3, schválil uživatel):** v dílně šipkami ←/→ na receptu. Zpracování je výchozí plná dávka, hotové kusy po jednom. Steak se v dávce nevaří. Zkušenosti za každý vyrobený kus. Denní strop ušetřené energie není, užší okno stačí (rozhodl uživatel).
 - **Bonusy po kroku (bod 2.2):** Hladký krok, Bez odpadu (vrací první surovinu receptu), Dar ducha (+1 kus výstupu, u drátu +1 drát), Mistrovské dílo (jen Normální při přesnosti od 95 %, výsledek Dobrá). Šance se ukážou v popisu receptu, výsledek pod hláškou Hotovo. Kus kvality Dobrá dá +1 zkušenost Výroby navíc (stopa V z bodu 3.3).
 - **Charisma (bod 2.4):** odměna zakázek +3 % za kladný bod, od +3 tři aktivní zakázky, výkup vyrobených kusů +3 % za bod. Dobrá u zakázky: +25 % za kus a +1 reputace. Výkup kusu kvality Dobrá má koeficient 1,25.
 - **Nápověda k vlastnostem** popisuje nové účinky (minihry, bonusy, plížení, zakázky).
-- **Houby (bod 4):** Jeskynní hřib (oblast 1: 4, oblast 2: 3) a Svítivka (oblast 2: 2, oblast 3: 4) se při každém vstupu do oblasti losují znovu. Dekorativních hub je v dolech jen pár (oblast 1 žádné), proto se houby losují nejdřív na nich a pak na volné podlaze. Sběr nestojí energii, houby neblokují cestu, mají vlastní ikonu (otázka 12 zůstává otevřená).
+- **Houby (bod 4):** Jeskynní hřib (oblast 1: 4, oblast 2: 3) a Svítivka (oblast 2: 2, oblast 3: 4) rostou na volné podlaze, každý den jinde, sebraná vyroste až další den. Dekorativní houby nejsou (upřesnil uživatel, viz níže). Sběr nestojí energii, houby neblokují cestu, mají vlastní ikonu.
 - **Recepty z hub (Výroba 2, minihra Žár na ohništi):** Houbová polévka (3 hřiby, druhé jídlo: +2 energie a +4 životy), Houbový odvar (2 hřiby, léčí 1d4 + 1 a jde dát Hanušovi místo bylinky a Léčení, plné zkušenosti), Svítivkový nálev (3 svítivky, +4 many). Houbový steak se nedělal (plán ho dovoluje vynechat). Otrava zatím ve hře jako stav není, odvar proto léčí.
 - **Svítivka jako světlo:** použití z batohu zvětší kruh světla o 30 px do odchodu z oblasti, svítí nejvýš jedna.
-- **Lepší polévka:** zadává Jirka po rozepři (den 5, vězni ≥ +10), 6 hřibů, 3 zkušenosti a vězni +3, snídaně pak dává +3 energie místo +2 (otázka 13 zůstává otevřená). Je to hlavní stopa (počítá se do limitu rozpracovaných), k propuštění není potřeba.
+- **Lepší polévka:** zadává Jirka po rozepři (den 5, vězni ≥ +10), 6 hřibů, 3 zkušenosti a vězni +3, snídaně pak dává +3 energie místo +2 (schválil uživatel). Je to hlavní stopa (počítá se do limitu rozpracovaných), k propuštění není potřeba.
 - **Výkup hub:** jen Grim (hřib 1 zl, svítivka 2 zl). Pištík houby nevykupuje, jeho černý trh bere jen rudu.
 - **Volby v těžbě a výrobě (bod 1) se nedělaly:** jsou [NÁPAD] a čekají na otázky 1 a 2.
+
+## Odpovědi na otázky dalších plánů (rozhodl uživatel 7. 12. 2026, čísla Claude)
+
+- **Specializace** nemusí být důležitá, ale hráč ji má pocítit. Obtížnosti kontrol zůstávají 11 až 14.
+- **Volby schopností v těžbě a výrobě** (bod 1 dalších plánů, zatím nejsou ve hře) hráče uzavřou. Změnu dovolí až drahý lektvar v dalších kapitolách.
+- **Charisma zvětšuje zisk reputace:** kladné zisky +10 % za bod Charismy, zlomky se sčítají (číslo Claude). Ztráty se nemění. Hlášky ukazují skutečný zisk.
+- **Dávky:** jako hlídač stačí užší okno, denní strop ušetřené energie nebude.
+- **Balík strážím** nezavře černý trh navždy: vězni −3 a Pištík neobchoduje, dokud reputace u vězňů nestoupne o 20 nad hodnotu po donesení. Pištík to řekne v rozhovoru.
+- **Houby** stačí na volné podlaze. Dekorativní houby v dolech proto nejsou (hra je při načtení oblasti odstraní). Sběrné houby mají místa podle dne a oblasti, sebraná se objeví až další den (uloží se v uložené hře).
+- **Snídaně +3 energie** za Lepší polévku platí.
+- **Krumpáč přidá Sílu při Úderu:** Pevný a Krumpáč z minulosti +1, Mistrovský +2, platí pro zásah i poškození (2 × Síla). Nahrazuje dřívější návrh „+1 a +2 k zásahu“, který ve hře nebyl. Ukazuje se v popisu krumpáče, v porovnání při nasazení a v nápovědě k Síle.
+- Hotové body (alternativy úkolů 1 až 7, kontroly v událostech, vlastnosti v minihrách, dávky, bonusy, Charisma, houby) jsou propsané do design-dokumentu, inventar-a-vyroba, pribeh-kapitola-1, mapy a postav a z dalších plánů odebrané.
