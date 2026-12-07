@@ -121,4 +121,13 @@ func _initialize() -> void:
 	inv.add("stew")
 	inv.use("stew", hero.c)
 	check(hero.temp.get("sil", 0) == 1 and hero.c.energy == 6, "dušené maso +1 Síla a +2 energie")
+
+	# Charisma a kvalita Dobrá (docs: další plány 2.4)
+	hero.points = {"cha": -hero.BASE_MODS.cha}
+	var base: int = orders.reward("o1", [4, 4])
+	check(orders.reward("o1", [5, 4]) > base and orders.max_active() == 2, "Dobrá dá víc, bez Charismy 2 zakázky")
+	hero.points = {"cha": 3 - hero.BASE_MODS.cha}
+	check(orders.reward("o1", [4, 4]) == floori(base * 1.09) and orders.max_active() == 3, "Charisma +3: odměna +9 %, 3 zakázky")
+	check(Shop.piece_price({"id": "leather_boots", "q": 4, "dur": 10, "max": 10}, 0, 10) > Shop.piece_price({"id": "leather_boots", "q": 4, "dur": 10, "max": 10}), "Charisma zvedne výkup kusu")
+	hero.points = {}
 	quit(1 if failed else 0)

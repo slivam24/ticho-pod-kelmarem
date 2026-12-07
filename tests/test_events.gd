@@ -65,9 +65,9 @@ func _initialize() -> void:
 
 	# Ranní události
 	rep.reset()
-	check(rep.event_choices("ev_injured") == PackedStringArray(["EV_INJURED_GUARDS"]), "před Š1 jen zavolat stráže")
+	check(rep.event_choices("ev_injured").size() == 2 and rep.event_choices("ev_injured")[1] == "EV_INJURED_GUARDS" and rep.event_choices("ev_injured")[0].contains("[Odolnost 11:"), "před Š1 odtáhnout (Odolnost) nebo zavolat stráže")
 	hero.unlock("cure")
-	check(rep.event_choices("ev_injured").size() == 2, "po Š1 i ošetřit kouzlem")
+	check(rep.event_choices("ev_injured").size() == 3, "po Š1 i ošetřit kouzlem")
 	hero.c.mana = 5
 	var out: PackedStringArray = rep.event_choose("ev_injured", 0)
 	check(rep.inmates == 3 and hero.c.mana == 3 and out[-1] == "Reputace u vězňů +3", "ošetřit: vězni +3, mana −2")

@@ -22,6 +22,10 @@ func talk(cell: Vector2i) -> PackedStringArray:
 		main.dialog.advance()
 		if main.dialog.visible and main.dialog.choice_box.get_child_count() == 0:
 			out.append(main.dialog.text_label.text)
+	if main.dialog.choice_box.get_child_count() > 0 and main.dialog.choice_box.get_child(0).text == "Zatím nic":
+		main.dialog.choose(0)  # alternativy úkolu: tady je nechceme
+		while main.dialog.visible:
+			main.dialog.advance()
 	return out
 
 
@@ -128,7 +132,7 @@ func _initialize() -> void:
 	check(talk(hrubos)[0].begins_with("Jirkova ruda?") and q.is_complete("q_dispute"), "rozhovor s Hrubošem splní cíl")
 	check(talk(hrubos)[0].begins_with("Na co čumíš"), "podruhé už mluví obyčejně")
 	talk(jirka)
-	check(main.dialog.choice_box.get_child_count() == 3 and main.dialog.choice_box.get_child(0).text == "Nahlásit to strážím", "Jirka nabídne 3 volby")
+	check(main.dialog.choice_box.get_child_count() == 5 and main.dialog.choice_box.get_child(0).text == "Nahlásit to strážím" and main.dialog.choice_box.get_child(3).text.begins_with("Vycítit, kdo lže [Moudrost 12:"), "Jirka nabídne 5 voleb, Moudrost se šancí")
 	var xp: int = hero.xp
 	main.dialog.choose(1)  # krýt Hruboše
 	await process_frame
@@ -191,7 +195,11 @@ func _initialize() -> void:
 	check(pick("Package") and q.is_complete("q_package"), "balík nalezen")
 	main.load_map("res://scenes/maps/prison.tscn", Vector2i(14, 10))
 	await process_frame
-	talk(pistik)
+	check(talk(pistik)[0].begins_with("Máš ho?") and main.dialog.choice_box.get_child_count() == 3, "Pištík nabídne předání, nepozorovaně nebo strážím")
+	main.dialog.choose(0)
+	await process_frame
+	while main.dialog.visible:
+		main.dialog.advance()
 	check(q.status("q_package") == "done" and inv.gold == 30 and inv.count("package") == 0, "balík předán, 30 zlaťáků")
 	var caught := 0
 	for i in 400:
@@ -199,6 +207,7 @@ func _initialize() -> void:
 		rep.reset()
 		inv.add("package")
 		q.talk("q_package")
+		q.choose("q_package", 0)
 		if rep.staff == -5:
 			caught += 1
 	check(caught > 70 and caught < 130, "při předání si stráž všimne asi ve čtvrtině případů (%d/400)" % caught)
@@ -251,6 +260,11 @@ func _initialize() -> void:
 			var v = d.get(k, [])
 			for arr in (v.values() if v is Dictionary else [v]):
 				keys.append_array(arr)
+		for a in d.get("alts", []):
+			keys.append(a.key)
+			var ok: Dictionary = a.get("success", a)
+			keys.append_array(ok.lines + a.get("fail", {}).get("lines", []))
+			keys.append_array(ok.get("set", {}).get("turn_in", []))
 		for o in d.get("outcomes", []):
 			keys.append_array(o.lines if o.has("lines") else o.success.lines + o.fail.lines)
 		if d.has("risk"):

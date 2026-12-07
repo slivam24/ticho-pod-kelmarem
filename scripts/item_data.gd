@@ -21,6 +21,12 @@ const ITEMS := {
 	"rat_steak_4": {"name": "IT_RAT_STEAK_4", "desc": "IT_RAT_STEAK_4_DESC", "kind": "food", "energy": 3, "icon": "res://assets/own/items/rat_steak_4.png"},
 	"bread_cheese": {"name": "IT_BREAD_CHEESE", "desc": "IT_BREAD_CHEESE_DESC", "kind": "food", "energy": 3, "buy": 3, "icon": "res://assets/own/items/bread_cheese.png"},
 	"stew": {"name": "IT_STEW", "desc": "IT_STEW_DESC", "kind": "food", "energy": 2, "temp": "sil", "buy": 8, "icon": "res://assets/own/items/stew.png"},
+	# Houby z dolů (docs: další plány 4): hřib na vaření, svítivka zvětší světlo v tmavé oblasti (light = px navíc, do odchodu z oblasti).
+	"cave_bolete": {"name": "IT_CAVE_BOLETE", "desc": "IT_CAVE_BOLETE_DESC", "kind": "material", "sell": 1, "icon": "res://assets/own/items/cave_bolete.png"},
+	"glowcap": {"name": "IT_GLOWCAP", "desc": "IT_GLOWCAP_DESC", "kind": "material", "sell": 2, "light": 30, "icon": "res://assets/own/items/glowcap.png"},
+	"mushroom_soup": {"name": "IT_MUSHROOM_SOUP", "desc": "IT_MUSHROOM_SOUP_DESC", "kind": "food", "energy": 2, "heal": 4, "icon": "res://assets/own/items/mushroom_soup.png"},
+	"mushroom_brew": {"name": "IT_MUSHROOM_BREW", "desc": "IT_MUSHROOM_BREW_DESC", "kind": "consumable", "hp": [1, 4, 1], "icon": "res://assets/own/items/mushroom_brew.png"},
+	"glow_tonic": {"name": "IT_GLOW_TONIC", "desc": "IT_GLOW_TONIC_DESC", "kind": "consumable", "mana": 4, "icon": "res://assets/own/items/glow_tonic.png"},
 	# Úkolové předměty: nejdou prodat ani použít.
 	"old_pickaxe": {"name": "IT_OLD_PICKAXE", "desc": "IT_OLD_PICKAXE_DESC", "kind": "quest", "icon": "res://assets/own/items/old_pickaxe.png"},
 	"whisper_shard": {"name": "IT_WHISPER_SHARD", "desc": "IT_WHISPER_SHARD_DESC", "kind": "quest", "icon": "res://assets/own/whisper_shard.png"},

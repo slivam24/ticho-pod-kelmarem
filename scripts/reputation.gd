@@ -147,6 +147,9 @@ const EVENTS := {
 		{"key": "EV_BULLY_IGNORE", "rep": {"inmates": -1}, "lines": ["EV_BULLY_IGNORED"]}]},
 	"ev_injured": {"lines": ["EV_INJURED"], "choices": [
 		{"key": "EV_INJURED_HEAL", "needs": "cure", "cost": {"mana": 2}, "rep": {"inmates": 3}, "lines": ["EV_INJURED_HEALED"]},
+		{"key": "EV_INJURED_CARRY", "check": {"stat": "odl", "dc": 11,
+			"fail": {"cost": {"energy": 1}, "rep": {"inmates": 1}, "lines": ["EV_INJURED_CARRY_FAIL"]}},
+			"rep": {"inmates": 2}, "lines": ["EV_INJURED_CARRIED"]},
 		{"key": "EV_INJURED_GUARDS", "rep": {"staff": 1, "inmates": -1}, "lines": ["EV_INJURED_SENT"]}]},
 	"ev_bread": {"lines": ["EV_BREAD"], "choices": [
 		{"key": "EV_BREAD_BLAME", "rep": {"inmates": 3, "staff": -2}, "lines": ["EV_BREAD_BLAMED"]},
@@ -174,12 +177,14 @@ func _available(id: String) -> Array:
 
 
 func event_choices(id: String) -> PackedStringArray:
-	return PackedStringArray(_available(id).map(func(c): return c.key))
+	return PackedStringArray(_available(id).map(func(c): return Hero.check_label(tr(c.key), c.check.stat, c.check.dc) if c.has("check") else c.key))
 
 
-## Provede volbu, vrátí řádky do dialogu (výsledek a změny reputace).
+## Provede volbu, vrátí řádky do dialogu (výsledek a změny reputace). Kontrola vlastnosti: při neúspěchu platí "fail".
 func event_choose(id: String, index: int) -> PackedStringArray:
 	var c: Dictionary = _available(id)[index]
+	if c.has("check") and not Hero.roll_check(c.check.stat, c.check.dc, rng):
+		c = c.check.fail
 	var cost: Dictionary = c.get("cost", {})
 	var hero_c: Combatant = Hero.c
 	if Inventory.count("ore") < cost.get("ore", 0) or hero_c.mana < cost.get("mana", 0) or hero_c.energy < cost.get("energy", 0):

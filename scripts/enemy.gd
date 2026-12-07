@@ -9,7 +9,12 @@ extends Node2D
 @export var sprite: Texture2D  ## spritesheet 4×4 po 16 px, nebo jeden velký obrázek (boss)
 @export var frames := Vector2i(4, 4)
 
-const NOTICE := 3  ## na tolik dlaždic si skupina hrdiny všimne (docs: Nepřátelé na mapě)
+const NOTICE := 3  ## na tolik dlaždic si skupina hrdiny všimne (docs: Nepřátelé na mapě), Obratnost to zkracuje
+
+
+## Dosah, na který si skupina hrdiny všimne: Obratnost +4 a +5 o 1 méně, od +6 jen 1 (docs: další plány, plížení).
+static func notice_range(dex: int) -> int:
+	return NOTICE if dex < 4 else (2 if dex < 6 else 1)
 const FACING_COL := {Vector2i.DOWN: 0, Vector2i.UP: 1, Vector2i.LEFT: 2, Vector2i.RIGHT: 3}
 
 
@@ -36,9 +41,9 @@ func cell() -> Vector2i:
 
 
 ## Hrdina blízko: skupina se k němu otočí a ukáže vykřičník. Nehoní ho, boj začne až dotykem.
-func notice(hero: Vector2i) -> void:
+func notice(hero: Vector2i, dex := 0) -> void:
 	var d := hero - cell()
-	var near := absi(d.x) + absi(d.y) <= NOTICE
+	var near := absi(d.x) + absi(d.y) <= notice_range(dex)
 	$Alert.visible = near
 	if near and $Sprite.texture and frames == Vector2i(4, 4):
 		var dir := Vector2i(signi(d.x), 0) if absi(d.x) > absi(d.y) else Vector2i(0, signi(d.y))

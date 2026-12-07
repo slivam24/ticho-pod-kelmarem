@@ -74,6 +74,7 @@ func _initialize() -> void:
 	check(CraftGames.make("heat", 10, rng).half_width > CraftGames.make("heat", 1, rng).half_width, "vyšší Výroba = širší okna")
 
 	# Recepty
+	hero.points = {"obr": -hero.BASE_MODS.obr, "mdr": -hero.BASE_MODS.mdr, "int": -hero.BASE_MODS.int}  # bez náhodných bonusů
 	inv.add("rat_pelt", 3)
 	hero.c.energy = 12
 	check(craft.missing("tan") == "" and craft.missing("smelt") == "CRAFT_NEED_LEVEL", "kůže jde hned, tavení až od Výroby 2")
@@ -122,4 +123,39 @@ func _initialize() -> void:
 	craft.repair(cap.uid, 1.0)
 	check(cap.dur == cap.max and q.state.q_v3.progress == 1, "oprava 100 %: plná odolnost a V3")
 	check(not craft.repair(gear.piece(gear.equipped.tool).uid, 1.0), "Věznický krumpáč u stolu ne")
+
+	# Dávky a bonusy (docs: další plány 2.2 a 2.3)
+	hero.points = {"obr": -hero.BASE_MODS.obr, "mdr": -hero.BASE_MODS.mdr, "int": -hero.BASE_MODS.int}
+	hero.craft_xp = 0
+	check(craft.batch_max("tan") == 1, "Výroba 1: dávka 1")
+	hero.craft_xp = 15  # Výroba 2 až 3
+	inv.reset()
+	inv.add("rat_pelt", 5)
+	check(craft.batch_max("tan") == 2 and craft.batch_max("cloth_cap") == 1, "Výroba 2: zpracování po 2, hotové kusy po 1")
+	hero.c.energy = 10
+	res = craft.finish("tan", 0.9, 2)
+	check(res.count == 2 and inv.count("tanned_leather") == 2 and inv.count("rat_pelt") == 3 and hero.c.energy == 9, "dávka 2: 2 kůže za 1 energii")
+	res = craft.finish("tan", 0.4, 2)
+	check(res.count == 1 and inv.count("tanned_leather") == 3 and inv.count("rat_pelt") == 2, "přesnost 40 %: povede se 1 ze 2, kožich zůstane")
+	check(craft.batch_success(3, 0.5) == 2 and craft.batch_success(5, 0.1) == 1 and craft.batch_success(5, 0.8) == 5, "poměrná část dávky")
+	check(craft.narrow_for("tan", 3) == 1.0 and is_equal_approx(craft.narrow_for("cloth_cap", 3), 0.8), "užší okno jen u hotových kusů")
+	check(craft.bonuses("tan").all(func(b): return b[1] == 0.0) and craft.bonuses("cloth_cap").size() == 3, "bez vlastností šance 0, šití má 3 bonusy")
+	hero.points = {"int": 10, "obr": 10, "mdr": 10}
+	check(craft.bonus_chance("int") == 0.3 and craft.master_chance() == 0.3, "strop 30 %")
+	var seen := {}
+	for i in 60:
+		inv.add("rat_pelt")
+		hero.c.energy = 10
+		for b in craft.finish("tan", 0.9).bonus:
+			seen[b.left(14)] = true
+	check(seen.size() == 3, "zpracování: Hladký krok, Bez odpadu a Dar ducha padají " + str(seen.keys()))
+	var masters := 0
+	for i in 40:
+		hero.c.energy = 10
+		inv.add("rag", 3)
+		if craft.finish("rag_gloves", 1.0).get("quality") == 5:
+			masters += 1
+		gear.owned = gear.owned.filter(func(p): return p.id != "rag_gloves")
+	check(masters > 3 and masters < 25, "Mistrovské dílo při 100 %% asi ve 30 %% (%d/40)" % masters)
+	hero.points = {}
 	quit(1 if failed else 0)

@@ -44,6 +44,7 @@ func _initialize() -> void:
 	inv.add("package")
 	xp = hero.xp
 	q.talk("q_package")
+	q.choose("q_package", 0)  # předat Pištíkovi
 	check(q.status("q_package") == "done" and hero.xp == xp + 3, "úkol 4 za záruku: 3 zkušenosti")
 
 	# Úkol 6: Výroba 2 ještě není, cihly od Lubora za 15 zlaťáků

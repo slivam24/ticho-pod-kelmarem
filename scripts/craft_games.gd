@@ -2,13 +2,20 @@ class_name CraftGames
 extends RefCounted
 ## Minihry výroby bez UI (docs: inventar-a-vyroba, Výroba). Každá se krokuje step(dt, input) a vrátí přesnost 0 až 1.
 ## input: {"held": bool (tlačítko drženo), "pressed": bool (stisk v tomto kroku), "arrow": int (0 až 3 nebo -1), "dy": float (-1 až 1)}.
-## Úroveň Výroby zvětší okna minihry o 4 % za úroveň.
+## Úroveň Výroby zvětší okna minihry o 4 % za úroveň, vlastnost minihry o 2 % za bod modifikátoru (docs: další plány 2.1).
+## narrow zúží okno (Žár u vaření, hotové kusy v dávce).
 
 var level := 1
 var rng: RandomNumberGenerator
 var time := 0.0
 var duration := 1.0
 var done := false
+var bonus := 0.0  ## z vlastnosti minihry
+var narrow := 1.0
+
+## Vlastnost, která zvětšuje okno minihry (docs: další plány 2.1).
+const STAT := {"drum": "mdr", "heat": "odl", "tension": "sil", "ring": "int", "stitch": "obr"}
+const STAT_BONUS := 0.02
 
 
 func _init(level_ := 1, rng_: RandomNumberGenerator = null) -> void:
@@ -17,7 +24,7 @@ func _init(level_ := 1, rng_: RandomNumberGenerator = null) -> void:
 
 
 func grow() -> float:
-	return 1.0 + 0.04 * level
+	return maxf(0.5, 1.0 + 0.04 * level + bonus) * narrow
 
 
 func step(_dt: float, _input: Dictionary) -> void:
@@ -44,13 +51,19 @@ static func _avg(scores: Array[float]) -> float:
 	return total / maxf(1.0, scores.size())
 
 
-static func make(kind: String, level_ := 1, rng_: RandomNumberGenerator = null, narrow := 1.0) -> CraftGames:
+static func make(kind: String, level_ := 1, rng_: RandomNumberGenerator = null, narrow_ := 1.0, stat_mod := 0) -> CraftGames:
+	var g: CraftGames
 	match kind:
-		"drum": return Drum.new(level_, rng_)
-		"heat": return Heat.new(level_, rng_, narrow)
-		"tension": return Tension.new(level_, rng_)
-		"ring": return Ring.new(level_, rng_)
-		_: return Stitch.new(level_, rng_)
+		"drum": g = Drum.new(level_, rng_)
+		"heat": g = Heat.new(level_, rng_)
+		"tension": g = Tension.new(level_, rng_)
+		"ring": g = Ring.new(level_, rng_)
+		_: g = Stitch.new(level_, rng_)
+	g.bonus = STAT_BONUS * stat_mod
+	g.narrow = narrow_
+	if g is Heat:
+		g.half_width = 0.12 * g.grow()
+	return g
 
 
 ## Buben (vydělávání kůže): šest pulzů, stisk v okamžiku, kdy se kruh zavře. Přesnost = průměr zásahů.
@@ -100,10 +113,10 @@ class Heat extends CraftGames:
 	var in_band := 0.0
 	var half_width := 0.12
 
-	func _init(level_ := 1, rng_: RandomNumberGenerator = null, narrow := 1.0) -> void:
+	func _init(level_ := 1, rng_: RandomNumberGenerator = null) -> void:
 		super(level_, rng_)
 		duration = 8.0
-		half_width = 0.12 * narrow * grow()
+		half_width = 0.12 * grow()
 
 	func step(dt: float, input: Dictionary) -> void:
 		if done:

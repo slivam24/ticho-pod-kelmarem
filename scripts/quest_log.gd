@@ -6,7 +6,7 @@ signal closed
 
 ## Za kým se s úkolem vrátit (zadavatel nebo ten, kdo úkol převezme).
 const GIVERS := {"q_pickaxe": "NPC_DORGAN", "q_dispute": "NPC_JIRKA", "q_sick": "NPC_HANUS", "q_package": "NPC_PISTIK",
-	"q_dungeon": "NPC_VALEK", "q_supports": "NPC_VALEK", "q_pests": "NPC_VALEK", "q_trace": "NPC_DORGAN",
+	"q_dungeon": "NPC_VALEK", "q_supports": "NPC_VALEK", "q_pests": "NPC_VALEK", "q_trace": "NPC_DORGAN", "q_soup": "NPC_JIRKA",
 	"q_s1": "NPC_VALEK", "q_s2": "NPC_VALEK", "q_s3": "NPC_VALEK", "q_s4": "NPC_VALEK", "q_s5": "NPC_VALEK",
 	"q_v1": "NPC_LUBOR", "q_v2": "NPC_LUBOR", "q_v3": "NPC_LUBOR", "q_v4": "NPC_LUBOR", "q_v5": "NPC_LUBOR"}
 ## Portrét postavy, za kterou se s úkolem vrátit.

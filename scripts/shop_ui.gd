@@ -126,7 +126,7 @@ func _refresh() -> void:
 			offers.append({"id": id, "n": n})
 	if not black:
 		for p in Gear.bag():
-			if Shop.piece_price(p, Reputation.staff) > 0:
+			if Shop.piece_price(p, Reputation.staff, Hero.mod("cha")) > 0:
 				offers.append({"id": p.id, "piece": p})
 	var last_sell := ""
 	for g in ItemData.GROUPS:
@@ -137,7 +137,7 @@ func _refresh() -> void:
 			var nm := tr(ItemData.ITEMS[o.id].name)
 			if o.has("piece"):
 				var p: Dictionary = o.piece
-				_add(tr("SHOP_SELL_PIECE") % [nm, tr(Gear.QUALITY[p.q - 1].name), p.dur, p.max, Shop.piece_price(p, Reputation.staff)], sell_piece.bind(p.uid), p.id)
+				_add(tr("SHOP_SELL_PIECE") % [nm, tr(Gear.QUALITY[p.q - 1].name), p.dur, p.max, Shop.piece_price(p, Reputation.staff, Hero.mod("cha"))], sell_piece.bind(p.uid), p.id)
 			else:
 				_add(tr("SHOP_SELL") % [nm, o.n, _price(o.id)], sell.bind(o.id, 1), o.id)
 				if o.n > 1:
@@ -155,8 +155,8 @@ func _add(text: String, callback: Callable, id: String) -> void:
 
 func sell_piece(uid: int) -> void:
 	var p: Dictionary = Gear.piece(uid)
-	var price := Shop.piece_price(p, Reputation.staff)
-	if Shop.sell_piece(Inventory, Gear, uid, Reputation.staff):
+	var price := Shop.piece_price(p, Reputation.staff, Hero.mod("cha"))
+	if Shop.sell_piece(Inventory, Gear, uid, Reputation.staff, Hero.mod("cha")):
 		Sound.sfx("coin")
 		_refresh()
 		_say(tr("SHOP_SOLD") % [tr(ItemData.ITEMS[p.id].name), 1, price], GOOD)

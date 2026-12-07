@@ -86,6 +86,17 @@ func sweep(screen: Node, where: String) -> void:
 			check_fit(screen, where + " / " + b.text.left(20))
 
 
+## Volby úkolu při odevzdání nebo alternativy (úkol se na chvíli nastaví jako splněný, resp. rozpracovaný).
+func quests_choices(quests, id: String) -> PackedStringArray:
+	quests.state[id] = {"status": "active", "progress": 0 if id == "q_dungeon" else quests.QUESTS[id].count}
+	for it in ["rag", "ore", "rat_tail"]:  # místo v plném batohu
+		root.get_node("Inventory").remove(it, root.get_node("Inventory").count(it))
+	root.get_node("Inventory").add("package")
+	var out: PackedStringArray = quests.choices(id)
+	quests.state.erase(id)
+	return out
+
+
 func all_keys() -> PackedStringArray:
 	var out := PackedStringArray()
 	var f := FileAccess.open("res://translations/texts.csv", FileAccess.READ)
@@ -123,6 +134,20 @@ func _initialize() -> void:
 			d.text_label.text = page
 			if d.text_label.get_line_count() > d.text_label.get_visible_line_count():
 				fail("dialog", d.text_label, "%s: %d řádků" % [key, d.text_label.get_line_count()], page)
+	# Volby v dialogu: nejdelší s kontrolou vlastnosti a šancí
+	hero.points = {"cha": 10}  # šance 100 %
+	for set in [quests_choices(quests, "q_dispute"), quests_choices(quests, "q_package"), quests_choices(quests, "q_dungeon"),
+			load("res://scripts/field_events.gd").choices("fe_beg"), load("res://scripts/field_events.gd").choices("fe_lost"), root.get_node("Reputation").event_choices("ev_injured")]:
+		if set.is_empty():
+			failed = true
+			print("FAIL volby: prázdná nabídka")
+			continue
+		d.start("NPC_DORGAN", PackedStringArray(["Q1_TITLE"]), set)
+		d.advance()
+		await process_frame
+		check_fit(d, "volby " + set[0])
+		d.choose(0)
+	hero.points = {}
 	d.hide()
 	d.history.clear()
 

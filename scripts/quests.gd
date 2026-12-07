@@ -33,6 +33,8 @@ const QUESTS := {
 		"turn_in": ["Q1_TURN_IN"],
 		"done": ["Q1_DONE"],
 		"consume": {"old_pickaxe": 1},
+		"alts": [{"key": "Q1_ALT_ASK", "check": {"stat": "cha", "dc": 11},
+			"success": {"lines": ["Q1_ALT_OK"], "give": {"old_pickaxe": 1}, "complete": true}, "fail": {"lines": ["Q1_ALT_FAIL"], "cost": {"energy": 1}}}],
 		"reward": {"xp": 3, "rep": {"inmates": 2}},
 	},
 	"q_dispute": {
@@ -45,13 +47,17 @@ const QUESTS := {
 		"progress": ["Q2_PROGRESS"],
 		"turn_in": ["Q2_TURN_IN"],
 		"done": ["Q2_DONE"],
-		"choices": ["Q2_CHOICE_REPORT", "Q2_CHOICE_COVER", "Q2_CHOICE_TALK"],
+		"choices": ["Q2_CHOICE_REPORT", "Q2_CHOICE_COVER", "Q2_CHOICE_TALK", "Q2_CHOICE_SENSE", "Q2_CHOICE_GOLD"],
 		"outcomes": [
 			{"lines": ["Q2_REPORT"], "rep": {"staff": 2, "inmates": -3}},
 			{"lines": ["Q2_COVER"], "rep": {"inmates": 2, "staff": -1}},
 			{"check": {"stat": "cha", "dc": 12},
 				"success": {"lines": ["Q2_TALK_OK"], "rep": {"inmates": 3}},
 				"fail": {"lines": ["Q2_TALK_FAIL"], "rep": {"inmates": -1}}},
+			{"once": true, "check": {"stat": "mdr", "dc": 12},
+				"success": {"lines": ["Q2_SENSE_OK"], "again": true, "bonus": {"inmates": 1}},
+				"fail": {"lines": ["Q2_SENSE_FAIL"], "again": true}},
+			{"cost": {"gold": 6}, "lines": ["Q2_GOLD"], "rep": {"inmates": 1}},
 		],
 		"reward": {"xp": 4},
 	},
@@ -68,6 +74,11 @@ const QUESTS := {
 		"done": ["Q3_DONE"],
 		"consume": {"herb": 1},
 		"needs": {"ability": "cure", "mana": 3},
+		"alts": [{"key": "Q3_ALT_HERBS", "cost": {"energy": 1}, "check": {"stat": "int", "dc": 11},
+			"success": {"lines": ["Q3_ALT_OK"], "complete": true, "set": {"skip": ["herb"], "no_needs": true, "xp": 5, "turn_in": ["Q3_ALT_TURN_IN"]}},
+			"fail": {"lines": ["Q3_ALT_FAIL"], "cost": {"hp": 3}}},
+			{"key": "Q3_ALT_BREW", "needs_item": "mushroom_brew", "cost": {"items": {"mushroom_brew": 1}}, "lines": ["Q3_BREW_OK"],
+				"complete": true, "set": {"skip": ["herb"], "no_needs": true, "turn_in": ["Q3_ALT_TURN_IN"]}}],
 		"reward": {"xp": 6, "rep": {"inmates": 2}, "items": {"potion_healing": 1}},
 	},
 	"q_package": {
@@ -83,6 +94,13 @@ const QUESTS := {
 		"turn_in": ["Q4_TURN_IN"],
 		"done": ["Q4_DONE"],
 		"consume": {"package": 1},
+		"ask": ["Q4_ASK"],
+		"choices": ["Q4_CHOICE_GIVE", "Q4_CHOICE_SNEAK", "Q4_CHOICE_GUARDS"],
+		"outcomes": [
+			{"lines": ["Q4_TURN_IN"]},
+			{"check": {"stat": "obr", "dc": 12}, "success": {"lines": ["Q4_SNEAK_OK", "Q4_TURN_IN"], "risk": 0.05}, "fail": {"lines": ["Q4_SNEAK_FAIL", "Q4_TURN_IN"]}},
+			{"lines": ["Q4_GUARDS"], "risk": 0.0, "reward": {"xp": 2, "gold": 8}, "rep": {"staff": 2, "inmates": -3}},
+		],
 		"risk": {"chance": 0.25, "action": "black_market_caught", "line": "Q4_CAUGHT"},
 		"reward": {"xp": 4, "gold": 30},
 	},
@@ -132,6 +150,8 @@ const QUESTS := {
 		"turn_in": ["Q6_TURN_IN"],
 		"done": ["Q6_DONE"],
 		"consume": {"copper_brick": 3},
+		"alts": [{"key": "Q6_ALT_CALC", "check": {"stat": "int", "dc": 12},
+			"success": {"lines": ["Q6_ALT_OK"], "set": {"consume": {"copper_brick": 2}}}, "fail": {"lines": ["Q6_ALT_FAIL"], "cost": {"energy": 1}}}],
 		"reward": {"xp": 5, "gold": 20, "rep": {"staff": 3}},
 	},
 	"q_pests": {
@@ -141,6 +161,8 @@ const QUESTS := {
 		"event": "big_tails",
 		"count": 4,
 		"offer": ["Q7_OFFER_1", "Q7_OFFER_2"],
+		"alts": [{"key": "Q7_ALT_TALK", "min_progress": 3, "check": {"stat": "cha", "dc": 13},
+			"success": {"lines": ["Q7_ALT_OK"], "complete": true}, "fail": {"lines": ["Q7_ALT_FAIL"], "cost": {"energy": 1}}}],
 		"progress": ["Q7_PROGRESS"],
 		"turn_in": ["Q7_TURN_IN"],
 		"done": ["Q7_DONE"],
@@ -157,6 +179,19 @@ const QUESTS := {
 		"turn_in": ["Q8_TURN_IN"],
 		"done": ["Q8_DONE"],
 		"reward": {"xp": 8, "rep": {"inmates": 4}, "items": {"past_pickaxe": 1}},
+	},
+	## Vedlejší úkol z hub (docs: další plány 4.4): Jirka po rozepři, 6 hřibů, snídaně pak dává +1 energii navíc.
+	"q_soup": {
+		"title": "Q9_TITLE",
+		"gate": {"day": 5, "inmates": 10, "after": ["q_dispute"]},
+		"event": "none",
+		"count": 0,
+		"offer": ["Q9_OFFER_1", "Q9_OFFER_2"],
+		"progress": ["Q9_PROGRESS"],
+		"turn_in": ["Q9_TURN_IN"],
+		"done": ["Q9_DONE"],
+		"consume": {"cave_bolete": 6},
+		"reward": {"xp": 3, "rep": {"inmates": 3}},
 	},
 	## Stopa výrobce V1 až V5 (docs: pribeh-kapitola-1, Mistr Lubor Šik). Nepovinná, vlastní limit jednoho rozpracovaného. Události hlásí výroba (C3).
 	"q_v1": {
@@ -201,6 +236,10 @@ const QUESTS := {
 		"offer": {"NPC_VALEK": ["Q5_OFFER_VALEK_1", "Q5_OFFER_VALEK_2", "Q5_OFFER_VALEK_3"],
 			"NPC_DORGAN": ["Q5_OFFER_DORGAN_1", "Q5_OFFER_DORGAN_2", "Q5_OFFER_DORGAN_3"]},
 		"progress": ["Q5_PROGRESS"],
+		"alts": [{"key": "Q5_ALT_TRAP", "check": {"stat": ["sil", "int"], "dc": 13},
+				"success": {"lines": ["Q5_TRAP_OK"], "set": {"trap": true}}, "fail": {"lines": ["Q5_TRAP_FAIL"], "cost": {"hp": 5}}},
+			{"key": "Q5_ALT_SNEAK", "check": {"stat": "obr", "dc": 13},
+				"success": {"lines": ["Q5_SNEAK_OK"], "set": {"sneak": true}}, "fail": {"lines": ["Q5_SNEAK_FAIL"], "cost": {"energy": 1}}}],
 		"turn_in": {"NPC_VALEK": ["Q5_TURN_IN_VALEK"], "NPC_DORGAN": ["Q5_TURN_IN_DORGAN"]},
 		"done": {"NPC_VALEK": ["Q5_DONE_VALEK"], "NPC_DORGAN": ["Q5_DONE_DORGAN"]},
 		"reward": {"xp": 10, "rep": {"staff": 5}},
@@ -376,9 +415,10 @@ func talk(id: String, speaker := "") -> PackedStringArray:
 				return _lines(q, "progress", speaker)
 			if not _needs_met(q, id):
 				return _lines(q, "blocked", speaker) if q.has("blocked") else _lines(q, "progress", speaker)
+			var turn := PackedStringArray(_flags(id).get("turn_in", _lines(q, "turn_in", speaker)))  # alternativa může mít vlastní řádky
 			if q.has("choices"):
-				return _lines(q, "turn_in", speaker)
-			return _lines(q, "turn_in", speaker) + _finish(id, {})
+				return _lines(q, "ask", speaker) if q.has("ask") else turn
+			return turn + _finish(id, {})
 	return _lines(q, "done", speaker)
 
 
@@ -390,21 +430,124 @@ func _lines(q: Dictionary, key: String, speaker: String) -> PackedStringArray:
 	return PackedStringArray(v)
 
 
-## Volby, které zadavatel právě nabízí (prázdné, když žádné).
+## Volby, které zadavatel právě nabízí (prázdné, když žádné): při odevzdání "choices", u rozpracovaného úkolu alternativy
+## ("Zatím nic" první, ať omylem stisknutý Enter nic nestojí). Volba s kontrolou ukazuje vlastnost, obtížnost a šanci.
 func choices(id: String) -> PackedStringArray:
+	var out := PackedStringArray()
+	for e in _entries(id):
+		var o: Dictionary = e[1]
+		out.append(Hero.check_label(tr(e[0]), o.check.stat, o.check.dc) if o.has("check") else tr(e[0]))
+	return out
+
+
+const LATER := {"lines": ["ALT_LATER_LINE"]}
+
+
+## Volby jako [klíč, výsledek]. Alternativa, která se povedla, zmizí, neúspěšnou lze zkusit znovu až další den.
+func _entries(id: String) -> Array:
 	var q: Dictionary = QUESTS[id]
-	return PackedStringArray(q.choices) if q.has("choices") and is_complete(id) else PackedStringArray()
+	var out := []
+	if status(id) != "active":
+		return out
+	var f := _flags(id)
+	if can_turn_in(id):
+		for i in q.get("choices", []).size():
+			if not (q.outcomes[i].get("once", false) and f.has(q.choices[i])):
+				out.append([q.choices[i], q.outcomes[i]])
+		return out
+	for a in q.get("alts", []):
+		if a.has("needs_item") and Inventory.count(a.needs_item) == 0:
+			continue
+		if not f.get(a.key, false) and f.get("tried_" + a.key, -1) != Day.day and state[id].progress >= a.get("min_progress", 0):
+			out.append([a.key, a])
+	if not out.is_empty():
+		out.push_front(["ALT_LATER", LATER])
+	return out
 
 
-## Vybraná volba: dokončí úkol a vrátí řádky s výsledkem.
+## Splněný a odevzdatelný úkol (cíl, předměty, kouzlo).
+func can_turn_in(id: String) -> bool:
+	return is_complete(id) and _needs_met(QUESTS[id], id)
+
+
+## Příznaky úkolu (alternativy, pokusy dne, náhrady): ukládají se se stavem.
+func _flags(id: String) -> Dictionary:
+	if not state[id].has("flags"):
+		state[id].flags = {}
+	return state[id].flags
+
+
+func flag(id: String, key: String) -> bool:
+	return state.has(id) and state[id].get("flags", {}).get(key, false) == true
+
+
+var again := false  ## po poslední volbě se nabízí další (Moudrost u rozepře)
+
+
+## Vybraná volba: odevzdání (dokončí úkol, kromě "again") nebo alternativa (kontrola, při neúspěchu cena). Vrátí řádky.
 func choose(id: String, index: int) -> PackedStringArray:
-	if choices(id).is_empty():
+	again = false
+	var entries := _entries(id)
+	if index >= entries.size():
 		return PackedStringArray()
-	var o: Dictionary = QUESTS[id].outcomes[index]
+	var key: String = entries[index][0]
+	var o: Dictionary = entries[index][1]
+	var turn := can_turn_in(id)
+	var f := _flags(id)
+	if not _can_pay(o.get("cost", {})):
+		again = turn
+		return PackedStringArray(["QUEST_CANT_PAY"])
+	_pay(o.get("cost", {}))
+	if o.get("once", false):
+		f[key] = true
 	if o.has("check"):
-		var roll := rng.randi_range(1, 20) + Hero.mod(o.check.stat)
-		o = o.success if roll >= o.check.dc else o.fail
-	return PackedStringArray(o.lines) + _finish(id, o.get("rep", {}))
+		var ok := Hero.roll_check(o.check.stat, o.check.dc, rng)
+		if not turn:
+			if ok:
+				f[key] = true
+			else:
+				f["tried_" + key] = Day.day
+		o = o.success if ok else o.fail
+		_pay(o.get("cost", {}))
+	var lines := PackedStringArray(o.lines)
+	if not turn:
+		for k in o.get("set", {}):
+			f[k] = o.set[k]
+		for item in o.get("give", {}):
+			Inventory.add(item, o.give[item])
+		if o.get("complete", false):
+			state[id].progress = QUESTS[id].count
+		changed.emit()
+		return lines
+	if o.get("again", false):
+		var bonus: Dictionary = f.get("bonus", {})
+		for who in o.get("bonus", {}):
+			bonus[who] = bonus.get(who, 0) + o.bonus[who]
+		f.bonus = bonus
+		again = true
+		return lines
+	var rep: Dictionary = o.get("rep", {}).duplicate()
+	for who in f.get("bonus", {}):
+		rep[who] = rep.get(who, 0) + f.bonus[who]
+	return lines + _finish(id, rep, o)
+
+
+## Cena volby: zlaťáky a energie se musí mít celé (životy neklesnou pod 1).
+func _can_pay(cost: Dictionary) -> bool:
+	return Inventory.gold >= cost.get("gold", 0) and Hero.c.energy >= cost.get("energy", 0) \
+			and cost.get("items", {}).keys().all(func(i): return Inventory.count(i) >= cost.items[i])
+
+
+func _pay(cost: Dictionary) -> void:
+	if cost.has("gold"):
+		Inventory.gold -= cost.gold
+		Inventory.changed.emit()
+	Hero.c.energy = maxi(0, Hero.c.energy - cost.get("energy", 0))
+	Hero.c.hp = maxi(1, Hero.c.hp - cost.get("hp", 0))
+	for item in cost.get("items", {}):
+		Inventory.remove(item, cost.items[item])
+	for who in cost.get("rep", {}):
+		Reputation.add(who, cost.rep[who])
 
 
 ## Něco se ve hře stalo (např. "enter_mine"): započítá se aktivním úkolům s tímto cílem.
@@ -443,7 +586,7 @@ func load_state(data) -> bool:
 		var s = data[id]
 		if QUESTS.has(id) and s is Dictionary and s.get("status") in ["active", "done"] \
 				and (s.get("progress") is float or s.get("progress") is int):
-			loaded[id] = {"status": s.status, "progress": int(s.progress), "since": int(s.get("since", 0)), "alt": bool(s.get("alt", false))}
+			loaded[id] = {"status": s.status, "progress": int(s.progress), "since": int(s.get("since", 0)), "alt": bool(s.get("alt", false)), "flags": s.get("flags", {}) if s.get("flags") is Dictionary else {}}
 	state = loaded
 	tracked = ""  # nastaví main.load_game z uložené hry
 	changed.emit()
@@ -451,38 +594,50 @@ func load_state(data) -> bool:
 
 
 func _needs_met(q: Dictionary, id: String) -> bool:
-	for item in _consume(q, id):
-		if Inventory.count(item) < q.consume[item]:
+	var items := _consume(q, id)
+	for item in items:
+		if Inventory.count(item) < items[item]:
 			return false
+	if flag(id, "no_needs"):
+		return true
 	var n: Dictionary = q.get("needs", {})
 	return n.is_empty() or (n.ability in Hero.known() and Hero.c.mana >= n.mana)
 
 
-## Předměty k odevzdání (alternativa za zlaťáky může některé vynechat).
-func _consume(q: Dictionary, id := ""):
-	var out: Dictionary = q.get("consume", {}).duplicate()
+## Předměty k odevzdání (alternativa za zlaťáky nebo s kontrolou může některé vynechat nebo snížit).
+func _consume(q: Dictionary, id := "") -> Dictionary:
+	var f: Dictionary = state.get(id, {}).get("flags", {})
+	var out: Dictionary = f.get("consume", q.get("consume", {})).duplicate()
+	var skip: Array = f.get("skip", [])
 	if state.get(id, {}).get("alt", false):
-		for item in q.get("gate", {}).get("gold_alt", {}).get("skip", []):
+		skip += q.get("gate", {}).get("gold_alt", {}).get("skip", [])
+	for item in out.keys():
+		if item in skip:
 			out.erase(item)
+		else:
+			out[item] = int(out[item])  # z uložené hry přijde float
 	return out
 
 
 ## Dokončí úkol: odebere předměty a manu, riziko, odměna. Vrátí řádky do dialogu.
-func _finish(id: String, extra_rep: Dictionary) -> PackedStringArray:
+func _finish(id: String, extra_rep: Dictionary, choice := {}) -> PackedStringArray:
 	var q: Dictionary = QUESTS[id]
-	for item in _consume(q, id):
-		Inventory.remove(item, q.consume[item])
-	if q.has("needs"):
+	var items := _consume(q, id)
+	for item in items:
+		Inventory.remove(item, items[item])
+	if q.has("needs") and not flag(id, "no_needs"):
 		Hero.c.mana -= q.needs.mana
 	state[id].status = "done"
 	Sound.sfx("quest_done")
 	var out := PackedStringArray()
-	if q.has("risk") and rng.randf() < q.risk.chance:
+	if q.has("risk") and rng.randf() < choice.get("risk", q.risk.chance):  # volba může riziko změnit
 		Reputation.act(q.risk.action)
 		out.append(tr(q.risk.line))
-	var reward: Dictionary = q.get("reward", {}).duplicate(true)
+	var reward: Dictionary = choice.get("reward", q.get("reward", {})).duplicate(true)
 	if state[id].get("alt", false) and q.gate.gold_alt.has("xp"):
 		reward.xp = q.gate.gold_alt.xp  # alternativa za zlaťáky dává méně zkušeností
+	if state[id].get("flags", {}).has("xp"):
+		reward.xp = int(state[id].flags.xp)  # alternativa s kontrolou může dát jiné zkušenosti
 	var rep: Dictionary = reward.get("rep", {}).duplicate()
 	for who in extra_rep:
 		rep[who] = rep.get(who, 0) + extra_rep[who]

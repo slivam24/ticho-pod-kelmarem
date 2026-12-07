@@ -42,6 +42,11 @@ var field_events := false  ## náhodné události přes den (FieldEvents); testy
 const LIGHTS := {"mine2.tscn": Color(0.72, 0.7, 0.8), "mine3.tscn": Color(0.3, 0.28, 0.38), "dungeon.tscn": Color(0.26, 0.24, 0.32)}
 const EVENING := Color(0.62, 0.7, 1.0)  ## nádvoří po odevzdání normy
 const TORCH_RADIUS := 72  ## kruh světla kolem hrdiny v tmavé oblasti (px)
+## Sběrné houby podle oblasti (docs: další plány 4.1).
+const MUSHROOMS := {1: {"cave_bolete": 4}, 2: {"cave_bolete": 3, "glowcap": 2}, 3: {"glowcap": 4}}
+const PICKUP := preload("res://scenes/pickup.tscn")
+const GLOW_LIGHT := 30  ## o kolik px svítivka zvětší kruh světla (docs: další plány 4.3)
+const TRAP_DAMAGE := 15  ## o kolik životů méně má Krysí matka po pasti (alternativa úkolu 5)
 var shade := CanvasModulate.new()
 var torch := PointLight2D.new()
 
@@ -182,11 +187,14 @@ func _settle() -> void:
 
 ## report=false při načítání hry, aby se vstup na mapu nezapočítal do úkolů podruhé.
 func load_map(path: String, cell: Vector2i, report := true) -> void:
+	if map == null or map.scene_file_path != path:
+		Day.glow = false  # svítivka svítí do odchodu z oblasti
 	if map:
 		remove_child(map)  # hned pryč ze stromu, jinak by se nová kopie stejné mapy přejmenovala
 		map.queue_free()
 	map = load(path).instantiate()
 	if map is MineArea:
+		spawn_mushrooms(map)
 		for node in map.get_children():
 			if node is Enemy and not node.quest_id:
 				if Day.day == 1 and Day.intro != 0:  # intro 0 = testy a hra bez úvodu
@@ -198,6 +206,9 @@ func load_map(path: String, cell: Vector2i, report := true) -> void:
 	for node in map.get_children():
 		if node is ShamanSpot and not Array(node.quests).any(func(q): return Quests.wants(q)):
 			node.free()  # stopa Š tu je, jen dokud běží její úkol
+			continue
+		if node is Enemy and node.enemy_id == "rat_guardian" and Quests.flag("q_dungeon", "sneak") and Quests.wants("q_dungeon"):
+			node.free()  # hrdina se kolem strážců proplíží (alternativa úkolu 5)
 			continue
 		if (node is Pickup or node is Enemy) and node.quest_id and not Quests.wants(node.quest_id):
 			node.free()  # úkol neběží nebo už je splněný (věc nalezená, boss poražen)
@@ -236,6 +247,55 @@ const RAT_FROM_ENTRY := 7  ## a aspoň tolik od hrdiny a od přechodů
 ## Skupiny krys stojí při každém vstupu jinde (rozhodl uživatel 6. 12. 2026): na místě dosažitelném od vstupu,
 ## uprostřed prostoru (všech 8 sousedů volných, dá se obejít), ne u ložiska ani jiné věci, dál od vstupu i od sebe.
 ## Když vhodné místo není, skupina zůstane na výchozím místě z mapy.
+## Sběrné houby (docs: další plány 4.1): při každém vstupu se losují znovu, nejdřív na hubách, které v oblasti rostou,
+## pak na volné podlaze (dekorativních hub je málo). Neblokují cestu.
+func spawn_mushrooms(area_map: MineArea) -> void:
+	var ground: TileMapLayer = area_map.get_node_or_null("Ground")
+	var deco: TileMapLayer = area_map.get_node_or_null("Deco")
+	var want: Dictionary = MUSHROOMS.get(area_map.area, {})
+	if ground == null or deco == null or want.is_empty():
+		return
+	var taken := {}
+	for node in area_map.get_children():
+		if node is Node2D and not node is TileMapLayer:
+			taken[Vector2i(node.position / TILE)] = true
+	var grown := []
+	var free := []
+	for c in ground.get_used_cells():
+		var g := ground.get_cell_tile_data(c)
+		var d := deco.get_cell_tile_data(c)
+		if taken.has(c) or g == null or g.get_custom_data("solid"):
+			continue
+		if d != null and d.get_custom_data("name") == "mushrooms":
+			grown.append(c)
+		elif d == null:
+			free.append(c)
+	_shuffle(grown)
+	_shuffle(free)
+	var cells: Array = grown + free
+	var k := 0
+	for item in want:
+		for n in want[item]:
+			if k >= cells.size():
+				return
+			var p: Pickup = PICKUP.instantiate()
+			p.item = item
+			p.blocks = false
+			p.name = "Mushroom%d" % k
+			p.position = Vector2(cells[k] * TILE)
+			area_map.add_child(p)
+			k += 1
+
+
+## Zamíchá pole losovačem hry (testy ho nastavují).
+func _shuffle(a: Array) -> void:
+	for i in range(a.size() - 1, 0, -1):
+		var j := group_rng.randi_range(0, i)
+		var t = a[i]
+		a[i] = a[j]
+		a[j] = t
+
+
 func scatter_rats(entry: Vector2i) -> void:
 	var rats: Array = map.get_children().filter(func(n): return n is Enemy and not n.quest_id)
 	if rats.is_empty():
@@ -285,6 +345,7 @@ func apply_light() -> void:
 		c = EVENING
 	shade.color = c
 	torch.enabled = c.get_luminance() < 0.5
+	torch.texture_scale = (TORCH_RADIUS + (GLOW_LIGHT if Day.glow else 0)) / float(TORCH_RADIUS)  # svítivka
 
 
 func map_music() -> void:
@@ -422,7 +483,7 @@ func _on_player_moved(cell: Vector2i) -> void:
 			return
 	for node in map.get_children():
 		if node is Enemy:
-			node.notice(cell)
+			node.notice(cell, Hero.mod("obr"))
 	for node in map.get_children():
 		if node is Enemy and absi(node.cell().x - cell.x) + absi(node.cell().y - cell.y) == 1:
 			start_battle(node.enemy_id, node)
@@ -434,6 +495,8 @@ func start_battle(enemy_id: String, node: Enemy = null, extra: Array = []) -> vo
 	player.busy = true
 	var companions: Array = Array(node.companions) if node else extra
 	var enemies := [Combatant.from_enemy(enemy_id)]
+	if enemy_id == "rat_mother" and Quests.flag("q_dungeon", "trap"):
+		enemies[0].hp = maxi(1, enemies[0].hp - TRAP_DAMAGE)  # podříznuté trámy (alternativa úkolu 5)
 	for id in companions:
 		enemies.append(Combatant.from_enemy(id))
 	var battle := Battle.new([Hero.c], enemies)
@@ -750,6 +813,7 @@ func talk_to(npc: Npc) -> void:
 			and (Quests.status(npc.next_quest) != "new" or Quests.available(npc.next_quest, npc.speaker)):
 		id = npc.next_quest
 	var before := _active_quests()
+	var was_active := Quests.status(id) == "active" if id else false
 	var lines := Quests.talk(id, npc.speaker) if id else PackedStringArray()
 	if lines.is_empty():
 		if npc.recap:
@@ -757,11 +821,17 @@ func talk_to(npc: Npc) -> void:
 			return
 		dialog.start(npc.speaker, npc.lines)
 		return
-	var choices := Quests.choices(id)
+	var choices := Quests.choices(id) if was_active else PackedStringArray()  # při přijetí úkolu ještě alternativy ne
 	dialog.start(npc.speaker, lines, choices)
-	if not choices.is_empty():
+	while not choices.is_empty():  # volby při odevzdání nebo alternativy (docs: další plány, Alternativní řešení)
 		var i: int = await dialog.chosen
-		dialog.start(npc.speaker, Quests.choose(id, i))
+		var was_ready := Quests.can_turn_in(id)
+		lines = Quests.choose(id, i)
+		choices = Quests.choices(id) if Quests.again else PackedStringArray()
+		if not was_ready and Quests.can_turn_in(id):  # alternativa splnila cíl: rovnou odevzdat
+			lines += Quests.talk(id, npc.speaker)
+			choices = Quests.choices(id)
+		dialog.start(npc.speaker, lines, choices)
 	if _active_quests().any(func(q): return not q in before):
 		await dialog.finished
 		await _settle()
@@ -792,6 +862,7 @@ func start_mining(vein: Vein) -> void:
 		game.rat_base = map.rat_base
 	else:
 		game = Mining.new(Hero.mining_level() + Gear.mining_bonus(), Hero.mod("sil"), null, Vector2i(3, 8), Gear.zone_bonus() / 100.0)
+	game.cross_time *= 1.0 + Mining.DEX_SLOW * maxi(0, Hero.mod("obr"))
 	game.hero = Hero.c
 	mining_ui.start(game)
 	await mining_ui.finished

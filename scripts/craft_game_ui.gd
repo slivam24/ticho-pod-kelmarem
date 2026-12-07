@@ -51,9 +51,9 @@ func play(kind_: String, level: int, narrow := 1.0, inputs_ := {}, output_ := ""
 	_since_press = 1.0
 	_stitches.clear()
 	_build_row()
-	game = CraftGames.make(kind, level, null, narrow)
+	game = CraftGames.make(kind, level, null, narrow, Hero.mod(CraftGames.STAT.get(kind, "obr")))  # vlastnost minihry zvětší okno
 	result_time = -1.0
-	hint.text = tr("CRAFT_GAME_heat_steak" if output.begins_with("rat_steak") else "CRAFT_GAME_" + kind)
+	hint.text = tr("CRAFT_GAME_heat_steak" if output.begins_with("rat_steak") else ("CRAFT_GAME_heat_cook" if _cooking() else "CRAFT_GAME_" + kind))
 	_focus = get_viewport().gui_get_focus_owner()
 	get_viewport().gui_release_focus()
 	show()
@@ -166,7 +166,7 @@ func _paint_drum(c: Control, font: Font) -> void:
 ## Tavení: výheň s kelímkem mědi a měchem (Enter = foukat). Vaření: ohniště s masem na roštu. Vpravo teploměr s pásmem.
 func _paint_heat(c: Control) -> void:
 	var h: float = game.heat
-	var steak := output.begins_with("rat_steak")
+	var steak := _cooking()
 	var held := Input.is_action_pressed("ui_accept")
 	var flame := _tex("flame_1" if int(game.time * 8.0) % 2 == 0 else "flame_2")
 	if steak:
@@ -177,7 +177,7 @@ func _paint_heat(c: Control) -> void:
 		c.draw_line(Vector2(136, 113), Vector2(184, 113), Color(0.35, 0.36, 0.4), 1.0)  # rošt
 		c.draw_line(Vector2(136, 116), Vector2(184, 116), Color(0.35, 0.36, 0.4), 1.0)
 		var meat := Color(1, 1, 1).lerp(Color(0.75, 0.5, 0.35), clampf(h / 0.55, 0, 1)).lerp(Color(0.2, 0.15, 0.12), clampf((h - 0.7) / 0.3, 0, 1))
-		c.draw_texture_rect(_icon("rat_meat"), Rect2(152, 100, 16, 16), false, meat)
+		c.draw_texture_rect(_icon(inputs.keys()[0] if not inputs.is_empty() else "rat_meat"), Rect2(152, 100, 16, 16), false, meat)
 	else:
 		c.draw_texture(_tex("bellows_closed" if held else "bellows_open"), Vector2(104, 110))
 		for i in 5:
@@ -190,6 +190,11 @@ func _paint_heat(c: Control) -> void:
 	c.draw_rect(Rect2(240, 66, 12, 84), Color(0.2, 0.2, 0.25))
 	c.draw_rect(Rect2(240, 150 - 84 * (0.55 + game.half_width), 12, 168 * game.half_width), Color(0.3, 0.7, 0.3, 0.7))
 	c.draw_rect(Rect2(236, 150 - 84 * h - 2, 20, 4), Color(0.4, 1, 0.4) if game.on_target() else Color(1, 0.5, 0.2))
+
+
+## Vaří se na ohništi (steak, houby), ne taví ve výhni.
+func _cooking() -> bool:
+	return kind == "heat" and (output.begins_with("rat_steak") or output in ["mushroom_soup", "mushroom_brew", "glow_tonic"])
 
 
 ## Barva mědi podle žáru: tmavá, rudá, oranžová, žlutobílá.

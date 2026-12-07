@@ -1,7 +1,9 @@
 class_name FieldEvents
 ## Drobné náhodné události přes den (rozhodl uživatel 6. 12. 2026, náměty a čísla Claude, lze změnit):
 ## v dolech po vytěžení žíly (10 %), na nádvoří při příchodu (15 %), nejvýš jedna za den.
-## Volba: cost (energy, hp, gold, food = jedno jídlo z batohu), gain (gold, items), rep, check (stat, dc, fail = jiná volba při neúspěchu).
+## Volba: cost (energy, hp, gold, food = jedno jídlo z batohu), gain (gold, items), rep,
+## check (stat, dc, fail = jiný výsledek při neúspěchu; jeho cost se zaplatí, když to jde, jinak platí "unpaid" řádky bez reputace).
+## Volba s kontrolou ukazuje vlastnost, obtížnost a šanci (docs: další plány, Alternativní řešení).
 
 const MINE_CHANCE := 0.10
 const YARD_CHANCE := 0.15
@@ -18,12 +20,18 @@ const EVENTS := {
 		{"key": "FE_SUPPORT_LEAVE", "lines": ["FE_SUPPORT_LEFT"]}]},
 	"fe_lost": {"where": "mine", "lines": ["FE_LOST"], "choices": [
 		{"key": "FE_LOST_LEAD", "cost": {"energy": 1}, "rep": {"inmates": 2}, "lines": ["FE_LOST_LED"]},
+		{"key": "FE_LOST_SENSE", "check": {"stat": "mdr", "dc": 11,
+			"fail": {"cost": {"energy": 1}, "rep": {"inmates": 2}, "lines": ["FE_LOST_SENSE_FAIL"], "unpaid": ["FE_LOST_POINTED"]}},
+			"rep": {"inmates": 2}, "lines": ["FE_LOST_SENSED"]},
 		{"key": "FE_LOST_POINT", "lines": ["FE_LOST_POINTED"]}]},
 	"fe_dice": {"where": "yard", "lines": ["FE_DICE"], "choices": [
 		{"key": "FE_DICE_BET", "cost": {"gold": 5}, "check": {"stat": "cha", "dc": 11, "fail": {"lines": ["FE_DICE_LOST"]}}, "gain": {"gold": 10}, "lines": ["FE_DICE_WON"]},
 		{"key": "FE_DICE_NO", "lines": ["FE_DICE_PASSED"]}]},
 	"fe_beg": {"where": "yard", "lines": ["FE_BEG"], "choices": [
 		{"key": "FE_BEG_GIVE", "cost": {"food": 1}, "rep": {"inmates": 3}, "lines": ["FE_BEG_GIVEN"]},
+		{"key": "FE_BEG_ASK", "check": {"stat": "cha", "dc": 11,
+			"fail": {"cost": {"food": 1}, "rep": {"inmates": 3}, "lines": ["FE_BEG_ASK_SHARED"], "unpaid": ["FE_BEG_ASK_FAIL"]}},
+			"rep": {"inmates": 3}, "lines": ["FE_BEG_ASKED"]},
 		{"key": "FE_BEG_NO", "lines": ["FE_BEG_REFUSED"]}]},
 	"fe_crate": {"where": "yard", "lines": ["FE_CRATE"], "choices": [
 		{"key": "FE_CRATE_HELP", "cost": {"energy": 1}, "rep": {"staff": 2}, "lines": ["FE_CRATE_HELPED"]},
@@ -40,31 +48,43 @@ static func roll(where: String, rng: RandomNumberGenerator) -> String:
 	return ids[rng.randi() % ids.size()]
 
 
+## Texty voleb (u kontroly s vlastností, obtížností a šancí).
 static func choices(id: String) -> PackedStringArray:
-	return PackedStringArray(EVENTS[id].choices.map(func(c): return c.key))
+	return PackedStringArray(EVENTS[id].choices.map(func(c): return Hero.check_label(_t(c.key), c.check.stat, c.check.dc) if c.has("check") else _t(c.key)))
+
+
+## První jídlo v batohu, "" = žádné.
+static func _food() -> String:
+	for item in Inventory.items:
+		if ItemData.ITEMS.has(item) and ItemData.ITEMS[item].kind == "food":
+			return item
+	return ""
+
+
+static func _can_pay(cost: Dictionary) -> bool:
+	return Hero.c.energy >= cost.get("energy", 0) and Inventory.gold >= cost.get("gold", 0) and (not cost.has("food") or _food() != "")
+
+
+static func _pay(cost: Dictionary) -> void:
+	Hero.c.energy -= cost.get("energy", 0)
+	Hero.c.hp = maxi(1, Hero.c.hp - cost.get("hp", 0))
+	Inventory.gold -= cost.get("gold", 0)
+	if cost.has("food"):
+		Inventory.remove(_food())
 
 
 ## Provede volbu, vrátí řádky do dialogu s výsledkem.
 static func choose(id: String, index: int, rng: RandomNumberGenerator) -> PackedStringArray:
 	var c: Dictionary = EVENTS[id].choices[index]
-	var hero: Combatant = Hero.c
-	var cost: Dictionary = c.get("cost", {})
-	var food := ""
-	for item in Inventory.items:
-		if ItemData.ITEMS.has(item) and ItemData.ITEMS[item].kind == "food":
-			food = item
-			break
-	if hero.energy < cost.get("energy", 0) or Inventory.gold < cost.get("gold", 0) or (cost.has("food") and food == ""):
+	if not _can_pay(c.get("cost", {})):
 		return PackedStringArray(["FE_CANT"])
-	hero.energy -= cost.get("energy", 0)
-	if cost.has("gold"):
-		Inventory.gold -= cost.gold
-	if cost.has("food"):
-		Inventory.remove(food)
-	if c.has("check") and rng.randi_range(1, 20) + Hero.mod(c.check.stat) < c.check.dc:
+	_pay(c.get("cost", {}))
+	if c.has("check") and not Hero.roll_check(c.check.stat, c.check.dc, rng):
 		c = c.check.fail  # neúspěch: jiný výsledek, zaplacené zůstává zaplacené
-		cost = c.get("cost", {})
-		hero.hp = maxi(1, hero.hp - cost.get("hp", 0))
+		var fail_cost: Dictionary = c.get("cost", {})
+		if not _can_pay(fail_cost):
+			return PackedStringArray(c.unpaid)
+		_pay(fail_cost)
 	var out := PackedStringArray(c.lines)
 	var gain: Dictionary = c.get("gain", {})
 	if gain.has("gold"):

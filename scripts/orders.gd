@@ -1,8 +1,16 @@
 extends Node
 ## Zakázky (autoload "Orders"): stráže a spoluvězni zadávají výrobu kusů s limitem ve dnech (docs: inventar-a-vyroba, Zakázky).
-## Nejvýš 2 aktivní, limit ubývá při spánku v posteli, splnění +2 (+1 za kvalitu Normální), nesplnění −2 u skupiny zadavatele.
+## Nejvýš 2 aktivní (od Charisma +3 tři), limit ubývá při spánku v posteli, splnění +2 (+1 za kvalitu Normální), nesplnění −2 u skupiny zadavatele.
 
 const MAX_ACTIVE := 2
+## Charisma (docs: další plány 2.4): odměna +3 % za bod, od +3 tři aktivní zakázky. Kvalita Dobrá: +25 % za kus a +1 reputace.
+const CHA_REWARD := 0.03
+const CHA_THIRD := 3
+const GOOD_BONUS := 1.25
+
+
+func max_active() -> int:
+	return MAX_ACTIVE + (1 if Hero.mod("cha") >= CHA_THIRD else 0)
 ## giver = klíč jména postavy, group = reputace, items = {kus: počet}, min = nejnižší kvalita (3 Slabá, 4 Normální),
 ## craft = nejnižší úroveň Výroby, after = zakázka, která musí být hotová, rep = nejmenší reputace u zaměstnanců, day = nejdřív den.
 const ORDERS := {
@@ -35,14 +43,15 @@ func reward(id: String, qualities: Array) -> int:
 	var i := 0
 	for piece in ORDERS[id]["items"]:
 		for n in ORDERS[id]["items"][piece]:
-			total += floori(Shop.PIECE_VALUE[piece] * (1.0 if i >= qualities.size() or qualities[i] >= 4 else 0.75))
+			var q: int = qualities[i] if i < qualities.size() else Gear.NORMAL
+			total += floori(Shop.PIECE_VALUE[piece] * (GOOD_BONUS if q > Gear.NORMAL else (1.0 if q == Gear.NORMAL else 0.75)))
 			i += 1
-	return total
+	return floori(total * (1.0 + CHA_REWARD * maxi(0, Hero.mod("cha"))))
 
 
 ## Zakázka, kterou postava právě nabízí (nová, odemčená), nebo "".
 func offered(giver: String) -> String:
-	if active.size() >= MAX_ACTIVE or last_end.get(giver, 0) >= Day.day:
+	if active.size() >= max_active() or last_end.get(giver, 0) >= Day.day:
 		return ""
 	for id in ORDERS:
 		var o: Dictionary = ORDERS[id]
@@ -104,7 +113,7 @@ func deliver(id: String) -> int:
 	var gold := reward(id, qs)
 	Inventory.gold += gold
 	Inventory.changed.emit()
-	Reputation.add(ORDERS[id].group, 2 + (1 if qs.all(func(q): return q >= 4) else 0))
+	Reputation.add(ORDERS[id].group, 2 + (1 if qs.all(func(q): return q >= 4) else 0) + (1 if qs.any(func(q): return q > Gear.NORMAL) else 0))
 	_finish(id)
 	return gold
 

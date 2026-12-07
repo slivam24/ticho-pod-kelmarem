@@ -457,6 +457,23 @@ const TEMPLATES := {
 		".....oooooo.....",
 		"................",
 		"................"],
+	"mushroom": [
+		"................",
+		"................",
+		".....oooooo.....",
+		"...ooPPPiPPoo...",
+		"..oPPiPPPPPPQo..",
+		".oPPPPPPPiPPPQo.",
+		".oPPPPPPPPPPQQo.",
+		".oQQQQQQQQQQQQo.",
+		"..ooooMMMMoooo..",
+		"......oMMNo.....",
+		"......oMMNo.....",
+		"......oMMNo.....",
+		".....oMMMMNo....",
+		"....ooooooooo...",
+		"................",
+		"................"],
 	"tooth": [
 		"................",
 		"....o......o....",
@@ -510,6 +527,11 @@ const VARIANTS := {
 	"rat_steak_3": ["rat_meat", {"b": "b0603a", "d": "7a3a20", "p": "e0a070"}],
 	"rat_steak_4": ["rat_meat", {"b": "c87838", "d": "8a4a1a", "p": "ffd080"}],  # dozlatova
 	"big_rat_tail": ["rat_tail", {"p": "c8a0a0", "b": "5a4a4a", "d": "3a2a2a"}],
+	"cave_bolete": ["mushroom", {"P": "a8683a", "Q": "6e3b2c", "i": "e0b080", "M": "e8dcc0", "N": "b0a080"}],
+	"glowcap": ["mushroom", {"P": "5ad0e8", "Q": "2a7aa8", "i": "d8fbff", "M": "c8f0f8", "N": "6ab0c8"}],
+	"mushroom_soup": ["bowl", {"P": "965340", "Q": "6e3b2c", "G": "c8a060", "H": "8a6a38", "i": "e8dcc0"}],
+	"mushroom_brew": ["bowl", {"P": "6e6858", "Q": "4a4438", "G": "5a7a3a", "H": "3a5a2a", "i": "a8d080"}],
+	"glow_tonic": ["bowl", {"P": "8c96a8", "Q": "5a6478", "G": "5ad0e8", "H": "2a7aa8", "i": "d8fbff"}],
 }
 
 

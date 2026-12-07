@@ -216,12 +216,12 @@ Q1_TURN_IN,"To je on! Třicet let mi slouží. Díky, chlapče, to ti nezapomenu
 Q1_DONE,"Rudu poznáš podle oranžových žilek. Trefuj se do středu a kámen ti dá víc."
 Q2_TITLE,Rozepře dvou vězňů
 Q2_OFFER_1,"Hruboš mi sebral rudu, co jsem si schovával! Mně nic neřekne, je to hromotluk."
-Q2_OFFER_2,Promluv s ním na dvoře. Pak se vrať a řekni mi, co dál.
+Q2_OFFER_2,"Promluv s ním na dvoře. Pak se vrať a řekni mi, co dál."
 Q2_PROGRESS,"Hruboš stojí na dvoře, napravo od Dorgana. Promluv s ním."
 Q2_TURN_IN,"Tak co říkal? Co mám udělat?"
 Q2_CHOICE_REPORT,Nahlásit to strážím
 Q2_CHOICE_COVER,Krýt Hruboše
-Q2_CHOICE_TALK,Usmířit je (Charisma)
+Q2_CHOICE_TALK,Usmířit je
 Q2_REPORT,"Řekneš to strážím. Hruboš dostane trest, Jirka rudu zpátky. Ostatní vězni si tě od teď měří pohledem."
 Q2_COVER,"Řekneš Jirkovi, ať to nechá být. Hruboš se dozví, že jsi ho kryl, a pokývne ti."
 Q2_TALK_OK,"Přesvědčíš je, ať si rudu rozdělí. Oba si podají ruce a na dvoře se o tobě mluví s respektem."
@@ -649,7 +649,7 @@ CRAFT_NEED_SPACE,"V inventáři není místo."
 CRAFT_RECIPE,"Vyrobit: %s (%s)"
 CRAFT_REPAIR,"Opravit u stolu: %s (%d/%d)"
 CRAFT_REPAIR_DESC,"Spotřebuje 1 %s a 1 energii. Odolnost se obnoví podle přesnosti, maximum klesne."
-CRAFT_DONE,"Hotovo: %s, kvalita %s. Výroba +%d zk."
+CRAFT_DONE,"Hotovo: %d× %s, kvalita %s. Výroba +%d zk."
 CRAFT_REPAIRED,"Opraveno: %s, odolnost %d/%d."
 CRAFT_GAME_drum,"Vydělávání: když se kruh stáhne, udeř paličkou (Enter)."
 CRAFT_GAME_heat,"Tavení: Enter fouká měchem. Udržuj žár v zeleném pásmu."
@@ -701,12 +701,12 @@ HELP_BOLT_HIT,Blesk na krysu
 HELP_CURE,Léčení
 HELP_STAT_HEAD,"%s %+d"
 HELP_AFFECTS,Ovlivňuje:
-HELP_STAT_SIL,"Úder (zásah a poškození 2d8 + 2× Síla), zelenou zónu těžby (+2 % za bod)."
-HELP_STAT_OBR,"Obranu (10 + Obratnost), pořadí v boji a útěk."
-HELP_STAT_ODL,"Životy (8 + Odolnost + 7 za každou další úroveň) a energii (10 + Odolnost)."
-HELP_STAT_MDR,"Sílu kouzel (Léčení, Blesk, Bouře: zásah a +1 za bod), manu (2 + 2× úroveň + Moudrost)."
-HELP_STAT_INT,"Výrobu a učení. Přesná čísla zatím nejsou."
-HELP_STAT_CHA,"Reputaci, ceny a dialogy. Přesná čísla zatím nejsou."
+HELP_STAT_SIL,"Úder (zásah a poškození 2d8 + 2× Síla), zelenou zónu těžby a minihru Napětí (+2 % za bod)."
+HELP_STAT_OBR,"Obranu (10 + Obratnost), pořadí v boji, útěk, plížení, pomalejší ukazatel těžby, minihru Steh a bonus Bez odpadu."
+HELP_STAT_ODL,"Životy (8 + Odolnost + 7 za každou další úroveň), energii (10 + Odolnost) a minihru Žár (+2 % za bod)."
+HELP_STAT_MDR,"Sílu kouzel (Léčení, Blesk, Bouře: zásah a +1 za bod), manu (2 + 2× úroveň + Moudrost), minihru Buben a bonus Dar ducha."
+HELP_STAT_INT,"Minihru Kroužek (+2 % za bod), bonusy Hladký krok a Mistrovské dílo ve výrobě (5 % za bod, nejvýš 30 %)."
+HELP_STAT_CHA,"Odměnu zakázek a výkup vyrobených kusů (+3 % za bod), od +3 tři zakázky najednou. Rozhovory a kostky."
 HELP_PREVIEW,"%s %+d → %+d:"
 HELP_IMPROVES,Zlepšuje:
 HELP_GEAR_DEF,"Obrana +%d (nepřátelé tě trefí asi o %d %% méně)"
@@ -837,7 +837,7 @@ GROUP_MATERIAL,Suroviny
 GROUP_QUEST,Úkolové předměty
 FE_CANT,"Na to teď nemáš (energie, zlaťáky nebo jídlo)."
 FE_CAVEIN,"Nad hlavou zapraská skála a ze stropu se začne sypat kamení!"
-FE_CAVEIN_DODGE,Uskočit stranou (Obratnost)
+FE_CAVEIN_DODGE,Uskočit stranou
 FE_CAVEIN_COVER,Krýt se pod krumpáčem (1 energie)
 FE_CAVEIN_DODGED,"Uskočil jsi včas. Kamení dopadlo tam, kde jsi před chvílí stál."
 FE_CAVEIN_HIT,"Nestihl jsi to. Pár kamenů tě trefilo do ramene (−3 životy)."
@@ -858,7 +858,7 @@ FE_LOST_POINT,Ukázat mu směr
 FE_LOST_LED,"Doprovodil jsi ho až ke světlu. Vězni se o tom večer dozvědí."
 FE_LOST_POINTED,"Ukázal jsi mu cestu. Kývl a zmizel ve tmě."
 FE_DICE,"U zdi hrají vězni kostky. „Vsadíš pět zlaťáků? Vyhraješ deset.“"
-FE_DICE_BET,Vsadit 5 zlaťáků (Charisma)
+FE_DICE_BET,Vsadit 5 zlaťáků
 FE_DICE_NO,Nehrát
 FE_DICE_WON,"Kostky padly ve tvůj prospěch. Ostatní bručí, ale platí."
 FE_DICE_LOST,"Prohrál jsi. Hráči se smějí a sázka je pryč."
@@ -873,3 +873,83 @@ FE_CRATE_HELP,Pomoct (1 energie)
 FE_CRATE_EXCUSE,Vymluvit se na normu
 FE_CRATE_HELPED,"Bednu jste odnesli spolu. Stráž ti poprvé řekla jménem."
 FE_CRATE_EXCUSED,"Stráž si tě změří pohledem a zavolá někoho jiného."
+ALT_LATER,Zatím nic
+ALT_LATER_LINE,"Necháš to zatím být."
+QUEST_CANT_PAY,"Na to teď nemáš (zlaťáky nebo energie)."
+Q1_ALT_ASK,Vyptat se vězňů na krumpáč
+Q1_ALT_OK,"Po chvíli vyptávání se Jirka přizná: krumpáč našel u jižní stěny a schoval ho pod pryčnu. Vrátí ti ho."
+Q1_ALT_FAIL,"Nikdo nic neviděl, nebo to aspoň neřekne. Ztratil jsi čas. Zkusit to můžeš zase zítra, nebo se podívej do dolů."
+Q2_CHOICE_SENSE,"Vycítit, kdo lže"
+Q2_CHOICE_GOLD,Koupit Jirkovi 3 rudy (6 zlaťáků)
+Q2_SENSE_OK,"Zavřeš oči a posloucháš. Hruboš mluví pravdu jen napůl, Jirka se bojí. Teď víš, jak to bylo. Co uděláš?"
+Q2_SENSE_FAIL,"Posloucháš, ale v hlavě máš jen šum. Budeš se muset rozhodnout naslepo."
+Q2_GOLD,"Koupíš Jirkovi tři rudy od strážného. Jirka má normu, Hruboš nemá důvod se hádat a spor se rozplyne."
+Q3_ALT_HERBS,Uvařit odvar z jeskynních hub (1 energie)
+Q3_ALT_OK,"V prvním patře dolů poznáš jedlé houby, které tlumí horečku. U ohniště z nich uvaříš odvar."
+Q3_ALT_FAIL,"Houby jsi spletl. Po ochutnání odvaru se ti udělá zle (−3 životy). Zkusit to můžeš zase zítra."
+Q3_ALT_TURN_IN,"Hanuš vypije houbový odvar. Chvíli se šklebí, pak horečka povolí."
+Q4_ASK,"Máš ho? Tak sem s ním, ať nás nikdo nevidí."
+Q4_CHOICE_GIVE,Předat mu balík
+Q4_CHOICE_SNEAK,Předat ho nepozorovaně
+Q4_CHOICE_GUARDS,Odnést balík strážím
+Q4_SNEAK_OK,"Počkáš, až stráž odejde za roh, a balík mu podáš jedním pohybem. Nikdo nic neviděl."
+Q4_SNEAK_FAIL,"Čekáš na vhodnou chvíli, ale ta nepřijde. Musíš to risknout jako obvykle."
+Q4_GUARDS,"Řekneš Pištíkovi, že balík nemáš, a odneseš ho strážím. Dostaneš pár mincí za poctivost. Vězni se to brzy dozví."
+Q5_ALT_TRAP,Nachystat v hnízdě past z trámů
+Q5_TRAP_OK,"Najdeš nad hnízdem trouchnivé trámy a podřízneš je. Až Matka vyleze, strop ji pořádně potluče."
+Q5_TRAP_FAIL,"Trám povolí dřív, než jsi čekal, a zasáhne tebe (−5 životů). Zkusit to můžeš zase zítra."
+Q5_ALT_SNEAK,Proklouznout kolem strážců
+Q5_SNEAK_OK,"Vypozoruješ, kdy strážci v průchodech spí. Až půjdeš do hnízda, proklouzneš kolem nich bez boje."
+Q5_SNEAK_FAIL,"Strážci se pořád střídají, mezeru jsi nenašel. Ztratil jsi čas. Zkusit to můžeš zase zítra."
+Q6_ALT_CALC,Přepočítat zatížení podpěr
+Q6_ALT_OK,"Spočítáš zatížení štoly. Vyjde to: stačí dvě cihly, třetí podpěru zpevní klín."
+Q6_ALT_FAIL,"Počty se ti nesejdou. Tři cihly budou potřeba. Zkusit to můžeš zase zítra."
+Q7_ALT_TALK,"Přesvědčit ho, že tři ocasy stačí"
+Q7_ALT_OK,"„Tři, čtyři… Hlavně ať je hlášení na stole.“ Tři ocasy stačí."
+Q7_ALT_FAIL,"„Řekl jsem čtyři.“ Nedá se přesvědčit. Zkusit to můžeš zase zítra."
+FE_LOST_SENSE,Vycítit cestu ven
+FE_LOST_SENSED,"Zavřeš oči a ucítíš průvan od východu. Vyvedeš ho kratší cestou, ani se nezapotíš."
+FE_LOST_SENSE_FAIL,"Průvan se ti ztratil. Doprovodíš ho k východu delší cestou (1 energie)."
+FE_BEG_ASK,"Přemluvit jiné, ať se rozdělí"
+FE_BEG_ASKED,"Přemluvíš dva vězně u studny, ať se se starcem rozdělí. Stařec ti děkuje víc než jim."
+FE_BEG_ASK_SHARED,"Nikdo se nechce dělit. Nakonec mu dáš jídlo ze svého batohu."
+FE_BEG_ASK_FAIL,"Nikdo se nechce dělit a ty sám jídlo nemáš. Stařec svěsí ruku."
+EV_INJURED_CARRY,Odtáhnout ho na ošetřovnu
+EV_INJURED_CARRIED,"Hodíš si ho přes rameno a doneseš ho až ke strážnici. Vězni vidí, že ses nebál."
+EV_INJURED_CARRY_FAIL,"Je těžší, než vypadá. Doneseš ho, ale cestou se sotva vlečeš (1 energie)."
+CRAFT_BATCH,"Dávka %d z %d (←/→): %d× %s, 1 energie"
+CRAFT_BATCH_PART,"Povedlo se %d z %d, zbylé suroviny ti zůstaly."
+CRAFT_BONUS_SMOOTH,Hladký krok
+CRAFT_BONUS_NO_WASTE,Bez odpadu
+CRAFT_BONUS_SPIRIT,Dar ducha
+CRAFT_BONUS_MASTER,Mistrovské dílo
+CRAFT_BONUS_SMOOTH_DONE,"Hladký krok: energie se ti vrátila."
+CRAFT_BONUS_NO_WASTE_DONE,"Bez odpadu: zbyl ti 1× %s."
+CRAFT_BONUS_SPIRIT_DONE,"Dar ducha: jeden kus navíc!"
+CRAFT_BONUS_MASTER_DONE,"Mistrovské dílo: kvalita Dobrá!"
+IT_CAVE_BOLETE,Jeskynní hřib
+IT_CAVE_BOLETE_DESC,"Masitá houba z prvních pater dolů. Syrová nechutná, uvařená zasytí."
+IT_GLOWCAP,Svítivka
+IT_GLOWCAP_DESC,"Houba z hlubších pater, klobouk modravě svítí. Dá se použít jako světlo, nebo uvařit na nálev."
+IT_MUSHROOM_SOUP,Houbová polévka
+IT_MUSHROOM_SOUP_DESC,"Hustá polévka z jeskynních hřibů. Lepší než jídelní břečka."
+IT_MUSHROOM_BREW,Houbový odvar
+IT_MUSHROOM_BREW_DESC,"Hořký odvar z hřibů. Tlumí horečku a hojí drobná zranění."
+IT_GLOW_TONIC,Svítivkový nálev
+IT_GLOW_TONIC_DESC,"Modravý nálev ze svítivek. Po doušku se myšlenky vyjasní."
+MUSHROOM_SOUP_NAME,Uvařit houbovou polévku
+MUSHROOM_BREW_NAME,Uvařit houbový odvar
+GLOW_TONIC_NAME,Uvařit svítivkový nálev
+FOOD_HEAL,"+%d životů"
+ITEM_LIGHT,"Světlo v tmavé oblasti +%d px, do odchodu z oblasti"
+ITEM_LIGHT_USED,"Svítivka se rozzáří. Vidíš dál, dokud neodejdeš z oblasti."
+ITEM_LIGHT_ON,"Jedna svítivka už svítí."
+CRAFT_GAME_heat_cook,"Vaření: Enter přikládá do ohně. Udržuj žár v zeleném pásmu."
+Q3_ALT_BREW,Dát mu houbový odvar
+Q3_BREW_OK,"Podáš Hanušovi houbový odvar. Přičichne, zašklebí se a vypije ho do dna."
+Q9_TITLE,Lepší polévka
+Q9_OFFER_1,"Zase ta břečka. Prý polévka, ale je to jen voda s krupkami. Takhle se v dolech pracovat nedá."
+Q9_OFFER_2,"V dolech rostou jeskynní hřiby. Přines jich šest a kuchař z nich uvaří něco pořádného."
+Q9_PROGRESS,"Šest jeskynních hřibů. Rostou v prvním a druhém patře dolů, mezi kameny."
+Q9_TURN_IN,"Hřiby! Kuchař se prvně mračil, ale pak přidal cibuli. Od zítřka bude snídaně stát za to."
+Q9_DONE,"Snídaně je teď k jídlu. Celá ubikace ti děkuje."

@@ -126,8 +126,12 @@ static func effects(id: String, p := {}) -> PackedStringArray:
 	elif it.kind == "food":
 		var e: int = it.get("energy", 0)
 		fx.append(_t("FOOD_ENERGY") % e if e > 0 else (_t("FOOD_HEAVY_MORNING") % -e if e < 0 else _t("ITEM_JUST_FOOD")))
+		if it.has("heal"):
+			fx.append(_t("FOOD_HEAL") % it.heal)
 		if it.has("temp"):
 			fx.append(_t("FOOD_TEMP") % _t("STAT_" + it.temp.to_upper()))
+	if it.has("light"):
+		fx.append(_t("ITEM_LIGHT") % it.light)
 	return fx
 
 

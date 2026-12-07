@@ -23,6 +23,7 @@ const INTRO_DONE := 6  ## hotový úvod
 var intro := 0  ## průběh úvodu prvního dne (viz Intro)
 var pickaxe_hidden := false  ## rival schoval krumpáč: první žíla dne stojí +1 energii
 var field_event := false  ## dnes už byla náhodná událost (FieldEvents)
+var glow := false  ## svítivka zvětšila světlo v tmavé oblasti, do odchodu z oblasti (neukládá se)
 
 
 func reset() -> void:
@@ -87,9 +88,10 @@ func eat() -> PackedStringArray:
 	if ev[1] < 0:  # otrava: jídlo nic nedá a stojí 3 životy
 		c.hp = maxi(1, c.hp - 3)
 	else:
-		c.energy += MEAL.energy + ev[0]
+		var breakfast: int = MEAL.energy + (1 if Quests.status("q_soup") == "done" else 0)  # Lepší polévka
+		c.energy += breakfast + ev[0]
 		c.hp = mini(c.max_hp, c.hp + MEAL.hp)
-		lines.append(tr("DAY_ATE") % [MEAL.energy + ev[0], MEAL.hp])
+		lines.append(tr("DAY_ATE") % [breakfast + ev[0], MEAL.hp])
 	lines.append_array(ev[2])
 	changed.emit()
 	return lines
@@ -207,6 +209,9 @@ func eat_food(id: String) -> PackedStringArray:
 	elif it.get("energy", 0) < 0:  # Těžký žaludek: projeví se až ráno po probuzení
 		stomach = -it.energy
 		lines.append(tr("FOOD_HEAVY_MORNING") % stomach)
+	if it.has("heal"):
+		c.hp = mini(c.max_hp, c.hp + it.heal)
+		lines.append(tr("FOOD_HEAL") % it.heal)
 	if it.has("temp"):
 		Hero.add_temp(it.temp, 1)
 		lines.append(tr("FOOD_TEMP") % tr("STAT_" + it.temp.to_upper()))

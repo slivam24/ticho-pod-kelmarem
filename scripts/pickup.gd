@@ -5,10 +5,12 @@ extends Node2D
 @export var item := ""
 @export var quest_id := ""
 @export var event := ""  ## událost pro Quests.report
+@export var blocks := true  ## sběrné houby se dají obejít i přejít
 
 
 func _ready() -> void:
-	add_to_group("blocker")
+	if blocks:
+		add_to_group("blocker")
 	$Sprite.texture = ItemData.icon(item)
 
 

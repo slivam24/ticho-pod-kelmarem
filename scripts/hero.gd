@@ -50,6 +50,31 @@ func mod(stat: String) -> int:
 	return BASE_MODS[stat] + points.get(stat, 0) + Gear.stat_points(stat) + temp.get(stat, 0)  # bez stropu (rozhodl uživatel 6. 12. 2026)
 
 
+## Kontrola vlastnosti (docs: další plány, Alternativní řešení): d20 + modifikátor >= obtížnost.
+## stat může být i pole vlastností, pak platí ta nejlepší.
+func check_stat(stat) -> String:
+	if stat is String:
+		return stat
+	var best: String = stat[0]
+	for s in stat:
+		if mod(s) > mod(best):
+			best = s
+	return best
+
+
+func check_chance(stat, dc: int) -> int:
+	return clampi((21 - dc + mod(check_stat(stat))) * 5, 0, 100)
+
+
+func roll_check(stat, dc: int, rng: RandomNumberGenerator) -> bool:
+	return rng.randi_range(1, 20) + mod(check_stat(stat)) >= dc
+
+
+## Text volby s kontrolou: "Uskočit stranou [Obratnost 11: 60 %]".
+func check_label(text: String, stat, dc: int) -> String:
+	return "%s [%s %d: %d %%]" % [text, tr("STAT_" + check_stat(stat).to_upper()), dc, check_chance(stat, dc)]
+
+
 ## Kolik bodů za nové úrovně ještě hráč nerozdělil (1 za každou úroveň nad 1).
 func pending_points() -> int:
 	var used := 0

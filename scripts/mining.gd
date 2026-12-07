@@ -7,6 +7,7 @@ extends RefCounted
 const ZONE := [0.10, 0.25]  ## šířka zóny na úrovni těžby 1 a 10
 const CROSS_TIME := [1.0, 1.6]  ## s na přejetí lišty na úrovni těžby 1 a 10
 const STRENGTH_BONUS := 0.02  ## + šířka zóny za bod Síly
+const DEX_SLOW := 0.03  ## o tolik pomaleji jede ukazatel za kladný bod Obratnosti (docs: další plány 2.1)
 const MAX_ZONE := 0.4
 const RAT_BASE := 0.05  ## výchozí šance (začátečnická oblast)
 const RAT_PER_MISS := 0.20

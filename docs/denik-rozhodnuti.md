@@ -494,3 +494,32 @@ Požadavek uživatele: po spuštění menu s volbou spustit nebo načíst hru. P
 - Nápovědy pojmenovávají činnost (Vydělávání, Tavení, Vaření, Tažení drátu, Navíjení, Šití) místo jména minihry.
 - **Těžba:** nad lištou je ložisko s měděnými krystaly. Praská podle ubrané odolnosti, krumpáč při úderu švihne a zásah odrazí kamínky.
 - Scénky jsou pixel art v paletě Ninja Adventure: vlastní sprity (tools/own_minigames.gd, assets/own/minigames) a u těžby ložisko a krumpáč z balíčku. Čísla, barvy žáru a pohyb dopočítává kód. Pravidla miniher se nemění.
+
+## Další plány v kódu (zadal uživatel 7. 12. 2026: zapracovat co nejvíc, rozhodnutí Claude, lze změnit)
+
+Podle dokumentu další plány (v0.2). Co není rozhodnuté výslovně, rozhodl Claude a je to zapsané tady.
+
+- **Kontroly vlastností (bod 3.1):** d20 + modifikátor ≥ obtížnost. Volba ukazuje vlastnost, obtížnost a šanci pro aktuální postavu, například „Usmířit je [Charisma 12: 45 %]“. U dvou možných vlastností (past v hnízdě: Síla nebo Inteligence) hra použije tu lepší. Kontroly v událostech (padající kameny, kostky) ukazují šanci stejně. Volby v dialogu rostou doleva a nahoru, ať se delší texty vejdou.
+- **Alternativy u rozpracovaného úkolu** nabízí zadavatel, když s ním hráč mluví a cíl ještě není splněný. První volba je vždy „Zatím nic“ (omylem stisknutý Enter nic nestojí). Neúspěšnou alternativu lze zkusit znovu až další den, povedená z nabídky zmizí. Alternativy se nenabízejí při přijetí úkolu, jen při dalším rozhovoru. Poznámka „Existuje jiná cesta“ v záložce Úkoly se zatím nepíše.
+- **Ceny neúspěchu (čísla Claude):** úkol 1 −1 energie, úkol 3 −3 životy, úkol 5 past −5 životů a plížení −1 energie, úkoly 6 a 7 −1 energie.
+- **Úkol 1:** Charisma 11 u Dorgana, Jirka krumpáč vrátí a hned se odevzdává.
+- **Úkol 2:** Moudrost 12 (jednou) a pak znovu volba ze všech možností, po úspěchu vězni +1 navíc. Koupit Jirkovi rudy za 6 zlaťáků: vězni +1.
+- **Úkol 3:** Inteligence 11 u Hanuše za 1 energii: houbový odvar, bez bylinky a bez Léčení, 5 zkušeností místo 6. Odchylka od plánu: alternativa nejde použít místo podmínky Těžba 4 pro přijetí úkolu, jen místo cesty pro bylinku a kouzla. Houby jako předmět (bod 4) zatím nejsou, odvar se uvaří rovnou.
+- **Úkol 4:** při odevzdání se Pištík zeptá a nabídne tři volby: předat (riziko 25 %), předat nepozorovaně (Obratnost 12, riziko 5 %), nebo odnést strážím (8 zl, 2 zk., stráže +2, vězni −3, bez rizika). Černý trh po donesení strážím zůstává otevřený, protože otázka 11 je otevřená.
+- **Úkol 5:** u Valeka nebo Dorgana: past z trámů (Síla nebo Inteligence 13, Matka začne s −15 životy) a proklouznutí (Obratnost 13, strážci v průchodech zmizí, dokud úkol běží). Obě jdou získat.
+- **Úkol 6:** Inteligence 12 u Valeka, když hráč nemá 3 cihly: pak stačí 2.
+- **Úkol 7:** Charisma 13 u Valeka, nejdřív se 3 ocasy: pak 3 stačí. Nákup ocasů u Pištíka se nedělal.
+- **Úkol 8 a Š1 až Š5 se nedělaly:** jméno z pečeti je rozhodnutí příběhu (kapitola 2). Š1 a Š4 už ukazuje šipka sledovaného úkolu, Š2 energii nestojí (šamanská místa jsou zdarma), Š5 by potřebovalo volbu u Valeka před nabídkou úkolu.
+- **Události:** zraněný vězeň nově Odolnost 11 (odtáhnout na ošetřovnu: vězni +2, neúspěch −1 energie a vězni +1), hladový vězeň Charisma 11 (přemluvit jiné: vězni +3 bez vlastního jídla, neúspěch = dáš své jídlo, když nějaké máš), zbloudilý vězeň Moudrost 11 (vyvést bez energie, neúspěch −1 energie).
+- **Minihry a vlastnosti (bod 2.1):** okno roste o 2 % za bod: Buben Moudrost, Žár Odolnost, Napětí Síla, Kroužek Inteligence, Steh Obratnost. Záporný modifikátor okno zmenšuje (nejméně na polovinu). Obratnost zpomalí ukazatel těžby o 3 % za kladný bod (číslo Claude).
+- **Plížení:** skupina krys si hrdiny všimne na 3 dlaždice, s Obratností +4 a +5 na 2, od +6 na 1 (prahy Claude). Boj dál začíná až dotykem.
+- **Dávky (bod 2.3, schválil uživatel):** v dílně šipkami ←/→ na receptu. Zpracování je výchozí plná dávka, hotové kusy po jednom. Steak se v dávce nevaří. Zkušenosti za každý vyrobený kus. Denní strop ušetřené energie zatím není (otázka 9).
+- **Bonusy po kroku (bod 2.2):** Hladký krok, Bez odpadu (vrací první surovinu receptu), Dar ducha (+1 kus výstupu, u drátu +1 drát), Mistrovské dílo (jen Normální při přesnosti od 95 %, výsledek Dobrá). Šance se ukážou v popisu receptu, výsledek pod hláškou Hotovo. Kus kvality Dobrá dá +1 zkušenost Výroby navíc (stopa V z bodu 3.3).
+- **Charisma (bod 2.4):** odměna zakázek +3 % za kladný bod, od +3 tři aktivní zakázky, výkup vyrobených kusů +3 % za bod. Dobrá u zakázky: +25 % za kus a +1 reputace. Výkup kusu kvality Dobrá má koeficient 1,25.
+- **Nápověda k vlastnostem** popisuje nové účinky (minihry, bonusy, plížení, zakázky).
+- **Houby (bod 4):** Jeskynní hřib (oblast 1: 4, oblast 2: 3) a Svítivka (oblast 2: 2, oblast 3: 4) se při každém vstupu do oblasti losují znovu. Dekorativních hub je v dolech jen pár (oblast 1 žádné), proto se houby losují nejdřív na nich a pak na volné podlaze. Sběr nestojí energii, houby neblokují cestu, mají vlastní ikonu (otázka 12 zůstává otevřená).
+- **Recepty z hub (Výroba 2, minihra Žár na ohništi):** Houbová polévka (3 hřiby, druhé jídlo: +2 energie a +4 životy), Houbový odvar (2 hřiby, léčí 1d4 + 1 a jde dát Hanušovi místo bylinky a Léčení, plné zkušenosti), Svítivkový nálev (3 svítivky, +4 many). Houbový steak se nedělal (plán ho dovoluje vynechat). Otrava zatím ve hře jako stav není, odvar proto léčí.
+- **Svítivka jako světlo:** použití z batohu zvětší kruh světla o 30 px do odchodu z oblasti, svítí nejvýš jedna.
+- **Lepší polévka:** zadává Jirka po rozepři (den 5, vězni ≥ +10), 6 hřibů, 3 zkušenosti a vězni +3, snídaně pak dává +3 energie místo +2 (otázka 13 zůstává otevřená). Je to hlavní stopa (počítá se do limitu rozpracovaných), k propuštění není potřeba.
+- **Výkup hub:** jen Grim (hřib 1 zl, svítivka 2 zl). Pištík houby nevykupuje, jeho černý trh bere jen rudu.
+- **Volby v těžbě a výrobě (bod 1) se nedělaly:** jsou [NÁPAD] a čekají na otázky 1 a 2.

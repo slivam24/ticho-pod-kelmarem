@@ -37,6 +37,8 @@ func open() -> void:
 
 func use(id: String) -> void:
 	var out := Inventory.use(id, Hero.c)
+	if ItemData.ITEMS[id].has("light") and get_parent().has_method("apply_light"):
+		get_parent().apply_light()
 	if out.is_empty():
 		_show_item(id)
 		detail.text += "\n\n" + tr("INV_CANT_USE")

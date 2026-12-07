@@ -11,7 +11,7 @@ const BLACK_ORE_FRIEND := 4  ## při reputaci u vězňů 30+
 const PIECE_VALUE := {"cloth_cap": 6, "rag_gloves": 6, "leather_boots": 15, "leather_gloves": 18, "leather_helmet": 24, "leather_vest": 36, "sturdy_vest": 60,
 		"ring_sil": 24, "ring_obr": 24, "ring_odl": 24, "ring_int": 24, "ring_mdr": 24, "ring_cha": 24, "ring_endurance": 24,
 		"ring_miner": 24, "ring_guard": 30, "ring_mana": 30}
-const QUALITY_COEF := [0.25, 0.5, 0.75, 1.0]  ## Zmetek, Špatná, Slabá, Normální a výš
+const QUALITY_COEF := [0.25, 0.5, 0.75, 1.0, 1.25]  ## Zmetek, Špatná, Slabá, Normální, Dobrá a výš
 
 
 ## Sleva (kladná) nebo přirážka (záporná) podle reputace u zaměstnanců.
@@ -65,19 +65,22 @@ static func black_price(inmates := 0) -> int:
 
 
 ## Výkup kusu: 50 % hodnoty × koeficient kvality × stav (odolnost), reputace u zaměstnanců jako u rudy. 0 = kus se nevykupuje.
-static func piece_price(p: Dictionary, rep := 0) -> int:
+const CHA_SELL := 0.03  ## Charisma: vyrobené kusy +3 % za bod (docs: další plány 2.4)
+
+
+static func piece_price(p: Dictionary, rep := 0, cha := 0) -> int:
 	if not PIECE_VALUE.has(p.id) or p.max <= 0:
 		return 0
 	var coef: float = QUALITY_COEF[mini(p.q, QUALITY_COEF.size()) - 1]
-	return maxi(1, floori(PIECE_VALUE[p.id] * 0.5 * coef * (float(p.dur) / p.max) * (1.0 + rep_factor(rep))))
+	return maxi(1, floori(PIECE_VALUE[p.id] * 0.5 * coef * (float(p.dur) / p.max) * (1.0 + rep_factor(rep)) * (1.0 + CHA_SELL * maxi(0, cha))))
 
 
 ## Prodá nenasazený kus podle uid. False, když nejde.
-static func sell_piece(inv: Node, gear: Node, uid: int, rep := 0) -> bool:
+static func sell_piece(inv: Node, gear: Node, uid: int, rep := 0, cha := 0) -> bool:
 	var p: Dictionary = gear.piece(uid)
-	if p.is_empty() or uid in gear.equipped.values() or piece_price(p, rep) == 0:
+	if p.is_empty() or uid in gear.equipped.values() or piece_price(p, rep, cha) == 0:
 		return false
-	inv.gold += piece_price(p, rep)
+	inv.gold += piece_price(p, rep, cha)
 	gear.owned.erase(p)
 	gear.changed.emit()
 	inv.changed.emit()

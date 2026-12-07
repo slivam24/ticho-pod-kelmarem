@@ -83,6 +83,7 @@ position = Vector2(272, 192)
 speaker = "NPC_JIRKA"
 lines = PackedStringArray("JIRKA_1", "JIRKA_2")
 quest_id = "q_dispute"
+next_quest = "q_soup"
 sprite = ExtResource("s_Boy")
 faceset = ExtResource("f_Boy")
 color = Color(0.25, 0.35, 0.6, 1)

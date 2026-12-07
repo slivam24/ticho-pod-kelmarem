@@ -70,6 +70,12 @@ func consumables() -> Array[String]:
 
 ## Použití mimo boj. Vrátí řádky s výsledkem, nebo prázdné, když nejde použít.
 func use(id: String, target: Combatant) -> PackedStringArray:
+	if ItemData.ITEMS.has(id) and ItemData.ITEMS[id].has("light") and count(id) > 0:  # svítivka
+		if Day.glow:
+			return PackedStringArray([tr("ITEM_LIGHT_ON")])
+		remove(id)
+		Day.glow = true
+		return PackedStringArray([tr("ITEM_LIGHT_USED")])
 	if ItemData.ITEMS.has(id) and ItemData.ITEMS[id].kind == "food" and count(id) > 0:
 		if not Day.can_snack():
 			return PackedStringArray([tr("FOOD_FULL")])
