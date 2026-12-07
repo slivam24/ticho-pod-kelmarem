@@ -1,5 +1,5 @@
 extends Node
-## Zakázky (autoload "Orders"): stráže a spoluvězni zadávají výrobu kusů s limitem ve dnech (docs: inventar-a-vyroba, Zakázky).
+## Zakázky (autoload "Orders"): stráže a spoluvězni zadávají výrobu kusů s limitem ve dnech (docs: inventar-a-vyroba, Prodej a zakázky).
 ## Nejvýš 2 aktivní (od Charisma +3 tři), limit ubývá při spánku v posteli, splnění +2 (+1 za kvalitu Normální), nesplnění −2 u skupiny zadavatele.
 
 const MAX_ACTIVE := 2

@@ -59,7 +59,7 @@ const MASTER_ACC := 0.95
 var rng := RandomNumberGenerator.new()
 
 
-## Pracoviště v dílně (docs: inventar-a-vyroba, Pracoviště): káď a rám, šicí stůl, výheň, kovadlina, pec.
+## Pracoviště v dílně (docs: inventar-a-vyroba, Dílna a pracoviště): káď a rám, šicí stůl, výheň, kovadlina, pec.
 ## Pracovní stůl (bench) drží opravy na stole a tabuli zakázek, Lubor (lubor) opravy za zlaťáky a lekce.
 const STATIONS := ["tanning", "sewing", "forge", "anvil", "oven", "bench"]
 const GAME_STATION := {"drum": "tanning", "stitch": "sewing", "tension": "anvil", "ring": "anvil"}

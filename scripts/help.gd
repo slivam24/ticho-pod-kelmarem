@@ -1,5 +1,5 @@
 extends RefCounted
-## Nápověda v menu (docs: inventar-a-vyroba, Nápověda v menu): co ovlivňují vlastnosti, co zlepšuje kus vybavení
+## Nápověda v menu (docs: inventar-a-vyroba, HUD a nápověda): co ovlivňují vlastnosti, co zlepšuje kus vybavení
 ## a velký popis schopnosti, vše s čísly pro aktuální postavu. Bez class_name: používá autoloady (Hero, Gear, Quests).
 
 const FOES := ["rat", "big_rat", "rat_mother"]
@@ -21,7 +21,7 @@ static func _attack_bonus(id: String) -> int:
 	return Hero.c.mod(ab.stat) + (Hero.c.strike_sil if id == "strike" else 0) + Hero.c.prof + ab.get("hit", 0)
 
 
-## Čísla, která vlastnost ovlivňuje: [[popis, hodnota], ...]. Inteligence a Charisma zatím čísla nemají (docs, otevřená otázka 9).
+## Čísla, která vlastnost ovlivňuje: [[popis, hodnota], ...]. Čísla vlastností viz design-dokument, Postava a staty.
 static func stat_numbers(stat: String) -> Array:
 	var c := Hero.c
 	match stat:

@@ -6,7 +6,7 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 **Správa podkladů** (uživatel)
 - Podklady v `docs/` udržuje Claude Code podle hry, Claude Project už není zdroj pravdy. `dalsi-plany.md` píše uživatel, Claude z něj jen odebírá zapracované body.
-- Zastaralé podklady se smějí zkrátit, ale zůstane, co se rozhodlo a proč. Proč: dokumenty mají popisovat hru, jaká je, deník vysvětlovat, jak k tomu došlo. Zkráceny rozpis-dnu, design dokument a tento deník.
+- Zastaralé podklady se smějí zkrátit, ale zůstane, co se rozhodlo a proč. Proč: dokumenty mají popisovat hru, jaká je, deník vysvětlovat, jak k tomu došlo. Zkráceny všechny podklady. Mapa odkazuje na `data/maps` místo kopie ASCII plánků (rozcházely se s hrou), role postav jsou v příběhu, vzhled a nestvůry v postavy-a-nestvury, roadmapa jen s tím, co zbývá.
 
 **Pracoviště, dílna celý den, interiéry, záře**
 - Dílna je od dne 2 otevřená celý den, Lubor v ní celý den (uživatel). Proč: hráč sám volí, jestli energii dá ráno do výroby, nebo do dolů.

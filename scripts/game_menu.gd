@@ -1,6 +1,6 @@
 extends CanvasLayer
 ## Úvodní menu po spuštění (Pokračovat, Nová hra, Načíst, Konec) a pauza na Esc (Pokračovat, Uložit, Načíst, Hlavní menu).
-## Pozice: 0 = automatické uložení (každé ráno), 1 až 3 ruční. Ukládat jde jen v ubikaci (docs: design-dokument, Ukládání).
+## Pozice: 0 = automatické uložení (každé ráno), 1 až 3 ruční. Ukládat jde jen v ubikaci (docs: design-dokument, Ovládání, menu a ukládání).
 ## run() vrátí [akce, pozice]; ukládání a načítání samo dělá main.
 
 signal picked(result: Array)

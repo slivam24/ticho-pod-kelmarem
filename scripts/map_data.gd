@@ -1,5 +1,5 @@
 class_name MapData
-## Mapy jako text (data/maps/*.txt, docs: mapa-tabora-a-dolu, Poznámky pro Claude Code).
+## Mapy jako text (data/maps/*.txt, docs: mapa-tabora-a-dolu, Pravidla všech map).
 ## Soubor: hlavička (scene, tileset, root), "legend:" se znakem a druhem na řádek, volitelně "at:" s objekty na souřadnici
 ## a "map:" s mřížkou znaků. Řádky začínající "//" jsou komentáře.
 ##

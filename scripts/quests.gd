@@ -200,7 +200,7 @@ const QUESTS := {
 		"consume": {"cave_bolete": 6},
 		"reward": {"xp": 3, "rep": {"inmates": 3}},
 	},
-	## Stopa výrobce V1 až V5 (docs: pribeh-kapitola-1, Mistr Lubor Šik). Nepovinná, vlastní limit jednoho rozpracovaného. Události hlásí výroba (C3).
+	## Stopa výrobce V1 až V5 (docs: pribeh-kapitola-1, Mistr Lubor a stopa V). Nepovinná, vlastní limit jednoho rozpracovaného. Události hlásí výroba (C3).
 	"q_v1": {
 		"title": "V1_TITLE", "track": "v",
 		"gate": {"day": 2}, "hint": "HINT_V1", "event": "craft_cap", "count": 1,

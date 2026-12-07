@@ -1,5 +1,5 @@
 extends CanvasLayer
-## Dílna mistra Lubora Šika po pracovištích (docs: inventar-a-vyroba, Pracoviště): u zařízení jen jeho recepty,
+## Dílna mistra Lubora Šika po pracovištích (docs: inventar-a-vyroba, Dílna a pracoviště): u zařízení jen jeho recepty,
 ## u pracovního stolu opravy na stole a tabule zakázek, u Lubora opravy za zlaťáky a lekce.
 
 signal closed

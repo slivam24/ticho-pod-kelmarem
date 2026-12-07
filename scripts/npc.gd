@@ -55,7 +55,7 @@ func _ready() -> void:
 	add_child(_mark)
 
 
-## Je postava teď na svém místě? Podle rozvrhu dne a úkolů (docs: mapa-tabora-a-dolu, Pohyb postav podle části dne).
+## Je postava teď na svém místě? Podle rozvrhu dne a úkolů (docs: mapa-tabora-a-dolu, Kdo kde stojí).
 func present() -> bool:
 	var Quests = _quests()
 	var Day = _day()

@@ -39,7 +39,7 @@ var map_view: CanvasLayer  ## mapa na M (scripts/map_view.gd)
 var autosave := false  ## ranní automatické uložení; v testech vypnuté, ať nepřepíšou hráčovu hru
 var field_events := false  ## náhodné události přes den (FieldEvents); testy bez okna je mají vypnuté, robot zapnuté
 
-## Osvětlení (docs: mapa-tabora-a-dolu, Osvětlení): barva mapy podle scény, nádvoří večer modré, v tmavých oblastech světlo kolem hrdiny.
+## Osvětlení (docs: mapa-tabora-a-dolu, Pravidla všech map): barva mapy podle scény, nádvoří večer modré, v tmavých oblastech světlo kolem hrdiny.
 const LIGHTS := {"mine2.tscn": Color(0.72, 0.7, 0.8), "mine3.tscn": Color(0.3, 0.28, 0.38), "dungeon.tscn": Color(0.26, 0.24, 0.32)}
 const EVENING := Color(0.62, 0.7, 1.0)  ## nádvoří po odevzdání normy
 const TORCH_RADIUS := 72  ## kruh světla kolem hrdiny v tmavé oblasti (px)
@@ -124,7 +124,7 @@ func new_game() -> void:
 		intro.start()
 
 
-## Pauza na Esc: uložit jde jen v ubikaci (docs: design-dokument, Ukládání).
+## Pauza na Esc: uložit jde jen v ubikaci (docs: design-dokument, Ovládání, menu a ukládání).
 func pause_menu() -> void:
 	player.busy = true
 	var r: Array = await game_menu.run("pause", map.scene_file_path == QUARTERS)
@@ -969,7 +969,7 @@ func _workshop(npc: Npc) -> void:
 	player.busy = false
 
 
-## Pracoviště v dílně: jeho recepty, u pracovního stolu opravy a zakázky (docs: inventar-a-vyroba, Pracoviště).
+## Pracoviště v dílně: jeho recepty, u pracovního stolu opravy a zakázky (docs: inventar-a-vyroba, Dílna a pracoviště).
 func open_station(spot: Spot) -> void:
 	if craft_next == spot.station:
 		craft_next = ""
