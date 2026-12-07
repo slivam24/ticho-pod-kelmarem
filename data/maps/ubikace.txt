@@ -22,7 +22,7 @@ b deco bucket_wood
 s deco sack
 k deco barrel
 at:
-2,2 node Bed
+1,2 node Bed
 4,5 node Hanus
 18,9 node Mat
 4,0 deco window

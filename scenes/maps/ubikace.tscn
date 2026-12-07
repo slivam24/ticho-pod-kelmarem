@@ -27,13 +27,13 @@ faceset = ExtResource("f_Villager2")
 color = Color(0.6, 0.55, 0.4, 1)
 
 [node name="Bed" parent="." unique_id=1082342832 instance=ExtResource("4_spot")]
-position = Vector2(32, 32)
+position = Vector2(16, 32)
 
 [node name="Mat" parent="." unique_id=561235240 instance=ExtResource("4_spot")]
 position = Vector2(288, 144)
 action = "meditate"
 
-[node name="Warp" type="Node2D" parent="." unique_id=2077429919]
+[node name="Warp" type="Node2D" parent="." unique_id=1140765253]
 position = Vector2(160, 0)
 script = ExtResource("2_warp")
 target_map = "res://scenes/maps/prison.tscn"

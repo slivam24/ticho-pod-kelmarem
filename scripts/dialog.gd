@@ -47,6 +47,7 @@ func advance() -> void:
 			var b := Button.new()
 			b.text = tr(choice_keys[i])
 			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # dlouhá volba se zalomí, místo aby se rozšířila pod portrét
 			b.add_theme_font_size_override("font_size", 10)
 			b.pressed.connect(choose.bind(i))
 			choice_box.add_child(b)
@@ -78,20 +79,35 @@ func _remember(who: String, text: String) -> void:
 		history.remove_at(0)
 
 
-## Dlouhé věty rozdělí na stránky po větách, ať se vejdou do okna (asi 110 znaků).
+## Dlouhý text rozdělí na stránky po větách (a příliš dlouhou větu po slovech), ať se vejde do okna.
+## Měří v pixelech přímo v textovém poli, takže sedí i na skládané texty (odměny, jména předmětů).
 func _pages(keys: PackedStringArray) -> PackedStringArray:
 	var out := PackedStringArray()
 	for key in keys:
 		var text := tr(key)
-		if text.length() <= 110:
+		if _fits(text):
 			out.append(text)
 			continue
 		var cur := ""
-		for sentence in text.split(". "):
-			var s: String = sentence if sentence.ends_with(".") or sentence.ends_with("?") or sentence.ends_with("!") or sentence.ends_with("\"") or sentence.ends_with("…") else sentence + "."
-			if cur != "" and cur.length() + s.length() > 110:
-				out.append(cur)
-				cur = ""
-			cur += (" " if cur != "" else "") + s
+		for piece in _sentences(text):
+			for word in ([piece] if _fits(piece) else piece.split(" ")):
+				var next: String = word if cur == "" else cur + " " + word
+				if cur != "" and not _fits(next):
+					out.append(cur)
+					next = word
+				cur = next
 		out.append(cur)
 	return out
+
+
+func _sentences(text: String) -> PackedStringArray:
+	var out := PackedStringArray()
+	var parts := text.split(". ")
+	for i in parts.size():
+		out.append(parts[i] + ("." if i < parts.size() - 1 else ""))
+	return out
+
+
+func _fits(text: String) -> bool:
+	text_label.text = text
+	return text_label.get_line_count() <= text_label.get_visible_line_count()

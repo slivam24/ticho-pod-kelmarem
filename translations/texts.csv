@@ -840,7 +840,7 @@ CHAR_INTRO,"Šipkami vyber vybavení, vlastnost nebo schopnost, tady uvidíš je
 CHAR_SLOT_EMPTY,"%s: nic. Nasadit jde v Batohu (Q)."
 CHAR_UNEQUIP,Enter: sundat do batohu.
 CHAR_UNEQUIPPED,Sundáno do batohu.
-HUD_MORE,"  (+%d, J / RB)"
+HUD_MORE,"  +%d"
 HUD_LIST_TITLE,Úkoly a zakázky (J / RB: zavřít)
 HUD_LIST_EMPTY,Žádné rozpracované úkoly.
 FOOD_ATE,Snědl jsi: %s

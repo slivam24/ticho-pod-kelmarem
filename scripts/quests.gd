@@ -339,10 +339,14 @@ func _slot_free(id: String) -> bool:
 	return today < 1 and active < (2 if track == "main" else 1)
 
 
-## Který z úkolů postavy teď řeší rozhovor: nejdřív rozpracovaný, pak první nabídnutelný. Mistrovské stopy jen večer po normě.
+## Který z úkolů postavy teď řeší rozhovor: nejdřív splněný k odevzdání, pak rozpracovaný, pak první nabídnutelný.
+## Odevzdat jde kdykoli během dne (rozhodl uživatel 7. 12. 2026), nové mistrovské úkoly se nabízí jen večer po normě (spouštěč "evening").
 func pick(ids: PackedStringArray, speaker: String) -> String:
 	for id in ids:
-		if status(id) == "active" and (_track(id) == "main" or Day.norm_done or not gates):
+		if is_complete(id):
+			return id
+	for id in ids:
+		if status(id) == "active":
 			return id
 	for id in ids:
 		if status(id) == "new" and available(id, speaker):

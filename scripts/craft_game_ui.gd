@@ -249,7 +249,7 @@ func _paint_stitch(c: Control) -> void:
 	if prev != Vector2.ZERO:
 		c.draw_line(prev, needle, Color(0.95, 0.9, 0.75, 0.6), 1.0)
 	c.draw_rect(Rect2(Vector2(149, roundf(106 + 50 * game.target()) - 1), Vector2(3, 3)), Color(0.7, 0.95, 0.6, 0.8))
-	c.draw_texture(_tex("needle"), needle - Vector2(2, 11))
+	c.draw_texture(_tex("needle"), needle - Vector2(11, 1))  # hrot (pravý horní konec) je bod, kde se šije (uživatel 7. 12. 2026)
 
 
 ## Navíjení: drát se vine na trn, každá správná šipka je jeden závit, špatná ho zkřiví.

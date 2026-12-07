@@ -69,6 +69,7 @@ Zadal uživatel: stopa jako u šamana má být i u výrobce, zaměstnance vězni
 Zadal uživatel: úkoly se nesmějí dát všechny první den. Obsah Claude.
 
 - **Den je jen nejdřívější termín** (uživatel). Další úkol řetězu přijde až po dokončení předchozího a po splnění podmínek, pozdní úkol posune další.
+- Splněný úkol jde odevzdat kdykoli během dne, i mistrovský (uživatel: střep Valkovi ráno nešel odevzdat a hra neřekla proč). Nové Š úkoly se nabízí až večer po normě.
 - Nejvýš jeden nový hlavní a jeden nový mistrovský (Š nebo V) úkol za den. Rozpracované nejvýš dva hlavní, jeden Š a jeden V.
 - Spouštěč je postava (rozhovor, ranní událost), den předem nápověda. Nic nepropadá, kromě zakázek.
 - Vykřičník nad postavou, která má úkol, odevzdání nebo rozhovor do úkolu.

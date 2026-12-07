@@ -182,7 +182,7 @@ func _initialize() -> void:
 	check(hero.c.energy == 4 and day.ate, "Enter u jídelny: najíst se")
 	main.load_map("res://scenes/maps/ubikace.tscn", Vector2i(2, 3))
 	await process_frame
-	check(main.map.get_node("Bed").cell() == Vector2i(2, 2), "postel stojí v ubikaci")
+	check(main.map.get_node("Bed").covers(Vector2i(1, 2)) and main.map.get_node("Bed").covers(Vector2i(2, 2)), "postel kryje obě dlaždice hrdinovy postele")
 	main._on_player_interact(Vector2i(2, 2))
 	check(day.day == 2 and hero.c.energy == hero.c.max_energy and main.hud.message.text == "Den 2, ráno. Vyspal ses do sytosti.", "Enter u postele: spánek, nový den")
 	quit(1 if failed else 0)

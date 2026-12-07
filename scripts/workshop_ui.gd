@@ -146,7 +146,7 @@ func _gold_repairs() -> void:
 	if not repairs.is_empty():
 		UiList.header(list, tr("WORKSHOP_H_REPAIR"))
 	for p in repairs:
-		_add(tr("WORKSHOP_REPAIR") % [tr(ItemData.ITEMS[p.id].name), p.dur, p.max, repair_cost(p)], repair.bind(p.uid), tr("WORKSHOP_REPAIR_DESC"), p.id)
+		_add(tr("WORKSHOP_REPAIR") % [tr(ItemData.ITEMS[p.id].name), p.dur, p.max, repair_cost(p)], repair.bind(p.uid), tr("WORKSHOP_REPAIR_DESC"), p.id, false, _piece_title(p))
 
 
 ## Pracovní stůl: oprava vlastní rukou se surovinou.
@@ -155,7 +155,12 @@ func _table_repairs() -> void:
 	if not table.is_empty():
 		UiList.header(list, tr("WORKSHOP_H_TABLE"))
 	for p in table:
-		_add(tr("CRAFT_REPAIR") % [tr(ItemData.ITEMS[p.id].name), p.dur, p.max], table_repair.bind(p.uid), tr("CRAFT_REPAIR_DESC") % tr(ItemData.ITEMS[Craft.repair_info(p.id)[0]].name), p.id)
+		_add(tr("CRAFT_REPAIR") % [tr(ItemData.ITEMS[p.id].name), p.dur, p.max], table_repair.bind(p.uid), tr("CRAFT_REPAIR_DESC") % tr(ItemData.ITEMS[Craft.repair_info(p.id)[0]].name), p.id, false, _piece_title(p))
+
+
+## Nadpis popisu u opravy: jen kus a odolnost (celý text tlačítka se do jednoho řádku nevejde).
+func _piece_title(p: Dictionary) -> String:
+	return "%s (%d/%d)" % [tr(ItemData.ITEMS[p.id].name), p.dur, p.max]
 
 
 ## Pracovní stůl: tabule zakázek. Hotovou zakázku jde odevzdat rovnou tady.
@@ -234,9 +239,9 @@ func _output(id: String) -> String:
 
 
 ## lacking = chybí suroviny nebo úroveň: tlačítko je ztlumené, Enter řekne proč.
-func _add(text: String, callback: Callable, info: String, id: String, lacking := false) -> Button:
+func _add(text: String, callback: Callable, info: String, id: String, lacking := false, title := "") -> Button:
 	var b := UiList.button(list, text, ItemData.icon(id) if id else null, callback, func():
-		item_name.text = text
+		item_name.text = title if title else text
 		detail.text = info
 		detail.remove_theme_color_override("font_color"))
 	if lacking:

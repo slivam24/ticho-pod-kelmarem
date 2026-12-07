@@ -42,6 +42,7 @@ func in_scroll(c: Control) -> bool:
 
 
 func check_fit(node: Node, where: String) -> void:
+	var placed := []  # [control, kde text opravdu je]: dva texty se nesmí překrývat (zalomený nadpis přes popis)
 	for c in node.find_children("*", "Control", true, false):
 		if not (c is Label or c is Button) or not c.is_visible_in_tree() or in_scroll(c):
 			continue
@@ -70,6 +71,10 @@ func check_fit(node: Node, where: String) -> void:
 		if not VIEW.grow(0.5).encloses(r):
 			fail(where, c, "mimo obrazovku %s" % r, text)
 			continue
+		for other in placed:
+			if r.grow(-1.0).intersects(other[1].grow(-1.0)) and not other[0].is_ancestor_of(c):
+				fail(where, c, "přes text %s" % other[0].name, text)
+		placed.append([c, r])
 		var f := frame_of(c)
 		if f and not f.get_global_rect().grow(0.5).encloses(r):
 			fail(where, c, "mimo rámeček %s" % f.name, text)
@@ -87,11 +92,12 @@ func sweep(screen: Node, where: String) -> void:
 
 
 ## Volby úkolu při odevzdání nebo alternativy (úkol se na chvíli nastaví jako splněný, resp. rozpracovaný).
-func quests_choices(quests, id: String) -> PackedStringArray:
-	quests.state[id] = {"status": "active", "progress": 0 if id == "q_dungeon" else quests.QUESTS[id].count}
+func quests_choices(quests, id: String, done := true) -> PackedStringArray:
+	quests.state[id] = {"status": "active", "progress": quests.QUESTS[id].count if done and id != "q_dungeon" else 0}
 	for it in ["rag", "ore", "rat_tail"]:  # místo v plném batohu
 		root.get_node("Inventory").remove(it, root.get_node("Inventory").count(it))
 	root.get_node("Inventory").add("package")
+	root.get_node("Inventory").add("mushroom_brew")  # alternativa s lektvarem u nemocného
 	var out: PackedStringArray = quests.choices(id)
 	quests.state.erase(id)
 	return out
@@ -134,9 +140,22 @@ func _initialize() -> void:
 			d.text_label.text = page
 			if d.text_label.get_line_count() > d.text_label.get_visible_line_count():
 				fail("dialog", d.text_label, "%s: %d řádků" % [key, d.text_label.get_line_count()], page)
-	# Volby v dialogu: nejdelší s kontrolou vlastnosti a šancí
+	# Skládané řádky (odměny, oznámení úkolu) se musí rozdělit na stránky, které se vejdou
+	var long_reward: String = tr("QUEST_REWARD") % ", ".join(PackedStringArray([tr("REWARD_XP") % 10, tr("REWARD_CRAFT_XP") % 12, tr("REWARD_GOLD") % 30,
+		tr("REWARD_REP_STAFF") % 5, tr("REWARD_REP_INMATES") % 4, "%s ×%d" % [tr(ItemData.ITEMS.potion_healing.name), 1]]))
+	for q in quests.QUESTS:
+		quests.state[q] = {"status": "active", "progress": 0}
+		for text in [long_reward, main.quest_log.describe(q), tr("QUEST_NEW") % tr(quests.QUESTS[q].title)]:
+			d.start("", PackedStringArray([text]))
+			for page in d.lines:
+				d.text_label.text = page
+				if d.text_label.get_line_count() > d.text_label.get_visible_line_count():
+					fail("dialog", d.text_label, "%s: %d řádků" % [q, d.text_label.get_line_count()], page)
+		quests.state.erase(q)
+	# Volby v dialogu: nejdelší s kontrolou vlastnosti a šancí, s portrétem mluvčího (volby ho nesmí překrýt)
 	hero.points = {"cha": 10}  # šance 100 %
-	for set in [quests_choices(quests, "q_dispute"), quests_choices(quests, "q_package"), quests_choices(quests, "q_dungeon"), quests_choices(quests, "q_trace"),
+	d.portrait = load("res://assets/own/lubor/Faceset.png")
+	for set in [quests_choices(quests, "q_sick", false), quests_choices(quests, "q_dispute"), quests_choices(quests, "q_package"), quests_choices(quests, "q_dungeon"), quests_choices(quests, "q_trace"),
 			load("res://scripts/field_events.gd").choices("fe_beg"), load("res://scripts/field_events.gd").choices("fe_lost"), root.get_node("Reputation").event_choices("ev_injured")]:
 		if set.is_empty():
 			failed = true
@@ -146,13 +165,18 @@ func _initialize() -> void:
 		d.advance()
 		await process_frame
 		check_fit(d, "volby " + set[0])
+		for b in d.choice_box.get_children():
+			if b.get_global_rect().intersects(d.get_node("Portrait").get_global_rect()):
+				fail("volby", b, "pod portrétem", b.text)
 		d.choose(0)
+	d.portrait = null
 	hero.points = {}
 	d.hide()
 	d.history.clear()
 
 	# Inventář: popis každé věci a každého kusu vybavení
 	main.inventory_ui.open()
+	await process_frame  # mřížka se srovná až na konci snímku
 	for id in ItemData.ITEMS:
 		if ItemData.ITEMS[id].kind == "gear":
 			var p: Dictionary = gear._make(id, 4)
@@ -184,10 +208,19 @@ func _initialize() -> void:
 	main.shop_ui.open("NPC_MERCHANT_NAME", false)
 	await sweep(main.shop_ui, "obchod")
 	main.shop_ui.hide()
+	var worn := []  # opravy: každý kus vybavení poškozený (nejdelší jména, například prsteny)
+	for id in ItemData.ITEMS:
+		if ItemData.ITEMS[id].kind == "gear":
+			var p: Dictionary = gear._make(id, 4)
+			p.max = 30
+			p.dur = 12
+			worn.append(p)
 	for st in ["lubor"] + root.get_node("Craft").STATIONS:  # každé pracoviště dílny
 		main.workshop_ui.open(st)
 		await sweep(main.workshop_ui, "dílna " + st)
 		main.workshop_ui.hide()
+	for p in worn:
+		gear.owned.erase(p)
 
 	var cg = main.get_node("CraftGame")  # minihry výroby: nápověda a řádek surovin
 	for r in [["drum", "tan"], ["heat", "smelt"], ["heat", "steak"], ["tension", "draw"], ["ring", "ring_mdr"], ["stitch", "sturdy_vest"]]:

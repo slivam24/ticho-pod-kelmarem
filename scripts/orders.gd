@@ -109,12 +109,12 @@ func deliver(id: String) -> int:
 	for uid in uids:
 		qs.append(Gear.piece(uid).q)
 		Gear.owned.erase(Gear.piece(uid))
-	Gear.changed.emit()
 	var gold := reward(id, qs)
+	_finish(id)  # před signály: HUD se podle nich překreslí a zakázka v něm už nesmí být
+	Gear.changed.emit()
 	Inventory.gold += gold
 	Inventory.changed.emit()
 	Reputation.add(ORDERS[id].group, 2 + (1 if qs.all(func(q): return q >= 4) else 0) + (1 if qs.any(func(q): return q > Gear.NORMAL) else 0))
-	_finish(id)
 	return gold
 
 

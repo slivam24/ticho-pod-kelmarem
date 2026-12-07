@@ -69,7 +69,7 @@ Při úvodní prohlídce dne 1 jsou vidět i večerní postavy.
 - **Ložiska:** 6 v oblasti, pevná místa u stěn, rozprostřená po celé mapě. Asi třetina je při každém vstupu bohatá (+1 ruda, jiný obrázek).
 - **Skupiny krys:** 3, 5 a 6. Při každém vstupu stojí na náhodném místě: dosažitelném, s volným okolím (dá se obejít), ne u ložiska, aspoň 7 dlaždic od hrdiny a přechodů a 5 od sebe. Proč (uživatel): na pevných místech je hráč skoro vždy obešel.
 - **Obnova:** ložiska i skupiny při každém vstupu.
-- **Houby** na volné podlaze, každý den jinde. Na zemi jinak jen pár kamenů a hlušiny, na stěnách pochodně, trámy, koleje.
+- **Houby** na volné podlaze, jedna za den na patro, každý den jinde. Na zemi jinak jen pár kamenů a hlušiny, na stěnách pochodně, trámy, koleje.
 - **Oblast 1:** hlavní sál uprostřed, severní jeskyně přes chodbu s podpěrami (úkol 6), Dorganův krumpáč v nice (úkol 1), západní jeskyně se slepou chodbou k Šeptající žíle (Š1, od dne 3), východní jeskyně s Hřmotným kamenem (Š2, Š5) a štolou do oblasti 2, zapadlý kout s balíkem (úkol 4).
 - **Oblast 2:** vstup v jihovýchodním rohu, jihozápadní jeskyně a vlhká jeskyně s bylinkou (úkol 3), severozápadní nika s Tichým kamenem (Š4, ložisko bez rudy, jednou), severní jeskyně se štolou do oblasti 3.
 - **Oblast 3:** vstup vlevo nahoře, velký sál, ze západu chodba k sesuvu a skrýši (úkol 8; sesuv zmizí, jakmile úkol běží), východní sál a dlouhá galerie.

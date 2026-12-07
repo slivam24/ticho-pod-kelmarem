@@ -74,16 +74,20 @@ func _draw_map() -> void:
 	canvas.draw_texture_rect(tex, Rect2(_origin(), Vector2(rect.size * scale_px)), false)
 	var font := ThemeDB.fallback_font
 	var r := maxf(scale_px * 0.6, 1.5)
+	var label_at := {}  # cílová mapa -> nejpravější políčko přechodu: široký vchod má jeden popisek, ne jeden přes druhý
 	for n in main.map.get_children():
 		if n is Warp:
-			var p := _at(n.cell())
-			canvas.draw_rect(Rect2(p - Vector2.ONE * r, Vector2.ONE * r * 2), Color(0.35, 0.6, 1))
-			var name := tr(main.game_menu.PLACES.get(n.target_map.get_file().get_basename(), ""))
-			if name:
-				canvas.draw_string_outline(font, p + Vector2(r + 1, 3), name, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, 2, Color.BLACK)
-				canvas.draw_string(font, p + Vector2(r + 1, 3), name, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.6, 0.8, 1))
+			canvas.draw_rect(Rect2(_at(n.cell()) - Vector2.ONE * r, Vector2.ONE * r * 2), Color(0.35, 0.6, 1))
+			if not label_at.has(n.target_map) or n.cell().x > label_at[n.target_map].x:
+				label_at[n.target_map] = n.cell()
 		elif n is Npc and n.visible:
 			canvas.draw_circle(_at(n.cell()), r, Color(1, 0.85, 0.3) if n.has_news() else Color(0.85, 0.85, 0.85))
+	for m in label_at:
+		var name := tr(main.game_menu.PLACES.get(m.get_file().get_basename(), ""))
+		if name:
+			var p := _at(label_at[m])
+			canvas.draw_string_outline(font, p + Vector2(r + 1, 3), name, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, 2, Color.BLACK)
+			canvas.draw_string(font, p + Vector2(r + 1, 3), name, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.6, 0.8, 1))
 	var target: Vector2i = main.tracker.find_target()
 	if target.x >= 0:
 		var t := _at(target)

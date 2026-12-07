@@ -51,7 +51,12 @@ func _initialize() -> void:
 	check(orders.deliverable("NPC_MERCHANT_NAME") == "o1", "Slabá + Normální stačí")
 	var st: int = rep.staff
 	var gold: int = inv.gold
+	var hud_at_signal := ["?"]
+	var spy := func(): hud_at_signal[0] = orders.hud_text()
+	inv.changed.connect(spy)
 	check(orders.deliver("o1") == 6 + 4 and inv.gold == gold + 10 and rep.staff == st + 2, "odměna 6 + 4 zl, +2 reputace (ne všechny Normální)")
+	inv.changed.disconnect(spy)
+	check(hud_at_signal[0] == "", "HUD se po odevzdání překreslí už bez zakázky: " + hud_at_signal[0])
 	check(gear.bag_count("cloth_cap") == 1, "zůstal kus Špatné kvality")
 	check(orders.offered("NPC_MERCHANT_NAME") == "", "další zakázka až druhý den")
 	day.day = 4

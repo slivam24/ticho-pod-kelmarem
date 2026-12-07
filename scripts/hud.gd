@@ -75,7 +75,12 @@ func refresh() -> void:
 			lines.append_array(text.split("\n"))
 	label.text = (lines[0] + (tr("HUD_MORE") % (lines.size() - 1) if lines.size() > 1 else "")) if not lines.is_empty() else ""
 	list.text = tr("HUD_LIST_TITLE") + "\n" + ("\n".join(lines) if not lines.is_empty() else tr("HUD_LIST_EMPTY"))
-	list_bg.size.y = 6 + 9 * (list.text.count("\n") + 1)  # box jen tak velký, jak je seznam
+	list_bg.size.y = 6 + 9 * (list.text.count("\n") + 1)  # box jen tak velký, jak je seznam (uživatel 7. 12. 2026: úkoly překáží)
+	var w := 0.0
+	for line in list.text.split("\n"):
+		w = maxf(w, list.get_theme_font("font").get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, list.get_theme_font_size("font_size")).x)
+	list_bg.size.x = minf(w + 10, 312)
+	list.size.x = list_bg.size.x - 8
 
 
 ## Celý seznam úkolů a zakázek (klávesa J), místo jednoho řádku.

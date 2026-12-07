@@ -80,5 +80,9 @@ func _initialize() -> void:
 	var saved = JSON.parse_string(JSON.stringify({"q_package": {"status": "active", "progress": 0, "since": 7}}))
 	q.load_state(saved)
 	check(q.state.q_package.since == 7, "den přijetí se uloží a načte")
+	# Odevzdat jde kdykoli během dne, i u mistrovské stopy (střep Valkovi ráno)
+	root.get_node("Day").norm_done = false
+	q.state = {"q_s1": {"status": "active", "progress": 1, "since": 3}, "q_dungeon": {"status": "active", "progress": 0, "since": 3}}
+	check(q.pick(PackedStringArray(["q_dungeon", "q_s1"]), "NPC_VALEK") == "q_s1", "ráno před normou: splněný střep jde odevzdat a má přednost")
 	q.gates = false
 	quit(1 if failed else 0)

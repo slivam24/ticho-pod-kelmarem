@@ -28,7 +28,7 @@ theme_override_font_sizes/font_size = 10
 autowrap_mode = 3
 
 [node name="Choices" type="VBoxContainer" parent="."]
-offset_left = 120.0
+offset_left = 46.0
 offset_top = 60.0
 offset_right = 316.0
 offset_bottom = 122.0

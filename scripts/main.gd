@@ -43,8 +43,8 @@ var field_events := false  ## náhodné události přes den (FieldEvents); testy
 const LIGHTS := {"mine2.tscn": Color(0.72, 0.7, 0.8), "mine3.tscn": Color(0.3, 0.28, 0.38), "dungeon.tscn": Color(0.26, 0.24, 0.32)}
 const EVENING := Color(0.62, 0.7, 1.0)  ## nádvoří po odevzdání normy
 const TORCH_RADIUS := 72  ## kruh světla kolem hrdiny v tmavé oblasti (px)
-## Sběrné houby podle oblasti (docs: další plány 4.1).
-const MUSHROOMS := {1: {"cave_bolete": 4}, 2: {"cave_bolete": 3, "glowcap": 2}, 3: {"glowcap": 4}}
+## Sběrné houby: jedna za den na patro, v oblasti 2 hřib nebo svítivka (uživatel 7. 12. 2026: ať jsou vzácné).
+const MUSHROOMS := {1: ["cave_bolete"], 2: ["cave_bolete", "glowcap"], 3: ["glowcap"]}
 const PICKUP := preload("res://scenes/pickup.tscn")
 const GLOW_LIGHT := 30  ## o kolik px svítivka zvětší kruh světla (docs: další plány 4.3)
 const TRAP_DAMAGE := 15  ## o kolik životů méně má Krysí matka po pasti (alternativa úkolu 5)
@@ -222,7 +222,7 @@ func load_map(path: String, cell: Vector2i, report := true) -> void:
 	move_child(map, 0)
 	for node in map.get_children():
 		if node is Spot:
-			Glow.around(node, Vector2i(node.width if node.width > 0 else Spot.WIDTH.get(node.action, 1), node.height))
+			Glow.around(node, Vector2i(node.width if node.width > 0 else Spot.WIDTH.get(node.action, 1), node.height), map.get_node_or_null("Deco"))
 		elif node is Vein or node is Pickup or node is ShamanSpot:
 			Glow.around(node)
 	var ground: TileMapLayer = map.get_node("Ground")
@@ -266,7 +266,9 @@ func spawn_mushrooms(area_map: MineArea) -> void:
 		var d := deco.get_cell_tile_data(c)
 		if d != null and d.get_custom_data("name") == "mushrooms":
 			deco.erase_cell(c)
-	var want: Dictionary = MUSHROOMS.get(area_map.area, {})
+	var kinds: Array = MUSHROOMS.get(area_map.area, [])
+	if kinds.is_empty():
+		return
 	var taken := {}
 	for node in area_map.get_children():
 		if node is Node2D and not node is TileMapLayer:
@@ -279,20 +281,14 @@ func spawn_mushrooms(area_map: MineArea) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("%s:%d" % [area_map.scene_file_path, Day.day])
 	_shuffle(free, rng)
-	var k := 0
-	for item in want:
-		for n in want[item]:
-			if k >= free.size():
-				return
-			var key := mushroom_key(area_map, "Mushroom%d" % k)
-			if not key in Day.picked:
-				var p: Pickup = PICKUP.instantiate()
-				p.item = item
-				p.blocks = false
-				p.name = "Mushroom%d" % k
-				p.position = Vector2(free[k] * TILE)
-				area_map.add_child(p)
-			k += 1
+	if free.is_empty() or mushroom_key(area_map, "Mushroom0") in Day.picked:
+		return
+	var p: Pickup = PICKUP.instantiate()
+	p.item = kinds[rng.randi() % kinds.size()]
+	p.blocks = false
+	p.name = "Mushroom0"
+	p.position = Vector2(free[0] * TILE)
+	area_map.add_child(p)
 
 
 func mushroom_key(area_map: Node, node_name: String) -> String:
@@ -705,10 +701,20 @@ func open_menu(tab: int) -> void:
 
 
 func _on_player_interact(cell: Vector2i) -> void:
+	if not _interact_at(cell):
+		# Věc na zemi jde sebrat i z políčka, kde hrdina stojí, nebo ze sousedního (uživatel 7. 12. 2026)
+		for c in [player.cell, player.cell + Vector2i.UP, player.cell + Vector2i.DOWN, player.cell + Vector2i.LEFT, player.cell + Vector2i.RIGHT]:
+			if map.get_children().any(func(n): return n is Pickup and not n.is_queued_for_deletion() and n.cell() == c):
+				_interact_at(c)
+				return
+
+
+## Interakce s tím, co je na políčku. Vrátí false, když tam nic není.
+func _interact_at(cell: Vector2i) -> bool:
 	for node in map.get_children():
 		if node is Npc and node.cell() == cell and node.visible:
 			talk_to(node)
-			return
+			return true
 		if node is Pickup and node.cell() == cell:
 			Sound.sfx("pickup")
 			Inventory.add(node.item)
@@ -717,20 +723,21 @@ func _on_player_interact(cell: Vector2i) -> void:
 				Day.picked.append(mushroom_key(map, node.name))
 			node.queue_free()
 			hud.show_message(tr("PICKUP_FOUND") % tr(ItemData.ITEMS[node.item].name))
-			return
+			return true
 		if node is Vein and node.cell() == cell:
 			start_mining(node)
-			return
+			return true
 		if node is ShamanSpot and node.cell() == cell:
 			use_spot(node)
-			return
+			return true
 		if node is Spot and node.covers(cell):
 			match node.action:
 				"bed": sleep_in_bed()
 				"food": eat()
 				"meditate": meditate()
 				"station": open_station(node)
-			return
+			return true
+	return false
 
 
 ## Zakázky u postavy: odevzdání hotového kusu, nebo nabídka nové zakázky. Po dialogu rozhovor pokračuje dál (obchod, úkol).
