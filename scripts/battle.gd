@@ -98,7 +98,7 @@ func use(id: String, target: Combatant = null) -> PackedStringArray:
 				if not t.meditated:
 					t.meditated = true
 					gain = ab.energy_gain
-					t.energy = mini(t.energy + gain, t.max_energy + gain)  # nad maximum nejvýš o 2 do spánku
+					t.energy += gain  # i nad maximum do spánku, jako snídaně a jídlo
 				out.append(tr("LOG_MEDITATE") % [tr(t.name_key), ab.mana_gain, gain])
 			"cleanse":
 				t.statuses.clear()

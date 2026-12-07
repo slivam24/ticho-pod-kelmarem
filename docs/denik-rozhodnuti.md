@@ -4,6 +4,11 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Opravy po auditu kódu** (uživatel: opravit)
+- Úkolové věci nezabírají místo v batohu. Proč: s plným batohem se střep, Tichý kámen nebo balík ztratily a úkol (i propuštění) nešel dokončit.
+- Energie nad maximem má jedno pravidlo: snídaně, jídlo i meditace přidávají nad maximum do spánku a načtení hry ji nechá. Proč: meditace po snídani energii nepřidala, ale ubrala, a načtení ořízlo energii na maximum + 2.
+- Výroba nezačne, když se výrobek do plného batohu nevejde. Proč: suroviny a energie se spotřebovaly a výrobek se ztratil.
+
 **Správa podkladů** (uživatel)
 - Podklady v `docs/` udržuje Claude Code podle hry, Claude Project už není zdroj pravdy. `dalsi-plany.md` píše uživatel, Claude z něj jen odebírá zapracované body.
 - Zastaralé podklady se smějí zkrátit, ale zůstane, co se rozhodlo a proč. Proč: dokumenty mají popisovat hru, jaká je, deník vysvětlovat, jak k tomu došlo. Zkráceny všechny podklady. Mapa odkazuje na `data/maps` místo kopie ASCII plánků (rozcházely se s hrou), role postav jsou v příběhu, vzhled a nestvůry v postavy-a-nestvury, roadmapa jen s tím, co zbývá.

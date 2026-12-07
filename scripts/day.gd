@@ -107,7 +107,7 @@ func meditate() -> bool:
 	c.mana = mini(c.max_mana, c.mana + 4)
 	if not c.meditated:
 		c.meditated = true
-		c.energy = mini(c.energy + 2, c.max_energy + 2)  # nad maximum nejvýš o 2 do spánku
+		c.energy += 2  # i nad maximum do spánku, jako snídaně a jídlo
 	changed.emit()
 	return true
 

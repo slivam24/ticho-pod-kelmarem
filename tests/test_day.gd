@@ -32,6 +32,10 @@ func _initialize() -> void:
 	day.ate = false
 	day.eat()
 	check(c.energy == c.max_energy + 2, "snídaně dá energii i nad maximum")
+	day.meditated = false
+	c.meditated = false
+	day.meditate()
+	check(c.energy == c.max_energy + 4, "meditace po snídani přidá +2 i nad maximum, nic nevezme")
 	c.energy = 5
 	day.enter_mine()
 	check(day.phase() == "mining", "vstup do dolů = těžba")
@@ -144,9 +148,13 @@ func _initialize() -> void:
 	day.ate = true
 	day.entered_mine = true
 	day.mined.assign(["res://scenes/maps/mine.tscn:Vein2"])
+	var hc = root.get_node("Hero").c
+	hc.energy = hc.max_energy + 5  # snídaně, jídlo a meditace
 	check(main.save_game(path), "uložení")
 	day.reset()
 	check(main.load_game(path) and day.ate and day.entered_mine and day.mined == ["res://scenes/maps/mine.tscn:Vein2"], "jídlo, doly a vytěžené žíly obnoveny")
+	hc = root.get_node("Hero").c
+	check(hc.energy == hc.max_energy + 5, "energie nad maximem přežije uložení a načtení")
 	check(main.map.has_node("Vein2") and main.map.has_node("Vein1"), "ložiska se po načtení obnovují")
 	var data = JSON.parse_string(FileAccess.get_file_as_string(path))
 	data.day.erase("ate")

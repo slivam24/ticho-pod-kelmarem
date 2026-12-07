@@ -149,6 +149,10 @@ func missing(id: String, count := 1) -> String:
 		return "CRAFT_NEED_ENERGY"
 	if r.has("piece") and Inventory.used_slots() + count > Inventory.SLOTS:
 		return "CRAFT_NEED_SPACE"
+	# Výrobek bez svého stohu v batohu potřebuje volné místo, jinak by se suroviny spotřebovaly a výrobek ztratil.
+	var outs: Array = ["rat_steak_1", "rat_steak_2", "rat_steak_3", "rat_steak_4"] if r.has("food") else r.get("out", {}).keys()
+	if outs.any(func(o): return Inventory.count(o) == 0) and Inventory.used_slots() >= Inventory.SLOTS:
+		return "CRAFT_NEED_SPACE"
 	return ""
 
 

@@ -68,7 +68,7 @@ func _initialize() -> void:
 	hero.c.meditated = false
 	b.turn = b.order.find(hero.c)
 	b.use("meditate")
-	check(hero.c.energy == hero.c.max_energy + 2, "energie smí přesáhnout maximum nejvýš o 2")
+	check(hero.c.energy == hero.c.max_energy + 2, "Meditace dá energii i nad maximum")
 	hero.c.cooldowns.meditate = 0
 	b.turn = b.order.find(hero.c)
 	en0 = hero.c.energy

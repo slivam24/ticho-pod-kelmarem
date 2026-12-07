@@ -14,6 +14,9 @@ func check(ok: bool, msg: String) -> void:
 func read_dialog() -> PackedStringArray:
 	var out := PackedStringArray([main.dialog.text_label.text])
 	while main.dialog.visible:
+		if main.dialog.choice_box.get_child_count() > 0:  # volby (alternativy úkolu): první je vždy „Zatím nic“
+			main.dialog.choose(0)
+			break
 		main.dialog.advance()
 		if main.dialog.visible:
 			out.append(main.dialog.text_label.text)

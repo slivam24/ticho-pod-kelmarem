@@ -51,11 +51,13 @@ func remove(id: String, amount := 1) -> bool:
 	return true
 
 
-## Obsazená místa: stacky surovin a nenasazené vybavení.
+## Obsazená místa: stacky surovin a nenasazené vybavení. Úkolové věci místo nezabírají:
+## jinak by se při plném batohu ztratily a úkol by nešel odevzdat.
 func used_slots() -> int:
 	var n: int = Gear.bag().size()
 	for id in items:
-		n += ceili(items[id] / float(STACK))
+		if ItemData.ITEMS.get(id, {}).get("kind", "") != "quest":
+			n += ceili(items[id] / float(STACK))
 	return n
 
 

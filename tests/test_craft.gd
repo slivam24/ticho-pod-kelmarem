@@ -158,4 +158,15 @@ func _initialize() -> void:
 		gear.owned = gear.owned.filter(func(p): return p.id != "rag_gloves")
 	check(masters > 3 and masters < 25, "Mistrovské dílo při 100 %% asi ve 30 %% (%d/40)" % masters)
 	hero.points = {}
+
+	# Plný batoh: výrobek bez svého stohu se nevejde, nic se nespotřebuje. Úkolové věci místo nezabírají.
+	inv.reset()
+	gear.owned = gear.owned.filter(func(p): return p.uid in gear.equipped.values())
+	hero.craft_xp = 1000
+	hero.c.energy = 10
+	inv.add("ore", 10)
+	inv.add("rag", 99 * (inv.SLOTS - 1))
+	check(inv.used_slots() == inv.SLOTS, "batoh plný")
+	check(craft.missing("smelt") == "CRAFT_NEED_SPACE" and craft.finish("smelt", 1.0).is_empty() and inv.count("ore") == 10 and hero.c.energy == 10, "plný batoh: tavení nezačne, ruda a energie zůstanou")
+	check(inv.add("whisper_shard") and inv.count("whisper_shard") == 1 and inv.used_slots() == inv.SLOTS, "úkolová věc se vejde i do plného batohu a místo nezabere")
 	quit(1 if failed else 0)

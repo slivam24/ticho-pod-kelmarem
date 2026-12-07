@@ -155,7 +155,7 @@ func load_state(d) -> void:
 		temp[stat] = clampi(int(t[stat]), -1, 1)  # jídlo dává jen ±1 do rána
 	_recompute()
 	c.hp = clampi(int(d.hp), 0, c.max_hp)
-	c.energy = clampi(int(d.energy), 0, c.max_energy + 2)
+	c.energy = maxi(int(d.energy), 0)  # energie nad maximem (snídaně, jídlo, meditace) platí do spánku
 	c.meditated = d.get("meditated", false) == true
 	for id in d.get("casts", {}):
 		c.casts[id] = int(d.casts[id])
