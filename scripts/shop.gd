@@ -8,9 +8,9 @@ const BLACK_RISK := 0.1  ## šance, že stráže při návštěvě černého trh
 const BLACK_ORE := 2  ## rudu Pištík vykupuje dráž než obchodník
 const BLACK_ORE_FRIEND := 3  ## při reputaci u vězňů 30+
 ## Hodnota hotových kusů (základ prodeje i zakázek, docs: Prodej vyrobených kusů).
-const PIECE_VALUE := {"cloth_cap": 6, "rag_gloves": 6, "leather_boots": 15, "leather_gloves": 18, "leather_helmet": 24, "leather_vest": 36, "sturdy_vest": 60,
-		"ring_sil": 24, "ring_obr": 24, "ring_odl": 24, "ring_int": 24, "ring_mdr": 24, "ring_cha": 24, "ring_endurance": 24,
-		"ring_miner": 24, "ring_guard": 30, "ring_mana": 30}
+const PIECE_VALUE := {"cloth_cap": 6, "rag_gloves": 6, "leather_boots": 15, "leather_gloves": 18, "leather_helmet": 24, "leather_vest": 36, "sturdy_vest": 54,
+		"ring_sil": 12, "ring_obr": 12, "ring_odl": 12, "ring_int": 12, "ring_mdr": 12, "ring_cha": 12, "ring_endurance": 12,
+		"ring_miner": 12, "ring_guard": 15, "ring_mana": 15}  ## prsten a drát v Pevné vestě = 2 × výkup rudy v nich (ruda 1 zl)
 const QUALITY_COEF := [0.25, 0.5, 0.75, 1.0, 1.25]  ## Zmetek, Špatná, Slabá, Normální, Dobrá a výš
 
 

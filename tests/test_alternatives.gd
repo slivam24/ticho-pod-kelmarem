@@ -77,11 +77,11 @@ func _initialize() -> void:
 	check(rep.inmates == 3 and rep.staff == -1, "krytí s pravdou: vězni +3 místo +2")
 	q.state = {"q_dispute": {"status": "active", "progress": 1}}
 	rep.reset()
-	inv.gold = 5
-	check(q.choose("q_dispute", 4)[0] == "QUEST_CANT_PAY" and q.again, "bez 6 zlaťáků koupit nejde, volby zůstanou")
-	inv.gold = 6
+	inv.gold = 2
+	check(q.choose("q_dispute", 4)[0] == "QUEST_CANT_PAY" and q.again, "bez 3 zlaťáků koupit nejde, volby zůstanou")
+	inv.gold = 3
 	q.choose("q_dispute", 4)
-	check(inv.gold == 0 and rep.inmates == 1 and q.status("q_dispute") == "done", "koupit rudy: −6 zl, vězni +1")
+	check(inv.gold == 0 and rep.inmates == 1 and q.status("q_dispute") == "done", "koupit rudy: −3 zl, vězni +1")
 
 	# Úkol 3: houbový odvar (Inteligence 11) místo bylinky a Léčení
 	q.state = {"q_sick": {"status": "active", "progress": 0}}

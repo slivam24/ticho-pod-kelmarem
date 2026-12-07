@@ -57,7 +57,7 @@ const QUESTS := {
 			{"once": true, "check": {"stat": "mdr", "dc": 12},
 				"success": {"lines": ["Q2_SENSE_OK"], "again": true, "bonus": {"inmates": 1}},
 				"fail": {"lines": ["Q2_SENSE_FAIL"], "again": true}},
-			{"cost": {"gold": 6}, "lines": ["Q2_GOLD"], "rep": {"inmates": 1}},
+			{"cost": {"gold": 3}, "lines": ["Q2_GOLD"], "rep": {"inmates": 1}},
 		],
 		"reward": {"xp": 4},
 	},
@@ -141,7 +141,7 @@ const QUESTS := {
 	## Úkoly 6 až 8 jsou vedlejší (docs: Nové úkoly), k propuštění nejsou nutné. Limit 6 dní u úkolu 6 zatím není.
 	"q_supports": {
 		"title": "Q6_TITLE",
-		"gate": {"day": 8, "staff": 10, "craft": 2, "gold_alt": {"cost": 15, "waive": ["craft"], "give": {"copper_brick": 3}, "xp": 4}},
+		"gate": {"day": 8, "staff": 10, "craft": 2, "gold_alt": {"cost": 8, "waive": ["craft"], "give": {"copper_brick": 3}, "xp": 4}},
 		"hint": "HINT_Q6",
 		"event": "none",
 		"count": 0,

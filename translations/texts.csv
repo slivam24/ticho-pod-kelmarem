@@ -909,7 +909,7 @@ Q1_ALT_ASK,Vyptat se vězňů na krumpáč
 Q1_ALT_OK,"Po chvíli vyptávání se Jirka přizná: krumpáč našel u jižní stěny a schoval ho pod pryčnu. Vrátí ti ho."
 Q1_ALT_FAIL,"Nikdo nic neviděl, nebo to aspoň neřekne. Ztratil jsi čas. Zkusit to můžeš zase zítra, nebo se podívej do dolů."
 Q2_CHOICE_SENSE,"Vycítit, kdo lže"
-Q2_CHOICE_GOLD,Koupit Jirkovi 3 rudy (6 zlaťáků)
+Q2_CHOICE_GOLD,Koupit Jirkovi 3 rudy (3 zlaťáky)
 Q2_SENSE_OK,"Zavřeš oči a posloucháš. Hruboš mluví pravdu jen napůl, Jirka se bojí. Teď víš, jak to bylo. Co uděláš?"
 Q2_SENSE_FAIL,"Posloucháš, ale v hlavě máš jen šum. Budeš se muset rozhodnout naslepo."
 Q2_GOLD,"Koupíš Jirkovi tři rudy od strážného. Jirka má normu, Hruboš nemá důvod se hádat a spor se rozplyne."

@@ -4,7 +4,7 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
-**Levnější ruda** (uživatel: „sniž cenu rudy a uvidíme“): výkup u Grima 2 → 1 zl, u Pištíka 3 → 2 zl (od vězňů +30 4 → 3). Proč: Mistrovský krumpáč šel koupit už 10. den. Reputace u stráží výkup rudy po zaokrouhlení nemění. Původní důvod pro 2 zl (1 by prodej zbavil smyslu) se ověří hrou.
+**Levnější ruda** (uživatel: „sniž cenu rudy a uvidíme“): výkup u Grima 2 → 1 zl, u Pištíka 3 → 2 zl (od vězňů +30 4 → 3). Proč: Mistrovský krumpáč šel koupit už 10. den. Reputace u stráží výkup rudy po zaokrouhlení nemění. Původní důvod pro 2 zl (1 by prodej zbavil smyslu) se ověří hrou. S rudou zlevnilo, co z ní vychází (uživatel): prsten 24 → 12 (Strážce a Many 30 → 15), Pevná vesta 60 → 54 (drát), 3 cihly od Lubora 15 → 8 zl, Jirkovy 3 rudy 6 → 3 zl. Odměny úkolů a ceny u Grima zůstaly, z rudy se nepočítají.
 
 **Připomínky z hraní** (uživatel)
 - Krumpáče kreslené nastojato s hroty na obou stranách, vězeňská košile s krátkými rukávy a pruhy. Proč: krumpáče vypadaly jako kosa.

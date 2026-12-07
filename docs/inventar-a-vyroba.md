@@ -104,7 +104,7 @@ Dílna na jižní zdi nádvoří, vede ji Lubor Šik (stráže). Příběh a sto
 
 ## Prodej a zakázky
 
-- **Prodej** (uživatel: ano, ale levně): Grim vykoupí hotové kusy za 50 % hodnoty × kvalita (Zmetek 25 %, Špatná 50 %, Slabá 75 %, Normální 100 %, Dobrá 125 %) × stav odolnosti, Charisma +3 % za bod. Polotovary a kořist ne. Hodnoty: čapka a hadrové rukavice 6, boty 15, kožené rukavice 18, přilba 24, vesta 36, Pevná vesta 60, prsten 24. Proč levně: prodej je nouzová cesta, vydělává se na zakázkách.
+- **Prodej** (uživatel: ano, ale levně): Grim vykoupí hotové kusy za 50 % hodnoty × kvalita (Zmetek 25 %, Špatná 50 %, Slabá 75 %, Normální 100 %, Dobrá 125 %) × stav odolnosti, Charisma +3 % za bod. Polotovary a kořist ne. Hodnoty: čapka a hadrové rukavice 6, boty 15, kožené rukavice 18, přilba 24, vesta 36, Pevná vesta 54, prsten 12 (Strážce a Many 15; prsten a drát = 2 × výkup rudy v nich, uživatel 7. 12. 2026 po zlevnění rudy). Proč levně: prodej je nouzová cesta, vydělává se na zakázkách.
 - **Zakázky** (uživatel zadal, obsah Claude): v rozhovoru, nejvýš 2 aktivní (od Charismy +3 tři), limit ve dnech, nový nenošený kus. Normální platí plnou hodnotu, Slabá 75 %, Dobrá +25 % a +1 reputace, Charisma +3 % za bod. Splnění +2 (Normální +3), nesplnění −2. Proč stejná ztráta jako zisk: limit má mít váhu a výroba nemá být farma reputace.
 
 | # | Zadavatel | Zakázka | Min. kvalita | Limit | Odemkne se |

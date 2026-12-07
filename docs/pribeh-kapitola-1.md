@@ -82,7 +82,7 @@ Zadal uživatel: úkoly se nesmějí dát všechny první den. Obsah Claude.
 | LP | Lepší polévka | Jirka | den 5 | úkol 2, vězni ≥ +10 |
 | 3 | Nemocný spoluvězeň | Hanuš | den 6 | Š1, úroveň 3, těžba 4 (nebo 20 zl na lektvar) |
 | 4 | Balík pro pašeráka | Pištík | den 7 | úkol 1, vězni ≥ +10 (nebo 15 zl za záruku) |
-| 6 | Podpěry pro štolu | Valek | den 8 | stráže ≥ +10, Výroba 2 (nebo 3 cihly od Lubora za 15 zl) |
+| 6 | Podpěry pro štolu | Valek | den 8 | stráže ≥ +10, Výroba 2 (nebo 3 cihly od Lubora za 8 zl) |
 | 7 | Hlášení o škůdcích | Valek | den 9 | stráže ≥ +15 nebo úkol 6, těžba 4, úroveň 3 |
 | 8 | Stopa po předchozím vězni | Dorgan | den 12 | vězni ≥ +30 (nebo 30 zl Pištíkovi), těžba 7 |
 | 5 | Krysí hnízdo v tunelu | Valek nebo Dorgan | den 14 | úroveň 5, stráže ≥ +50 nebo vězni ≥ +40, úkol 1, Š5 |

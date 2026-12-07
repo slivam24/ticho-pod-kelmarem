@@ -47,11 +47,11 @@ func _initialize() -> void:
 	q.choose("q_package", 0)  # předat Pištíkovi
 	check(q.status("q_package") == "done" and hero.xp == xp + 3, "úkol 4 za záruku: 3 zkušenosti")
 
-	# Úkol 6: Výroba 2 ještě není, cihly od Lubora za 15 zlaťáků
+	# Úkol 6: Výroba 2 ještě není, cihly od Lubora za 8 zlaťáků
 	day.day = 8
 	rep.staff = 10
-	inv.gold = 15
-	check(q.available("q_supports"), "úkol 6: 15 zlaťáků nahradí Výrobu 2")
+	inv.gold = 8
+	check(q.available("q_supports"), "úkol 6: 8 zlaťáků nahradí Výrobu 2")
 	q.talk("q_supports")
 	check(inv.count("copper_brick") == 3 and q.is_complete("q_supports"), "cihly dostane při přijetí")
 	q.talk("q_supports")
