@@ -15,8 +15,8 @@ func _initialize() -> void:
 	var inv = root.get_node("Inventory")
 
 	# Ceny a reputace
-	check(Shop.buy_price("potion_healing") == 20 and Shop.sell_price("potion_healing") == 10 and Shop.sell_price("ore") == 2, "ceny: lektvar 20/10, ruda 2")
-	check(Shop.buy_price("potion_healing", 20) == 18 and Shop.sell_price("ore", 20) == 2, "reputace +20: lektvar o 10 % levnější, ruda zaokrouhlená dolů")
+	check(Shop.buy_price("potion_healing") == 20 and Shop.sell_price("potion_healing") == 10 and Shop.sell_price("ore") == 1, "ceny: lektvar 20/10, ruda 1")
+	check(Shop.buy_price("potion_healing", 20) == 18 and Shop.sell_price("ore", 20) == 1, "reputace +20: lektvar o 10 % levnější, ruda zaokrouhlená dolů")
 	check(Shop.buy_price("potion_healing", 100) == 15 and Shop.buy_price("potion_healing", -100) == 25, "strop ±25 %")
 	check(Shop.buy_price("potion_healing", 9) == 20 and Shop.buy_price("potion_healing", -15) == 21, "počítá se po celých 10 bodech, nahoru zaokrouhlená přirážka")
 	check(Shop.sell_price("ore", -100) == 1, "výkup aspoň 1 zlaťák")
@@ -26,8 +26,8 @@ func _initialize() -> void:
 	inv.reset()
 	check(inv.gold == 0, "začátek s 0 zlaťáky")
 	check(not Shop.buy(inv, "potion_healing") and inv.count("potion_healing") == 0, "bez peněz nic nekoupí")
-	inv.add("ore", 12)
-	check(Shop.sell(inv, "ore", 10) and inv.gold == 20 and inv.count("ore") == 2, "prodej 10 rudy = 20 zlaťáků")
+	inv.add("ore", 22)
+	check(Shop.sell(inv, "ore", 20) and inv.gold == 20 and inv.count("ore") == 2, "prodej 20 rudy = 20 zlaťáků")
 	check(not Shop.sell(inv, "ore", 3) and inv.gold == 20, "nejde prodat víc, než má")
 	check(Shop.buy(inv, "potion_healing") and inv.gold == 0 and inv.count("potion_healing") == 1, "koupě lektvaru za 20")
 	check(not Shop.buy(inv, "ore"), "rudu obchodník neprodává")
@@ -75,17 +75,17 @@ func _initialize() -> void:
 	e_key.pressed = true
 	ui._unhandled_input(e_key)
 	texts = ui.list.get_children().map(func(b): return b.text)
-	check(ui.tab == 1 and texts == ["Suroviny:", "Ruda ×5  (2 zl/ks)", "Ruda: vše (10 zl)"], "E: záložka Prodej: %s" % [texts])
+	check(ui.tab == 1 and texts == ["Suroviny:", "Ruda ×5  (1 zl/ks)", "Ruda: vše (5 zl)"], "E: záložka Prodej: %s" % [texts])
 	ui.sell("ore", 5)
-	check(inv.gold == 10 and ui.detail.text == "Prodáno: Ruda ×5 za 10 zl." and UiList.buttons(ui.list).is_empty(), "prodej všeho z obrazovky")
+	check(inv.gold == 5 and ui.detail.text == "Prodáno: Ruda ×5 za 5 zl." and UiList.buttons(ui.list).is_empty(), "prodej všeho z obrazovky")
 	ui.tab = 0
 	ui._refresh()
 	ui.buy("potion_healing")
-	check(inv.count("potion_healing") == 0 and ui.detail.text == "Na Léčivý lektvar nemáš dost zlaťáků: stojí 20 zl, máš 10 zl." and ui.detail.get_theme_color("font_color") == ui.BAD, "hláška při nedostatku peněz (červeně, s důvodem)")
+	check(inv.count("potion_healing") == 0 and ui.detail.text == "Na Léčivý lektvar nemáš dost zlaťáků: stojí 20 zl, máš 5 zl." and ui.detail.get_theme_color("font_color") == ui.BAD, "hláška při nedostatku peněz (červeně, s důvodem)")
 	var bread: Button = UiList.buttons(ui.list)[3]
 	bread.grab_focus()
 	ui.buy("bread_cheese")
-	check(inv.count("bread_cheese") == 1 and ui.detail.text == "Koupeno: Chléb se sýrem. Máš 1 ks, zbývá 7 zl." and UiList.buttons(ui.list).find(ui.get_viewport().gui_get_focus_owner()) == 3, "koupě: hláška a fokus zůstane na zboží")
+	check(inv.count("bread_cheese") == 1 and ui.detail.text == "Koupeno: Chléb se sýrem. Máš 1 ks, zbývá 2 zl." and UiList.buttons(ui.list).find(ui.get_viewport().gui_get_focus_owner()) == 3, "koupě: hláška a fokus zůstane na zboží")
 	var gold: int = inv.gold
 	for i in inv.SLOTS:
 		inv.items["fake_%d" % i] = 1

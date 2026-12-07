@@ -5,7 +5,7 @@ class_name ItemData
 ## energy, mana: pevná obnova (rozhodnuto 4. 12. 2026, docs: Energie, den a jídlo).
 
 const ITEMS := {
-	"ore": {"name": "IT_ORE", "desc": "IT_ORE_DESC", "kind": "material", "sell": 2, "icon": "res://assets/ninja/objects/GemYellow.png"},
+	"ore": {"name": "IT_ORE", "desc": "IT_ORE_DESC", "kind": "material", "sell": 1, "icon": "res://assets/ninja/objects/GemYellow.png"},
 	# Potion of Healing z D&D SRD 5.2.1 (CC-BY-4.0): 2d4 + 2.
 	"potion_healing": {"name": "IT_POTION_HEALING", "desc": "IT_POTION_HEALING_DESC", "kind": "consumable", "hp": [2, 4, 2], "buy": 20, "sell": 10, "icon": "res://assets/ninja/objects/LifePot.png"},
 	"potion_energy": {"name": "IT_POTION_ENERGY", "desc": "IT_POTION_ENERGY_DESC", "kind": "consumable", "energy": 4, "buy": 15, "sell": 7, "icon": "res://assets/ninja/objects/MilkPot.png"},

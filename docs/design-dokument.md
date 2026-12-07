@@ -97,10 +97,10 @@ Bereme z D&D SRD, co jde, čísla zmenšená.
 ## Ekonomika a norma
 
 - **Norma = 2 × úroveň těžby**, určí se ráno a odevzdává se celá najednou Grimovi. Odevzdání +1 u stráží, nesplnění −1. Dokud není odevzdaná, prodat jde jen přebytek. Zásoba nemá limit.
-- **Měna zlaťáky,** na začátku 0. Výkup rudy 2 zl za kus. Proč: 1 by prodej zbavil smyslu, 5 by peníze brzy přestaly něco znamenat.
+- **Měna zlaťáky,** na začátku 0. Výkup rudy 1 zl za kus (uživatel 7. 12. 2026, dřív 2). Proč: při 2 zl šel Mistrovský krumpáč koupit už 10. den; ověřuje se hrou.
 - **Obchodník Grim Taler,** neomezené zásoby. Reputace u stráží mění ceny o 5 % za 10 bodů (nejvýš 25 %). Černý trh u Pištíka po úkolu 4.
 - Obsah se odemyká rozhovory a událostmi.
-- [OTEVŘENÉ] Přebytek mědi u hráče, který jen těží (od úrovně 7 asi 30 a víc kusů za den proti normě 14 až 20): zvednout normu, snížit výkup, nebo nechat. Ověřit hrou.
+- [OTEVŘENÉ] Přebytek mědi u hráče, který jen těží (od úrovně 7 asi 30 a víc kusů za den proti normě 14 až 20): výkup snížen na 1 zl (uživatel 7. 12. 2026), jestli stačí nebo zvednout i normu, ověřit hrou.
 
 ## Těžba
 

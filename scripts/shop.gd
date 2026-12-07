@@ -5,8 +5,8 @@ const GOODS: Array[String] = ["potion_healing", "potion_energy", "potion_mana", 
 const REP_STEP := 0.05  ## každých 10 bodů reputace ±5 %
 const REP_CAP := 0.25
 const BLACK_RISK := 0.1  ## šance, že stráže při návštěvě černého trhu něco zahlédnou
-const BLACK_ORE := 3  ## rudu Pištík vykupuje dráž než obchodník
-const BLACK_ORE_FRIEND := 4  ## při reputaci u vězňů 30+
+const BLACK_ORE := 2  ## rudu Pištík vykupuje dráž než obchodník
+const BLACK_ORE_FRIEND := 3  ## při reputaci u vězňů 30+
 ## Hodnota hotových kusů (základ prodeje i zakázek, docs: Prodej vyrobených kusů).
 const PIECE_VALUE := {"cloth_cap": 6, "rag_gloves": 6, "leather_boots": 15, "leather_gloves": 18, "leather_helmet": 24, "leather_vest": 36, "sturdy_vest": 60,
 		"ring_sil": 24, "ring_obr": 24, "ring_odl": 24, "ring_int": 24, "ring_mdr": 24, "ring_cha": 24, "ring_endurance": 24,

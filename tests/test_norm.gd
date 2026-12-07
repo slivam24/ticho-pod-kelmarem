@@ -91,7 +91,7 @@ func _initialize() -> void:
 	ui.tab = 1
 	ui._refresh()
 	texts = ui.list.get_children().map(func(b): return b.text)
-	check(texts[1] == "Odevzdat normu: 2 rudy (máš 3)" and texts[-1] == "Ruda ×1  (2 zl/ks)" and texts[-2] == "Suroviny:", "záložka Prodej s normou: %s" % [texts])
+	check(texts[1] == "Odevzdat normu: 2 rudy (máš 3)" and texts[-1] == "Ruda ×1  (1 zl/ks)" and texts[-2] == "Suroviny:", "záložka Prodej s normou: %s" % [texts])
 	ui.tab = 0
 	ui.deliver()
 	check(day.norm_done and ui.detail.text == "Norma převzata. Dobrá práce, vězni." and ui.list.get_child(0).text == "Lektvary:", "odevzdání z obrazovky obchodu")

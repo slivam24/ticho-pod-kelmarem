@@ -223,14 +223,14 @@ func _initialize() -> void:
 	main._on_player_interact(pistik)
 	check(main.shop_ui.visible and main.shop_ui.black, "Pištík otevře černý trh")
 	var texts: Array = UiList.buttons(main.shop_ui.list).map(func(b): return b.text)
-	check(texts.size() == 2 and texts[0].contains("Ruda") and texts[0].contains("2") and texts[0].contains("3"), "jen výkup rudy mimo normu za 3: " + str(texts))
+	check(texts.size() == 2 and texts[0].contains("Ruda") and texts[0].contains("2 zl/ks"), "jen výkup rudy mimo normu za 2: " + str(texts))
 	main.shop_ui.sell("ore", 2)
-	check(inv.gold == 6 and inv.count("ore") == 2, "prodáno 2 rudy za 6 zlaťáků, norma zůstala")
+	check(inv.gold == 4 and inv.count("ore") == 2, "prodáno 2 rudy za 4 zlaťáky, norma zůstala")
 	main.shop_ui.hide()
 	main.shop_ui.closed.emit()
 	await process_frame
 	rep.inmates = 30
-	check(Shop.black_price(rep.inmates) == 4 and Shop.black_price(29) == 3, "od +30 u vězňů za 4")
+	check(Shop.black_price(rep.inmates) == 3 and Shop.black_price(29) == 2, "od +30 u vězňů za 3")
 	var seen := 0
 	for i in 300:
 		rep.staff = 0
