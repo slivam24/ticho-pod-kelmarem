@@ -60,8 +60,8 @@ func buy(id: String) -> void:
 
 
 func sell(id: String, amount: int) -> void:
-	var price := _price(id) * amount
-	var ok := Shop.sell(Inventory, id, amount, Reputation.staff, Day.reserved(), _price(id) if black else 0)
+	var price := _total(id, amount)
+	var ok := Shop.sell(Inventory, id, amount, Reputation.staff, Day.reserved(), _price(id) if black else 0, Hero.mod("cha"))
 	_refresh()
 	if ok:
 		Sound.sfx("coin")
@@ -69,7 +69,37 @@ func sell(id: String, amount: int) -> void:
 
 
 func _price(id: String) -> int:
-	return Shop.black_price(Reputation.inmates) if black else Shop.sell_price(id, Reputation.staff)
+	if black:
+		return Shop.black_price(Reputation.inmates) if id == "ore" else Shop.BLACK_BUY[id]
+	return Shop.sell_price(id, Reputation.staff)
+
+
+func _total(id: String, amount: int) -> int:
+	return Shop.sell_total(id, amount, Reputation.staff, Hero.mod("cha"), _price(id) if black else 0)
+
+
+## Kolik ocasů velkých krys ještě chybí do Hlášení o škůdcích (Pištík prodá jen tolik, docs: alternativa úkolu 7).
+func tails_needed() -> int:
+	if not Quests.wants("q_pests"):
+		return 0
+	return maxi(0, Quests.QUESTS.q_pests.count - Quests.state.q_pests.progress - Inventory.count("big_rat_tail"))
+
+
+func buy_tail() -> void:
+	if tails_needed() <= 0:
+		return
+	if Inventory.gold < Shop.BLACK_TAIL:
+		_say(tr("SHOP_NO_GOLD") % [tr("IT_BIG_RAT_TAIL"), Shop.BLACK_TAIL, Inventory.gold], BAD)
+		return
+	Inventory.gold -= Shop.BLACK_TAIL
+	Inventory.add("big_rat_tail")
+	Sound.sfx("coin")
+	var caught := Reputation.rng.randf() < Shop.BLACK_TAIL_RISK
+	if caught:
+		Reputation.act("black_market_caught")
+	_refresh()
+	_say(tr("BLACK_TAIL_BOUGHT") % Inventory.count("big_rat_tail") + ("
+" + tr("BLACK_TAIL_CAUGHT") if caught else ""), BAD if caught else GOOD)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -119,8 +149,11 @@ func _refresh() -> void:
 		UiList.keep($Scroll, list, index, scroll_value)
 		return
 	# výkup: předměty a kusy vybavení dohromady, seskupené podle druhu
+	if black and tails_needed() > 0:
+		UiList.header(list, tr("BLACK_H_TAILS"))
+		_add(tr("BLACK_TAIL") % Shop.BLACK_TAIL, buy_tail, "big_rat_tail")
 	var offers := []
-	for id in (["ore"] if black else Inventory.items.keys()):
+	for id in (["ore"] + Shop.BLACK_BUY.keys() if black else Inventory.items.keys()):
 		var n := Shop.sellable(Inventory, id, Day.reserved())
 		if n > 0:
 			offers.append({"id": id, "n": n})
@@ -141,7 +174,7 @@ func _refresh() -> void:
 			else:
 				_add(tr("SHOP_SELL") % [nm, o.n, _price(o.id)], sell.bind(o.id, 1), o.id)
 				if o.n > 1:
-					_add(tr("SHOP_SELL_ALL") % [nm, _price(o.id) * o.n], sell.bind(o.id, o.n), o.id)
+					_add(tr("SHOP_SELL_ALL") % [nm, _total(o.id, o.n)], sell.bind(o.id, o.n), o.id)
 	if not UiList.keep($Scroll, list, index, scroll_value):
 		detail.text = tr("BLACK_NOTHING" if black else "SHOP_NOTHING_SELL")
 

@@ -221,6 +221,31 @@ func _initialize() -> void:
 		main.workshop_ui.hide()
 	for p in worn:
 		gear.owned.erase(p)
+	# okno výsledku: nejdelší výroba (Pevná vesta se všemi bonusy a novou úrovní), oprava a rozebrání tří prstenů
+	var ws = main.workshop_ui
+	root.get_node("Sound").result_full = true
+	var vest := {"uid": 0, "id": "sturdy_vest", "q": 5, "dur": 63, "max": 63}
+	ws.open("sewing")
+	ws.show_result(tr("RES_TITLE_CRAFT"), PackedStringArray(["3× " + tr("IT_STURDY_VEST"), tr("RES_QUALITY") % [tr("Q_GOOD"), 100],
+			tr("RES_STATS") % [", ".join(ws.Help.effects("sturdy_vest", vest)), 63, 63],
+			tr("RES_USED") % (ws.items_text({"tanned_leather": 17, "copper_wire": 6}) + ", " + tr("RES_ENERGY") % 1),
+			tr("CRAFT_BONUS_SMOOTH_DONE"), tr("CRAFT_BONUS_NO_WASTE_DONE") % tr("IT_TANNED_LEATHER"), tr("CRAFT_BONUS_MASTER_DONE"),
+			tr("RES_XP") % 36 + " " + tr("RES_LEVEL") % 10]), "")
+	await process_frame
+	check_fit(ws, "okno výsledku: výroba")
+	ws.close_result()
+	ws.show_result(tr("RES_TITLE_SALVAGE"), PackedStringArray(["3× %s (%s)" % [tr("IT_RING_ENDURANCE"), ", ".join([tr("Q_EXCELLENT") + " 45/45", tr("Q_SCRAP") + " 0/12", tr("Q_NORMAL") + " 30/30"])],
+			tr("RES_PUT") % ws.items_text({"copper_wire": 12}), tr("RES_GOT") % ws.items_text({"copper_wire": 6}),
+			tr("RES_LOST") % ws.items_text({"copper_wire": 6}), tr("RES_USED") % tr("RES_ENERGY") % 1]), "")
+	await process_frame
+	check_fit(ws, "okno výsledku: rozebrání")
+	ws.close_result()
+	ws.show_result(tr("RES_TITLE_REPAIR"), PackedStringArray(["%s (%s)" % [tr("IT_RING_ENDURANCE"), tr("Q_EXCELLENT")],
+			tr("RES_DUR") % [12, 41, 41, 45, 41], tr("RES_USED") % "1× %s, %s, %s" % [tr("IT_COPPER_WIRE"), tr("RES_ENERGY") % 1, tr("RES_ACC") % 100]]), "")
+	await process_frame
+	check_fit(ws, "okno výsledku: oprava")
+	ws.close_result()
+	ws.hide()
 
 	var cg = main.get_node("CraftGame")  # minihry výroby: nápověda a řádek surovin
 	for r in [["drum", "tan"], ["heat", "smelt"], ["heat", "steak"], ["tension", "draw"], ["ring", "ring_mdr"], ["stitch", "sturdy_vest"]]:

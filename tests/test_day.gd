@@ -35,7 +35,7 @@ func _initialize() -> void:
 	day.meditated = false
 	c.meditated = false
 	day.meditate()
-	check(c.energy == c.max_energy + 4, "meditace po snídani přidá +2 i nad maximum, nic nevezme")
+	check(c.energy == c.max_energy + 5, "meditace po snídani přidá +3 (Moudrost +3) i nad maximum, nic nevezme")
 	c.energy = 5
 	day.enter_mine()
 	check(day.phase() == "mining", "vstup do dolů = těžba")

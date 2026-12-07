@@ -254,8 +254,8 @@ REWARD_GOLD,zlaťáky +%d
 REWARD_REP_STAFF,reputace u stráží %+d
 REWARD_REP_INMATES,reputace u vězňů %+d
 PICKUP_FOUND,Našel jsi: %s
-BLACK_WELCOME,"Rudu beru, víc nechci vědět. A rychle, než se někdo podívá."
-BLACK_NOTHING,"Nemáš rudu navíc. Normu ti nevezmu, to by si všimli."
+BLACK_WELCOME,"Rudu a houby beru, víc nechci vědět. A rychle, než se někdo podívá."
+BLACK_NOTHING,"Nemáš rudu navíc ani houby. Normu ti nevezmu, to by si všimli."
 BLACK_CAUGHT,Stráž si všimla tvého obchodu s Pištíkem.
 BLACK_SHUT,"S donašečem neobchoduju. Až o tobě budou vězni zase mluvit dobře, možná si to rozmyslím."
 EN_BIG_RAT,Velká krysa
@@ -623,7 +623,7 @@ V5_PROGRESS,"Prsten vytrvalosti, aspoň Slabá."
 V5_TURN_IN,"Prsten drží. Od teď ti opravy zlevním na polovinu."
 V5_DONE,"Dobrá práce, kolego."
 WORKSHOP_TITLE,"%s · %d zl · Výroba %d (%d)"
-WORKSHOP_HINT,"Enter: vyrobit / opravit   Esc: zavřít"
+WORKSHOP_HINT,"Enter: vyrobit / opravit / rozebrat   ←/→: dávka   Esc: zavřít"
 WORKSHOP_H_REPAIR,Oprava u Lubora:
 WORKSHOP_H_MAKE,%s:
 WORKSHOP_H_TABLE,Oprava na stole:
@@ -730,12 +730,12 @@ HELP_BOLT_HIT,Blesk na krysu
 HELP_CURE,Léčení
 HELP_STAT_HEAD,"%s %+d"
 HELP_AFFECTS,Ovlivňuje:
-HELP_STAT_SIL,"Úder (zásah a poškození 2d8 + 2× Síla), zelenou zónu těžby a minihru Napětí (+2 % za bod)."
+HELP_STAT_SIL,"Úder (zásah a poškození 2d8 + 2× Síla), zelenou zónu těžby a minihru Napětí (+2 % za bod), úder do ložiska (+1 za 2 body) a místa v batohu (+1 za 2 body)."
 HELP_STAT_OBR,"Obranu (10 + Obratnost), pořadí v boji, útěk, plížení, pomalejší ukazatel těžby, minihru Steh a bonus Bez odpadu."
 HELP_STAT_ODL,"Životy (8 + Odolnost + 7 za každou další úroveň), energii (10 + Odolnost) a minihru Žár (+2 % za bod)."
-HELP_STAT_MDR,"Sílu kouzel (Léčení, Blesk, Bouře: zásah a +1 za bod), manu (2 + 2× úroveň + Moudrost), minihru Buben a bonus Dar ducha."
-HELP_STAT_INT,"Minihru Kroužek (+2 % za bod), bonusy Hladký krok a Mistrovské dílo ve výrobě (5 % za bod, nejvýš 30 %)."
-HELP_STAT_CHA,"Zisk reputace (+10 % za bod), odměnu zakázek a výkup vyrobených kusů (+3 % za bod), od +3 tři zakázky, rozhovory."
+HELP_STAT_MDR,"Sílu kouzel (Léčení, Blesk, Bouře: zásah a +1 za bod), manu (2 + 2× úroveň + Moudrost), minihru Buben, bonus Dar ducha a energii z první meditace dne (+1 za 2 body)."
+HELP_STAT_INT,"Minihru Kroužek (+2 % za bod), bonusy Hladký krok a Mistrovské dílo ve výrobě (5 % za bod, nejvýš 30 %), zkušenosti z lekce u Lubora (+1 za bod) a od +1 bohaté žíly vidět zdálky."
+HELP_STAT_CHA,"Zisk reputace (+10 % za bod), odměnu zakázek a výkup vyrobených kusů (+3 % za bod), cenu rudy (±3 % za bod z celé dávky), od +3 tři zakázky, rozhovory."
 HELP_PREVIEW,"%s %+d → %+d:"
 HELP_IMPROVES,Zlepšuje:
 HELP_GEAR_DEF,"Obrana +%d (nepřátelé tě trefí asi o %d %% méně)"
@@ -982,3 +982,60 @@ Q9_OFFER_2,"V dolech rostou jeskynní hřiby. Přines jich šest a kuchař z nic
 Q9_PROGRESS,"Šest jeskynních hřibů. Rostou v prvním a druhém patře dolů, mezi kameny."
 Q9_TURN_IN,"Hřiby! Kuchař se prvně mračil, ale pak přidal cibuli. Od zítřka bude snídaně stát za to."
 Q9_DONE,"Snídaně je teď k jídlu. Celá ubikace ti děkuje."
+RESULT_WINDOW,"Okno výsledku výroby: %s"
+RESULT_FULL,plné
+RESULT_SHORT,zkrácené
+RES_CLOSE,"Enter: pokračovat"
+RES_TITLE_CRAFT,Vyrobeno
+RES_TITLE_REPAIR,Opraveno
+RES_TITLE_SALVAGE,Rozebráno
+RES_QUALITY,"Kvalita: %s, přesnost %d %%"
+RES_PART,"Povedlo se %d z %d, přesnost %d %%. Zbylé suroviny ti zůstaly."
+RES_ACC,"přesnost %d %%"
+RES_STATS,"%s, odolnost %d/%d"
+RES_USED,"Spotřebováno: %s"
+RES_ENERGY,"%d energie"
+RES_XP,"Výroba +%d zk."
+RES_LEVEL,"Výroba stoupla na %d!"
+RES_DUR,"Odolnost: %d → %d z %d (maximum %d → %d)"
+RES_GOLD,"%d zl"
+RES_PUT,"Vloženo při výrobě: %s"
+RES_GOT,"Získáno: %s"
+RES_LOST,"Ztraceno: %s"
+RES_NOTHING,nic
+SALVAGE_H,Rozebrat:
+SALVAGE_BTN,"Rozebrat: %s"
+SALVAGE_INFO,"Výnos: %s. Prodej u Grima by dal %d zl."
+SALVAGE_ZERO,"Rozebrání nic nedá, surovin je v kusu málo."
+SALVAGE_PIECES,"Kusy (nejhorší první): %s"
+SALVAGE_COST,"Dávka %d z %d (←/→), 1 energie, bez minihry. Nevratné."
+SALVAGE_NO,"Tohle tady rozebrat nejde."
+SALVAGE_NEED_SPARE,"Rozebrat jde jen náhradní kus, jeden si musíš nechat."
+SALVAGE_WARN,"Pozor: %s. Enter znovu rozebere nevratně."
+SALVAGE_WARN_GOOD,kvalita Dobrá
+SALVAGE_WARN_ORDER,takový kus chce zakázka
+SALVAGE_WARN_CLOAK,šamanský plášť
+SALVAGE_DONE,"Rozebráno %d× %s, získáno: %s."
+INV_SALVAGE,"Rozebrat jde u: %s"
+ANY_STEAK,Krysí steak (jakýkoli)
+MUSHROOM_STEAK_NAME,Opéct steak s hřibem
+IT_MUSHROOM_STEAK,Houbový steak
+IT_MUSHROOM_STEAK_DESC,"Krysí steak s hřibem. Zasytí a žaludek po něm netíží, ať byl steak jakýkoli."
+BLACK_H_TAILS,Pod pultem:
+BLACK_TAIL,"Ocas velké krysy  (%d zl)"
+BLACK_TAIL_BOUGHT,"Pištík ti strčí ocas do kapsy. Velkých ocasů máš %d, Grim je započítá."
+BLACK_TAIL_CAUGHT,"Strážný viděl, co sis koupil. Stráže −5."
+S5_ALT_SHORT,Poprosit o kratší přípravu
+S5_ALT_ASK,"„Než tě pustím k bouři, musí ti blesk jít z ruky sám. Sešli ho ještě párkrát v boji.“"
+S5_ALT_OK,"Valek se na tebe dlouho dívá. „Bouři slyšíš líp, než jsem čekal. Stačí o dva blesky méně.“"
+S5_ALT_FAIL,"„Ne. Bouře nepočká na netrpělivé.“ Zkusit to můžeš zase zítra."
+QL_OTHER_WAY,"Existuje jiná cesta: %s."
+QL_WAY_PISTIK,"ocasy prodá Pištík (8 zl, riziko u stráží)"
+HELP_VEIN_STRIKE,Úder do ložiska navíc
+HELP_BAG,Míst v batohu
+HELP_MEDITATE,Energie z první meditace
+HELP_LESSON,Zkušenosti z lekce
+HELP_RICH,Bohaté žíly zdálky
+HELP_YES,ano
+HELP_NO,ne (až při těžbě)
+HELP_ORE_PRICE,Cena rudy

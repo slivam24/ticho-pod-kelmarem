@@ -7,6 +7,7 @@ extends RefCounted
 const ZONE := [0.10, 0.25]  ## šířka zóny na úrovni těžby 1 a 10
 const CROSS_TIME := [1.0, 1.6]  ## s na přejetí lišty na úrovni těžby 1 a 10
 const STRENGTH_BONUS := 0.02  ## + šířka zóny za bod Síly
+const STRENGTH_STRIKE := 2  ## úder ubere ložisku o 1 víc za každé 2 body Síly (docs: Vlastnosti, Síla)
 const DEX_SLOW := 0.03  ## o tolik pomaleji jede ukazatel za kladný bod Obratnosti (docs: další plány 2.1)
 const MAX_ZONE := 0.4
 const RAT_BASE := 0.05  ## výchozí šance (začátečnická oblast)
@@ -20,6 +21,7 @@ var center: float  ## střed zóny pro aktuální úder
 var results: Array[String] = []
 var resistance := 5  ## zbývající odolnost ložiska
 var ore_yield := 3  ## kusů mědi z vytěženého ložiska
+var strike_bonus := 0  ## o kolik víc ubere každý úder (Síla)
 var rat_base := RAT_BASE
 var hero: Combatant  ## když je zadaný, každý úder mu vezme 1 energii a těžba končí s jeho energií
 var rng: RandomNumberGenerator
@@ -31,6 +33,7 @@ func _init(level: int, strength_mod: int, rng_: RandomNumberGenerator = null, re
 	var t := (mining_level - 1) / 9.0
 	zone = clampf(lerpf(ZONE[0], ZONE[1], t) + STRENGTH_BONUS * strength_mod + zone_bonus, 0.02, MAX_ZONE)
 	cross_time = lerpf(CROSS_TIME[0], CROSS_TIME[1], t)
+	strike_bonus = maxi(0, strength_mod) / STRENGTH_STRIKE
 	resistance = rng.randi_range(resist_range.x, resist_range.y)
 	_new_zone()
 
@@ -54,10 +57,10 @@ func judge(pos: float) -> String:
 func reduction(result: String) -> int:
 	match result:
 		"hit":
-			return mining_level + 2
+			return mining_level + 2 + strike_bonus
 		"near":
-			return mining_level
-	return maxi(1, mining_level / 2)
+			return mining_level + strike_bonus
+	return maxi(1, mining_level / 2) + strike_bonus
 
 
 func strike(pos: float) -> String:

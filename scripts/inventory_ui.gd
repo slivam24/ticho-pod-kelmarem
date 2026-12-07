@@ -84,7 +84,7 @@ func _refresh_keep() -> void:
 
 
 func _refresh() -> void:
-	title.text = tr("INV_HEADER") % [Inventory.gold, Inventory.used_slots(), Inventory.SLOTS]
+	title.text = tr("INV_HEADER") % [Inventory.gold, Inventory.used_slots(), Inventory.slots()]
 	for child in list.get_children():
 		list.remove_child(child)
 		child.queue_free()
@@ -96,7 +96,7 @@ func _refresh() -> void:
 		var b := _cell(ItemData.icon(id), str(Inventory.count(id)) if Inventory.count(id) > 1 else "", Color(0.45, 0.42, 0.5))
 		b.pressed.connect(use.bind(id))
 		b.focus_entered.connect(_show_item.bind(id))
-	for i in maxi(0, Inventory.SLOTS - list.get_child_count()):
+	for i in maxi(0, Inventory.slots() - list.get_child_count()):
 		var e := Panel.new()
 		e.custom_minimum_size = Vector2(CELL, CELL)
 		e.add_theme_stylebox_override("panel", _box(Color(0.22, 0.2, 0.26)))
@@ -154,7 +154,10 @@ func _show_item(id: String) -> void:
 func _show_gear(p: Dictionary) -> void:
 	item_name.text = tr(ItemData.ITEMS[p.id].name)
 	item_name.add_theme_color_override("font_color", QUALITY_COLORS[clampi(p.q - 1, 0, 9)])
-	detail.text = Help.item_text(p.id, p) + "\n" + tr("INV_ENTER_EQUIP")
+	var where := ""
+	if Craft.can_salvage(p.id):  # kde se dá rozebrat (docs: Rozebírání)
+		where = "\n" + tr("INV_SALVAGE") % ", ".join(Craft.salvage_stations(p.id).map(func(st): return tr("STATION_" + st.to_upper())))
+	detail.text = Help.item_text(p.id, p) + where + "\n" + tr("INV_ENTER_EQUIP")
 
 
 func _gear_button(text: String, p: Dictionary, callback: Callable) -> void:

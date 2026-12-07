@@ -28,6 +28,7 @@ var map: Node2D
 
 
 var group_rng := RandomNumberGenerator.new()
+var fixed_rng: RandomNumberGenerator  ## pevná náhoda boje a těžby (robot), ve hře null
 var hunger_warned := 0  ## den, kdy Jirka naposledy upozornil na jídlo
 var intro: Node  ## Intro (scripts/intro.gd)
 var game_menu: Node  ## úvodní menu a pauza (scripts/game_menu.gd)
@@ -209,6 +210,7 @@ func load_map(path: String, cell: Vector2i, report := true) -> void:
 				node.set_group(_roll_group(map))
 			if node is Vein:
 				node.rich = group_rng.randf() < Vein.RICH_CHANCE
+				node.disguised = Hero.mod("int") < Vein.SEE_RICH_INT  # bohatou žílu pozná zdálky až Inteligence +1
 	for node in map.get_children():
 		if node is ShamanSpot and not Array(node.quests).any(func(q): return Quests.wants(q)):
 			node.free()  # stopa Š tu je, jen dokud běží její úkol
@@ -513,7 +515,7 @@ func start_battle(enemy_id: String, node: Enemy = null, extra: Array = []) -> vo
 		enemies[0].hp = maxi(1, enemies[0].hp - TRAP_DAMAGE)  # podříznuté trámy (alternativa úkolu 5)
 	for id in companions:
 		enemies.append(Combatant.from_enemy(id))
-	var battle := Battle.new([Hero.c], enemies)
+	var battle := Battle.new([Hero.c], enemies, fixed_rng)
 	Sound.music("boss" if enemy_id == "rat_mother" else "battle")
 	battle_ui.start(battle)
 	var outcome: String = await battle_ui.ended
@@ -839,6 +841,13 @@ func talk_to(npc: Npc) -> void:
 		dialog.start(npc.speaker, npc.event_lines)
 		return
 	var id := Quests.pick(npc.quests, npc.speaker) if not npc.quests.is_empty() else ""
+	var short := Quests.gate_alt_for(npc.quests) if id == "" else ""
+	if short != "":  # prosba o zkrácení spouštěče (Š5: méně Blesků, Moudrost 13)
+		var alt := Quests.gate_alt(short)
+		dialog.start(npc.speaker, PackedStringArray([alt.ask]), PackedStringArray([tr("ALT_LATER"), Hero.check_label(tr(alt.key), alt.check.stat, alt.check.dc)]))
+		var pick: int = await dialog.chosen
+		dialog.start(npc.speaker, Quests.try_gate_alt(short) if pick == 1 else PackedStringArray(["ALT_LATER_LINE"]))
+		return
 	if id == "":
 		id = npc.quest_id  # nic nového: řádky prvního úkolu (u hotového jeho "done")
 	if npc.next_quest and Quests.status(id) == "done" \
@@ -889,13 +898,14 @@ func start_mining(vein: Vein) -> void:
 	Day.pickaxe_hidden = false
 	var game: Mining
 	if map is MineArea:
-		game = Mining.new(Hero.mining_level() + Gear.mining_bonus(), Hero.mod("sil"), null, Vector2i(map.resist_min, map.resist_max), Gear.zone_bonus() / 100.0)
+		game = Mining.new(Hero.mining_level() + Gear.mining_bonus(), Hero.mod("sil"), fixed_rng, Vector2i(map.resist_min, map.resist_max), Gear.zone_bonus() / 100.0)
 		game.ore_yield = map.ore_yield + (1 if vein.rich else 0)
 		game.rat_base = map.rat_base
 	else:
-		game = Mining.new(Hero.mining_level() + Gear.mining_bonus(), Hero.mod("sil"), null, Vector2i(3, 8), Gear.zone_bonus() / 100.0)
+		game = Mining.new(Hero.mining_level() + Gear.mining_bonus(), Hero.mod("sil"), fixed_rng, Vector2i(3, 8), Gear.zone_bonus() / 100.0)
 	game.cross_time *= 1.0 + Mining.DEX_SLOW * maxi(0, Hero.mod("obr"))
 	game.hero = Hero.c
+	vein.disguised = false  # při těžbě se pozná, jestli je bohatá
 	mining_ui.start(game)
 	await mining_ui.finished
 	if game.broken():

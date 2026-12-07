@@ -5,7 +5,13 @@ signal changed
 
 var items := {}
 var gold := 0  ## zlaťáky
-const SLOTS := 24  ## míst v inventáři (stack surovin do 99 je jedno místo, vybavení po kusech)
+const SLOTS := 24  ## základ míst v inventáři (stack surovin do 99 je jedno místo, vybavení po kusech)
+const STRENGTH_SLOT := 2  ## +1 místo za každé 2 body Síly (docs: Vlastnosti, Síla)
+
+
+## Míst v batohu: základ a Síla (záporná nic nebere).
+func slots() -> int:
+	return SLOTS + maxi(0, Hero.mod("sil")) / STRENGTH_SLOT
 const STACK := 99
 
 
@@ -27,7 +33,7 @@ func add(id: String, amount := 1) -> bool:
 		return true
 	var before := used_slots()
 	items[id] = count(id) + amount
-	if used_slots() > SLOTS and used_slots() > before:
+	if used_slots() > slots() and used_slots() > before:
 		items[id] -= amount
 		if items[id] <= 0:
 			items.erase(id)

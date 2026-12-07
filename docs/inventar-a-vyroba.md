@@ -13,7 +13,7 @@ Stav: zkráceno 7. 12. 2026 na platný stav hry. Čísla jsou první odhad k lad
 
 ## Inventář a sloty
 
-- **Batoh:** 24 míst, suroviny po 99, vybavení po kuse. Úkolové věci nejdou prodat ani zahodit a nezabírají místo (proč: při plném batohu by se ztratily a úkol by nešel odevzdat). Výroba nezačne, když se výrobek nevejde. V obchodě a dílně jsou věci seskupené podle druhu.
+- **Batoh:** 24 míst a +1 za každé 2 body Síly (uživatel 7. 12. 2026), suroviny po 99, vybavení po kuse. Úkolové věci nejdou prodat ani zahodit a nezabírají místo (proč: při plném batohu by se ztratily a úkol by nešel odevzdat). Výroba nezačne, když se výrobek nevejde. V obchodě a dílně jsou věci seskupené podle druhu.
 - **Sloty:** Hlava, Tělo, Nohy, Ruce, Nástroj (krumpáč), Talisman, Plášť a 5 prstenů. Zbraň ve vězení není, „zbraní“ je krumpáč (Úder).
 - **Obrana** = 10 + Obratnost + vybavení. Rozbitý kus nedává nic.
 - **Začátek:** Vězeňská košile, kalhoty, Dřevěné cokle a Věznický krumpáč, vše nezničitelné. Proč: hráč se nikdy nezasekne bez krumpáče.
@@ -73,6 +73,24 @@ Deset stupňů, aby bylo kam růst v dalších kapitolách (uživatel). V kapito
 - **Vlastní oprava** u pracovního stolu: jedno kolo minihry materiálu, 1 materiál a 1 energie, odolnost podle přesnosti, maximum −10 % (po V3 −5 %). Proč: kus nemá žít věčně a hráč má důvod vyrábět nové.
 - **Oprava u Lubora:** úplná, 1 zl za bod (po V5 za 2 body), maximum také −10 %. Proč: zlaťáky nahrazují energii pro toho, kdo nechce minihru.
 
+## Rozebírání
+
+Zadal uživatel 7. 12. 2026, pravidla Claude. Hlavní zásada (uživatel): rozebráním se suroviny vždy ztrácejí.
+
+- **Kde:** u pracoviště materiálu, v jeho nabídce pod recepty. Kůže a látka u šicího stolu, kov a prsteny u kovadliny, Pevná vesta u obou. Batoh u kusu napíše, kde se rozebírá.
+- **Cena:** 1 energie za krok, bez minihry, bonusů a zkušeností (proč: smyčka vyrobit a rozebrat nesmí nic namnožit). Dávka šipkami ←/→ jako u hotových kusů (1 / 2 / 3 podle Výroby), bere nejhorší kusy první. Rozebírá se jen nenošený kus.
+- **Výnos:** polovina surovin skutečně vložených do kusu, dolů, bez minima. Kus si při výrobě pamatuje, co spotřeboval (ušetřená surovina z Bez odpadu = menší výnos). Kus bez záznamu: polovina receptu, nebo pevný výnos: Důlní přilba 1 cihla, Věznický krumpáč 1 cihla, Pevný a Krumpáč z minulosti 2, Mistrovský 4, vězeňská košile 1 hadr, cokle nic (dřevo ve hře není), Šamanský plášť 2 hadry a 1 kůže. Talismany nejdou.
+- **Pojistky:** krumpáč a plášť jen náhradní (jeden kus slotu musí zůstat). Dobrý kus, kus, který chce zakázka, a plášť se rozeberou až druhým Enterem po upozornění. Náhled ukáže výnos vedle ceny u Grima.
+
+## Okno výsledku
+
+Zadal uživatel 7. 12. 2026, rozvržení Claude. Po výrobě, opravě (u stolu i u Lubora) a rozebrání se místo seznamu ukáže okno a čeká na Enter. Dávka = jedno okno.
+
+- **Výroba:** co a kolik, kvalita a přesnost (u zpracování kolik z dávky se povedlo), účinky kusu a odolnost, spotřebované suroviny a energie, bonusy, zkušenosti Výroby a nová úroveň.
+- **Oprava:** kus a kvalita, odolnost před a po, nové maximum, co to stálo (materiál, energie, přesnost, nebo zlaťáky).
+- **Rozebrání:** kusy s kvalitou a stavem, vloženo, získáno, ztraceno, energie.
+- **Nastavení:** plné okno (výchozí), nebo zkrácené, jen řádek v panelu vpravo bez čekání (uživatel). Proč: dlouhá série dávek by jinak otravovala.
+
 ## Dílna a pracoviště
 
 Dílna na jižní zdi nádvoří, vede ji Lubor Šik (stráže). Příběh a stopa V1 až V5 jsou v pribeh-kapitola-1.
@@ -92,7 +110,7 @@ Dílna na jižní zdi nádvoří, vede ji Lubor Šik (stráže). Příběh a sto
 
 - **Šipka** po kroku ukáže pracoviště, kde řetězec pokračuje. Vypíná se v Nastavení.
 - Pracoviště se v kapitole 1 nevylepšují (uživatel). Nápad na později: měch, napínák, průvlak u Lubora.
-- **Lekce:** od V1 jednou denně 10 zl za 5 bodů Výroby, bez energie, strop podle stopy V (po V1 do Výroby 3, po V2 do 5, po V4 do 7). Proč: zlaťáky nahrazují energii, ale stropem nejde Výrobu jen koupit.
+- **Lekce:** od V1 jednou denně 10 zl za 5 bodů Výroby a +1 za každý bod Inteligence (uživatel 7. 12. 2026), bez energie, strop podle stopy V (po V1 do Výroby 3, po V2 do 5, po V4 do 7). Proč: zlaťáky nahrazují energii, ale stropem nejde Výrobu jen koupit.
 - **Úkoly V1 až V5** nepovinné: zkušenosti, Pečlivá oprava (V3), sleva oprav na polovinu (V5).
 
 ## Výroba
@@ -122,9 +140,10 @@ Všechny zakázky chtějí asi 31 energie a 16 kůží, hráč musí vybírat. R
 ## Jídlo, vaření a houby
 
 - **Dvě jídla denně** (uživatel): snídaně v jídelně ráno zdarma (+2 energie i nad maximum, +2 životy, po Lepší polévce +3) a nejvýš jedno další jídlo z batohu kdykoli mimo boj. Kdo za den nejí, je **Hladový**: ráno jen polovina energie, dokud se nenají. Proč: spánek doplňuje vše, jídlo by jinak nemělo smysl, a jídlo nejde kupovat jako levná energie.
-- **Druhé jídlo:** Chléb se sýrem 3 zl (+3 energie), Dušené maso 8 zl (+2 energie, +1 Síla), Houbová polévka (+2 energie, +4 životy), krysí steak podle kvality.
+- **Druhé jídlo:** Chléb se sýrem 3 zl (+3 energie), Dušené maso 8 zl (+2 energie, +1 Síla), Houbová polévka (+2 energie, +4 životy), krysí steak podle kvality, Houbový steak (+3 energie).
 - **Krysí steak** (uživatel): 1 maso → 1 steak u pece, Výroba 2. Zmetek ráno −3 energie (Těžký žaludek), Špatná −1, Slabá jen nasytí, Normální +3. Vaření je krok Výroby, ne vlastní dovednost (proč: malé systémy). Maso nehnije (hlídat stáří kusů by bylo složité).
-- **Houby** (uživatel): Jeskynní hřib (oblast 1: 4, oblast 2: 3) a Svítivka (oblast 2: 2, oblast 3: 4) rostou na volné podlaze každý den jinde, sebraná až další den. Sběr je zdarma. Recepty u pece (Výroba 2): polévka (3 hřiby), odvar (2 hřiby, léčí 1d4 + 1, vyléčí Hanuše), Svítivkový nálev (3 svítivky, +4 many). Svítivka z batohu zvětší světlo v dolech. Vykupuje jen Grim (1 a 2 zl).
+- **Houbový steak** (uživatel 7. 12. 2026): jakýkoli krysí steak (spotřebuje se nejhorší) a 1 hřib u pece, Výroba 4. Vždy +3 energie a Těžký žaludek po něm nenastane. Proč: spálený steak jde zachránit hřibem.
+- **Houby** (uživatel): Jeskynní hřib (oblast 1: 4, oblast 2: 3) a Svítivka (oblast 2: 2, oblast 3: 4) rostou na volné podlaze každý den jinde, sebraná až další den. Sběr je zdarma. Recepty u pece (Výroba 2): polévka (3 hřiby), odvar (2 hřiby, léčí 1d4 + 1, vyléčí Hanuše), Svítivkový nálev (3 svítivky, +4 many). Svítivka z batohu zvětší světlo v dolech. Grim je vykupuje za 1 a 2 zl, Pištík dráž za 2 a 3 zl (uživatel 7. 12. 2026).
 - **Kamarád Jirka** (uživatel zadal, podrobnosti Claude) podle reputace u vězňů: od +10 ráno připomene, že hrdina nejedl, od +20 večer prodá steak Slabá za 4 zl, od +40 dá Normální zdarma. Proč: hlad se projeví až po spánku a hráč na něj snadno zapomene.
 
 ## Otevřené otázky

@@ -95,7 +95,16 @@ func _initialize() -> void:
 	var inv = root.get_node("Inventory")
 	inv.reset()
 	var veins3: Array = main.map.get_children().filter(func(n): return n is Vein)
-	check(veins3.all(func(v): return v.get_node("Rock").texture == (Vein.RICH_TEX if v.rich else Vein.POOR_TEX)), "bohatá a chudá ložiska mají vlastní obrázek")
+	check(veins3.all(func(v): return v.disguised and v.get_node("Rock").texture == Vein.POOR_TEX), "Inteligence 0: bohatá žíla vypadá zdálky jako chudá")
+	for v in veins3:
+		v.disguised = false
+	check(veins3.all(func(v): return v.get_node("Rock").texture == (Vein.RICH_TEX if v.rich else Vein.POOR_TEX)), "odhalená bohatá a chudá ložiska mají vlastní obrázek")
+	root.get_node("Hero").points["int"] = 1
+	main.load_map("res://scenes/maps/mine3.tscn", Vector2i(12, 4))
+	await process_frame
+	check(main.map.get_children().filter(func(n): return n is Vein).all(func(v): return not v.disguised), "Inteligence +1: bohaté žíly vidět zdálky")
+	root.get_node("Hero").points.erase("int")
+	veins3 = main.map.get_children().filter(func(n): return n is Vein)
 	for v in veins3:
 		v.rich = false
 	main._on_player_interact(Vector2i(12, 3))

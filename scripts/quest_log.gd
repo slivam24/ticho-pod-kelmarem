@@ -115,6 +115,9 @@ func describe(id: String) -> String:
 	if q.count > 1:
 		lines.append(tr("QL_PROGRESS") % [Quests.state[id].progress, q.count])
 	lines.append(tr("QL_GIVER") % giver)
+	var ways := Quests.other_ways(id)
+	if not ways.is_empty():
+		lines.append(tr("QL_OTHER_WAY") % ", ".join(ways))
 	return "\n".join(lines)
 
 

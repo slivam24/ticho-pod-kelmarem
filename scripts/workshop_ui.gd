@@ -4,6 +4,8 @@ extends CanvasLayer
 
 signal closed
 
+const Help = preload("res://scripts/help.gd")
+
 const LESSON_PRICE := 10
 const LESSON_XP := 5
 
@@ -18,9 +20,77 @@ signal crafted(item: String)  ## hotový krok výroby (šipka k dalšímu pracov
 @onready var item_name: Label = $Name
 
 
+var result: ColorRect  ## okno výsledku po výrobě, opravě a rozebrání (docs: inventar-a-vyroba, Okno výsledku)
+var result_title: Label
+var result_text: Label
+var _armed := ""  ## rozebrání s upozorněním: druhý Enter na stejném druhu ho provede
+
+
 func _ready() -> void:
 	add_to_group("modal")
+	result = ColorRect.new()
+	result.color = Color(0.13, 0.12, 0.16, 1)
+	result.position = Vector2(20, 16)
+	result.size = Vector2(280, 148)
+	add_child(result)
+	var frame := ReferenceRect.new()
+	frame.border_color = Color(1, 0.85, 0.4)
+	frame.editor_only = false
+	frame.set_anchors_preset(Control.PRESET_FULL_RECT)
+	result.add_child(frame)
+	result_title = _result_label(Vector2(6, 3), Vector2(268, 12), Color(1, 0.85, 0.4))
+	result_text = _result_label(Vector2(6, 16), Vector2(268, 116), Color(0.85, 0.85, 0.85))
+	result_text.add_theme_constant_override("line_spacing", -3)
+	var close := _result_label(Vector2(6, 134), Vector2(268, 12), Color(0.6, 0.6, 0.6))
+	close.text = "RES_CLOSE"
+	result.hide()
 	hide()
+
+
+func _result_label(pos: Vector2, size: Vector2, color: Color) -> Label:
+	var l := Label.new()
+	l.position = pos
+	l.size = size
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_font_size_override("font_size", 8)
+	l.add_theme_color_override("font_color", color)
+	result.add_child(l)
+	return l
+
+
+## Ukáže výsledek: plné okno (čeká na Enter), nebo při zkrácené volbě v Nastavení jen řádek v panelu vpravo.
+func show_result(title_: String, lines: PackedStringArray, short: String) -> void:
+	if not Sound.result_full:
+		_say(short, Color(0.5, 1, 0.5))
+		return
+	_say(short, Color(0.5, 1, 0.5))
+	result_title.text = title_
+	result_text.text = "\n".join(lines)
+	for n in [$Scroll, $Panel, $Name, $Detail]:  # okno stojí místo seznamu a popisu
+		n.hide()
+	result.show()
+	get_viewport().gui_release_focus()
+
+
+func close_result() -> void:
+	result.hide()
+	for n in [$Scroll, $Panel, $Name, $Detail]:
+		n.show()
+	var all := UiList.buttons(list)
+	if not all.is_empty():
+		all[clampi(_result_focus, 0, all.size() - 1)].grab_focus()
+
+
+var _result_focus := 0
+
+
+## Suroviny jako text: "3× Vyčiněná kůže, 1× Měděný drát" (prázdné = "nic").
+static func items_text(items: Dictionary) -> String:
+	var parts := PackedStringArray()
+	for item in items:
+		if items[item] > 0:
+			parts.append("%d× %s" % [items[item], TranslationServer.translate(ItemData.ITEMS[item].name)])
+	return ", ".join(parts) if parts else TranslationServer.translate("RES_NOTHING")
 
 
 func open(station_ := "lubor") -> void:
@@ -54,11 +124,25 @@ func repair(uid: int) -> bool:
 		return false
 	Inventory.gold -= cost
 	Inventory.changed.emit()
+	var before := [p.dur, p.max]
 	Gear.repair(uid)  # oprava u Lubora vždy sníží maximum o 10 %
 	Sound.sfx("coin")
+	_keep_focus()
 	_refresh()
-	_say(tr("WORKSHOP_REPAIRED") % [tr(ItemData.ITEMS[p.id].name), cost], Color(0.5, 1, 0.5))
+	_repair_result(p, before, tr("RES_GOLD") % cost, tr("WORKSHOP_REPAIRED") % [tr(ItemData.ITEMS[p.id].name), cost])
 	return true
+
+
+## Okno po opravě: kus, odolnost před a po, nové maximum a co to stálo.
+func _repair_result(p: Dictionary, before: Array, cost: String, short: String) -> void:
+	show_result(tr("RES_TITLE_REPAIR"), PackedStringArray([
+		"%s (%s)" % [tr(ItemData.ITEMS[p.id].name), tr(Gear.QUALITY[p.q - 1].name)],
+		tr("RES_DUR") % [before[0], p.dur, p.max, before[1], p.max],
+		tr("RES_USED") % cost]), short)
+
+
+func _keep_focus() -> void:
+	_result_focus = maxi(0, UiList.buttons(list).find(get_viewport().gui_get_focus_owner()))
 
 
 ## Nejvyšší úroveň Výroby, ke které Lubor učí (podle stopy V). 0 = lekce ještě nejsou.
@@ -68,6 +152,11 @@ func lesson_cap() -> int:
 	if Quests.status("q_v4") == "done":
 		return 7
 	return 5 if Quests.status("q_v2") == "done" else 3
+
+
+## Zkušenosti z lekce: základ a +1 za každý bod Inteligence (docs: Vlastnosti, Inteligence).
+func lesson_xp() -> int:
+	return LESSON_XP + maxi(0, Hero.mod("int"))
 
 
 func lesson_missing() -> String:
@@ -88,21 +177,27 @@ func lesson() -> bool:
 	Inventory.gold -= LESSON_PRICE
 	Inventory.changed.emit()
 	Day.lesson_done = true
-	var up := Hero.add_craft_xp(LESSON_XP)
+	var up := Hero.add_craft_xp(lesson_xp())
 	_refresh()
-	detail.text = tr("WORKSHOP_LESSON_DONE") % LESSON_XP + ("\n" + tr("WORKSHOP_LEVEL") % Hero.craft_level() if up > 0 else "")
+	detail.text = tr("WORKSHOP_LESSON_DONE") % lesson_xp() + ("\n" + tr("WORKSHOP_LEVEL") % Hero.craft_level() if up > 0 else "")
 	return true
 
 
 ## ←/→ na receptu mění velikost dávky (docs: další plány 2.3). Přes _input, ať šipky nepřesunou fokus.
 func _input(event: InputEvent) -> void:
-	if not visible or get_node("../CraftGame").visible:
+	if not visible or get_node("../CraftGame").visible or result.visible:
 		return
 	var step := -1 if event.is_action_pressed("ui_left") else (1 if event.is_action_pressed("ui_right") else 0)
 	var b := get_viewport().gui_get_focus_owner()
-	if step == 0 or b == null or not b.has_meta("recipe"):
+	if step == 0 or b == null or not (b.has_meta("recipe") or b.has_meta("salvage")):
 		return
 	get_viewport().set_input_as_handled()
+	if b.has_meta("salvage"):
+		var sid: String = b.get_meta("salvage")
+		counts["salvage:" + sid] = clampi(salvage_batch(sid) + step, 1, maxi(1, Craft.salvage_max(sid)))
+		_armed = ""
+		_refresh()
+		return
 	var id: String = b.get_meta("recipe")
 	counts[id] = clampi(batch(id) + step, 1, Craft.batch_max(id))
 	_refresh()
@@ -115,6 +210,11 @@ func batch(id: String) -> int:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
+		return
+	if result.visible:
+		if event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_cancel"):
+			get_viewport().set_input_as_handled()
+			close_result()
 		return
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
@@ -136,6 +236,7 @@ func _refresh() -> void:
 			_orders()
 		_:
 			_recipes()
+			_salvage_list()
 	if not UiList.keep($Scroll, list, index, scroll_value):
 		detail.text = tr("STATION_%s_NOTHING" % station.to_upper())
 
@@ -201,8 +302,9 @@ func _recipes() -> void:
 			var r: Dictionary = Craft.RECIPES[id]
 			var n := batch(id)
 			var ins := []
-			for item in r["in"]:  # suroviny na celou dávku
-				ins.append("%d× %s (%d)" % [r["in"][item] * n, tr(ItemData.ITEMS[item].name), Inventory.count(item)])
+			var real := Craft.inputs(id)
+			for item in real:  # suroviny na celou dávku
+				ins.append("%d× %s (%d)" % [real[item] * n, tr("ANY_STEAK") if item.begins_with("rat_steak") and r["in"].has("rat_steak") else tr(ItemData.ITEMS[item].name), Craft.have("rat_steak" if item.begins_with("rat_steak") and r["in"].has("rat_steak") else item)])
 			var nm: String = tr(ItemData.ITEMS[r.piece].name) if r.has("piece") else tr(id.to_upper() + "_NAME")
 			var info: String = tr("CRAFT_NEEDS") % ", ".join(ins) + "
 " + (tr(Craft.missing(id)) if Craft.missing(id) != "" else _batch_text(id, n))
@@ -213,7 +315,7 @@ func _recipes() -> void:
 func _lesson() -> void:
 	if lesson_cap() > 0:
 		UiList.header(list, tr("WORKSHOP_H_LESSON"))
-		_add(tr("WORKSHOP_LESSON") % [LESSON_PRICE, LESSON_XP], lesson, tr(lesson_missing()) if lesson_missing() != "" else tr("WORKSHOP_LESSON_DESC") % lesson_cap(), "")
+		_add(tr("WORKSHOP_LESSON") % [LESSON_PRICE, lesson_xp()], lesson, tr(lesson_missing()) if lesson_missing() != "" else tr("WORKSHOP_LESSON_DESC") % lesson_cap(), "")
 
 
 ## Náhled dávky a šance bonusů: "Dávka 2 z 3 (←/→): 2× Kůže, 1 energie".
@@ -264,9 +366,9 @@ func craft(id: String) -> void:
 		return
 	var r: Dictionary = Craft.RECIPES[id]
 	var out: String = _output(id)
-	var ins := {}
-	for item in r.in:
-		ins[item] = r.in[item] * n
+	var ins := Craft.inputs(id)
+	for item in ins:
+		ins[item] *= n
 	var acc: float = await get_node("../CraftGame").play(r.game, Hero.craft_level(), Craft.narrow_for(id, n), ins, out, r.get("out", {}).get(out, 1) * n)
 	if acc < 0.0:
 		return
@@ -274,20 +376,35 @@ func craft(id: String) -> void:
 
 
 func finish_craft(id: String, acc: float, n := 1) -> void:
-	var xp_before := Hero.craft_xp
+	_keep_focus()
 	var res := Craft.finish(id, acc, n)
 	counts.erase(id)  # další dávka zase podle surovin
 	_refresh()
 	if res.is_empty():
 		return
-	var lines := PackedStringArray([tr("CRAFT_DONE") % [res.count * Craft.RECIPES[id].get("out", {}).get(res.item, 1), tr(ItemData.ITEMS[res.item].name), tr(Gear.QUALITY[res.quality - 1].name), Hero.craft_xp - xp_before]])
+	var r: Dictionary = Craft.RECIPES[id]
+	var amount: int = res.count * r.get("out", {}).get(res.item, 1)
+	var name: String = tr(ItemData.ITEMS[res.item].name)
+	var pct := roundi(acc * 100.0)
+	var short := PackedStringArray([tr("CRAFT_DONE") % [amount, name, tr(Gear.QUALITY[res.quality - 1].name), res.xp]])
 	if res.count < n:
-		lines.append(tr("CRAFT_BATCH_PART") % [res.count, n])
-	for b in res.bonus:
-		lines.append(tr(b))
+		short.append(tr("CRAFT_BATCH_PART") % [res.count, n])
+	short.append_array(res.bonus)
+	var lines := PackedStringArray(["%d× %s" % [amount, name]])
+	if Craft.is_process(id):
+		lines.append(tr("RES_PART") % [res.count, n, pct] if res.count < n else tr("RES_ACC") % pct)
+	else:
+		lines.append(tr("RES_QUALITY") % [tr(Gear.QUALITY[res.quality - 1].name), pct])
+	if not res.pieces.is_empty():
+		var p := Gear.piece(res.pieces[0])
+		lines.append(tr("RES_STATS") % [", ".join(Help.effects(p.id, p)), p.dur, p.max])
+	elif ItemData.ITEMS[res.item].kind in ["food", "consumable"]:
+		lines.append(", ".join(Help.effects(res.item)))
+	lines.append(tr("RES_USED") % (items_text(res.used) + ", " + tr("RES_ENERGY") % res.energy))
+	lines.append_array(res.bonus)
+	lines.append(tr("RES_XP") % res.xp + (" " + tr("RES_LEVEL") % res.level if res.level > 0 else ""))
 	crafted.emit(res.item)
-	_say("
-".join(lines), Color(0.5, 1, 0.5))
+	show_result(tr("RES_TITLE_CRAFT"), lines, "\n".join(short))
 
 
 func table_repair(uid: int) -> void:
@@ -297,6 +414,89 @@ func table_repair(uid: int) -> void:
 	var acc: float = await get_node("../CraftGame").play(Craft.repair_info(p.id)[1], Hero.craft_level(), 1.0, {Craft.repair_info(p.id)[0]: 1}, p.id)
 	if acc < 0.0:
 		return
+	var before := [p.dur, p.max]
+	var mat: String = Craft.repair_info(p.id)[0]
+	_keep_focus()
 	if Craft.repair(uid, acc):
 		_refresh()
-		_say(tr("CRAFT_REPAIRED") % [tr(ItemData.ITEMS[p.id].name), p.dur, p.max], Color(0.5, 1, 0.5))
+		_repair_result(p, before, "1× %s, %s, %s" % [tr(ItemData.ITEMS[mat].name), tr("RES_ENERGY") % Craft.ENERGY, tr("RES_ACC") % roundi(acc * 100.0)],
+				tr("CRAFT_REPAIRED") % [tr(ItemData.ITEMS[p.id].name), p.dur, p.max])
+
+
+## Rozebírání u pracoviště (docs: inventar-a-vyroba, Rozebírání): druhy z batohu, ←/→ dávka, nejhorší kusy první.
+func _salvage_list() -> void:
+	var ids := []
+	for p in Gear.bag():
+		if not p.id in ids and Craft.can_salvage(p.id) and station in Craft.salvage_stations(p.id):
+			ids.append(p.id)
+	if ids.is_empty():
+		return
+	UiList.header(list, tr("SALVAGE_H"))
+	for id in ItemData.by_group(ids):
+		var n := salvage_batch(id)
+		var why := Craft.salvage_missing(id, n)
+		var ps := Craft.salvage_pieces(id).slice(0, n)
+		var got := {}
+		var price := 0
+		var pieces := PackedStringArray()
+		for p in ps:
+			var y := Craft.salvage_yield(p)
+			for item in y:
+				got[item] = got.get(item, 0) + y[item]
+			price += Shop.piece_price(p, Reputation.staff, Hero.mod("cha"))
+			pieces.append(_piece_state(p))
+		var lines := PackedStringArray([tr("SALVAGE_INFO") % [items_text(got), price] if not got.is_empty() else tr("SALVAGE_ZERO"),
+				tr("SALVAGE_PIECES") % ", ".join(pieces), tr(why) if why != "" else tr("SALVAGE_COST") % [n, Craft.salvage_max(id)]])
+		var b := _add(tr("SALVAGE_BTN") % (tr(ItemData.ITEMS[id].name) + (" ×%d" % n if n > 1 else "")), salvage.bind(id), "\n".join(lines), id, why != "")
+		b.set_meta("salvage", id)
+
+
+func salvage_batch(id: String) -> int:
+	return clampi(counts.get("salvage:" + id, 1), 1, maxi(1, Craft.salvage_max(id)))
+
+
+func _piece_state(p: Dictionary) -> String:
+	return "%s %s" % [tr(Gear.QUALITY[p.q - 1].name), "%d/%d" % [p.dur, p.max] if p.max >= 0 else "∞"]
+
+
+## Proč se ptát dvakrát: dobrý kus, kus pro zakázku nebo šamanský plášť.
+func _salvage_warning(id: String, n: int) -> String:
+	var why := PackedStringArray()
+	if Craft.salvage_pieces(id).slice(0, n).any(func(p): return p.q > Gear.NORMAL):
+		why.append(tr("SALVAGE_WARN_GOOD"))
+	if Orders.active.keys().any(func(o): return Orders.ORDERS[o]["items"].has(id)):
+		why.append(tr("SALVAGE_WARN_ORDER"))
+	if id == "shaman_cloak":
+		why.append(tr("SALVAGE_WARN_CLOAK"))
+	return ", ".join(why)
+
+
+func salvage(id: String) -> void:
+	var n := salvage_batch(id)
+	var why := Craft.salvage_missing(id, n)
+	if why != "":
+		_say(tr(why), Color(1, 0.45, 0.4))
+		return
+	var warn := _salvage_warning(id, n)
+	if warn != "" and _armed != id:
+		_armed = id
+		_say(tr("SALVAGE_WARN") % warn, Color(1, 0.45, 0.4))
+		return
+	_armed = ""
+	_keep_focus()
+	var res := Craft.salvage(id, n)
+	counts.erase("salvage:" + id)
+	_refresh()
+	if res.is_empty():
+		return
+	var lost := {}
+	for item in res.put:
+		lost[item] = res.put[item] - res.got.get(item, 0)
+	var name: String = tr(ItemData.ITEMS[id].name)
+	show_result(tr("RES_TITLE_SALVAGE"), PackedStringArray([
+		"%d× %s (%s)" % [res.pieces.size(), name, ", ".join(res.pieces.map(_piece_state))],
+		tr("RES_PUT") % items_text(res.put),
+		tr("RES_GOT") % items_text(res.got) + ("" if not res.got.is_empty() else " " + tr("SALVAGE_ZERO")),
+		tr("RES_LOST") % items_text(lost),
+		tr("RES_USED") % tr("RES_ENERGY") % res.energy]),
+		tr("SALVAGE_DONE") % [res.pieces.size(), name, items_text(res.got)])

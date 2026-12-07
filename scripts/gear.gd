@@ -48,11 +48,13 @@ func piece(uid: int) -> Dictionary:
 	return {}
 
 
-## Přidá kus do inventáře. False, když není místo (Inventory.SLOTS).
-func add_piece(id: String, q := NORMAL) -> bool:
-	if not ItemData.ITEMS.has(id) or ItemData.ITEMS[id].kind != "gear" or Inventory.used_slots() >= Inventory.SLOTS:
+## Přidá kus do inventáře. False, když není místo (Inventory.slots()). src = suroviny vložené při výrobě (pro rozebírání).
+func add_piece(id: String, q := NORMAL, src := {}) -> bool:
+	if not ItemData.ITEMS.has(id) or ItemData.ITEMS[id].kind != "gear" or Inventory.used_slots() >= Inventory.slots():
 		return false
-	_make(id, clampi(q, 1, 10))
+	var p := _make(id, clampi(q, 1, 10))
+	if not src.is_empty():
+		p.src = src
 	changed.emit()
 	return true
 
@@ -112,7 +114,7 @@ func equip(uid: int) -> bool:
 
 
 func unequip(slot: String) -> bool:
-	if not equipped.has(slot) or Inventory.used_slots() >= Inventory.SLOTS:
+	if not equipped.has(slot) or Inventory.used_slots() >= Inventory.slots():
 		return false
 	equipped.erase(slot)
 	changed.emit()
@@ -227,7 +229,13 @@ func load_state(d) -> void:
 		if p is Dictionary and ItemData.ITEMS.has(p.get("id", "")) and ItemData.ITEMS[p.id].kind == "gear":
 			var q := clampi(int(p.get("q", NORMAL)), 1, 10)
 			var m := int(p.get("max", -1))
-			owned.append({"uid": int(p.uid), "id": p.id, "q": q, "dur": clampi(int(p.get("dur", m)), -1, maxi(m, -1)), "max": m})
+			var piece := {"uid": int(p.uid), "id": p.id, "q": q, "dur": clampi(int(p.get("dur", m)), -1, maxi(m, -1)), "max": m}
+			if p.get("src") is Dictionary:
+				piece.src = {}
+				for item in p.src:
+					if ItemData.ITEMS.has(item):
+						piece.src[item] = clampi(int(p.src[item]), 0, 99)
+			owned.append(piece)
 	for s in d.equipped:
 		if s in SLOTS and not piece(int(d.equipped[s])).is_empty():
 			equipped[s] = int(d.equipped[s])

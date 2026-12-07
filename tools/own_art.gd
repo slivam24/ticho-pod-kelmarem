@@ -543,6 +543,7 @@ const VARIANTS := {
 	"rat_steak_2": ["rat_meat", {"b": "7a3a28", "d": "4a2218", "p": "a86048"}],
 	"rat_steak_3": ["rat_meat", {"b": "b0603a", "d": "7a3a20", "p": "e0a070"}],
 	"rat_steak_4": ["rat_meat", {"b": "c87838", "d": "8a4a1a", "p": "ffd080"}],  # dozlatova
+	"mushroom_steak": ["rat_meat", {"b": "a86838", "d": "6e3b2c", "p": "e8dcc0"}],  # steak s hřibem
 	"big_rat_tail": ["rat_tail", {"p": "c8a0a0", "b": "5a4a4a", "d": "3a2a2a"}],
 	"cave_bolete": ["mushroom", {"P": "a8683a", "Q": "6e3b2c", "i": "e0b080", "M": "e8dcc0", "N": "b0a080"}],
 	"glowcap": ["mushroom", {"P": "5ad0e8", "Q": "2a7aa8", "i": "d8fbff", "M": "c8f0f8", "N": "6ab0c8"}],

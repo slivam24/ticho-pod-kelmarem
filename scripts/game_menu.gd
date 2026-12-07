@@ -139,6 +139,10 @@ func _volume_page(focus := 0) -> void:
 		Sound.craft_arrow = not Sound.craft_arrow
 		Sound.save_settings()
 		_volume_page(2))
+	_button(tr("RESULT_WINDOW") % tr("RESULT_FULL" if Sound.result_full else "RESULT_SHORT"), func():
+		Sound.result_full = not Sound.result_full
+		Sound.save_settings()
+		_volume_page(3))
 	_button(tr("MENU_BACK"), _main_page)
 	list.get_child(focus).grab_focus()
 

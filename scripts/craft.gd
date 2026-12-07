@@ -12,6 +12,7 @@ const RECIPES := {
 	"mushroom_soup": {"game": "heat", "level": 2, "in": {"cave_bolete": 3}, "out": {"mushroom_soup": 1}},
 	"mushroom_brew": {"game": "heat", "level": 2, "in": {"cave_bolete": 2}, "out": {"mushroom_brew": 1}},
 	"glow_tonic": {"game": "heat", "level": 2, "in": {"glowcap": 3}, "out": {"glow_tonic": 1}},
+	"mushroom_steak": {"game": "heat", "level": 4, "in": {"rat_steak": 1, "cave_bolete": 1}, "out": {"mushroom_steak": 1}, "food": true, "food_out": "mushroom_steak"},  ## jakýkoli steak + hřib, nikdy Těžký žaludek
 	"cloth_cap": {"game": "stitch", "level": 1, "in": {"rag": 4}, "piece": "cloth_cap"},
 	"rag_gloves": {"game": "stitch", "level": 1, "in": {"rag": 3}, "piece": "rag_gloves"},
 	"leather_boots": {"game": "stitch", "level": 2, "in": {"tanned_leather": 3}, "piece": "leather_boots"},
@@ -100,9 +101,9 @@ func batch_max(id: String) -> int:
 			n = row[1]
 			break
 	for item in r["in"]:
-		n = mini(n, Inventory.count(item) / r["in"][item])
+		n = mini(n, have(item) / r["in"][item])
 	if r.has("piece"):
-		n = mini(n, Inventory.SLOTS - Inventory.used_slots())
+		n = mini(n, Inventory.slots() - Inventory.used_slots())
 	return maxi(1, n)
 
 
@@ -143,40 +144,49 @@ func missing(id: String, count := 1) -> String:
 	if Hero.craft_level() < r.level:
 		return "CRAFT_NEED_LEVEL"
 	for item in r["in"]:
-		if Inventory.count(item) < r["in"][item] * count:
+		if have(item) < r["in"][item] * count:
 			return "CRAFT_NEED_ITEMS"
 	if Hero.c.energy < ENERGY + 1:
 		return "CRAFT_NEED_ENERGY"
-	if r.has("piece") and Inventory.used_slots() + count > Inventory.SLOTS:
+	if r.has("piece") and Inventory.used_slots() + count > Inventory.slots():
 		return "CRAFT_NEED_SPACE"
 	# Výrobek bez svého stohu v batohu potřebuje volné místo, jinak by se suroviny spotřebovaly a výrobek ztratil.
-	var outs: Array = ["rat_steak_1", "rat_steak_2", "rat_steak_3", "rat_steak_4"] if r.has("food") else r.get("out", {}).keys()
-	if outs.any(func(o): return Inventory.count(o) == 0) and Inventory.used_slots() >= Inventory.SLOTS:
+	var outs: Array = ([r.food_out] if r.has("food_out") else ["rat_steak_1", "rat_steak_2", "rat_steak_3", "rat_steak_4"]) if r.has("food") else r.get("out", {}).keys()
+	if outs.any(func(o): return Inventory.count(o) == 0) and Inventory.used_slots() >= Inventory.slots():
 		return "CRAFT_NEED_SPACE"
 	return ""
 
 
 ## Provede krok po minihře: odebere suroviny a energii, dá výsledek, zkušenosti a bonusy.
-## Vrátí {quality, item, count, bonus: [klíče textů]}; prázdný slovník, když nejde.
+## Vrátí souhrn pro okno výsledku (docs: inventar-a-vyroba, Okno výsledku): {quality, item, count, wanted, accuracy, bonus: [texty],
+## used: {surovina: počet} skutečně spotřebované, energy, xp, level (nová úroveň Výroby, 0 = beze změny), pieces: [uid]}; prázdný, když nejde.
 func finish(id: String, accuracy: float, count := 1) -> Dictionary:
 	if missing(id, count) != "":
 		return {}
 	var r: Dictionary = RECIPES[id]
 	var made := batch_success(count, accuracy) if is_process(id) else count  # nepovedené vstupy zůstanou hráči
-	for item in r["in"]:
-		Inventory.remove(item, r["in"][item] * made)
+	var ins := inputs(id)
+	var used := {}
+	for item in ins:
+		used[item] = ins[item] * made
+		Inventory.remove(item, used[item])
 	Hero.c.energy -= ENERGY
 	var q := quality_of(accuracy)
-	var out := {"quality": q, "count": made, "bonus": []}
+	var xp0 := Hero.craft_xp
+	var lvl0 := Hero.craft_level()
+	var out := {"quality": q, "count": made, "wanted": count, "accuracy": accuracy, "bonus": [], "used": used, "energy": ENERGY, "pieces": []}
 	if rng.randf() < bonus_chance("int"):  # Hladký krok
 		Hero.c.energy += ENERGY
-		out.bonus.append("CRAFT_BONUS_SMOOTH_DONE")
+		out.energy = 0
+		out.bonus.append(tr("CRAFT_BONUS_SMOOTH_DONE"))
+	var back := ""
 	if (is_process(id) or r.game == "stitch") and rng.randf() < bonus_chance("obr"):  # Bez odpadu
-		var back: String = r["in"].keys()[0]
+		back = ins.keys()[0]
 		Inventory.add(back)
+		used[back] -= 1
 		out.bonus.append(tr("CRAFT_BONUS_NO_WASTE_DONE") % tr(ItemData.ITEMS[back].name))
 	if r.has("food"):
-		out.item = "rat_steak_%d" % q
+		out.item = r.get("food_out", "rat_steak_%d" % q)
 		Inventory.add(out.item)
 		Hero.add_craft_xp(2)
 	elif r.has("piece"):
@@ -184,8 +194,12 @@ func finish(id: String, accuracy: float, count := 1) -> Dictionary:
 			q += 1
 			out.quality = q
 			out.bonus.append("CRAFT_BONUS_MASTER_DONE")
-		for i in made:
-			Gear.add_piece(r.piece, q)
+		for i in made:  # kus si pamatuje, co do něj šlo (rozebírání vrací polovinu)
+			var src: Dictionary = r["in"].duplicate()
+			if i == 0 and back != "":
+				src[back] -= 1
+			if Gear.add_piece(r.piece, q, src):
+				out.pieces.append(Gear.owned[-1].uid)
 		Hero.add_craft_xp((3 + r.level + (1 if q > Gear.NORMAL else 0)) * made)  # Dobrá: +1 zk. navíc (stopa V)
 		out.item = r.piece
 	else:
@@ -198,7 +212,134 @@ func finish(id: String, accuracy: float, count := 1) -> Dictionary:
 		out.item = r.out.keys()[0]
 	if EVENTS.has(id) and q >= MIN_QUALITY_EVENT:
 		Quests.report(EVENTS[id])
+	out.xp = Hero.craft_xp - xp0
+	out.level = Hero.craft_level() if Hero.craft_level() > lvl0 else 0
 	return out
+
+
+## Suroviny receptu se skutečnými předměty: „jakýkoli steak“ je ten nejhorší, který hráč má.
+func inputs(id: String) -> Dictionary:
+	var out := {}
+	for item in RECIPES[id]["in"]:
+		out[_any(item)] = RECIPES[id]["in"][item]
+	return out
+
+
+## Kolik má hráč suroviny („rat_steak“ = steaky všech kvalit).
+func have(item: String) -> int:
+	if item != "rat_steak":
+		return Inventory.count(item)
+	var n := 0
+	for q in range(1, 5):
+		n += Inventory.count("rat_steak_%d" % q)
+	return n
+
+
+func _any(item: String) -> String:
+	if item != "rat_steak":
+		return item
+	for q in range(1, 5):
+		if Inventory.count("rat_steak_%d" % q) > 0:
+			return "rat_steak_%d" % q
+	return "rat_steak_4"
+
+
+## Rozebírání (docs: inventar-a-vyroba, Rozebírání): kus bez receptu dá pevný výnos, talismany nejdou.
+## Dřevo ve hře zatím není, proto cokle nedají nic a krumpáče jen cihly.
+const SALVAGE := {"mine_helmet": {"copper_brick": 1}, "prison_pickaxe": {"copper_brick": 1}, "sturdy_pickaxe": {"copper_brick": 2},
+		"past_pickaxe": {"copper_brick": 2}, "master_pickaxe": {"copper_brick": 4}, "prison_shirt": {"rag": 1}, "wooden_clogs": {},
+		"shaman_cloak": {"rag": 2, "tanned_leather": 1}}
+const SALVAGE_ONLY_SPARE := ["tool", "cloak"]  ## jediný krumpáč a plášť rozebrat nejde
+
+
+## Pracoviště, kde se kus rozebírá: kov a prsteny u kovadliny, látka a kůže u šicího stolu, Pevná vesta u obou.
+func salvage_stations(id: String) -> Array:
+	if id == "sturdy_vest":
+		return ["sewing", "anvil"]
+	return ["anvil"] if ItemData.group(id) in ["metal", "rings"] else ["sewing"]
+
+
+func can_salvage(id: String) -> bool:
+	return SALVAGE.has(id) or RECIPES.get(id, {}).get("piece", "") == id
+
+
+## Výnos jednoho kusu: polovina skutečně vložených surovin (dolů, bez minima), bez záznamu polovina receptu.
+func salvage_yield(p: Dictionary) -> Dictionary:
+	if SALVAGE.has(p.id) and not p.has("src"):
+		return SALVAGE[p.id].duplicate()
+	var src: Dictionary = p.get("src", RECIPES.get(p.id, {}).get("in", {}))
+	var out := {}
+	for item in src:
+		if int(src[item]) / 2 > 0:
+			out[item] = int(src[item]) / 2
+	return out
+
+
+## Nenasazené kusy druhu k rozebrání, nejhorší první (dobré kusy zůstanou).
+func salvage_pieces(id: String) -> Array:
+	var ps := Gear.bag().filter(func(p): return p.id == id)
+	ps.sort_custom(func(a, b): return a.q < b.q or (a.q == b.q and a.dur < b.dur))
+	return ps
+
+
+## Kolik kusů jde rozebrat najednou: dávka jako u hotových kusů, u krumpáče a pláště jen náhradní kusy.
+func salvage_max(id: String) -> int:
+	var n := 1
+	for row in BATCH_PIECE:
+		if Hero.craft_level() >= row[0]:
+			n = row[1]
+			break
+	var have := salvage_pieces(id).size()
+	var slot: String = ItemData.ITEMS[id].slot
+	if slot in SALVAGE_ONLY_SPARE:  # jiný kus stejného slotu musí zůstat (nasazený nebo v batohu)
+		have = mini(have, Gear.owned.filter(func(p): return ItemData.ITEMS[p.id].slot == slot).size() - 1)
+	return mini(n, have)
+
+
+## "" = jde rozebrat, jinak klíč textu s důvodem.
+func salvage_missing(id: String, count := 1) -> String:
+	if not can_salvage(id):
+		return "SALVAGE_NO"
+	if salvage_max(id) < count or count < 1:
+		return "SALVAGE_NEED_SPARE" if ItemData.ITEMS[id].slot in SALVAGE_ONLY_SPARE else "SALVAGE_NO"
+	if Hero.c.energy < ENERGY + 1:
+		return "CRAFT_NEED_ENERGY"
+	var got := _sum_yield(salvage_pieces(id).slice(0, count))
+	var new_stacks := got.keys().filter(func(i): return Inventory.count(i) == 0).size()
+	if Inventory.used_slots() - count + new_stacks > Inventory.slots():
+		return "CRAFT_NEED_SPACE"
+	return ""
+
+
+func _sum_yield(ps: Array) -> Dictionary:
+	var out := {}
+	for p in ps:
+		var y := salvage_yield(p)
+		for item in y:
+			out[item] = out.get(item, 0) + y[item]
+	return out
+
+
+## Rozebere count nejhorších kusů druhu za 1 energii, bez minihry, bonusů a zkušeností.
+## Vrátí souhrn {pieces: [kopie kusů], put: vloženo, got: získáno, energy}; prázdný, když nejde.
+func salvage(id: String, count := 1) -> Dictionary:
+	if salvage_missing(id, count) != "":
+		return {}
+	var ps := salvage_pieces(id).slice(0, count)
+	var put := {}
+	for p in ps:
+		var src: Dictionary = p.get("src", RECIPES.get(p.id, {}).get("in", SALVAGE.get(p.id, {})))
+		for item in src:
+			put[item] = put.get(item, 0) + int(src[item])
+	var got := _sum_yield(ps)
+	for p in ps:
+		Gear.owned.erase(p)
+	Gear.changed.emit()
+	for item in got:
+		Inventory.add(item, got[item])
+	Hero.c.energy -= ENERGY
+	Inventory.changed.emit()
+	return {"pieces": ps.map(func(p): return p.duplicate()), "put": put, "got": got, "energy": ENERGY}
 
 
 ## Materiál a minihra opravy u stolu: první surovina a minihra receptu kusu. Kus bez receptu opravuje jen Lubor za zlaťáky.

@@ -19,6 +19,7 @@ const ITEMS := {
 	"rat_steak_2": {"name": "IT_RAT_STEAK_2", "desc": "IT_RAT_STEAK_2_DESC", "kind": "food", "energy": -1, "icon": "res://assets/own/items/rat_steak_2.png"},
 	"rat_steak_3": {"name": "IT_RAT_STEAK_3", "desc": "IT_RAT_STEAK_3_DESC", "kind": "food", "energy": 0, "icon": "res://assets/own/items/rat_steak_3.png"},
 	"rat_steak_4": {"name": "IT_RAT_STEAK_4", "desc": "IT_RAT_STEAK_4_DESC", "kind": "food", "energy": 3, "icon": "res://assets/own/items/rat_steak_4.png"},
+	"mushroom_steak": {"name": "IT_MUSHROOM_STEAK", "desc": "IT_MUSHROOM_STEAK_DESC", "kind": "food", "energy": 3, "icon": "res://assets/own/items/mushroom_steak.png"},  # steak + hřib, Těžký žaludek nikdy (další plány 3)
 	"bread_cheese": {"name": "IT_BREAD_CHEESE", "desc": "IT_BREAD_CHEESE_DESC", "kind": "food", "energy": 3, "buy": 3, "icon": "res://assets/own/items/bread_cheese.png"},
 	"stew": {"name": "IT_STEW", "desc": "IT_STEW_DESC", "kind": "food", "energy": 2, "temp": "sil", "buy": 8, "icon": "res://assets/own/items/stew.png"},
 	# Houby z dolů (docs: další plány 4): hřib na vaření, svítivka zvětší světlo v tmavé oblasti (light = px navíc, do odchodu z oblasti).

@@ -13,6 +13,7 @@ var _sfx: Array[AudioStreamPlayer] = []
 var music_volume := 1.0  ## 0..1, nastavení v pauze (Esc), ukládá se do user://settings.cfg
 var sfx_volume := 1.0
 var craft_arrow := true  ## šipka k dalšímu pracovišti po kroku výroby (nastavení hry je ve stejném souboru)
+var result_full := true  ## okno výsledku po výrobě, opravě a rozebrání: plné (čeká na Enter) nebo zkrácené (řádek v panelu)
 const SETTINGS := "user://settings.cfg"
 const MUSIC_DB := -8.0  ## hudba je tišší než efekty
 
@@ -24,6 +25,7 @@ func _ready() -> void:
 		music_volume = clampf(float(cfg.get_value("sound", "music", 1.0)), 0.0, 1.0)
 		sfx_volume = clampf(float(cfg.get_value("sound", "sfx", 1.0)), 0.0, 1.0)
 		craft_arrow = cfg.get_value("game", "craft_arrow", true) == true
+		result_full = cfg.get_value("game", "result_full", true) == true
 	add_child(_music)
 	for i in SFX_PLAYERS:
 		var p := AudioStreamPlayer.new()
@@ -53,6 +55,7 @@ func save_settings() -> void:
 	cfg.set_value("sound", "music", music_volume)
 	cfg.set_value("sound", "sfx", sfx_volume)
 	cfg.set_value("game", "craft_arrow", craft_arrow)
+	cfg.set_value("game", "result_full", result_full)
 	cfg.save(SETTINGS)
 
 

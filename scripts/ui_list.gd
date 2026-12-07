@@ -54,5 +54,8 @@ static func keep(scroll: ScrollContainer, list: Container, index: int, scroll_va
 		return false
 	var b: Button = all[clampi(index, 0, all.size() - 1)]
 	b.grab_focus()
-	(func(): scroll.scroll_vertical = scroll_value; scroll.ensure_control_visible(b)).call_deferred()
+	(func():
+		scroll.scroll_vertical = scroll_value
+		if is_instance_valid(b) and scroll.is_ancestor_of(b):  # seznam se mezitím mohl přestavět znovu
+			scroll.ensure_control_visible(b)).call_deferred()
 	return true

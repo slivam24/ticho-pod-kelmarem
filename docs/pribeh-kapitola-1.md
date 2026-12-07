@@ -48,7 +48,7 @@ Zadal uživatel: na začátku nemá šamanské schopnosti, odemkne je něco, co 
 | Š4 | Kámen pro ducha | den 11 | těžba 4 | Tichý kámen ze střední oblasti | 6 zk. |
 | Š5 | Zkouška bouře | den 13 | úroveň 5, 10 Blesků (od dne 15 stačí 5) | obřad u Hřmotného kamene | Bouře, 8 zk. |
 
-Š1 až Š5 jsou povinné pro propuštění, Š5 je podmínka úkolu 5 (Krysí matku bez Bouře hráč skoro neporazí). Alternativy Š1, Š2 a Š4 nejsou (uživatel: nic by neušetřily).
+Š1 až Š5 jsou povinné pro propuštění, Š5 je podmínka úkolu 5 (Krysí matku bez Bouře hráč skoro neporazí). Alternativy Š1, Š2 a Š4 nejsou (uživatel: nic by neušetřily). Š5: když chybí jen Blesky, jde Valka poprosit o kratší přípravu (Moudrost 13, o 2 Blesky méně, neúspěch −1 energie a znovu zítra; uživatel 7. 12. 2026).
 
 **Legenda (Š3):** v horách Kelmaru žili šamani, kteří doly nekopali, jen poslouchali. Kámen je ztuhlá řeč duchů, každé ložisko věta, kterou nikdo nedočetl. Duchové nejsou služebníci: duch léčení chce trpělivost, duch blesků odvahu a duch ticha, nejstarší, aby ho někdo vydržel nechat mluvit. První šaman Orin vydržel ticho celý večer a duch mu řekl jméno, které nikdo nezná. Co se se šamany stalo, Valek neřekne („ne dnes“, háček na kapitolu 2). Navazuje: střep je kus věty ducha léčení, Hřmotný kámen místo posledních slov ducha blesků, Tichý kámen nedočtená věta, kterou našel Orin, a bouře je odvaha, ne síla.
 
@@ -91,15 +91,15 @@ Alternativy za zlaťáky (uživatel): zlato nahrazuje energii a čas, odměna je
 
 ## Úkoly
 
-Úkoly 1 až 5 a Š1 až Š5 jsou nutné k propuštění, ostatní pomáhají k reputaci. Alternativy přes vlastnosti (uživatel, čísla Claude) nabízí zadavatel u rozpracovaného úkolu, první volba je vždy „Zatím nic“, neúspěch něco stojí a znovu jde až další den. Proč: specializace má být cítit, ale neúspěch nemá zavřít cestu.
+Úkoly 1 až 5 a Š1 až Š5 jsou nutné k propuštění, ostatní pomáhají k reputaci. Alternativy přes vlastnosti (uživatel, čísla Claude) nabízí zadavatel u rozpracovaného úkolu, první volba je vždy „Zatím nic“, neúspěch něco stojí a znovu jde až další den. Proč: specializace má být cítit, ale neúspěch nemá zavřít cestu. Po prvním rozhovoru o rozpracovaném úkolu ukáže záložka Úkoly „Existuje jiná cesta“ s alternativami, které se ještě nepovedly.
 
 1. **Ztracený krumpáč** (Dorgan): najít jeho krumpáč v oblasti 1. 3 zk., vězni +2. Alternativa Charisma 11: Jirka krumpáč vrátí (neúspěch −1 energie).
 2. **Rozepře vězňů** (Jirka): Hruboš mu prý vzal rudu. Nahlásit (stráže +2, vězni −3), krýt (vězni +2, stráže −1), nebo usmířit (Charisma 12: vězni +3, neúspěch −1). 4 zk. Alternativy: Moudrost 12 vycítit, kdo lže (vězni +1 navíc), nebo koupit Jirkovi rudu za 6 zl (vězni +1).
 3. **Nemocný spoluvězeň** (Hanuš, otrávený): bylinka ze střední oblasti a Léčení (od úrovně 3 ukončí otravu). 6 zk., vězni +2, léčivý lektvar. Alternativy: Houbový odvar (plné zkušenosti), Inteligence 11 uvařit odvar na místě (5 zk., neúspěch −3 životy), lektvar za 20 zl (4 zk.).
-4. **Balík pro pašeráka** (Pištík, za hrdinu se zaručil Dorgan): balík v koutě oblasti 1. Předat (30 zl, 4 zk., riziko 25 % stráže −5), nepozorovaně (Obratnost 12, riziko 5 %), nebo odnést strážím (8 zl, 2 zk., stráže +2, vězni −3, Pištík neobchoduje do +20 u vězňů). Pak černý trh: ruda za 2 zl (od vězňů +30 za 3), riziko přistižení 10 %.
+4. **Balík pro pašeráka** (Pištík, za hrdinu se zaručil Dorgan): balík v koutě oblasti 1. Předat (30 zl, 4 zk., riziko 25 % stráže −5), nepozorovaně (Obratnost 12, riziko 5 %), nebo odnést strážím (8 zl, 2 zk., stráže +2, vězni −3, Pištík neobchoduje do +20 u vězňů). Pak černý trh: ruda za 2 zl (od vězňů +30 za 3), hřib 2 zl a svítivka 3 zl, riziko přistižení 10 %.
 5. **Krysí hnízdo v tunelu:** porazit Krysí matku. 10 zk., stráže +5. Alternativy: past z trámů (Síla nebo Inteligence 13, Matka −15 životů), proklouznout kolem strážců (Obratnost 13).
 6. **Podpěry pro štolu** (Valek): 3 měděné cihly. 20 zl, stráže +3, 5 zk. Proč: učí zpracování dřív než zakázky. Alternativa Inteligence 12: stačí 2.
-7. **Hlášení o škůdcích** (Valek): 4 ocasy velkých krys Grimovi. 15 zl, stráže +3, 6 zk. Proč: vyzkoušet boj ve střední oblasti. Alternativa Charisma 13: stačí 3.
+7. **Hlášení o škůdcích** (Valek): 4 ocasy velkých krys Grimovi. 15 zl, stráže +3, 6 zk. Proč: vyzkoušet boj ve střední oblasti. Alternativa Charisma 13: stačí 3. Pištík (po balíku) prodá chybějící ocasy po 8 zl, každý nákup 20 % riziko (stráže −5) (uživatel 7. 12. 2026).
 8. **Stopa po předchozím vězni** (Dorgan): skrýš těla hrdiny v oblasti 3 za závalem. Pevný krumpáč a **zlomek pečeti**, 8 zk., vězni +4. Při odevzdání Inteligence 13: přečíst jméno **Orlan Vesk, správce Horní celnice**, který podepsal obvinění (+1 zk.). Proč: příběh se dozví jen ten, kdo dojde do oblasti 3, a jméno je háček na kapitolu 2 (v kapitole 1 ho hrdina nepotká).
 - **Lepší polévka** (Jirka, vedlejší): 6 Jeskynních hřibů, 3 zk., vězni +3, snídaně pak +3 energie.
 - **Zakázky** u Grima, Valka, Dorgana a Jirky jsou vedlejší práce s limitem (viz inventar-a-vyroba).

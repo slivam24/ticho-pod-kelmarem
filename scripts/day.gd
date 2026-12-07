@@ -99,6 +99,9 @@ func eat() -> PackedStringArray:
 
 
 ## Meditace na podložce: jednou denně +4 many; první meditace dne (i v boji) dá navíc +2 energie. Vrátí false, když už dnes byla.
+const WIS_MEDITATE := 2  ## první meditace dne dá +1 energii navíc za každé 2 body Moudrosti (docs: Vlastnosti, Moudrost)
+
+
 func meditate() -> bool:
 	if meditated:
 		return false
@@ -107,7 +110,7 @@ func meditate() -> bool:
 	c.mana = mini(c.max_mana, c.mana + 4)
 	if not c.meditated:
 		c.meditated = true
-		c.energy += 2  # i nad maximum do spánku, jako snídaně a jídlo
+		c.energy += 2 + maxi(0, Hero.mod("mdr")) / WIS_MEDITATE  # i nad maximum do spánku, jako snídaně a jídlo
 	changed.emit()
 	return true
 

@@ -295,16 +295,22 @@ func _initialize() -> void:
 	await process_frame
 	main.battle_ui.delay = 0.0
 	main.mining_ui.delay = 0.0
-	for a in ["Quests", "Reputation", "Day"]:
+	for a in ["Quests", "Reputation", "Day", "Craft"]:
 		var n = root.get_node(a)
 		if "rng" in n:
 			n.rng.seed = 2
+	main.fixed_rng = RandomNumberGenerator.new()  # boje a těžba: stejný běh pokaždé
+	main.fixed_rng.seed = 3
+	main.group_rng.seed = 4
 	var last_day := 0
 	while day().day <= MAX_DAYS and not ended:
 		if day().day == last_day:
 			check(false, "den %d se nepohnul (%s %s)" % [day().day, main.map.name, main.player.cell])
 			break
 		last_day = day().day
+		if day().day % 5 == 0:  # průběžné hlášení
+			var done: int = q().QUESTS.keys().filter(func(id): return q().status(id) == "done").size()
+			print("INFO den %d: úroveň %d, těžba %d, výroba %d, úkoly %d/%d, zlato %d, ruda %d, stráže %+d, vězni %+d, souboje %d, kolapsy %d, bossové %d" % [day().day, hero().level(), hero().mining_level(), hero().craft_level(), done, q().QUESTS.size(), inv().gold, inv().count("ore"), rep().staff, rep().inmates, stats.battles, stats.collapses, stats.boss_tries])
 		update_loadout()
 		await visit("Food")
 		if not q().wants("q_s3"):  # meditace jen jednou denně, příběh Š3 je až večer

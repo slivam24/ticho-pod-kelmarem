@@ -54,7 +54,7 @@ func _initialize() -> void:
 	c = hero.c
 	c.mana = 0
 	c.energy = 5
-	check(day.meditate() and c.mana == 4 and c.energy == 7, "meditace: mana +4, první za den energie +2")
+	check(day.meditate() and c.mana == 4 and c.energy == 8, "meditace: mana +4, první za den energie +2 a +1 za Moudrost +3")
 	check(not day.meditate() and c.mana == 4, "jen jednou denně")
 	day.norm_done = true
 	day.sleep(true)
@@ -81,7 +81,7 @@ func _initialize() -> void:
 	check(main.map.get_node("Mat").cell() == Vector2i(18, 9), "podložka stojí v ubikaci")
 	hero.c.mana = 1
 	main._on_player_interact(Vector2i(18, 9))
-	check(hero.c.mana == 5 and main.hud.message.text == "Meditace: mana +4  energie +2", "Enter u podložky: " + main.hud.message.text)
+	check(hero.c.mana == 5 and main.hud.message.text == "Meditace: mana +4  energie +3", "Enter u podložky: " + main.hud.message.text)
 	main._on_player_interact(Vector2i(18, 9))
 	check(main.hud.message.text == "Dnes už jsi meditoval.", "podruhé ne")
 	quit(1 if failed else 0)

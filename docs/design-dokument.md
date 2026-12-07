@@ -53,7 +53,7 @@ Kapitola 1 má pět schopností, do boje se berou čtyři. Proč pět místo pů
 | **Úder** (krumpáč, Síla) | 2 | 0 | 0 | zásah −5, poškození 2d8 + 2 × Síla | od začátku |
 | **Léčení** (Moudrost) | 1 | 2 | 1 | 2d8 + Moudrost životů, od úrovně 3 ukončí otravu | Š1, den 3 |
 | **Blesk** (Moudrost) | 1 | 2 | 0 | 1d8 + Moudrost jednomu | Š2, den 5, úroveň 2 |
-| **Meditace** | 0 | 0 | 4 | +4 many, první použití za den +2 energie | Š1, pak i u podložky |
+| **Meditace** | 0 | 0 | 4 | +4 many, první použití za den +2 energie a +1 za 2 body Moudrosti | Š1, pak i u podložky |
 | **Bouře** (Moudrost) | 1 | 5 | 3 | 3d8 + Moudrost všem, test na polovinu | Š5: úroveň 5, 10 Blesků |
 
 - **Úder** je silný, drahý a špatně trefuje (úroveň 1: krysa 45 %, velká krysa 30 %). Krumpáč se při každém Úderu opotřebuje o 1, rozbitý Úder nedovolí, Věznický se nerozbije. Krumpáč přidá Sílu: Pevný a Krumpáč z minulosti +1, Mistrovský +2. Proč: spojuje těžbu a boj, Síla je vidět na liště i v boji.
@@ -67,12 +67,12 @@ Kapitola 1 má pět schopností, do boje se berou čtyři. Proč pět místo pů
 Bereme z D&D SRD, co jde, čísla zmenšená.
 
 - **Šest vlastností,** hráč vidí jen modifikátor. Každá dává jiný druh užitku (proč: specializace nemá být nutná, ale má být cítit):
-  - Síla: Úder, zelená zóna těžby (+2 % za bod), minihra Napětí.
+  - Síla: Úder, zelená zóna těžby (+2 % za bod), minihra Napětí, úder do ložiska +1 za 2 body (žíla padne za méně úderů), batoh +1 místo za 2 body.
   - Obratnost: Obrana, iniciativa, útěk, pomalejší ukazatel těžby (−3 % za bod), plížení, minihra Steh, bonus Bez odpadu.
   - Odolnost: životy, energie, minihra Žár.
-  - Moudrost: mana a kouzla, minihra Buben, bonus Dar ducha.
-  - Inteligence: minihra Kroužek, bonusy Hladký krok a Mistrovské dílo.
-  - Charisma: kladný zisk reputace +10 % za bod (zlomky se sčítají), zakázky a výkup kusů +3 % za bod, od +3 tři zakázky.
+  - Moudrost: mana a kouzla, minihra Buben, bonus Dar ducha, první meditace dne +1 energie za 2 body.
+  - Inteligence: minihra Kroužek, bonusy Hladký krok a Mistrovské dílo, lekce u Lubora +1 zkušenost za bod, od +1 vidí bohaté žíly zdálky (jinak se pozná až při těžbě).
+  - Charisma: kladný zisk reputace +10 % za bod (zlomky se sčítají), zakázky a výkup kusů +3 % za bod, cena rudy ±3 % za bod, od +3 tři zakázky.
 - **Kontroly mimo boj:** d20 + modifikátor ≥ 11 až 14. Volba ukazuje vlastnost, obtížnost a šanci, například „Usmířit je [Charisma 12: 45 %]“. Neúspěch nezavře hlavní cestu, jen něco stojí a znovu jde až další den.
 - **Počáteční vlastnosti:** Moudrost +3, Odolnost +2, Obratnost +2, Síla +1, Inteligence 0, Charisma 0 („bojový šaman“), zatím pevně.
 - **Růst:** každá úroveň dá 1 bod, modifikátor +1 hned. Stejně +1 z vybavení. Bez stropu. Proč: dílčí body (4 = +1) byly málo cítit.
@@ -97,7 +97,7 @@ Bereme z D&D SRD, co jde, čísla zmenšená.
 ## Ekonomika a norma
 
 - **Norma = 2 × úroveň těžby**, určí se ráno a odevzdává se celá najednou Grimovi. Odevzdání +1 u stráží, nesplnění −1. Dokud není odevzdaná, prodat jde jen přebytek. Zásoba nemá limit.
-- **Měna zlaťáky,** na začátku 0. Výkup rudy 1 zl za kus (uživatel 7. 12. 2026, dřív 2). Proč: při 2 zl šel Mistrovský krumpáč koupit už 10. den; ověřuje se hrou.
+- **Měna zlaťáky,** na začátku 0. Výkup rudy 1 zl za kus (uživatel 7. 12. 2026, dřív 2). Proč: při 2 zl šel Mistrovský krumpáč koupit už 10. den; ověřuje se hrou. Reputace a Charisma se u rudy počítají z celé prodávané dávky (proč: z 1 zl za kus by je zaokrouhlení spolklo), aspoň 1 zl za kus.
 - **Obchodník Grim Taler,** neomezené zásoby. Reputace u stráží mění ceny o 5 % za 10 bodů (nejvýš 25 %). Černý trh u Pištíka po úkolu 4.
 - Obsah se odemyká rozhovory a událostmi.
 - [OTEVŘENÉ] Přebytek mědi u hráče, který jen těží (od úrovně 7 asi 30 a víc kusů za den proti normě 14 až 20): výkup snížen na 1 zl (uživatel 7. 12. 2026), jestli stačí nebo zvednout i normu, ověřit hrou.
@@ -108,7 +108,7 @@ Minihra „úder na správném místě“: ukazatel běží tam a zpět po lišt
 
 - **Zóna** 10 % (těžba 1) až 25 % (těžba 10), Síla +2 % za bod, krumpáč může přidat. **Ukazatel** přejede lištu za 1,0 až 1,6 s, Obratnost ho zpomalí o 3 % za bod. Těsně vedle = polovina zóny po obou stranách.
 - **Ložisko má odolnost** (oblast 1: 3 až 8, 2: 5 až 10, 3: 8 až 13). Úder mimo ubere těžba / 2 (aspoň 1), těsně vedle těžba, zásah těžba + 2. Proč: dřív byla těžba moc rychlá a růst úrovně nebyl vidět.
-- **Výnos** 3, 4, 5 kusů mědi podle oblasti, bohaté ložisko (asi třetina) +1.
+- **Výnos** 3, 4, 5 kusů mědi podle oblasti, bohaté ložisko (asi třetina) +1. Bohaté je zdálky vidět jen od Inteligence +1, jinak se pozná při těžbě.
 - **Krumpáče** zvyšují těžbu při kopání: Pevný +1, Mistrovský +3 (ne pro vstup do oblastí a normu).
 - **Úroveň těžby:** 1 zkušenost za kus, součty 10, 30, 60, 100, 150, 210, 280, 360, 450. Proč tak rychle: s dvojnásobnou křivkou přišla těžba 7 až kolem dne 23 a oblast 3 by hráč skoro neviděl.
 - **Krysa po ložisku:** 5, 10, 15 % podle oblasti + 20 % za každý úder mimo (nejvýš 80 %).

@@ -4,6 +4,18 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Z dalších plánů do kapitoly 1** (uživatel: „všech 5 bodů zapracuj“, podrobnosti Claude)
+- Okno výsledku po výrobě, opravě a rozebrání, v Nastavení plné nebo zkrácené. Okno stojí místo seznamu, ne přes něj.
+- Rozebírání u pracoviště materiálu: polovina skutečně vložených surovin, 1 energie, bez bonusů a zkušeností, dávka nejhorších kusů. Kus si pamatuje vložené suroviny (staré kusy bez záznamu podle receptu). Krumpáč a plášť jen náhradní, dobrý kus a kus pro zakázku po upozornění. Proč: suroviny se vždy ztrácejí (uživatel), smyčka nic nenamnoží.
+- Pištík prodá ocasy do Hlášení o škůdcích (8 zl, 20 % riziko), jen kolik chybí (proč: jinak by šlo kupovat reputaci u Grima). Valek zkrátí přípravu na Bouři (Moudrost 13, o 2 Blesky méně), prosba platí i po uložení. „Existuje jiná cesta“ v Úkolech po prvním rozhovoru o úkolu.
+- Houbový steak (jakýkoli steak + hřib, Výroba 4, +3 energie, bez Těžkého žaludku), Pištík vykupuje houby (2 a 3 zl).
+- Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
+- Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech.
+
+**Robot: průběžné hlášení a pevná náhoda** (uživatel navrhl hlášení, Claude náhodu)
+- Každé páté ráno vypíše úroveň, těžbu, výrobu, splněné úkoly, zlato, rudu, reputaci, souboje, kolapsy a pokusy o bosse.
+- Boje, těžba, výroba a rozmístění krys mají pevné semínko. Proč: stejná verze dřív vycházela 20 až 76 dní (boss 1 až 53 pokusů), změny šly porovnat jen náhodou. Teď dva běhy dají totéž, s dnešními změnami 22 dní.
+
 **Levnější ruda** (uživatel: „sniž cenu rudy a uvidíme“): výkup u Grima 2 → 1 zl, u Pištíka 3 → 2 zl (od vězňů +30 4 → 3). Proč: Mistrovský krumpáč šel koupit už 10. den. Reputace u stráží výkup rudy po zaokrouhlení nemění. Původní důvod pro 2 zl (1 by prodej zbavil smyslu) se ověří hrou. S rudou zlevnilo, co z ní vychází (uživatel): prsten 24 → 12 (Strážce a Many 30 → 15), Pevná vesta 60 → 54 (drát), 3 cihly od Lubora 15 → 8 zl, Jirkovy 3 rudy 6 → 3 zl. Odměny úkolů a ceny u Grima zůstaly, z rudy se nepočítají.
 
 **Připomínky z hraní** (uživatel)

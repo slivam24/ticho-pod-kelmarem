@@ -7,16 +7,26 @@ const RICH_CHANCE := 1.0 / 3.0  ## šance, že žíla je při vstupu do oblasti 
 const RICH_TEX := preload("res://assets/ninja/objects/OreRich.png")
 const POOR_TEX := preload("res://assets/ninja/objects/OrePoor.png")
 
+const SEE_RICH_INT := 1  ## od této Inteligence je bohatá žíla vidět zdálky, jinak až při těžbě (docs: Vlastnosti, Inteligence)
+
 @export var rich := false:
 	set(v):
 		rich = v
-		if is_node_ready():
-			$Rock.texture = RICH_TEX if rich else POOR_TEX
+		_paint()
+var disguised := false:  ## bohatá žíla vypadá jako chudá, dokud ji hrdina nezačne těžit
+	set(v):
+		disguised = v
+		_paint()
 
 
 func _ready() -> void:
 	add_to_group("blocker")
-	$Rock.texture = RICH_TEX if rich else POOR_TEX
+	_paint()
+
+
+func _paint() -> void:
+	if is_node_ready():
+		$Rock.texture = RICH_TEX if rich and not disguised else POOR_TEX
 
 
 func cell() -> Vector2i:

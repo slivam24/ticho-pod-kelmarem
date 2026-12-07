@@ -28,7 +28,9 @@ static func stat_numbers(stat: String) -> Array:
 		"sil":
 			return [[_t("HELP_STRIKE_HIT"), "%d %%" % hit_chance(_attack_bonus("strike"), CombatData.ENEMIES.rat.defense)],
 					[_t("HELP_STRIKE_DMG"), "2d8 %+d" % (2 * (c.mod("sil") + c.strike_sil))],
-					[_t("HELP_ZONE"), "%d %%" % roundi(mining_zone() * 100)]]
+					[_t("HELP_ZONE"), "%d %%" % roundi(mining_zone() * 100)],
+					[_t("HELP_VEIN_STRIKE"), "+%d" % (maxi(0, c.mod("sil")) / Mining.STRENGTH_STRIKE)],
+					[_t("HELP_BAG"), str(Inventory.slots())]]
 		"obr":
 			return [[_t("HELP_DEFENSE"), str(c.defense)], [_t("HELP_FLEE"), "%d %%" % hit_chance(c.mod("obr"), CombatData.ENEMIES.rat.flee_dc)]]
 		"odl":
@@ -36,7 +38,13 @@ static func stat_numbers(stat: String) -> Array:
 		"mdr":
 			return [[_t("HELP_MAX_MANA"), str(c.max_mana)],
 					[_t("HELP_BOLT_HIT"), "%d %%" % hit_chance(_attack_bonus("lightning_bolt"), CombatData.ENEMIES.rat.defense)],
-					[_t("HELP_CURE"), "2d8 %+d" % c.mod("mdr")]]
+					[_t("HELP_CURE"), "2d8 %+d" % c.mod("mdr")],
+					[_t("HELP_MEDITATE"), "+%d" % (2 + maxi(0, c.mod("mdr")) / Day.WIS_MEDITATE)]]
+		"int":
+			return [[_t("HELP_LESSON"), "+%d" % (5 + maxi(0, c.mod("int")))],
+					[_t("HELP_RICH"), _t("HELP_YES" if c.mod("int") >= Vein.SEE_RICH_INT else "HELP_NO")]]
+		"cha":
+			return [[_t("HELP_ORE_PRICE"), "%+d %%" % roundi(Shop.CHA_ORE * 100 * c.mod("cha"))]]
 	return []
 
 
@@ -190,7 +198,7 @@ static func _miss_text(qid: String, key: String) -> String:
 		"staff", "inmates": return _t("HELP_MISS_REP_" + key.to_upper()) % [Reputation.get(key), g[key]]
 		"casts":
 			var cg: Dictionary = g.casts
-			var need: int = cg.late_n if Day.day >= cg.late_day else cg.n
+			var need: int = Quests.casts_needed(qid)
 			return _t("HELP_MISS_CASTS") % [_t(CombatData.ABILITIES[cg.id].name), Hero.c.casts.get(cg.id, 0), need]
 		"after":
 			var titles := Array(g.after).filter(func(a): return Quests.status(a) != "done").map(func(a): return _t(Quests.QUESTS[a].title))

@@ -87,12 +87,12 @@ func _initialize() -> void:
 	ui.buy("bread_cheese")
 	check(inv.count("bread_cheese") == 1 and ui.detail.text == "Koupeno: Chléb se sýrem. Máš 1 ks, zbývá 2 zl." and UiList.buttons(ui.list).find(ui.get_viewport().gui_get_focus_owner()) == 3, "koupě: hláška a fokus zůstane na zboží")
 	var gold: int = inv.gold
-	for i in inv.SLOTS:
+	for i in inv.slots():
 		inv.items["fake_%d" % i] = 1
 	check(not Shop.buy(inv, "rag") and inv.gold == gold, "plný batoh: nic nekoupí a peníze zůstanou")
 	ui.buy("rag")
 	check(ui.detail.text.contains("batoh je plný"), "hláška o plném batohu")
-	for i in inv.SLOTS:
+	for i in inv.slots():
 		inv.items.erase("fake_%d" % i)
 	var ev := InputEventAction.new()
 	ev.action = "ui_cancel"

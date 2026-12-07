@@ -132,7 +132,8 @@ const QUESTS := {
 	},
 	"q_s5": {
 		"title": "S5_TITLE", "track": "s",
-		"gate": {"day": 13, "level": 5, "after": ["q_s4"], "evening": true, "casts": {"id": "lightning_bolt", "n": 10, "late_day": 15, "late_n": 5}},
+		"gate": {"day": 13, "level": 5, "after": ["q_s4"], "evening": true, "casts": {"id": "lightning_bolt", "n": 10, "late_day": 15, "late_n": 5,
+			"alt": {"key": "S5_ALT_SHORT", "ask": "S5_ALT_ASK", "check": {"stat": "mdr", "dc": 13}, "less": 2, "ok": "S5_ALT_OK", "fail": "S5_ALT_FAIL", "cost": {"energy": 1}}}},
 		"event": "storm_trial", "count": 1,
 		"offer": ["S5_OFFER_1", "S5_OFFER_2"], "goal": ["S5_GOAL"], "turn_in": ["S5_TURN_1", "S5_TURN_2"], "done": ["S_DONE"],
 		"consume": {"silent_stone": 1},
@@ -296,10 +297,8 @@ func gate_missing(id: String) -> PackedStringArray:
 	if g.get("evening", false) and not Day.norm_done:
 		out.append("evening")
 	var cg: Dictionary = g.get("casts", {})
-	if not cg.is_empty():
-		var need: int = cg.late_n if Day.day >= cg.late_day else cg.n
-		if Hero.c.casts.get(cg.id, 0) < need:
-			out.append("casts")
+	if not cg.is_empty() and Hero.c.casts.get(cg.id, 0) < casts_needed(id):
+		out.append("casts")
 	if Array(g.get("after", [])).any(func(a): return status(a) != "done"):
 		out.append("after")
 	var any: Dictionary = g.get("or_rep", {})
@@ -308,6 +307,45 @@ func gate_missing(id: String) -> PackedStringArray:
 			and not alt_done.any(func(d): return status(d) == "done"):
 		out.append("or_rep")
 	return out
+
+
+## Kolik použití schopnosti spouštěč chce. Povedená prosba u zadavatele (alternativa spouštěče) ubere "less".
+func casts_needed(id: String) -> int:
+	var cg: Dictionary = QUESTS[id].gate.casts
+	var need: int = cg.late_n if Day.day >= cg.late_day else cg.n
+	return maxi(0, need - (cg.alt.less if cg.has("alt") and flag(id, cg.alt.key) else 0))
+
+
+## Úkol postavy, u kterého jde prosbou zkrátit spouštěč (Š5: Moudrost 13, o 2 Blesky méně), nebo "".
+## Jen když chybí jen Blesky (a večer), dnes se to ještě nezkoušelo a ještě se to nepovedlo.
+func gate_alt_for(ids: PackedStringArray) -> String:
+	for id in ids:
+		var alt: Dictionary = QUESTS[id].get("gate", {}).get("casts", {}).get("alt", {})
+		if alt.is_empty() or status(id) != "new" or flag(id, alt.key) or state.get(id, {}).get("flags", {}).get("tried_" + alt.key, -1) == Day.day:
+			continue
+		var missing := gate_missing(id)
+		if "casts" in missing and Array(missing).all(func(m): return m in ["casts", "evening"]):
+			return id
+	return ""
+
+
+func gate_alt(id: String) -> Dictionary:
+	return QUESTS[id].gate.casts.alt
+
+
+## Prosba u zadavatele: kontrola vlastnosti, úspěch platí natrvalo, neúspěch něco stojí a znovu až zítra. Vrátí řádky.
+func try_gate_alt(id: String) -> PackedStringArray:
+	var alt := gate_alt(id)
+	if not state.has(id):
+		state[id] = {"status": "new", "progress": 0, "since": 0}
+	var f := _flags(id)
+	if Hero.roll_check(alt.check.stat, alt.check.dc, rng):
+		f[alt.key] = true
+		changed.emit()
+		return PackedStringArray([alt.ok])
+	f["tried_" + alt.key] = Day.day
+	_pay(alt.cost)
+	return PackedStringArray([alt.fail])
 
 
 ## Platba za záruku apod.: {cost, waive} nebo prázdný slovník, když ji úkol nemá nebo ji hráč nemůže použít.
@@ -403,7 +441,8 @@ func talk(id: String, speaker := "") -> PackedStringArray:
 			if not available(id, speaker):
 				return _lines(q, "locked", speaker)
 			var paid := _alt_payment(id, gate_missing(id))
-			state[id] = {"status": "active", "progress": 0, "since": Day.day}
+			var kept: Dictionary = state.get(id, {}).get("flags", {})  # zkrácený spouštěč (Š5) si úkol pamatuje
+			state[id] = {"status": "active", "progress": 0, "since": Day.day, "flags": kept}
 			var lines := _lines(q, "offer", speaker)
 			if not paid.is_empty():
 				Inventory.gold -= paid.cost
@@ -424,6 +463,7 @@ func talk(id: String, speaker := "") -> PackedStringArray:
 			return lines
 		"active":
 			if not is_complete(id):
+				_flags(id).asked = true  # první pokus: záložka Úkoly pak ukáže jiné cesty
 				return _lines(q, "progress", speaker)
 			if not _needs_met(q, id):
 				return _lines(q, "blocked", speaker) if q.has("blocked") else _lines(q, "progress", speaker)
@@ -474,6 +514,20 @@ func _entries(id: String) -> Array:
 			out.append([a.key, a])
 	if not out.is_empty():
 		out.push_front(["ALT_LATER", LATER])
+	return out
+
+
+## Jiné cesty k cíli pro záložku Úkoly („Existuje jiná cesta“): po prvním rozhovoru o rozpracovaném úkolu
+## alternativy, které se ještě nepovedly, u Hlášení o škůdcích i ocasy od Pištíka.
+func other_ways(id: String) -> PackedStringArray:
+	var out := PackedStringArray()
+	if status(id) != "active" or is_complete(id) or not flag(id, "asked"):
+		return out
+	for a in QUESTS[id].get("alts", []):
+		if not flag(id, a.key):
+			out.append(tr(a.key))
+	if id == "q_pests" and market_open("q_package"):
+		out.append(tr("QL_WAY_PISTIK"))
 	return out
 
 
@@ -596,7 +650,7 @@ func load_state(data) -> bool:
 	var loaded := {}
 	for id in data:
 		var s = data[id]
-		if QUESTS.has(id) and s is Dictionary and s.get("status") in ["active", "done"] \
+		if QUESTS.has(id) and s is Dictionary and s.get("status") in ["new", "active", "done"] \
 				and (s.get("progress") is float or s.get("progress") is int):
 			loaded[id] = {"status": s.status, "progress": int(s.progress), "since": int(s.get("since", 0)), "alt": bool(s.get("alt", false)), "flags": s.get("flags", {}) if s.get("flags") is Dictionary else {}}
 	state = loaded
