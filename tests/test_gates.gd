@@ -84,5 +84,19 @@ func _initialize() -> void:
 	root.get_node("Day").norm_done = false
 	q.state = {"q_s1": {"status": "active", "progress": 1, "since": 3}, "q_dungeon": {"status": "active", "progress": 0, "since": 3}}
 	check(q.pick(PackedStringArray(["q_dungeon", "q_s1"]), "NPC_VALEK") == "q_s1", "ráno před normou: splněný střep jde odevzdat a má přednost")
+	# Připomínka v HUD: předák má nový úkol
+	var office: Node = load("res://scenes/maps/kancelar.tscn").instantiate()
+	var valek: Node = office.get_children().filter(func(n): return "speaker" in n and n.speaker == "NPC_VALEK")[0]
+	check(Array(valek.quests) == q.VALEK_QUESTS, "seznam předákových úkolů sedí se scénou")
+	office.free()
+	q.state = {"q_s1": {"status": "done", "progress": 1}}
+	day.day = 5
+	hero.xp = hero.XP_TABLE[1]  # úroveň 2
+	day.norm_done = false
+	check(not q.valek_waiting(), "Š2 před normou: předák zatím nic nemá")
+	day.norm_done = true
+	check(q.valek_waiting(), "večer po normě: Předák s tebou chce mluvit")
+	q.talk("q_s2", "NPC_VALEK")
+	check(not q.valek_waiting(), "po převzetí úkolu připomínka zmizí")
 	q.gates = false
 	quit(1 if failed else 0)

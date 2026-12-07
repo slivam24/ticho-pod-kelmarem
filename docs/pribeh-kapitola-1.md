@@ -44,7 +44,7 @@ Zadal uživatel: na začátku nemá šamanské schopnosti, odemkne je něco, co 
 |---|---|---|---|---|---|
 | Š1 | Šeptající střep | den 3 | | žíla v oblasti 1, střep Valkovi | Léčení, Meditace, 3 zk. |
 | Š2 | Hlas ducha blesků | den 5 | úroveň 2 | u Hřmotného kamene naslouchá, nebojuje | Blesk, 4 zk. |
-| Š3 | Večer ticha | den 10 | úroveň 3 | večer medituje v ubikaci, Valek vypráví legendu | Šamanský plášť, 5 zk. |
+| Š3 | Večer ticha | den 10 | úroveň 3 | večer medituje v ubikaci (i když už ráno meditoval, uživatel), Valek vypráví legendu | Šamanský plášť, 5 zk. |
 | Š4 | Kámen pro ducha | den 11 | těžba 4 | Tichý kámen ze střední oblasti | 6 zk. |
 | Š5 | Zkouška bouře | den 13 | úroveň 5, 10 Blesků (od dne 15 stačí 5) | obřad u Hřmotného kamene | Bouře, 8 zk. |
 

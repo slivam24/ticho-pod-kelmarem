@@ -70,6 +70,8 @@ func refresh() -> void:
 	var lines := PackedStringArray()
 	if Day.intro >= 1 and Day.intro < Day.INTRO_DONE:
 		lines.append(tr("INTRO_GOAL_%d" % Day.intro))
+	if Quests.valek_waiting():
+		lines.append(tr("HUD_VALEK_WANTS"))
 	for text in [Quests.active_text(), Orders.hud_text()]:
 		if text:
 			lines.append_array(text.split("\n"))

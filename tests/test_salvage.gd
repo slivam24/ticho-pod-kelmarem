@@ -189,4 +189,10 @@ func _initialize() -> void:
 	day.meditated = false
 	day.meditate()
 	check(c.energy == 5 + 2 + 1, "Moudrost +3: první meditace +3 energie")
+	# Večer ticha jde i po ranní meditaci (příběh začne, i když meditace už dnes byla)
+	q.gates = false
+	q.state = {"q_s3": {"status": "active", "progress": 0}}
+	day.norm_done = true
+	main.meditate()
+	check(main.dialog.visible, "Večer ticha i po ranní meditaci: Valek vypráví")
 	quit(1 if failed else 0)

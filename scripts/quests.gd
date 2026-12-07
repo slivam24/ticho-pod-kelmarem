@@ -416,6 +416,15 @@ func hints_for_tomorrow() -> PackedStringArray:
 	return out
 
 
+## Úkoly předáka (kopie seznamu z kancelar.tscn, test_gates hlídá shodu): podle nich HUD připomene, že má nový úkol.
+const VALEK_QUESTS := ["q_s1", "q_s2", "q_s3", "q_s4", "q_s5", "q_supports", "q_pests", "q_dungeon"]
+
+
+## Má předák nový úkol k nabídnutí? (HUD: Předák s tebou chce mluvit; uživatel 7. 12. 2026)
+func valek_waiting() -> bool:  # bez spouštěčů (testy) se nabízí všechno, připomínka by svítila pořád
+	return gates and VALEK_QUESTS.any(func(id): return status(id) == "new" and available(id, "NPC_VALEK"))
+
+
 ## Může mluvčí úkol nabídnout? (předchozí úkol, práh reputace)
 func available(id: String, speaker := "") -> bool:
 	var q: Dictionary = QUESTS[id]

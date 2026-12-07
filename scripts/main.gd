@@ -670,12 +670,12 @@ func meditate() -> void:
 	var before := [c.mana, c.energy]
 	if Day.meditate():
 		hud.show_message(tr("DAY_MEDITATED") % [c.mana - before[0], c.energy - before[1]])
-		if Quests.wants("q_s3") and Day.norm_done:
-			await intro.say_wait("NPC_VALEK", ["S3_STORY_1", "S3_STORY_2", "S3_STORY_3", "S3_STORY_4", "S3_STORY_5"])
-			Quests.report("story_told")
-			player.busy = false
-	else:
+	elif not (Quests.wants("q_s3") and Day.norm_done):
 		hud.show_message(tr("DAY_NO_MEDITATION"))
+	if Quests.wants("q_s3") and Day.norm_done:  # Večer ticha jde i po ranní meditaci (uživatel)
+		await intro.say_wait("NPC_VALEK", ["S3_STORY_1", "S3_STORY_2", "S3_STORY_3", "S3_STORY_4", "S3_STORY_5"])
+		Quests.report("story_told")
+		player.busy = false
 
 
 func eat() -> void:
