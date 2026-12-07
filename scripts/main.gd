@@ -43,8 +43,8 @@ var field_events := false  ## náhodné události přes den (FieldEvents); testy
 const LIGHTS := {"mine2.tscn": Color(0.72, 0.7, 0.8), "mine3.tscn": Color(0.3, 0.28, 0.38), "dungeon.tscn": Color(0.26, 0.24, 0.32)}
 const EVENING := Color(0.62, 0.7, 1.0)  ## nádvoří po odevzdání normy
 const TORCH_RADIUS := 72  ## kruh světla kolem hrdiny v tmavé oblasti (px)
-## Sběrné houby: jedna za den na patro, v oblasti 2 hřib nebo svítivka (uživatel 7. 12. 2026: ať jsou vzácné).
-const MUSHROOMS := {1: ["cave_bolete"], 2: ["cave_bolete", "glowcap"], 3: ["glowcap"]}
+## Sběrné houby podle oblasti (docs: další plány 4.1).
+const MUSHROOMS := {1: {"cave_bolete": 4}, 2: {"cave_bolete": 3, "glowcap": 2}, 3: {"glowcap": 4}}
 const PICKUP := preload("res://scenes/pickup.tscn")
 const GLOW_LIGHT := 30  ## o kolik px svítivka zvětší kruh světla (docs: další plány 4.3)
 const TRAP_DAMAGE := 15  ## o kolik životů méně má Krysí matka po pasti (alternativa úkolu 5)
@@ -266,9 +266,7 @@ func spawn_mushrooms(area_map: MineArea) -> void:
 		var d := deco.get_cell_tile_data(c)
 		if d != null and d.get_custom_data("name") == "mushrooms":
 			deco.erase_cell(c)
-	var kinds: Array = MUSHROOMS.get(area_map.area, [])
-	if kinds.is_empty():
-		return
+	var want: Dictionary = MUSHROOMS.get(area_map.area, {})
 	var taken := {}
 	for node in area_map.get_children():
 		if node is Node2D and not node is TileMapLayer:
@@ -281,14 +279,20 @@ func spawn_mushrooms(area_map: MineArea) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("%s:%d" % [area_map.scene_file_path, Day.day])
 	_shuffle(free, rng)
-	if free.is_empty() or mushroom_key(area_map, "Mushroom0") in Day.picked:
-		return
-	var p: Pickup = PICKUP.instantiate()
-	p.item = kinds[rng.randi() % kinds.size()]
-	p.blocks = false
-	p.name = "Mushroom0"
-	p.position = Vector2(free[0] * TILE)
-	area_map.add_child(p)
+	var k := 0
+	for item in want:
+		for n in want[item]:
+			if k >= free.size():
+				return
+			var key := mushroom_key(area_map, "Mushroom%d" % k)
+			if not key in Day.picked:
+				var p: Pickup = PICKUP.instantiate()
+				p.item = item
+				p.blocks = false
+				p.name = "Mushroom%d" % k
+				p.position = Vector2(free[k] * TILE)
+				area_map.add_child(p)
+			k += 1
 
 
 func mushroom_key(area_map: Node, node_name: String) -> String:

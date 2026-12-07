@@ -7,7 +7,7 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 **Připomínky z hraní** (uživatel)
 - Krumpáče kreslené nastojato s hroty na obou stranách, vězeňská košile s krátkými rukávy a pruhy. Proč: krumpáče vypadaly jako kosa.
 - Záře je slabý obrys přímo kolem obrázku věci, ne čtverec. Postel v ubikaci měla místo o políčko vedle.
-- Věc na zemi jde sebrat i ze svého nebo sousedního políčka. Houby jedna za den na patro, ať jsou vzácné.
+- Věc na zemi jde sebrat i ze svého nebo sousedního políčka. Počet hub zůstává (uživatel: snížení na jednu na patro vzal zpět).
 - Splněný úkol jde odevzdat kdykoli, i Š a V. Proč: střep šel odevzdat jen večer a hra to neřekla.
 - Opravené chyby: zakázka po odevzdání dál visela v HUD, volby v dialogu zajížděly pod portrét, dlouhé skládané řádky (odměny, popis úkolu) přetékaly z okna, nadpis opravy přetékal do popisu, na mapě se překrývaly popisky širokého přechodu. Jehla při šití míří hrotem na místo stehu. Test textů nově hlídá i překryv textů a portrétu.
 - HUD úkolů menší: jen sledovaný úkol malým písmem a počet dalších, seznam na J úzký podle obsahu (Claude, uživatel zadal „vymysli s tím něco“).

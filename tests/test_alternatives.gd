@@ -190,7 +190,7 @@ func _initialize() -> void:
 	main.load_map("res://scenes/maps/mine.tscn", Vector2i(23, 26))
 	await process_frame
 	var shrooms: Array = main.map.get_children().filter(func(n): return n is Pickup and n.item == "cave_bolete")
-	check(shrooms.size() == 1, "oblast 1: jeden jeskynní hřib za den (%d)" % shrooms.size())
+	check(shrooms.size() == 4, "oblast 1: 4 jeskynní hřiby (%d)" % shrooms.size())
 	var picked_at: Vector2 = shrooms[0].position
 	main.player.cell = shrooms[0].cell() + Vector2i.LEFT  # hrdina stojí vedle a kouká jinam
 	main._on_player_interact(main.player.cell + Vector2i.UP)
@@ -201,7 +201,7 @@ func _initialize() -> void:
 	for n in main.map.get_children():
 		if n is Pickup and n.item in ["cave_bolete", "glowcap"]:
 			kinds[n.item] = kinds.get(n.item, 0) + 1
-	check(kinds.values() == [1], "oblast 2: jedna houba, hřib nebo svítivka " + str(kinds))
+	check(kinds == {"cave_bolete": 3, "glowcap": 2}, "oblast 2: 3 hřiby a 2 svítivky " + str(kinds))
 	inv.add("glowcap")
 	check(inv.use("glowcap", hero.c)[0] == "Svítivka se rozzáří. Vidíš dál, dokud neodejdeš z oblasti." and day.glow, "svítivka svítí")
 	main.apply_light()
@@ -209,11 +209,11 @@ func _initialize() -> void:
 	main.load_map("res://scenes/maps/mine.tscn", Vector2i(23, 26))
 	check(not day.glow, "po odchodu z oblasti zhasne")
 	var again: Array = main.map.get_children().filter(func(n): return n is Pickup and n.item == "cave_bolete")
-	check(again.is_empty(), "sebraný hřib dnes znovu nevyroste (%d)" % again.size())
+	check(again.size() == 3 and again.all(func(n): return n.position != picked_at), "sebraný hřib dnes znovu nevyroste (%d)" % again.size())
 	check(not main.map.get_node("Deco").get_used_cells().any(func(c): return main.map.get_node("Deco").get_cell_tile_data(c).get_custom_data("name") == "mushrooms"), "dekorativní houby nejsou")
 	day.sleep(true)
 	main.load_map("res://scenes/maps/mine.tscn", Vector2i(23, 26))
-	check(main.map.get_children().filter(func(n): return n is Pickup and n.item == "cave_bolete").size() == 1, "další den vyroste zase jeden")
+	check(main.map.get_children().filter(func(n): return n is Pickup and n.item == "cave_bolete").size() == 4, "další den rostou zase 4")
 	# vaření a jídlo
 	hero.craft_xp = 15
 	hero.c.energy = 10
