@@ -537,3 +537,4 @@ Podle dokumentu další plány (v0.2). Co není rozhodnuté výslovně, rozhodl 
 - Hotové body (alternativy úkolů 1 až 7, kontroly v událostech, vlastnosti v minihrách, dávky, bonusy, Charisma, houby) jsou propsané do design-dokumentu, inventar-a-vyroba, pribeh-kapitola-1, mapy a postav a z dalších plánů odebrané.
 - **Alternativy Š1, Š2 a Š4 se nedělají** (rozhodl uživatel 7. 12. 2026), nic by neušetřily. Zbývá Š5 (Moudrost 13, o 2 Blesky méně).
 - **Volby schopností v těžbě a výrobě přijdou až v kapitole 2** (rozhodl uživatel 7. 12. 2026), spolu s lektvarem na jejich změnu.
+- **Jméno z pečeti: Orlan Vesk, správce Horní celnice pod Kelmarem** (vymyslel Claude na pokyn uživatele 7. 12. 2026: v kapitole 1 ho hrdina nepotká). Celník podepsal obvinění z pašování. Úkol 8 má při odevzdání volbu „Poskládat písmena“ (Inteligence 13): úspěch +1 zkušenost a hra si zapamatuje, že hrdina jméno zná, neúspěch nic nestojí.

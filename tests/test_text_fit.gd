@@ -136,7 +136,7 @@ func _initialize() -> void:
 				fail("dialog", d.text_label, "%s: %d řádků" % [key, d.text_label.get_line_count()], page)
 	# Volby v dialogu: nejdelší s kontrolou vlastnosti a šancí
 	hero.points = {"cha": 10}  # šance 100 %
-	for set in [quests_choices(quests, "q_dispute"), quests_choices(quests, "q_package"), quests_choices(quests, "q_dungeon"),
+	for set in [quests_choices(quests, "q_dispute"), quests_choices(quests, "q_package"), quests_choices(quests, "q_dungeon"), quests_choices(quests, "q_trace"),
 			load("res://scripts/field_events.gd").choices("fe_beg"), load("res://scripts/field_events.gd").choices("fe_lost"), root.get_node("Reputation").event_choices("ev_injured")]:
 		if set.is_empty():
 			failed = true

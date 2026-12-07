@@ -491,6 +491,11 @@ Q8_OFFER_3,"Co v ní je, to nevím. Ale je to tvoje."
 Q8_PROGRESS,"Nejhlubší štola, vlevo nahoře za závalem."
 Q8_TURN_IN,"Pečeť? Tu jsem viděl u Valeka na složkách. O tom radši pomlč."
 Q8_DONE,"Pevný krumpáč ti sluší. Nikomu ani slovo o pečeti."
+Q8_ASK,"Co to máš za úlomek? Je na něm kus erbu a pár písmen."
+Q8_CHOICE_KEEP,Schovat ho a nezkoumat
+Q8_CHOICE_READ,Poskládat písmena
+Q8_READ_OK,"Písmena do sebe zapadnou: Orlan Vesk, správce Horní celnice. To jméno tu nikdo nezná."
+Q8_READ_FAIL,"Písmena se ti rozpadají pod prsty. Úlomek si schováš, třeba ho přečteš jindy."
 JIRKA_HUNGRY,"Jirka na tebe zavolá: „Zapomněl ses najíst?“"
 JIRKA_STEAK,"„Zapomněl ses najíst. Můžu ti prodat steak z krysy za 4 zlaťáky, ať nejdeš spát hladový.“"
 JIRKA_STEAK_FREE,"„Zapomněl ses najíst, co? Na, steak z krysy. Dneska zadarmo, kamarádi se nenechávají hladovět.“"

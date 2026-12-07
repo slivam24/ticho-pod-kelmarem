@@ -178,6 +178,13 @@ const QUESTS := {
 		"progress": ["Q8_PROGRESS"],
 		"turn_in": ["Q8_TURN_IN"],
 		"done": ["Q8_DONE"],
+		"ask": ["Q8_ASK"],
+		"choices": ["Q8_CHOICE_KEEP", "Q8_CHOICE_READ"],
+		"outcomes": [  # jméno z pečeti (Orlan Vesk) je háček na kapitolu 2, hráč s ním v kapitole 1 nic nedělá
+			{"lines": ["Q8_TURN_IN"]},
+			{"check": {"stat": "int", "dc": 13}, "success": {"lines": ["Q8_READ_OK", "Q8_TURN_IN"], "bonus_xp": 1, "set": {"seal_read": true}},
+				"fail": {"lines": ["Q8_READ_FAIL", "Q8_TURN_IN"]}},
+		],
 		"reward": {"xp": 8, "rep": {"inmates": 4}, "items": {"past_pickaxe": 1}},
 	},
 	## Vedlejší úkol z hub (docs: další plány 4.4): Jirka po rozepři, 6 hřibů, snídaně pak dává +1 energii navíc.
@@ -639,6 +646,9 @@ func _finish(id: String, extra_rep: Dictionary, choice := {}) -> PackedStringArr
 		reward.xp = q.gate.gold_alt.xp  # alternativa za zlaťáky dává méně zkušeností
 	if state[id].get("flags", {}).has("xp"):
 		reward.xp = int(state[id].flags.xp)  # alternativa s kontrolou může dát jiné zkušenosti
+	reward.xp = reward.get("xp", 0) + choice.get("bonus_xp", 0)
+	for k in choice.get("set", {}):
+		_flags(id)[k] = choice.set[k]  # zapamatuje se pro další kapitolu (například přečtená pečeť)
 	var rep: Dictionary = reward.get("rep", {}).duplicate()
 	for who in extra_rep:
 		rep[who] = rep.get(who, 0) + extra_rep[who]

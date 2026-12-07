@@ -109,6 +109,15 @@ func _initialize() -> void:
 	q.state["q_package"].erase("flags")
 	check(q.market_open("q_package"), "po předání Pištíkovi obchoduje hned")
 
+	# Úkol 8: přečíst zlomek pečeti (Inteligence 13), +1 zkušenost a jméno pro kapitolu 2
+	q.state = {"q_trace": {"status": "active", "progress": 1}}
+	check(q.talk("q_trace", "NPC_DORGAN")[0] == "Q8_ASK" and q.choices("q_trace").size() == 2, "Dorgan se ptá na úlomek, dvě volby")
+	hero.points = {"int": 20}
+	var xp8: int = hero.xp
+	out = q.choose("q_trace", 1)
+	check(out[0] == "Q8_READ_OK" and hero.xp == xp8 + 9 and q.flag("q_trace", "seal_read") and q.status("q_trace") == "done", "pečeť přečtená: 9 zkušeností, zapamatováno")
+	hero.points = {}
+
 	# Charisma zvětšuje kladný zisk reputace (+10 % za bod, zlomky se sčítají), ztráty ne
 	rep.reset()
 	hero.points = {"cha": 3 - hero.BASE_MODS.get("cha", 0)}

@@ -82,6 +82,7 @@ func _initialize() -> void:
 	q.talk("q_trace")
 	q.report("find_seal")
 	q.talk("q_trace")
+	q.choose("q_trace", 0)  # schovat úlomek
 	check(q.status("q_trace") == "done" and inv.count("past_pickaxe") == 1 and rep.inmates == inm + 4, "úkol 8: Pevný krumpáč, vězni +4")
 
 	# Uložení příznaku alt

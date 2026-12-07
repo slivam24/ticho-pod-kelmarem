@@ -249,9 +249,11 @@ Jiná cesta ke splnění samotného cíle úkolu, hlavně přes vlastnosti. Prav
 | 5 Krysí hnízdo | Síla nebo Inteligence 13: past z trámů (Matka −15 životů). Obratnost 13: proklouznout kolem strážců | lehčí boss, nebo bez dvou soubojů | −5 životů, nebo −1 energie |
 | 6 Podpěry | Inteligence 12: přepočítat zatížení | stačí 2 cihly | −1 energie |
 | 7 Škůdci | Charisma 13 (od 3 ocasů): Valek přehání | stačí 3 ocasy | −1 energie |
+| 8 Stopa po vězni | při odevzdání Inteligence 13: poskládat písmena na zlomku pečeti | +1 zkušenost, hrdina zná jméno z pečeti | zlomek zůstane nečitelný |
 
 - Alternativa úkolu 3 nahrazuje bylinku a Léčení, ne podmínku Těžba 4 pro nabídnutí úkolu.
-- Úkol 8 a Š1 až Š5 alternativy zatím nemají (jméno z pečeti je rozhodnutí příběhu kapitoly 2).
+- **Jméno z pečeti: Orlan Vesk, správce Horní celnice** (vymyslel Claude na pokyn uživatele 7. 12. 2026). Jeho podpis a pečeť jsou pod obviněním z pašování. V kapitole 1 ho hrdina nepotká a nemůže s ním nic dělat, jméno je háček na kapitolu 2. Hra si pamatuje, jestli ho hrdina přečetl.
+- Š1, Š2 a Š4 alternativy nemají (rozhodl uživatel 7. 12. 2026), Š5 zatím také ne.
 - Kus kvality Dobrá ve stopě V dá +1 zkušenost Výroby navíc.
 
 **Lepší polévka** (vedlejší úkol, Jirka): jídelna vaří břečku. Hrdina odevzdá 6 Jeskynních hřibů. Odměna 3 zkušenosti a vězni +3, snídaně pak dává +3 energie místo +2. Počítá se do limitu rozpracovaných hlavních úkolů, k propuštění není potřeba.
