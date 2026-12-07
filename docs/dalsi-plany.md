@@ -28,7 +28,7 @@ Energie určuje jen tempo, ne obtížnost (uživatel 6. 12. 2026). Každá vlast
 
 ### Dovednosti: těžba a výroba jako stromy voleb
 
-Na úrovni 3, 5, 7 a 9 hráč vybere jednu ze dvou schopností. **Volba hráče uzavře** (rozhodl uživatel 7. 12. 2026). Změnu dovolí až drahý lektvar v dalších kapitolách.
+**Až v kapitole 2** (rozhodl uživatel 7. 12. 2026), spolu s drahým lektvarem, který dovolí volbu změnit. Na úrovni 3, 5, 7 a 9 hráč vybere jednu ze dvou schopností a **volba ho uzavře** (rozhodl uživatel 7. 12. 2026).
 
 Těžba:
 - Úr. 3: **Čich na rudu** (bohaté žíly viditelné) nebo **Šetrný úder** (zásah v zelené zóně vrátí 1 energii, nejvýš 1 za žílu).
@@ -51,13 +51,10 @@ Pravidla kontrol a hotové alternativy jsou v design-dokumentu a pribeh-kapitola
 |---|---|---|---|
 | 7 Hlášení o škůdcích | **Pištík:** koupit ocasy za 8 zl kus, 20 % riziko (stráže −5) | bez boje, za zlaťáky | |
 | 8 Stopa po vězni | **Inteligence 13:** zlomek pečeti hrdina rozluští hned a dozví se jméno (háček na kapitolu 2) | +1 zkušenost a jméno z pečeti | zlomek zůstane nečitelný do kapitoly 2 |
-| Š1 Šeptající střep | **Moudrost 12:** šepot ve snu ukáže směr | žíla se označí na mapě oblasti 1 | |
-| Š2 Hlas ducha blesků | **Moudrost 12:** soustředit se rychleji | stačí 2 energie místo 3 | |
-| Š4 Kámen pro ducha | **Moudrost 12:** kámen zašeptá | Tichý kámen se označí na mapě | |
 | Š5 Zkouška bouře | **Moudrost 13:** Valek obřad zkrátí | o 2 Blesky méně (nejvýš 8 místo 10) | |
 
 - Úkol 8 potřebuje rozhodnout jméno z pečeti (příběh kapitoly 2).
-- Š1 a Š4 dnes ukazuje šipka sledovaného úkolu a Š2 nestojí energii, takže tyto alternativy by nic neušetřily. Buď je vynechat, nebo jim dát jiný účinek.
+- Alternativy Š1, Š2 a Š4 se nedělají (rozhodl uživatel 7. 12. 2026): Š1 a Š4 ukazuje šipka sledovaného úkolu a Š2 nestojí energii, nic by neušetřily.
 - Poznámka „Existuje jiná cesta“ v záložce Úkoly po prvním pokusu zatím není.
 
 ## 3. Houby: co zbývá [NÁPAD]
@@ -69,5 +66,3 @@ Pravidla kontrol a hotové alternativy jsou v design-dokumentu a pribeh-kapitola
 ## 4. Otevřené otázky
 
 1. Úkol 8: jaké jméno je na pečeti a smí ho hráč poznat už v kapitole 1?
-2. Alternativy Š1, Š2, Š4: vynechat, nebo vymyslet jiný účinek?
-3. Volby schopností v těžbě a výrobě: zapracovat v kapitole 1 (úrovně 3 a 5), nebo až s lektvarem na změnu v kapitole 2?

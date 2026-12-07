@@ -535,3 +535,5 @@ Podle dokumentu další plány (v0.2). Co není rozhodnuté výslovně, rozhodl 
 - **Snídaně +3 energie** za Lepší polévku platí.
 - **Krumpáč přidá Sílu při Úderu:** Pevný a Krumpáč z minulosti +1, Mistrovský +2, platí pro zásah i poškození (2 × Síla). Nahrazuje dřívější návrh „+1 a +2 k zásahu“, který ve hře nebyl. Ukazuje se v popisu krumpáče, v porovnání při nasazení a v nápovědě k Síle.
 - Hotové body (alternativy úkolů 1 až 7, kontroly v událostech, vlastnosti v minihrách, dávky, bonusy, Charisma, houby) jsou propsané do design-dokumentu, inventar-a-vyroba, pribeh-kapitola-1, mapy a postav a z dalších plánů odebrané.
+- **Alternativy Š1, Š2 a Š4 se nedělají** (rozhodl uživatel 7. 12. 2026), nic by neušetřily. Zbývá Š5 (Moudrost 13, o 2 Blesky méně).
+- **Volby schopností v těžbě a výrobě přijdou až v kapitole 2** (rozhodl uživatel 7. 12. 2026), spolu s lektvarem na jejich změnu.
