@@ -25,15 +25,20 @@ func _initialize() -> void:
 
 	# Prodej: 50 % hodnoty × kvalita × stav
 	var boots: Dictionary = gear._make("leather_boots", 4)
-	check(Shop.piece_price(boots) == 7, "boty Normální: 7 zl")
+	for id in Shop.PIECE_VALUE:  # hodnota kusu = 2 × suroviny z receptu
+		var sum := 0.0
+		for m in craft.RECIPES[id].in:
+			sum += Shop.MATERIAL_VALUE[m] * craft.RECIPES[id].in[m]
+		check(Shop.PIECE_VALUE[id] == roundi(2 * sum), "hodnota %s podle vzorce (%d, vzorec %d)" % [id, Shop.PIECE_VALUE[id], roundi(2 * sum)])
+	check(Shop.piece_price(boots) == 12, "boty Normální: 12 zl")
 	boots.dur = boots.max / 2
-	check(Shop.piece_price(boots) == 3, "poloviční odolnost: 3 zl")
+	check(Shop.piece_price(boots) == 6, "poloviční odolnost: 6 zl")
 	var cap: Dictionary = gear._make("cloth_cap", 1)
 	check(Shop.piece_price(cap) == 1, "Zmetek: nejméně 1 zl")
 	var pr: Dictionary = gear.owned[0]
 	check(Shop.piece_price(pr) == 0, "vězeňská košile se nevykoupí")
 	var g0: int = inv.gold
-	check(Shop.sell_piece(inv, gear, boots.uid) and inv.gold == g0 + 3 and gear.piece(boots.uid).is_empty(), "prodej kusu")
+	check(Shop.sell_piece(inv, gear, boots.uid) and inv.gold == g0 + 6 and gear.piece(boots.uid).is_empty(), "prodej kusu")
 	check(not Shop.sell_piece(inv, gear, gear.equipped.body), "nasazený kus ne")
 	gear.owned.erase(cap)
 
@@ -54,7 +59,7 @@ func _initialize() -> void:
 	var hud_at_signal := ["?"]
 	var spy := func(): hud_at_signal[0] = orders.hud_text()
 	inv.changed.connect(spy)
-	check(orders.deliver("o1") == 6 + 4 and inv.gold == gold + 10 and rep.staff == st + 2, "odměna 6 + 4 zl, +2 reputace (ne všechny Normální)")
+	check(orders.deliver("o1") == 8 + 6 and inv.gold == gold + 14 and rep.staff == st + 2, "odměna 8 + 6 zl, +2 reputace (ne všechny Normální)")
 	inv.changed.disconnect(spy)
 	check(hud_at_signal[0] == "", "HUD se po odevzdání překreslí už bez zakázky: " + hud_at_signal[0])
 	check(gear.bag_count("cloth_cap") == 1, "zůstal kus Špatné kvality")
