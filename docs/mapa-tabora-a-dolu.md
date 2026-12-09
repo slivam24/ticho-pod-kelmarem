@@ -17,7 +17,7 @@ Stav: zkráceno 7. 12. 2026. **Zdroj pravdy jsou textové mapy v `data/maps/*.tx
 
 | Mapa | Rozměr | Co v ní je |
 |---|---|---|
-| nadvori | 40 × 25 | budovy kolem dokola, studna, brána do dolů na severu, mříž tunelu na východě |
+| nadvori | 40 × 25 | budovy kolem dokola, studna, brána do dolů na severu, hlavní brána s vrátnicí na západě, mříž tunelu na východě |
 | kancelar | 12 × 9 | Valek, psací stůl, lavice, kde se hrdina probudí |
 | ubikace | 22 × 12 | hrdinova modrá postel (spánek, ruční ukládání), podložka na meditaci, Hanuš |
 | jidelna | 18 × 10 | výdejní pult (snídaně), dva dlouhé stoly, Jirka ráno |
@@ -26,13 +26,13 @@ Stav: zkráceno 7. 12. 2026. **Zdroj pravdy jsou textové mapy v `data/maps/*.tx
 | doly_1 Horní štoly | 48 × 28 | 6 ložisek, 3 skupiny, Šeptající žíla, Hřmotný kámen |
 | doly_2 Střední štoly | 56 × 32 | 6 ložisek, 5 skupin, Tichý kámen, bylinka |
 | doly_3 Hluboké chodby | 60 × 34 | 6 ložisek, 6 skupin, skrýš za sesuvem |
-| dungeon | 72 × 28 | tři místnosti, dva průchody se strážci, hnízdo, průvan |
+| dungeon | 72 × 28 | tři místnosti, dva průchody se strážci, hnízdo, za ním zával |
 
 Sklad nemá interiér, Grim obsluhuje venku před okénkem.
 
 ## Nádvoří
 
-- Kancelář vlevo nahoře, sklad vpravo nahoře, ubikace, jídelna a dílna dole, skrytý kout goblina vpravo dole za uličkou, brána do dolů nahoře uprostřed se dvěma strážemi, mříž tunelu na východní zdi.
+- Kancelář vlevo nahoře, sklad vpravo nahoře, ubikace, jídelna a dílna dole, skrytý kout goblina vpravo dole za uličkou, brána do dolů nahoře uprostřed se dvěma strážemi, mříž tunelu na východní zdi. Hlavní brána na západní zdi (2 dlaždice, zavřená po celou kapitolu) se strážcem, lucernou a vozem, pod ní vrátnice (budova 4 × 3 bez vstupu). Proč na západě: volný úsek zdi daleko od dílny i mříže (Claude).
 - Budovy mají průčelí na straně dveří, barvy střech je rozlišují (kancelář břidlice, sklad červená, ubikace došky, jídelna mech, dílna tmavá).
 - Průchod do kouta je zatarasený bednami a Pištík stojí v uličce, dokud nepředá balík (úkol 4). Pak se kout otevře.
 - Mříž tunelu se otevře, když běží úkol 5, a stojí u ní stráž.
@@ -59,7 +59,7 @@ Sklad nemá interiér, Grim obsluhuje venku před okénkem.
 | Lubor | dílna od dne 2 (den 1 jen při prohlídce) | dílna |
 | Hanuš | ubikace | ubikace |
 | Pištík | ulička, po úkolu 4 kout | tamtéž |
-| Stráže | brána, při úkolu 5 i mříž | tamtéž |
+| Stráže | brána do dolů, hlavní brána, při úkolu 5 i mříž | tamtéž |
 
 Při úvodní prohlídce dne 1 jsou vidět i večerní postavy.
 

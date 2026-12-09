@@ -58,7 +58,11 @@ func _initialize() -> void:
 	check(q.release_missing().is_empty(), "podmínky splněné")
 	main._on_player_interact(valek)
 	lines = read_dialog()
-	check(lines.size() == 4 and lines[1].contains("chodbu za hnízdem"), "Valek propouští a zmíní chodbu ven")
+	check(lines.size() == 4 and lines[1].contains("zkušební dobu") and lines[2].contains("hlavní bránu"), "Valek propouští na zkušební dobu: " + str(lines))
+	await process_frame
+	await process_frame
+	check(main.map.name == "Prison" and main.player.cell == main.GATE_INSIDE and main.dialog.visible and main.dialog.name_label.text == tr("NPC_DORGAN"), "u hlavní brány se loučí Dorgan")
+	check(read_dialog()[0].contains("přejímku"), "Dorgan zmíní přejímku v Brodě")
 	await process_frame
 	await process_frame
 	check(main.ending.visible and main.player.busy, "závěrečná obrazovka")
@@ -69,6 +73,22 @@ func _initialize() -> void:
 	main.ending.next()
 	check(main.ending.text.text.contains("SRD 5.2.1") and main.ending.text.text.contains("creativecommons.org"), "titulky s uvedením SRD")
 	check(main.ending.menu.get_child_count() == 2, "volba hrát dál / ukončit")
+	main.ending.keep_playing()
+	await process_frame
+
+	# Inteligence a Moudrost přidají Valkovi věty navíc
+	var hero = root.get_node("Hero")
+	hero.points = {"int": main.RELEASE_INT, "mdr": main.RELEASE_MDR - hero.BASE_MODS.mdr}
+	main.load_map("res://scenes/maps/kancelar.tscn", Vector2i(5, 3))
+	main._on_player_interact(valek)
+	lines = read_dialog()
+	check(" ".join(lines).contains("obkresloval") and " ".join(lines).contains("Duchové"), "Inteligence: podpis, Moudrost: duch " + str(lines))
+	await process_frame
+	await process_frame
+	read_dialog()
+	await process_frame
+	await process_frame
+	check(main.ending.visible, "konec i s větami navíc")
 	main.ending.keep_playing()
 	await process_frame
 	check(not main.ending.visible and not main.player.busy, "hrát dál: zpět do hry")

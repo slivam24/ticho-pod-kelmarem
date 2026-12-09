@@ -6,6 +6,10 @@ const TILE := 16
 const SAVE_PATH := "user://save.json"
 const SAVE_VERSION := 1
 const QUARTERS := "res://scenes/maps/ubikace.tscn"
+const YARD := "res://scenes/maps/prison.tscn"
+const GATE_INSIDE := Vector2i(1, 11)  ## u hlavní brány na nádvoří, odtud hrdina na konci kapitoly odchází
+const RELEASE_INT := 2  ## od Inteligence +2 si hrdina ve složce všimne obkresleného podpisu (rozhodl Claude 9. 12. 2026)
+const RELEASE_MDR := 5  ## od Moudrosti +5 slyší za Valkem ducha (začíná na +3)
 const QUARTERS_CELL := Vector2i(2, 3)  ## vedle hrdinovy postele
 
 @export_file("*.tscn") var start_map := "res://scenes/maps/prison.tscn"  ## hra bez úvodu (testy); úvod začíná v kanceláři (Intro.start)
@@ -827,11 +831,25 @@ func talk_to(npc: Npc) -> void:
 		if not missing.is_empty():
 			dialog.start(npc.speaker, PackedStringArray(["RELEASE_NOT_YET"]) + missing)
 			return
-		dialog.start(npc.speaker, PackedStringArray(["RELEASE_1", "RELEASE_2", "RELEASE_3", "RELEASE_4"]))
+		var lines := PackedStringArray(["RELEASE_1", "RELEASE_2", "RELEASE_3", "RELEASE_4"])
+		if Hero.mod("int") >= RELEASE_INT:
+			lines.append("RELEASE_INT")  # Inteligence: falešný podpis ve složce
+		if Hero.mod("mdr") >= RELEASE_MDR:
+			lines.append("RELEASE_MDR")  # Moudrost: duchové za Valkovými slovy
+		dialog.start(npc.speaker, lines)
 		await dialog.finished
 		await _settle()  # _after_dialog nejdřív uvolní hráče
 		if not is_instance_valid(npc):
 			return
+		# odchod hlavní branou: na nádvoří se rozloučí Dorgan (docs: pribeh-kapitola-1, Konec)
+		player.busy = true
+		load_map(YARD, GATE_INSIDE, false)
+		player.facing = Vector2i.LEFT
+		var dorgan = map.get_node_or_null("Dorgan")
+		dialog.portrait = dorgan.faceset if dorgan else null
+		dialog.start("NPC_DORGAN", PackedStringArray(["RELEASE_DORGAN"]))
+		await dialog.finished
+		await _settle()
 		player.busy = true
 		ending.open()
 		await ending.closed
@@ -861,7 +879,7 @@ func talk_to(npc: Npc) -> void:
 		if npc.recap:
 			await _recap(npc)
 			return
-		dialog.start(npc.speaker, npc.lines)
+		dialog.start(npc.speaker, npc.lines if npc.staff_lines.is_empty() else PackedStringArray([npc.staff_lines[0 if Reputation.staff < 0 else (1 if Reputation.staff < 30 else 2)]]))
 		return
 	var choices := Quests.choices(id) if was_active else PackedStringArray()  # při přijetí úkolu ještě alternativy ne
 	dialog.start(npc.speaker, lines, choices)
@@ -884,7 +902,7 @@ func talk_to(npc: Npc) -> void:
 func _recap(npc: Npc) -> void:
 	dialog.start(npc.speaker, npc.lines + PackedStringArray(["RECAP_ASK"]), PackedStringArray(["INTRO_Q1", "INTRO_Q2", "INTRO_Q3", "RECAP_NO"]))
 	var i: int = await dialog.chosen
-	var answers := [["INTRO_A1_1", "INTRO_A1_2"], ["INTRO_A2_1", "INTRO_A2_2", "INTRO_A2_3"], ["RECAP_A3"], ["RECAP_BYE"]]
+	var answers := [["INTRO_A1_1", "INTRO_A1_2", "INTRO_A1_3"], ["INTRO_A2_1", "INTRO_A2_2", "INTRO_A2_3"], ["RECAP_A3"], ["RECAP_BYE"]]
 	dialog.start(npc.speaker, intro.pages(answers[i]))
 
 

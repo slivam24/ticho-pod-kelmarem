@@ -276,15 +276,24 @@ Q5_TURN_IN_DORGAN,"Tys to dokázal! Ta bestie je pryč. Valek se to dozví, o to
 Q5_DONE_VALEK,"Tunel je čistý. O tvém propuštění rozhodnu podle záznamů."
 Q5_DONE_DORGAN,"Tunel je čistý. Jestli tě pustí ven, nezapomeň na starého Dorgana."
 DUNGEON_CARRIED,Stráže tě vynesly z tunelu a probudil ses v ubikaci.
-DRAFT_NAME,Průvan
-DRAFT_1,Odněkud zezadu táhne čerstvý vzduch. Za krysím hnízdem pokračuje stará chodba.
-DRAFT_2,"Vede nahoru, ven z dolů. Někdo ji kdysi vykopal, ale nikdy ji nepoužil."
+COLLAPSE_NAME,Zával
+COLLAPSE_1,"Za hnízdem se sesul strop. Mezi kameny zůstala úzká puklina, tudy se sem krysy dostaly."
+COLLAPSE_2,"Člověk se jí neprotáhne. Odsud vede jen cesta zpátky."
 RELEASE_NOT_YET,"Tunel je čistý, to ti nezapomenu. K propuštění ale ještě něco chybí."
 RELEASE_NEED_REP,"Důvěra stráží: potřeba +%d, máš %+d."
 RELEASE_NEED_QUEST,Nedokončené: %s
 RELEASE_1,"Varn. Tunel je čistý, záznamy bez poskvrny, úkoly splněné. Podepsal jsem doporučení."
-RELEASE_2,"Viděl jsi tu chodbu za hnízdem. Vím o ní roky. Nikdo ji nepoužil, protože kdo uteče, je štvanec do smrti."
-RELEASE_3,"Ty odejdeš hlavní branou. Podmíněně: zkušební doba v Dolním Brodu a žádné potíže."
+RELEASE_2,"Jsi propuštěný na zkušební dobu. Strávíš ji v Dolním Brodu, ve vesnici pod horou, a nevzdálíš se odtamtud."
+RELEASE_3,"Starosta o tobě bude vědět a bude o tobě podávat hlášení. Žádné potíže. Stráže ti otevřou hlavní bránu."
+RELEASE_INT,"Listuješ složkou. Podpis pod rozsudkem má roztřesené tahy, jako by ho někdo pečlivě obkresloval. Valek přikývne: „Taky sis všiml.“"
+RELEASE_MDR,"Za Valkovými slovy zaslechneš tiché šumění, jako by mluvil ještě někdo. „Duchové tě slyší, Varne. Až tě v Brodě něco zavolá z kamene, neodbývej to.“"
+RELEASE_DORGAN,"Tak přece. Jdeš hlavní branou, chlapče. Až budeš v Brodě, zeptej se, kdo podepsal přejímku staré štoly. A nezapomeň na starého Dorgana."
+GATE_NAME,Hlavní brána
+GATE_1,"Těžká dubová brána pobitá železem. Je zavřená na závoru."
+GATE_2,"Tudy se vozí zásoby a noví vězni. Ven se jde jen s propuštěním, útěkem nikdy."
+GATE_GUARD_LOW,"Stráž sáhne po obušku: „Ani krok blíž, Varne. Bez příkazu tu bránu nikdo neotevře, a tobě už vůbec ne.“"
+GATE_GUARD_MID,"Stráž se opře o kopí: „Brána je zavřená. Bez příkazu předáka nepustím nikoho.“"
+GATE_GUARD_HIGH,"Stráž kývne: „Slyšel jsem o tobě dobré věci, Varne. Vydrž a jednou ti tu bránu otevřeme sami.“"
 RELEASE_4,"A vezmi si tohle. Tvoje složka. Přečti si, kdo tě sem poslal. Já to nepochopil."
 END_1,"Brána Kamenné brány se za tebou zavřela. Poprvé po dlouhých dnech vidíš nebe bez mříží.
 
@@ -376,6 +385,11 @@ HINT_Q5,"Valek se na tebe dlouze zadíval. Něco zvažuje."
 JIRKA_1,"Jo, to jsem já. Jirka. Tady se naučíš všechno rychle, nebo vůbec."
 JIRKA_2,"Rudu nech na nádvoří, s krumpáčem se nikomu nesahá. A hlavně: nikomu nic neslibuj."
 HANUS_1,"Jsem v pořádku... jen trochu unavený. Dolů to nejde, ruce se mi třesou."
+INTRO_LIGHT_1,"Tma. Uprostřed ní malé světlo, a to světlo jsi ty. Před tebou visí velká zlatá koule."
+INTRO_LIGHT_2,"„Tvé světlo ve tvém světě zhaslo. Zapálila jsem ho znovu, tady.“"
+INTRO_LIGHT_3,"„Proč zrovna já?“"
+INTRO_LIGHT_4,"„To zatím nevím. Jednu radu ti dám: až budeš hoden, hledej mě v mých domech.“"
+INTRO_LIGHT_5,"Zlatá záře pohasne a ty padáš. Do cizího těla."
 INTRO_CARD_1,"Pamatuješ si jen svůj dřívější život a tvrdou podlahu pod zády."
 INTRO_CARD_2,"Něco ti hučí v uších. Pak slyšíš cizí hlas."
 INTRO_V_0,"Probral ses. Jsem Valek Horn, předák téhle věznice. V šachtě ses po směně zhroutil a vězeň Brt tě dovlekl až sem. Ten pád ti vzal paměť, takže ti musím všechno vysvětlit znovu. Jmenuješ se Tomáš Varn. Na co se chceš zeptat?"
@@ -384,6 +398,7 @@ INTRO_Q2,Jak to tu funguje?
 INTRO_Q3,Co mám dělat?
 INTRO_A1_1,"Obvinění z pašování. Bez svědků, s podpisem a pečetí, které tu nikdo nezná."
 INTRO_A1_2,"Soud o tobě rozhodne později. Do té doby pracuješ v dolech. O doporučení k podmíněnému propuštění rozhoduju já a dostane ho jen ten, kdo se osvědčí."
+INTRO_A1_3,"Přivezli tě vozem hlavní branou, jako každého. Stejnou branou odejdeš, až tě propustím. Jinudy ven cesta nevede."
 INTRO_A2_1,"Ráno jídelna, pak doly, večer odevzdáš normu vedoucímu směny Grimu Talerovi a lehneš si. Norma jsou dva kusy mědi na každou úroveň těžby, ze začátku tedy dva."
 INTRO_A2_2,"Každý úder, každé kouzlo i každé zpracování stojí sílu. Když ti dojde, padneš tam, kde stojíš. Stráže pamatují poslušnost, vězni pamatují mlčení."
 INTRO_A2_3,"A ocasy krys nos Grimovi spolu s normou. Stráže ocení, že se o doly staráš."
@@ -392,6 +407,7 @@ INTRO_A3_2,"Jirko! Pojď sem a provedeš Varna po věznici."
 INTRO_V_MORE,"Ještě něco?"
 INTRO_V_END,"Tak běž. Jirka na tebe čeká na nádvoří."
 INTRO_J_YARD_1,"Tohle je nádvoří. Támhle ten starý trpaslík je Dorgan. Ten ví o dolech víc než předák. A ten velký, hrubý je Hruboš. Tomu se vyhni, bere všechno, co neleží pevně."
+INTRO_J_YARD_GATE,"Támhle na západě je hlavní brána. Tudy jezdí vozy se zásobami a noví vězni, tebe přivezli taky tudy. Ven se jí chodí jen s propuštěním."
 INTRO_J_YARD_2,"S nikým se zatím nebav. Pojď, ukážu ti, kde spíš."
 INTRO_J_BED_1,"Tady je tvoje postel. Spánek doplní všechno a ráno začíná nový den. Rohože na zemi si nevšímej, tu tu nechal někdo před tebou a nikdo ji nepoužívá."
 INTRO_J_BED_2,"Teď do jídelny. Stoupni si k jídlu a stiskni Enter."
@@ -851,7 +867,7 @@ FOOD_FULL,"Dnes už jsi jedl dvakrát, víc se do tebe nevejde."
 ITEM_FULL,"Teď by to nic nepřidalo, máš plno. Lektvar si schováš."
 FOOD_HEAVY_MORNING,Těžký žaludek: ráno o %d energie méně
 
-GUARD_1,"Stráž tě sleduje: „Do dolů projdeš bránou. A nezdržuj.“"
+GUARD_1,"Stráž tě sleduje: „Do dolů se chodí tudy. A nezdržuj.“"
 GUARD_2,"Stráž si tě změří: „Ráno tam, večer zpátky. Tak to tu chodí.“"
 NPC_GUARD,Stráž
 KOUT_LOCKED,"Ulička je zatarasená bednami. Někdo tu má skrýš, jen zatím ne pro tebe."

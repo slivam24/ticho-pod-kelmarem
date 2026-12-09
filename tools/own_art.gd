@@ -7,7 +7,7 @@ const PALETTE := {
 	"o": "141b1b",  # obrys (Ninja Adventure)
 	"b": "965340", "d": "6e3b2c", "p": "f2ad7d",  # hnědá, tmavá hnědá, světlá (myš z balíčku)
 	"g": "8d977f", "h": "5f7160", "s": "b6beb0",  # kámen a železo (kámen z balíčku)
-	"x": "262a2c", "w": "a8d8ea",  # tma v otvoru, průvan
+	"x": "262a2c", "w": "a8d8ea",  # tma v otvoru, světle modrá
 	"v": "5a4fcf", "l": "9fd8ff", "y": "fff3a0", "n": "3a2f8f",  # krystal blesků: fialová, světle modrá, jiskra, stín
 }
 
@@ -264,23 +264,23 @@ const ART := {
 		"ohhhhhhhhhhhhhho",
 		".oooooooooooooo.",
 	],
-	"draft": [
-		"................",
-		".....oooooo.....",
-		"...ooxxxxxxoo...",
-		"..oxxxxxxxxxxo..",
-		".oxxxxxxxxxxxxo.",
-		".oxwwwwwwxxxxxo.",
-		"oxxxxxxxxwxxxxxo",
-		"oxxxxxxxwxxxxxxo",
-		"oxxxxxxxxxxxxxxo",
-		"oxxxxwwwwwwwxxxo",
-		"oxxxxxxxxxxxwxxo",
-		".oxwwwwxxxxxwxo.",
-		".oxxxxxwxxxxxxo.",
-		"..oxxxxxxxxxxo..",
-		"...oooooooooo...",
-		"................",
+	"gate": [
+		"oooooooooooooooo",
+		"ohbdbbdobdbbdbho",
+		"ohssssssosssssho",
+		"ohbdbbdobdbbdbho",
+		"ohbdbbdobdbbdbho",
+		"ohbdbbdobdbbdbho",
+		"ohbdbbdobdbbdbho",
+		"ohbdbbdsosdbdbho",
+		"ohbdbbdobdbbdbho",
+		"ohbdbbdobdbbdbho",
+		"ohbdbbdobdbbdbho",
+		"ohssssssosssssho",
+		"ohbdbbdobdbbdbho",
+		"ohbdbbdobdbbdbho",
+		"ohbdbbdobdbbdbho",
+		"oooooooooooooooo",
 	],
 }
 

@@ -21,6 +21,7 @@ const FACING_COL := {Vector2i.DOWN: 0, Vector2i.UP: 1, Vector2i.LEFT: 2, Vector2
 @export var door_cell := Vector2i.ZERO
 @export var door_quest := ""
 @export var releases := false  ## předák: po úkolu s tunelem rozhodne o propuštění (konec kapitoly)
+@export var staff_lines: PackedStringArray  ## stráž u brány: hláška podle důvěry stráží (pod 0, do 29, od 30) místo lines
 @export var takes_tails := false  ## stráž: vezme krysí ocasy, za každý reputace u stráží (pomoc strážím)
 @export var workshop := false  ## dílenský mistr: úkoly stopy V, pak oprava a lekce (večer po normě)
 @export var gone_after := ""  ## po dokončení tohoto úkolu na mapě není (Pištík odejde z uličky do kouta)

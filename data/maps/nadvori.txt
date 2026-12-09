@@ -17,7 +17,10 @@ G deco clutter mix
 W deco well
 B warp res://scenes/maps/mine.tscn 23,26 on .
 T node Tunnel
-// jen pro oko (E, rozhodl Claude 6. 12. 2026, lze změnit): stánek u obchodníka, vůz u brány, strom, lavička, dřevo u dílny
+// hlavní brána Kamenné brány na západní zdi, po celou kapitolu zavřená (docs: pribeh-kapitola-1, Brána); vrátnice vedle ní
+V node Gate
+R building 1
+// jen pro oko (E, rozhodl Claude 6. 12. 2026, lze změnit): stánek u obchodníka, vůz u hlavní brány, strom, lavička, dřevo u dílny
 a deco apples
 n deco crate_bread
 s deco sack
@@ -48,6 +51,7 @@ at:
 29,19 node Pistik
 // stráž u mříže jen při úkolu 5, Jirka ráno v jídelně a večer u studny, Lubor jen večer (rozvrh: Npc.only_phase, while_quest)
 38,10 node TunnelGuard
+1,10 node GateGuard
 17,1 node Guard
 22,1 node Guard
 // pochodně na zdi u brány a prapory na průčelí kanceláře a skladu
@@ -62,21 +66,21 @@ at:
 map:
 ##################BBBB##################
 #hKKKKKKKKKK..i.............SSSSSSSSSSh#
-#.KKKKKKKKKK.............xx.SSSSSSSSSS.#
-#.KKKKKKKKKK.............xx.SSSSSSSSSS.#
+#.KKKKKKKKKK................SSSSSSSSSS.#
+#.KKKKKKKKKK................SSSSSSSSSS.#
 #.KKKKKKKKKK.y..............SSSSSSSSSS.#
 #.KKKK+KKKKK................SSSS+SSSSS.#
 #c..........L..............L..a..ns....#
 #bc....................................#
-#.....tt...............................#
-#.....tt...............................#
+#.xx..tt...............................#
+#.xx..tt...............................#
 #..g...................................#
-#..................WWw.................T
-#..................WW..................T
-#.........p............................#
-#.....................eee..............#
-#.....................................r#
-#.........................ll...........#
+V..................WWw.................T
+V..................WW..................T
+#L........p............................#
+#RRRR.................eee..............#
+#RRRR.................................r#
+#RRRR.....................ll...........#
 #.....................................b#
 #.UUUU+UUUUU.JJJ+JJJ.DDD+DDDD..GGGGGGGG#
 #.UUUUUUUUUU.JJJJJJJ.DDDDDDDD..GGGGGGGG#

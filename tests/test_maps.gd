@@ -47,14 +47,14 @@ func _initialize() -> void:
 	check(not root.has_node("Vein7") and root.get_node("Vein1").position == Vector2(18, 3) * 16 and not root.has_node("Warp5") and not root.has_node("Support3"), "druhá stavba nic nezdvojí")
 	root.free()
 
-	# Kopie pojmenovaného uzlu na víc dlaždicích (průvan v dungeonu)
+	# Kopie pojmenovaného uzlu na víc dlaždicích (zával v dungeonu)
 	var droot := Node2D.new()
-	var draft := Node2D.new()
-	draft.name = "Draft"
-	draft.set_meta("speaker", "DRAFT_NAME")
-	droot.add_child(draft)
+	var collapse := Node2D.new()
+	collapse.name = "Collapse"
+	collapse.set_meta("speaker", "COLLAPSE_NAME")
+	droot.add_child(collapse)
 	MapData.build(MapData.load_file("res://data/maps/dungeon.txt"), droot)
-	check(draft.position == Vector2(71, 12) * 16 and droot.get_node("Draft2").position == Vector2(71, 13) * 16 and droot.get_node("Draft2").get_meta("speaker") == "DRAFT_NAME", "průvan: uzel přesunut, druhá dlaždice je kopie s vlastnostmi")
+	check(collapse.position == Vector2(71, 12) * 16 and droot.get_node("Collapse2").position == Vector2(71, 13) * 16 and droot.get_node("Collapse2").get_meta("speaker") == "COLLAPSE_NAME", "zával: uzel přesunut, druhá dlaždice je kopie s vlastnostmi")
 	droot.free()
 
 	# Vzhled (E): čela zdí, budovy se střechou a dveřmi, předměty na vrstvě Deco (díly, natažené, koleje)

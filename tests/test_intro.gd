@@ -39,6 +39,11 @@ func _initialize() -> void:
 	main.intro.start()
 	await process_frame
 	check(main.intro.card.visible and main.player.busy, "černá obrazovka, hráč stojí")
+	check(main.intro.card_label.text.begins_with("Tma.") and main.intro.card.get_child_count() == 3, "úvodní scéna: světla a první věta")
+	for i in main.intro.LIGHT.size():
+		main.intro.card_next.emit()
+		await process_frame
+	check(main.intro.card_label.text.begins_with("Pamatuješ") and main.intro.card_label.offset_top == 0, "po světlech probuzení, text zase uprostřed")
 	main.intro.card_next.emit()
 	await process_frame
 	check(main.intro.card_label.text.begins_with("Něco ti hučí"), "druhá věta")

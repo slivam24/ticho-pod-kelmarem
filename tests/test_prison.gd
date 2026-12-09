@@ -51,7 +51,7 @@ func _initialize() -> void:
 
 	# Nádvoří: postavy, brána, mříž
 	var r := reach()
-	for name in ["Merchant", "Dorgan", "Hrubos", "Pistik", "Tunnel", "Jirka", "Guard", "Guard2"]:
+	for name in ["Merchant", "Dorgan", "Hrubos", "Pistik", "Tunnel", "Jirka", "Guard", "Guard2", "Gate", "GateGuard"]:
 		var node = main.map.get_node_or_null(name)
 		check(node != null and near(r, node.cell()), "%s stojí na nádvoří a jde k němu dojít" % name)
 	var gate := 0
@@ -61,10 +61,10 @@ func _initialize() -> void:
 	check(gate == 4, "brána do dolů má 4 průchozí dlaždice")
 	check(not p.can_walk(Vector2i(1, 7)) and not p.can_walk(Vector2i(20, 12)) and p.can_walk(Vector2i(3, 10)), "sud a studna (vrstva Deco) překáží, tráva ne")
 
-	# Vzhled: postavy mají sprite a portrét z Ninja Adventure (kromě tunelu)
+	# Vzhled: postavy mají sprite a portrét z Ninja Adventure (kromě tunelu a hlavní brány)
 	var no_look := PackedStringArray()
 	for node in main.map.get_children():
-		if node is Npc and not node.name.begins_with("Tunnel") and not (node.sprite and node.faceset and node.get_node("Sprite").visible):
+		if node is Npc and not node.name.begins_with("Tunnel") and (not node.name.begins_with("Gate") or node.name == "GateGuard") and not (node.sprite and node.faceset and node.get_node("Sprite").visible):
 			no_look.append(node.name)
 	check(no_look.is_empty(), "postavy mají sprite a portrét " + str(no_look))
 	p.facing = Vector2i.LEFT

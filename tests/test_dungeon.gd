@@ -162,7 +162,7 @@ func _initialize() -> void:
 	var r := reach()
 	for n in ["BigRat1", "BigRat2", "BigRat3", "RatMother"]:
 		check(near(r, main.map.get_node(n).cell()), "%s: jde k ní dojít" % n)
-	var draft: Vector2i = main.map.get_node("Draft").cell()
+	var collapse: Vector2i = main.map.get_node("Collapse").cell()
 	check(main.map.get_node("Warp").cell() == Vector2i(1, 13), "východ zpět do věznice")
 
 	# Souboj s Krysí matkou a dvěma velkými krysami
@@ -194,7 +194,7 @@ func _initialize() -> void:
 	main.load_map("res://scenes/maps/dungeon.tscn", Vector2i(2, 13))
 	await process_frame
 	check(main.map.get_node_or_null("RatMother") == null, "poražená Krysí matka se už neobjeví")
-	check(near(reach(), draft), "cesta k průvanu je volná")
+	check(near(reach(), collapse), "cesta k závalu za hnízdem je volná")
 	check(main.map.get_node_or_null("BigRat1") != null, "velké krysy se obnovují jako v dolech")
 
 	# Kolaps v dungeonu: stráže hrdinu odnesou do ubikace

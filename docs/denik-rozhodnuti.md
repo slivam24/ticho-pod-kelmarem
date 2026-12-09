@@ -10,7 +10,15 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Pištík prodá ocasy do Hlášení o škůdcích (8 zl, 20 % riziko), jen kolik chybí (proč: jinak by šlo kupovat reputaci u Grima). Valek zkrátí přípravu na Bouři (Moudrost 13, o 2 Blesky méně), prosba platí i po uložení. „Existuje jiná cesta“ v Úkolech po prvním rozhovoru o úkolu.
 - Houbový steak (jakýkoli steak + hřib, Výroba 4, +3 energie, bez Těžkého žaludku), Pištík vykupuje houby (2 a 3 zl).
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
-- Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech.
+- Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech. (Prvních pár vět při propuštění 9. 12. 2026.)
+
+**Hlavní brána a nový konec 9. 12. 2026** (uživatel: „vše zapracuj“, podrobnosti Claude)
+- Věznice má hlavní bránu na západní zdi nádvoří s vrátnicí a stráží, celou kapitolu zavřenou. Proč: dřív nebylo jasné, jak se hrdina do věznice dostal; hlavní brána to vysvětluje (přivezli ho vozem) a je cestou ven při propuštění.
+- Stará chodba za hnízdem (průvan) nahrazena závalem. Valek už nemluví o útěku, oznámí propuštění na zkušební dobu v Dolním Brodu, starosta podává hlášení. Proč: útěk nebude a chodba ven by svedla k otázce, proč jí neutéct.
+- Při odchodu se u brány rozloučí Dorgan (háček na přejímku v kapitole 2). Mapa „Před bránou“ pro začátek kapitoly 2 zatím ne, kapitola 2 ještě není.
+- Úvodní scéna se světly před probuzením (uživatel, repliky Claude).
+- Inteligence +2 a Moudrost +5 přidají Valkovi při propuštění věty navíc (obkreslený podpis, duch). Hranice Claude: Inteligence začíná na 0, Moudrost na +3. Proč jen věty a ne volby: první ochutnávka, víc obsahu přijde s kapitolou 2.
+- Stráž u hlavní brány mluví podle důvěry stráží (pod 0, do +29, od +30).
 
 **Krumpáče a zlato 9. 12. 2026** (uživatel)
 - Krumpáče mají dvojnásobnou odolnost: Pevný a Krumpáč z minulosti 80, Mistrovský 120 (dřív 40 a 60). Proč: Pevný se v pokusném běhu rozbil za 9 dní a robot kupoval druhý.
@@ -173,7 +181,7 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - **Hudba a zvuky** ze stejného balíčku (Claude). Proč: CC0 a stejný styl, věznice smutná skladba.
 - **Čitelnost:** text v plném rozlišení okna, hra zůstává 320 × 180 (Claude). Proč: ostrý text bez přestavby obrazovek.
 - **Kořist a ranní události:** ocasy pro stráže, kožichy, šest ranních událostí (ocasy uživatel, události Claude). Proč: robot dohrál kapitolu za 112 dní a +40 u vězňů nešlo vůbec, potom za 41 dní.
-- **Konec kapitoly:** propouští Valek po úkolu 5, chodba ven za hnízdem a složka s pečetí jako háček, pak „Hrát dál“ (Claude). Proč: kapitola 2 zatím není.
+- **Konec kapitoly:** propouští Valek po úkolu 5, chodba ven za hnízdem (9. 12. 2026 nahrazena závalem a hlavní branou) a složka s pečetí jako háček, pak „Hrát dál“ (Claude). Proč: kapitola 2 zatím není.
 - **Úkol 5 a dungeon:** Krysí hnízdo v tunelu, tři místnosti a Krysí matka (síla podle Goblin Boss) (Claude). Proč úkol 5: cílem kapitoly je projít dungeon.
 - **Úkoly 1 až 4**, Jirka Smola a Hanuš Brt (Claude).
 - **Den a ekonomika** (Claude): den bez hodin (proč: limit dává energie, hodiny by přidaly zbytečný tlak), spánek doplní vše, kolaps doplní nejvýš na polovinu, prohra = kolaps a krysa ukradne polovinu nesené rudy (citelné, ne zničující), norma celá najednou u Grima, určená ráno (cíl během dne neuteče), prodat jen přebytek (hráč si omylem neprodá normu), zásoba bez limitu, výkup rudy 2 zl, léčivý lektvar 20 zl, lektvary energie a many 15 zl, start s 0 zl.

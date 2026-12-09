@@ -16,7 +16,7 @@ Příběhové RPG v pixel artu, pohled shora, vizuálně blízké původním Pok
 ## Kapitola 1: doly
 
 - **Premisa:** hrdina zemřel v reálném světě a probudil se jako vězeň ve fantasy světě (isekai). Pracuje v dolech a denně odevzdává normu rudy.
-- **Cíl:** získat reputaci, projít dungeon a být podmíněně propuštěn na zkušební dobu ve vedlejší vesnici (začátek kapitoly 2). Útěk z vězení nebude, propuštění je příběhový postup. Proč: hrdina chce zjistit, jak se do vězení dostal, a zkušební doba dává kapitole 2 rámec.
+- **Cíl:** získat reputaci, projít dungeon a být podmíněně propuštěn na zkušební dobu v Dolním Brodu (odchod hlavní branou, začátek kapitoly 2). Útěk z vězení nebude, propuštění je příběhový postup. Proč: hrdina chce zjistit, jak se do vězení dostal, a zkušební doba dává kapitole 2 rámec.
 - **Dungeon** se nesmí najít brzy: úkol 5 nabídne předák při +50 u stráží nebo starý trpaslík při +40 u vězňů.
 - **Délka:** kolem 18 až 22 dní, klidně i 30 (uživatel: délka není problém).
 - **Svět:** země Kelmar, věznice a důlní tábor Kamenná brána, Doly Zlomené žíly, vesnice Dolní Brod.

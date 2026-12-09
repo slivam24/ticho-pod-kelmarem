@@ -9,7 +9,8 @@ legend:
 r deco bones
 // velké krysy: vedoucí skupin podle at:, dvojice v místnosti 2 a doprovod Krysí matky jsou ve stejném boji (companions)
 M node RatMother
-P node Draft
+// zával za hnízdem Krysí matky: krysy přišly puklinou, cesta ven tudy nevede (docs: pribeh-kapitola-1, Dungeon a konec)
+P node Collapse
 // jen pro oko (E, rozhodl Claude 6. 12. 2026, lze změnit): pochodně, staré zásoby, pavučiny; kosti a lebka jen u hnízda Krysí matky (uživatel)
 c deco clutter mix
 h deco hay

@@ -4,6 +4,7 @@ extends Node
 
 const OFFICE := "res://scenes/maps/kancelar.tscn"
 const BENCH := Vector2i(1, 6)  ## lavice v kanceláři, kde se hrdina probudí
+const LIGHT := ["INTRO_LIGHT_1", "INTRO_LIGHT_2", "INTRO_LIGHT_3", "INTRO_LIGHT_4", "INTRO_LIGHT_5"]
 
 
 signal card_next  ## další věta na černé obrazovce (Enter)
@@ -68,6 +69,21 @@ func start() -> void:
 	card_label.add_theme_font_size_override("font_size", 10)
 	card.add_child(card_label)
 	main.add_child(card)
+	# Úvodní scéna (docs: pribeh-kapitola-1, Úvod): malé světlo hrdiny a velká zlatá koule, pak probuzení
+	var orbs := Control.new()
+	orbs.set_anchors_preset(Control.PRESET_FULL_RECT)
+	orbs.draw.connect(func():
+		var x := orbs.size.x / 2
+		orbs.draw_circle(Vector2(x, 40), 18, Color(1, 0.8, 0.3, 0.25))
+		orbs.draw_circle(Vector2(x, 40), 13, Color(1, 0.82, 0.35))
+		orbs.draw_circle(Vector2(x, 72), 3, Color(0.85, 0.93, 1)))
+	card.add_child(orbs)
+	card_label.offset_top = 70  # text pod světly
+	for key in LIGHT:
+		card_label.text = main.tr(key)
+		await card_next
+	orbs.queue_free()
+	card_label.offset_top = 0
 	for key in ["INTRO_CARD_1", "INTRO_CARD_2"]:
 		card_label.text = main.tr(key)
 		await card_next
@@ -91,6 +107,8 @@ func start() -> void:
 		var q: int = left[pick]
 		left.remove_at(pick)
 		var reply := ["INTRO_A%d_1" % (q + 1), "INTRO_A%d_2" % (q + 1)]
+		if q == 0:
+			reply.append("INTRO_A1_3")
 		if q == 1:
 			reply.append("INTRO_A2_3")
 		if left.is_empty():
@@ -111,7 +129,7 @@ func set_step(step: int) -> void:
 func on_moved(cell: Vector2i) -> void:
 	if Day.intro == 1 and _near(cell, "Dorgan", 3):
 		set_step(2)
-		await say_wait("NPC_JIRKA", ["INTRO_J_YARD_1", "INTRO_J_YARD_2"])
+		await say_wait("NPC_JIRKA", ["INTRO_J_YARD_1", "INTRO_J_YARD_GATE", "INTRO_J_YARD_2"])
 		main.player.busy = false
 	elif Day.intro == 2 and _near(cell, "Bed", 2):
 		set_step(3)
