@@ -58,7 +58,7 @@ Kapitola 1 má pět schopností, do boje se berou čtyři. Proč pět místo pů
 
 - **Úder** je silný, drahý a špatně trefuje (úroveň 1: krysa 45 %, velká krysa 30 %). Krumpáč se při každém Úderu opotřebuje o 1, rozbitý Úder nedovolí, Věznický se nerozbije. Krumpáč přidá Sílu: Pevný a Krumpáč z minulosti +1, Mistrovský +2. Proč: spojuje těžbu a boj, Síla je vidět na liště i v boji.
 - **Meditace** dává energii jen jednou za den (boj i podložka sdílejí limit). Proč: jinak by hráč v boji energii farmil.
-- **Bouře** přijde těsně před dungeonem a jen tomu, kdo používal Blesk. Menu ukazuje postup. Je nutná na Krysí matku (bez ní asi 20 % výher) a na oblast 3. Test na polovinu: d20 + Obratnost nepřítele proti 8 + Moudrost + bonus dovednosti.
+- **Bouře** přijde těsně před dungeonem a jen tomu, kdo používal Blesk. Menu ukazuje postup. Je nutná na cestu ke Krysí matce (dvě dvojice strážců a matka, bez Bouře skoro 0 % výher) a na oblast 3. Matka sama už je i bez Bouře snadná (test vyvážení, 9. 12. 2026). Test na polovinu: d20 + Obratnost nepřítele proti 8 + Moudrost + bonus dovednosti.
 - **Maximální mana:** 2 + 2 × úroveň + Moudrost. Duch blesků stojí na Moudrosti (návrh, potvrzení [OTEVŘENÉ]).
 - Výběr čtyř schopností jen mimo boj.
 
