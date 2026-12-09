@@ -12,6 +12,11 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech.
 
+**Robot vyrábí 9. 12. 2026** (uživatel zadal, postup Claude)
+- Robot si nechá 10 % energie na výrobu (uživatel). Pořadí: 3 cihly pro Podpěry, úkoly stopy V u Lubora, oprava nasazené zbroje pod polovinou, houbová polévka do zásoby, kožená zbroj, činění kožichů. Bez kožichů cihly, drát a prsteny Odolnosti (uživatel). Ve dny s dungeonem vyrábí ráno, protože po prohře večer nebývá.
+- Každé ráno snídaně, meditace a vlastní houbová polévka (uživatel). Rychlejší Výroba 2 (uživatel): úkoly V a lekce u Lubora do Výroby 3, Výroba 2 do 5. dne (dřív kolem 18.).
+- Výsledek, semínka 1 až 3: kapitola 24., 30. a 22. den (bez výroby 30 až 54 dní), Obrana kolem 20. dne 4 až 6, Odolnost +4 až +5. Chyby robota po cestě: cihly hned tažené na drát, takže Podpěry stály, a rozbitá zbroj se po prohře s bossem neopravila.
+
 **Těžba, ruda a nový útok 9. 12. 2026** (uživatel zadal, čísla Claude)
 - Ložiska větší: oblast 2 odolnost 7 až 13 (dřív 5 až 10), oblast 3 12 až 20 (dřív 8 až 13). Výnos 2, 3, 4 (dřív 3, 4, 5). Síla úderu může přesáhnout těžbu 10, takže Mistrovský krumpáč pomáhá i na konci. Proč: s dobrým krumpáčem padalo všechno na jeden úder a zlepšování nebylo cítit, ruda vydělávala moc.
 - Norma zůstává 2 × úroveň těžby (uživatel): hráč má i snídani, meditaci a houbovou polévku. Test vyvážení proto počítá s 18 energiemi denně.

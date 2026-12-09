@@ -8,7 +8,7 @@ extends SceneTree
 const MAX_DAYS := 150
 const PRISON := "res://scenes/maps/prison.tscn"
 const DIRS := [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
-const TALK_TO := ["Valek", "Dorgan", "Jirka", "Hrubos", "Hanus", "Pistik"]
+const TALK_TO := ["Valek", "Dorgan", "Jirka", "Hrubos", "Hanus", "Pistik", "Lubor"]
 ## Kdo stojí v interiéru (ostatní jsou na nádvoří).
 const ROOMS := {"Valek": "kancelar", "Hanus": "ubikace", "Bed": "ubikace", "Mat": "ubikace", "Food": "jidelna", "Lubor": "dilna"}
 
@@ -16,7 +16,10 @@ var failed := false
 var main
 var rng := RandomNumberGenerator.new()
 var ended := false
-var stats := {"battles": 0, "lost": 0, "collapses": 0, "boss_tries": 0}
+var stats := {"battles": 0, "lost": 0, "collapses": 0, "boss_tries": 0, "crafted": 0, "soups": 0}
+const CRAFT_SHARE := 0.1  ## kolik energie si robot nechá na večerní výrobu (uživatel 9. 12. 2026)
+## Zbroj, kterou si robot šije, od nejlepší: první, která je lepší než nasazená a jde vyrobit.
+const ARMOR := ["sturdy_vest", "leather_vest", "leather_helmet", "leather_gloves", "leather_boots"]
 var milestones := {}
 
 
@@ -73,6 +76,8 @@ func settle() -> void:
 			battle_move(main.battle_ui)
 		elif main.shop_ui.visible:
 			shop(main.shop_ui)
+		elif main.workshop_ui.visible:
+			workshop(main.workshop_ui)
 		elif main.ending.visible:
 			ended = true
 			main.ending.keep_playing()
@@ -110,12 +115,20 @@ func battle_move(ui) -> void:
 func shop(ui) -> void:
 	if not ui.black:
 		ui.deliver()
-		var extra: int = Shop.sellable(inv(), "ore", day().reserved())
+		var extra: int = Shop.sellable(inv(), "ore", day().reserved() + (3 if hero().craft_level() >= 2 else 0))  # 3 rudy na měděnou cihlu
 		if extra > 0:
 			ui.sell("ore", extra)
 		for id in ["potion_healing", "potion_energy"]:
 			while inv().count(id) < 2 and inv().gold >= Shop.buy_price(id, rep().staff):
 				ui.buy(id)
+	ui.hide()
+	ui.closed.emit()
+
+
+## Dílna u Lubora: lekce, dokud robot nemá Výrobu 3 (rychlý start Výroby), pak zavřít.
+func workshop(ui) -> void:
+	if hero().craft_level() < 3 and ui.lesson_missing() == "":
+		ui.lesson()
 	ui.hide()
 	ui.closed.emit()
 
@@ -265,7 +278,7 @@ func mine_day() -> void:
 	while (main.map.name != "Mine2" or "thunderstorm" in hero().known()) and await warp_to("res://scenes/maps/mine%d.tscn" % (2 if main.map.name == "Mine" else 3)):  # oblast 3 bez Bouře je pro průměrného hráče příliš těžká
 		await grab()
 	for i in 20:
-		if hero().c.energy < 4:  # něco nechá na krysy
+		if hero().c.energy < 4 + craft_budget():  # něco nechá na krysy a na večerní výrobu
 			break
 		var veins: Array = main.map.get_children().filter(func(n): return n is Vein and not n.is_queued_for_deletion())
 		if veins.is_empty():
@@ -275,6 +288,87 @@ func mine_day() -> void:
 			stats.collapses += 1
 			return
 	await to_yard()
+
+
+func craft_budget() -> int:
+	return ceili(hero().c.max_energy * CRAFT_SHARE)
+
+
+## Kus zbroje je lepší než nasazený ve stejném slotu a v batohu ho robot ještě nemá.
+func wants(id: String) -> bool:
+	var gear = root.get_node("Gear")
+	var slot: String = ItemData.ITEMS[id].slot
+	var worn: Dictionary = gear.piece(gear.equipped.get(slot, -1))
+	var now: int = ItemData.ITEMS[worn.id].get("def", 0) if not worn.is_empty() and worn.dur != 0 else 0
+	return ItemData.ITEMS[id].def > now and not gear.bag().any(func(p): return p.id == id)
+
+
+## Nasazený kus pod polovinou odolnosti, který jde opravit u stolu a na který je materiál (-1 = žádný).
+func worn_out() -> int:
+	var gear = root.get_node("Gear")
+	for slot in gear.equipped:
+		var p: Dictionary = gear.piece(gear.equipped[slot])
+		var info: Array = root.get_node("Craft").repair_info(p.id)
+		if p.max > 0 and p.dur < p.max / 2 and not info.is_empty() and inv().count(info[0]) > 0:
+			return p.uid
+	return -1
+
+
+## Co vyrobit: polévka do zásoby, pak zbroj, kůže, a když kůže nejsou, cihly, drát a prsteny Odolnosti (uživatel 9. 12. 2026).
+func next_craft() -> String:
+	var cr = root.get_node("Craft")
+	# úkoly stopy V u Lubora: čepice z darovaných hadrů, oprava čepice, rukavice, prsten Výdrže (cihla jde přes tavení níž)
+	if q().status("q_supports") == "active" and inv().count("copper_brick") < 3 and cr.missing("smelt") == "":
+		return "smelt"  # příběh má přednost: Podpěry pro štolu chtějí 3 cihly
+	if q().wants("q_v1") and cr.missing("cloth_cap") == "":
+		return "cloth_cap"
+	if q().wants("q_v3") and inv().count("rag") > 0:
+		return "repair_cap"
+	if worn_out() != -1:
+		return "repair"
+	if q().wants("q_v4") and cr.missing("leather_gloves") == "":
+		return "leather_gloves"
+	if q().wants("q_v5") and cr.missing("ring_endurance") == "":
+		return "ring_endurance"
+	if inv().count("mushroom_soup") < 2 and cr.missing("mushroom_soup") == "":
+		return "mushroom_soup"
+	for id in ARMOR:
+		if wants(id) and cr.missing(id) == "":
+			return id
+	if inv().count("rat_pelt") > 0 and cr.missing("tan") == "":
+		return "tan"
+	var gear = root.get_node("Gear")
+	if gear.equipped.keys().filter(func(k): return k.begins_with("ring")).size() < gear.RINGS.size() and cr.missing("ring_odl") == "":
+		return "ring_odl"
+	var keep := 3 if q().status("q_supports") == "active" else 0  # Podpěry pro štolu chtějí 3 cihly
+	if inv().count("copper_brick") > keep and cr.missing("draw") == "":
+		return "draw"
+	if cr.missing("smelt") == "":
+		return "smelt"
+	return ""
+
+
+## Večerní výroba za energii, kterou si robot nechal (průměrná přesnost minihry), nový kus hned nasadí.
+func craft_evening() -> void:
+	var cr = root.get_node("Craft")
+	for i in craft_budget():
+		var id := next_craft()
+		if id == "":
+			return
+		var acc := rng.randf_range(0.5, 0.95)
+		if id in ["repair_cap", "repair"]:
+			var cap: Array = root.get_node("Gear").owned.filter(func(p): return p.id == "cloth_cap" and p.dur < p.max)
+			var uid: int = worn_out() if id == "repair" else (cap[0].uid if cap.size() > 0 else -1)
+			if uid == -1 or not cr.repair(uid, acc):
+				return
+			stats.crafted += 1
+			continue
+		var res: Dictionary = cr.finish(id, acc, cr.batch_max(id))
+		if res.is_empty():
+			return
+		stats.crafted += 1
+		for uid in res.get("pieces", []):
+			root.get_node("Gear").equip(uid)
 
 
 func dungeon() -> void:
@@ -320,14 +414,19 @@ func _initialize() -> void:
 		last_day = day().day
 		if day().day % 5 == 0:  # průběžné hlášení
 			var done: int = q().QUESTS.keys().filter(func(id): return q().status(id) == "done").size()
-			print("INFO den %d: úroveň %d, těžba %d, výroba %d, úkoly %d/%d, zlato %d, ruda %d, stráže %+d, vězni %+d, souboje %d, kolapsy %d, bossové %d" % [day().day, hero().level(), hero().mining_level(), hero().craft_level(), done, q().QUESTS.size(), inv().gold, inv().count("ore"), rep().staff, rep().inmates, stats.battles, stats.collapses, stats.boss_tries])
+			print("INFO den %d: úroveň %d, těžba %d, výroba %d (kroků %d, polévek %d, Obrana %d, Odolnost %+d), úkoly %d/%d, zlato %d, ruda %d, stráže %+d, vězni %+d, souboje %d, kolapsy %d, bossové %d" % [day().day, hero().level(), hero().mining_level(), hero().craft_level(), stats.crafted, stats.soups, hero().c.defense, hero().mod("odl"), done, q().QUESTS.size(), inv().gold, inv().count("ore"), rep().staff, rep().inmates, stats.battles, stats.collapses, stats.boss_tries])
 		update_loadout()
 		await visit("Food")
 		if not q().wants("q_s3"):  # meditace jen jednou denně, příběh Š3 je až večer
 			await visit("Mat")
+		if day().can_snack() and inv().count("mushroom_soup") > 0:  # druhé jídlo: vlastní houbová polévka
+			inv().use("mushroom_soup", hero().c)
+			stats.soups += 1
 		for n in TALK_TO:
 			if n == "Pistik" and q().status("q_package") == "done":
 				continue  # černý trh: každá návštěva je riziko u stráží, robot rudu prodává obchodníkovi
+			if n == "Lubor" and day().day < 2:
+				continue  # dílna se otevírá až po prvním dni
 			await visit(n)
 			if ended:
 				break
@@ -343,6 +442,7 @@ func _initialize() -> void:
 		var today: int = day().day
 		# po prohře s bossem se hráč nejdřív vyspí a nakoupí lektvary (den těžby končí u obchodníka a v posteli)
 		if q().wants("q_dungeon") and hero().level() >= 5 and hero().c.hp >= hero().c.max_hp * 0.8:
+			craft_evening()  # po dungeonu večer nebývá (prohra = nový den), zbroj se opraví ráno
 			await dungeon()
 		else:
 			await mine_day()
@@ -350,6 +450,7 @@ func _initialize() -> void:
 			await to_yard()
 			await visit("Merchant")
 			await evening()
+			craft_evening()
 			if OS.has_environment("BOT_LOG"):
 				print("s5=%s casts=%s quests=%s" % [q().gate_missing("q_s5"), hero().c.casts, q().active_text().replace("
 ", "|")]); print("den %d: stráže %+d, norma %d %s, ruda %d, zlato %d, energie %d, úroveň %d, těžba %d, mapa %s" % [day().day, rep().staff, day().norm, "ok" if day().norm_done else "NE", inv().count("ore"), inv().gold, hero().c.energy, hero().level(), hero().mining_level(), main.map.name])
