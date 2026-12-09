@@ -71,19 +71,22 @@ func combat() -> void:
 	band("velká krysa a 2 krysy, úroveň 3, bez Bouře", 3, NO_STORM, [["big_rat", "rat", "rat"]], 0, 0.8, 1.0)
 	band("3 strážci, úroveň 5, s Bouří", 5, ALL, [["rat_guardian", "rat_guardian", "rat_guardian"]], 2, 0.6, 1.0)
 	band("3 strážci, úroveň 5, bez Bouře", 5, NO_STORM, [["rat_guardian", "rat_guardian", "rat_guardian"]], 2, 0.0, 0.5)
-	# Dungeon: dvě dvojice strážců a Krysí matka bez odpočinku. Hrdina bez prstenů a krumpáče je slabší než skutečný hráč.
-	band("dungeon, úroveň 7, s Bouří, 2 lektvary", 7, ALL, DUNGEON, 2, 0.1, 0.6)
+	# Dungeon: dvě dvojice strážců a Krysí matka bez odpočinku. Hrdina bez prstenů Moudrosti a krumpáče je slabší než skutečný hráč.
+	# Pásma podle robota (uživatel 9. 12. 2026): Obrana snižuje i kouzla, robot vyhraje na úrovni 10 za 1 až 3 pokusy.
+	band("dungeon, úroveň 7, s Bouří, 2 lektvary", 7, ALL, DUNGEON, 2, 0.05, 0.6)
 	band("dungeon, úroveň 7, bez Bouře, 2 lektvary", 7, NO_STORM, DUNGEON, 2, 0.0, 0.1)
-	band("dungeon, úroveň 10, s Bouří, 2 lektvary", 10, ALL, DUNGEON, 2, 0.7, 1.0)
+	band("dungeon, úroveň 10, s Bouří, 2 lektvary", 10, ALL, DUNGEON, 2, 0.5, 1.0)
 	band("(přehled) Krysí matka sama, úroveň 7, bez Bouře", 7, NO_STORM, [["rat_mother"]], 0, 0.0, 1.0)
 
 
 ## Běžná zbroj podle úrovně (Obrana 0, 1, 5, 6, 8): co si hráč do té doby vyrobí nebo koupí.
-const KIT := {1: [], 3: ["cloth_cap"], 5: ["leather_helmet", "leather_vest", "leather_boots"],
-		7: ["leather_helmet", "leather_vest", "leather_boots", "leather_gloves"], 10: ["mine_helmet", "sturdy_vest", "leather_boots", "leather_gloves"]}
+## Zbroj a prsteny jako robot, který dává 20 % energie do výroby (9. 12. 2026: Obrana kolem 6 a 2 až 4 prsteny od úrovně 7).
+const KIT := {1: [], 3: ["cloth_cap"], 5: ["leather_helmet", "leather_vest", "leather_boots", "ring_odl"],
+		7: ["leather_helmet", "leather_vest", "leather_boots", "leather_gloves", "ring_odl", "ring_odl", "ring_endurance"],
+		10: ["mine_helmet", "sturdy_vest", "leather_boots", "leather_gloves", "ring_odl", "ring_odl", "ring_odl", "ring_endurance"]}
 
 
-## Hrdina s běžnou zbrojí, body za úrovně jako robot (nejnižší z Moudrosti, Odolnosti a Inteligence).
+## Hrdina s běžnou zbrojí, body za úrovně jako robot (střídavě Moudrost, Inteligence, Odolnost).
 func make_hero(level: int, abilities: Array) -> void:
 	hero.reset()
 	var gear = root.get_node("Gear")
@@ -93,11 +96,7 @@ func make_hero(level: int, abilities: Array) -> void:
 		gear.equip(gear.bag().back().uid)
 	hero.add_xp(hero.XP_TABLE[level - 1])
 	for i in level - 1:
-		var pick := "mdr"
-		for s in ["odl", "int"]:
-			if hero.mod(s) < hero.mod(pick):
-				pick = s
-		hero.add_point(pick)
+		hero.add_point(["mdr", "int", "odl"][i % 3])
 	hero.unlocked.assign(abilities)
 	hero.c.abilities.assign(abilities)
 

@@ -10,7 +10,7 @@ const ENERGY_COST := 1  ## cena jednoho úderu při těžbě (platí jen pro tě
 const ABILITIES := {
 	"strike": {"name": "AB_STRIKE", "energy": 2, "kind": "attack", "stat": "sil", "acc": "int", "hit": -3, "dice": [2, 8], "add_mod": 2, "target": "enemy"},
 	"cure": {"name": "AB_CURE", "mana": 2, "cd": 1, "kind": "heal", "stat": "mdr", "dice": [2, 8], "add_mod": 1, "cleanse_from": 3, "target": "self"},
-	"lightning_bolt": {"name": "AB_LIGHTNING_BOLT", "mana": 2, "kind": "attack", "stat": "mdr", "acc": "int", "magic": true, "dice": [1, 8], "add_mod": 1, "target": "enemy"},
+	"lightning_bolt": {"name": "AB_LIGHTNING_BOLT", "mana": 2, "kind": "attack", "stat": "mdr", "acc": "int", "dice": [1, 8], "add_mod": 1, "target": "enemy"},
 	"meditate": {"name": "AB_MEDITATE", "energy": 0, "cd": 4, "kind": "meditate", "mana_gain": 4, "energy_gain": 2, "target": "self"},
 	"thunderstorm": {"name": "AB_THUNDERSTORM", "mana": 5, "cd": 3, "kind": "save", "stat": "mdr", "save": "obr", "dice": [3, 8], "add_mod": 1, "target": "all_enemies"},
 	"bite": {"name": "AB_BITE", "kind": "attack", "stat": "obr", "dice": [1, 3], "target": "enemy"},
@@ -54,7 +54,7 @@ const ENEMIES := {
 
 ## Útok (uživatel 9. 12. 2026): zásah d20 + vlastnost zásahu + dovednost + "hit" >= HIT_BASE + Obratnost cíle (1 vždy mine, 20 vždy trefí),
 ## pak úhyb cíle d20 + Obratnost >= 20 + Obratnost útočníka (5 až 25 %, kritický zásah nejde), pak Obrana ubere 1 poškození
-## za bod, nejvýš polovinu (magie Obranu ignoruje). Hrdina míří Inteligencí ("acc"), nepřátelé vlastností útoku.
+## za bod, nejvýš polovinu, i u kouzel (uživatel 9. 12. 2026). Hrdina míří Inteligencí ("acc"), nepřátelé vlastností útoku.
 const HIT_BASE := 11
 const DODGE_MIN_ROLL := 16  ## úhyb nejvýš 25 %
 

@@ -12,6 +12,12 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech.
 
+**Obrana i proti kouzlům, robot loví 9. 12. 2026** (uživatel zadal, čísla Claude)
+- Obrana ubírá poškození i z Blesku a Bouře (uživatel: krysí kůže chrání i před kouzlem). Nahrazuje „magie Obranu ignoruje“ z téhož dne. Kouzla se nezesilují: hráč, který dává body do Moudrosti, má poškození dost (simulace: strážci 93 %, dungeon úroveň 10 89 %), slabší hráč si vyrobí prsteny Moudrosti (uživatel).
+- Robot: body střídavě do Moudrosti, Inteligence a Odolnosti (dřív do nejnižší, takže Moudrost skoro nerostla). Do Blesku 20 % energie do výroby a 6 rud nad normu na prsteny. S Bleskem natěží normu + 30 %, loví krysy v oblasti 1, dokud nespotřebuje asi 75 % energie, zbytek dá do výroby (uživatel). Prsteny Moudrosti do volného slotu nebo místo prstenu Odolnosti.
+- Výsledek, semínka 1 až 3: kapitola 29., 26. a 23. den, 66 až 89 soubojů, Výroba 5 až 7, semínko s prsteny Moudrosti (+11) porazí bosse napoprvé.
+- Test vyvážení: simulovaný hrdina nosí prsteny Odolnosti a Výdrže jako robot, pásma dungeonu posunutá podle robota (uživatel): úroveň 7 od 5 %, úroveň 10 od 50 %; test dungeonu úroveň 7 od 70 %, úroveň 5 bez bodů od 15 %.
+
 **Načtení hry ztrácelo výbavu, robot po úsecích 9. 12. 2026**
 - Oprava (Claude): po načtení uložené hry (i Pokračovat) hráč přišel o všechnu výbavu, protože načtení hrdiny výbavu znovu vynulovalo. Chyba od začátku, našel ji robot po úsecích. Test v test_save.
 - Robot po úsecích (uživatel navrhl): každý 5. den uloží stav, `tests/bot_parallel.sh` z každého stavu souběžně odehraje 5 dní (3 semínka: 72 s proti 209 s celého běhu). Úsek začíná ze stavu minulého běhu, takže ukazuje vliv změny na každé období zvlášť; celkový počet dní dál dává celý běh.

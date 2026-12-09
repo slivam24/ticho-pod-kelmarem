@@ -816,7 +816,7 @@ SRC_TEMP,jídlo do rána %+d
 STATS_DO_HP,"Při nule prohraješ souboj. Spánek je doplní."
 STATS_DO_ENERGY,"Stojí ji úder krumpáčem, krok výroby a schopnosti. Při nule hrdina usne. Spánek ji doplní."
 STATS_DO_MANA,"Stojí ji kouzla. Doplní ji meditace a spánek."
-STATS_DO_DEF,"Každý bod ubere 1 poškození zásahu, nejvýš polovinu. Kouzla Obranu ignorují."
+STATS_DO_DEF,"Každý bod ubere 1 poškození zásahu, nejvýš polovinu, i u kouzel."
 STATS_DO_PROF,"Přičítá se k zásahu schopnostmi."
 STATS_DO_MINING,"Denní norma je 2 rudy za úroveň. Hlubší části dolu se otevírají od úrovně 4 a 7. Bonus krumpáče platí jen při těžbě."
 STATS_DO_ZONE,"Šířka zelené zóny při úderu krumpáčem. Širší zóna, snazší zásah."

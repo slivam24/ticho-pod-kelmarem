@@ -38,6 +38,21 @@ func _initialize() -> void:
 	var r := rat()
 	check(r.hp == 4 and r.defense == 0 and r.abilities == ["bite"], "krysa: 4 životy, Obrana 0, kousnutí")
 	check(CombatData.armored(10, 3) == 7 and CombatData.armored(10, 9) == 5 and CombatData.armored(3, 5) == 2 and CombatData.armored(1, 5) == 1, "Obrana ubere 1 za bod, nejvýš polovinu")
+	# Kouzla Obrana snižuje (uživatel 9. 12. 2026): Blesk 1d8 + Moudrost 3, s kritickým zásahem až 19, proti Obraně 100 nejvýš polovina
+	var worst := 0
+	for i in 200:
+		h = hero()
+		h.abilities.assign(["lightning_bolt"])
+		h.mana = 2
+		var wall := rat()
+		wall.hp = 1000
+		wall.max_hp = 1000
+		wall.defense = 100
+		var bb := battle_hero_first(h, [wall])
+		bb.rng.seed = i
+		bb.use("lightning_bolt", wall)
+		worst = maxi(worst, 1000 - wall.hp)
+	check(worst > 0 and worst <= 10, "Blesk proti Obraně 100: nejvýš polovina poškození (%d)" % worst)
 	check(CombatData.dodge_need(2, 2) == 20 and CombatData.dodge_need(2, 4) == 18 and CombatData.dodge_need(0, 9) == 16 and CombatData.dodge_need(5, 0) == 20, "úhyb 5 % za bod rozdílu Obratnosti, 5 až 25 %")
 
 	# Pořadí podle iniciativy

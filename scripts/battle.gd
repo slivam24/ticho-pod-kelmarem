@@ -82,13 +82,13 @@ func use(id: String, target: Combatant = null) -> PackedStringArray:
 					var dice: Array = ab.upgrade[1] if ab.has("upgrade") and u.level >= ab.upgrade[0] else ab.dice
 					var dice_count: int = dice[0] * (2 if r == 20 else 1)
 					var dmg: int = maxi(0, roll(dice[1], dice_count) + m * int(ab.get("add_mod", 0)))
-					_damage(t, dmg if ab.get("magic", false) else CombatData.armored(dmg, t.defense), out, r == 20)
+					_damage(t, CombatData.armored(dmg, t.defense), out, r == 20)
 			"save":
 				var dmg := roll(ab.dice[1], ab.dice[0]) + u.mod(ab.stat) * int(ab.get("add_mod", 0))
 				var bonus := roll(4) if t.bless > 0 else 0
 				if roll(20) + t.mod(ab.save) + bonus >= 8 + u.mod(ab.stat) + u.prof:
 					dmg /= 2
-				_damage(t, dmg, out, false)
+				_damage(t, CombatData.armored(dmg, t.defense), out, false)
 			"heal":
 				var amount: int = roll(ab.dice[1], ab.dice[0]) + u.mod(ab.stat)
 				t.hp = mini(t.max_hp, t.hp + amount)

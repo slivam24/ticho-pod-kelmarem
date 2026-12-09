@@ -15,7 +15,7 @@ Stav: 7. 12. 2026. Bez termínů, pořadí je důležitější než datum. Co hr
 
 ## Zbývá (M7: ladění a vydání)
 
-- [ ] Testování celé kapitoly: robot `test_playthrough` a hraní uživatelem, vyvážení probíhá. Robot (s výrobou, 9. 12. 2026) dohraje za 22 až 30 dní.
+- [ ] Testování celé kapitoly: robot `test_playthrough` a hraní uživatelem, vyvážení probíhá. Robot (s výrobou a lovem, 9. 12. 2026) dohraje za 23 až 29 dní.
 - [ ] Oprava chyb.
 - [ ] Rozhodnout způsob sdílení (soukromě, nebo itch.io).
 - Další nápady vede uživatel v `dalsi-plany.md`.

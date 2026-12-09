@@ -230,7 +230,7 @@ func _initialize() -> void:
 	var w7 := win_rate(105, 300, ["mdr", "odl", "mdr", "odl", "mdr", "odl"])
 	var w5 := win_rate(50, 300)
 	var w3 := win_rate(15, 300)
-	check(w7 >= 0.8, "úroveň 7: výhra v %d %% soubojů" % int(w7 * 100))
-	check(w5 >= 0.2 and w5 <= 0.8, "úroveň 5 bez bodů: výhra v %d %% soubojů" % int(w5 * 100))
+	check(w7 >= 0.7, "úroveň 7: výhra v %d %% soubojů" % int(w7 * 100))  # pásma posunutá 9. 12. 2026: Obrana snižuje i kouzla
+	check(w5 >= 0.15 and w5 <= 0.8, "úroveň 5 bez bodů: výhra v %d %% soubojů" % int(w5 * 100))
 	check(w3 < w5 and w3 <= 0.5, "úroveň 3: výhra v %d %% soubojů" % int(w3 * 100))
 	quit(1 if failed else 0)

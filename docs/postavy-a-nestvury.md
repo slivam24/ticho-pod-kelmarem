@@ -18,7 +18,7 @@ Stav: zkráceno 7. 12. 2026. Nestvůry kapitoly 1, vzhled postav a zásoba ras a
 | Krysí strážce | 20 | 2 | kousnutí +5, 1d6 + 3 | 6 | 12 | oblast 3, dungeon |
 | Krysí matka | 40 | 2 | drtivé kousnutí 2d6 + 3 (3×, mana), pak drápy 1d6 + 3 | 15 | 14 | hnízdo v dungeonu |
 
-- **Obrana** je od 9. 12. 2026 přirozená zbroj (ubírá poškození), trefit je ztěžuje Obratnost: krysa 0, velká krysa a strážce +3, matka +2. Útok = d20 + vlastnost útoku + dovednost proti 11 + Obratnost hrdiny.
+- **Obrana** je od 9. 12. 2026 přirozená zbroj (ubírá poškození, i z Blesku a Bouře), trefit je ztěžuje Obratnost: krysa 0, velká krysa a strážce +3, matka +2. Útok = d20 + vlastnost útoku + dovednost proti 11 + Obratnost hrdiny.
 - **Krysa** je oproti SRD (1 život) zesílená. Proč: padla by na první zásah a boj by neměl co ukázat. Se 4 životy trvá 1 až 2 kola a rozhoduje spotřebovaná energie. 7 životů by byla skoro velká krysa.
 - **Velká krysa** podle SRD, bez Pack Tactics (náš boj nemá výhodu).
 - **Krysí strážce** je vlastní tvor. Proč: velkých krys bylo v oblasti 3 málo na to, aby hrdinu po Bouři ohrozily, strážce chce víc než jednu Bouři.

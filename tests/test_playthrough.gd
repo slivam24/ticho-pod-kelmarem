@@ -19,7 +19,11 @@ var main
 var rng := RandomNumberGenerator.new()
 var ended := false
 var stats := {"battles": 0, "lost": 0, "collapses": 0, "boss_tries": 0, "crafted": 0, "soups": 0}
-const CRAFT_SHARE := 0.1  ## kolik energie si robot nechá na večerní výrobu (uživatel 9. 12. 2026)
+const POINTS := ["mdr", "int", "odl"]  ## body za úrovně střídavě (uživatel 9. 12. 2026), shodně s test_balance
+## S Bleskem (uživatel 9. 12. 2026): natěží normu + 30 %, pak loví krysy v oblasti 1, dokud nespotřebuje asi 75 % energie, zbytek dá do výroby.
+const ORE_EXTRA := 1.3
+const HUNT_UNTIL := 0.75
+const CRAFT_SHARE := 0.2  ## kolik energie si robot nechá na výrobu (uživatel 9. 12. 2026: 20 %, aby došel k prstenům Moudrosti)
 ## Zbroj, kterou si robot šije, od nejlepší: první, která je lepší než nasazená a jde vyrobit.
 const ARMOR := ["sturdy_vest", "leather_vest", "leather_helmet", "leather_gloves", "leather_boots"]
 var milestones := {}
@@ -91,11 +95,8 @@ func settle() -> void:
 	while guard < 20000:
 		guard += 1
 		if main.level_up.visible:
-			var pick := "mdr"
-			for s in ["odl", "int"]:  # nejnižší z Moudrosti, Odolnosti a Inteligence (Mrštnost krys)
-				if hero().mod(s) < hero().mod(pick):
-					pick = s
-			main.level_up.choose(pick)
+			var given: int = hero().points.values().reduce(func(a, b): return a + b, 0)
+			main.level_up.choose(POINTS[given % POINTS.size()])
 		elif main.dialog.visible:
 			if main.dialog.choice_box.get_child_count() > 0:
 				main.dialog.choose(0)  # Rozepře: nahlásit strážím (nejrychlejší cesta k propuštění)
@@ -147,7 +148,7 @@ func battle_move(ui) -> void:
 func shop(ui) -> void:
 	if not ui.black:
 		ui.deliver()
-		var extra: int = Shop.sellable(inv(), "ore", day().reserved() + (3 if hero().craft_level() >= 2 else 0))  # 3 rudy na měděnou cihlu
+		var extra: int = Shop.sellable(inv(), "ore", day().reserved() + (6 if hero().craft_level() >= 2 else 0))  # 6 rud = 2 cihly = 4 dráty = 1 prsten, nad normu
 		if extra > 0:
 			ui.sell("ore", extra)
 		for id in ["potion_healing", "potion_energy"]:
@@ -309,8 +310,12 @@ func mine_day() -> void:
 	await grab()
 	while (main.map.name != "Mine2" or "thunderstorm" in hero().known()) and await warp_to("res://scenes/maps/mine%d.tscn" % (2 if main.map.name == "Mine" else 3)):  # oblast 3 bez Bouře je pro průměrného hráče příliš těžká
 		await grab()
+	var hunter := has_bolt()
+	var ore_start: int = inv().count("ore")
 	for i in 20:
-		if hero().c.energy < 4 + craft_budget():  # něco nechá na krysy a na večerní výrobu
+		if hero().c.energy < 4 + (end_reserve() if hunter else craft_budget()):  # něco nechá na krysy a na výrobu
+			break
+		if hunter and inv().count("ore") - ore_start >= ceili(day().norm * ORE_EXTRA):
 			break
 		var veins: Array = main.map.get_children().filter(func(n): return n is Vein and not n.is_queued_for_deletion())
 		if veins.is_empty():
@@ -320,10 +325,47 @@ func mine_day() -> void:
 			stats.collapses += 1
 			return
 	await to_yard()
+	if hunter and hero().c.energy > end_reserve() + 2:
+		await hunt_area1()
 
 
-func craft_budget() -> int:
-	return ceili(hero().c.max_energy * CRAFT_SHARE)
+func has_bolt() -> bool:
+	return "lightning_bolt" in hero().known()
+
+
+## Energie, která po lovu zůstane na výrobu (asi 25 % maxima).
+func end_reserve() -> int:
+	return ceili(hero().c.max_energy * (1.0 - HUNT_UNTIL))
+
+
+## Lov v oblasti 1: krysy dávají zkušenosti a kožichy. Po vyčištění oblasti ji robot jednou opustí a vrátí se (krysy se rozmístí znovu).
+func hunt_area1() -> void:
+	for entry in 2:
+		if not await warp_to("res://scenes/maps/mine.tscn"):
+			return
+		var today: int = day().day
+		for i in 12:
+			if hero().c.energy <= end_reserve() + 2 or hero().c.hp < hero().c.max_hp * 0.5:
+				break
+			var foes: Array = main.map.get_children().filter(func(n): return n is Enemy and not n.is_queued_for_deletion() and not n.quest_id)
+			if foes.is_empty():
+				break
+			var m = main.map
+			await go(foes[0].cell())
+			if main.map != m:
+				break
+			await settle()
+		if day().day != today:
+			stats.collapses += 1
+			return
+		await to_yard()
+		if hero().c.energy <= end_reserve() + 2 or hero().c.hp < hero().c.max_hp * 0.5:
+			return
+
+
+## Kolik kroků výroby: bez Blesku 20 % energie, s Bleskem všechno, co zbude po lovu (výroba sama nezačne na posledním bodu).
+func craft_budget(all_left := false) -> int:
+	return hero().c.energy if all_left and has_bolt() else ceili(hero().c.max_energy * CRAFT_SHARE)
 
 
 ## Kus zbroje je lepší než nasazený ve stejném slotu a v batohu ho robot ještě nemá.
@@ -369,8 +411,11 @@ func next_craft() -> String:
 			return id
 	if inv().count("rat_pelt") > 0 and cr.missing("tan") == "":
 		return "tan"
-	var gear = root.get_node("Gear")
-	if gear.equipped.keys().filter(func(k): return k.begins_with("ring")).size() < gear.RINGS.size() and cr.missing("ring_odl") == "":
+	var free: bool = root.get_node("Gear").equipped.keys().filter(func(k): return k.begins_with("ring")).size() < 5
+	# prsteny Moudrosti na poškození kouzel (uživatel 9. 12. 2026): do volného slotu, nebo místo prstenu Odolnosti či rozbitého
+	if cr.missing("ring_mdr") == "" and (free or weaker_ring() != ""):
+		return "ring_mdr"
+	if free and cr.missing("ring_odl") == "":
 		return "ring_odl"
 	var keep := 3 if q().status("q_supports") == "active" else 0  # Podpěry pro štolu chtějí 3 cihly
 	if inv().count("copper_brick") > keep and cr.missing("draw") == "":
@@ -380,10 +425,20 @@ func next_craft() -> String:
 	return ""
 
 
+## Slot s prstenem, který robot vymění za prsten Moudrosti: rozbitý, nebo jiný než Moudrosti a Výdrže ("" = žádný).
+func weaker_ring() -> String:
+	var gear = root.get_node("Gear")
+	for r in gear.RINGS:
+		var p: Dictionary = gear.piece(gear.equipped.get(r, -1))
+		if not p.is_empty() and (p.dur == 0 or not p.id in ["ring_mdr", "ring_endurance"]):
+			return r
+	return ""
+
+
 ## Večerní výroba za energii, kterou si robot nechal (průměrná přesnost minihry), nový kus hned nasadí.
-func craft_evening() -> void:
+func craft_evening(all_left := false) -> void:
 	var cr = root.get_node("Craft")
-	for i in craft_budget():
+	for i in craft_budget(all_left):
 		var id := next_craft()
 		if id == "":
 			return
@@ -400,7 +455,10 @@ func craft_evening() -> void:
 			return
 		stats.crafted += 1
 		for uid in res.get("pieces", []):
-			root.get_node("Gear").equip(uid)
+			var gear = root.get_node("Gear")
+			if not gear.equip(uid) and gear.piece(uid).id == "ring_mdr" and weaker_ring() != "":
+				gear.unequip(weaker_ring())
+				gear.equip(uid)
 
 
 func dungeon() -> void:
@@ -458,7 +516,7 @@ func _initialize() -> void:
 			var done: int = q().QUESTS.keys().filter(func(id): return q().status(id) == "done").size()
 			if day().day != from:
 				save_snapshot()
-			print("INFO den %d: úroveň %d, těžba %d, výroba %d (kroků %d, polévek %d, Obrana %d, Odolnost %+d), úkoly %d/%d, zlato %d, ruda %d, stráže %+d, vězni %+d, souboje %d, kolapsy %d, bossové %d" % [day().day, hero().level(), hero().mining_level(), hero().craft_level(), stats.crafted, stats.soups, hero().c.defense, hero().mod("odl"), done, q().QUESTS.size(), inv().gold, inv().count("ore"), rep().staff, rep().inmates, stats.battles, stats.collapses, stats.boss_tries])
+			print("INFO den %d: úroveň %d, těžba %d, výroba %d (kroků %d, polévek %d, Obrana %d, Odolnost %+d, Moudrost %+d), úkoly %d/%d, zlato %d, ruda %d, stráže %+d, vězni %+d, souboje %d, kolapsy %d, bossové %d" % [day().day, hero().level(), hero().mining_level(), hero().craft_level(), stats.crafted, stats.soups, hero().c.defense, hero().mod("odl"), hero().mod("mdr"), done, q().QUESTS.size(), inv().gold, inv().count("ore"), rep().staff, rep().inmates, stats.battles, stats.collapses, stats.boss_tries])
 		if day().day >= stop:
 			break
 		update_loadout()
@@ -496,7 +554,7 @@ func _initialize() -> void:
 			await to_yard()
 			await visit("Merchant")
 			await evening()
-			craft_evening()
+			craft_evening(true)
 			if OS.has_environment("BOT_LOG"):
 				print("s5=%s casts=%s quests=%s" % [q().gate_missing("q_s5"), hero().c.casts, q().active_text().replace("
 ", "|")]); print("den %d: stráže %+d, norma %d %s, ruda %d, zlato %d, energie %d, úroveň %d, těžba %d, mapa %s" % [day().day, rep().staff, day().norm, "ok" if day().norm_done else "NE", inv().count("ore"), inv().gold, hero().c.energy, hero().level(), hero().mining_level(), main.map.name])

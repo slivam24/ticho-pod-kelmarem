@@ -38,7 +38,7 @@ Příběhové RPG v pixel artu, pohled shora, vizuálně blízké původním Pok
 - **Útok** (uživatel 9. 12. 2026) má tři kroky:
   - **Zásah:** d20 + vlastnost zásahu + bonus dovednosti (+ postih schopnosti) ≥ 11 + Obratnost cíle. Hrdina míří Inteligencí, nepřátelé vlastností útoku (krysy Obratností, matka Sílou). 20 kritický zásah (kostky dvakrát), 1 vždy mine.
   - **Úhyb:** zasažený cíl uhne, když d20 + jeho Obratnost ≥ 20 + Obratnost útočníka, tedy 5 % při stejné Obratnosti, +5 % za bod rozdílu, nejvýš 25 %. Kritickému zásahu uhnout nejde.
-  - **Obrana** ubere 1 poškození za bod, nejvýš polovinu zásahu. Blesk a Bouře jsou magie a Obranu ignorují.
+  - **Obrana** ubere 1 poškození za bod, nejvýš polovinu zásahu, i u Blesku a Bouře (uživatel 9. 12. 2026: krysí kůže chrání i před kouzlem).
   - Proč: dřív Obrana jen ubírala šanci na zásah a Inteligence v boji nic nedělala. Teď Inteligence stojí proti Obratnosti nepřítele (zásah neroste donekonečna), Obratnost dává úhyb a zbroj je vidět na poškození. Strop poloviny proto, aby zbroj neudělala krysy neškodnými. Mrštnost krys (postih rušený Inteligencí) byla zkoušená a zahozená: stejné hodnoty se vyrušily.
 - **Iniciativa:** d20 + Obratnost jednou na začátku boje. Proč: trocha napětí, krysa může začít.
 - **Útěk:** d20 + Obratnost ≥ obtížnost nejsilnějšího nepřítele: krysa 5, velká krysa 10, Krysí strážce 12, Krysí matka 14 (s Obratností +2: 90, 65, 55, 45 %). Neúspěch stojí tah, po útěku skupina zmizí do dalšího vstupu. Proč: první dny má hrdina jen Úder a útěk před krysou musí být spolehlivý.
