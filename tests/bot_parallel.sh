@@ -17,6 +17,17 @@ for s in $SEEDS; do
 done
 wait
 mv -f "$DIR"/next/* "$DIR"/ 2>/dev/null
+# úsek, který kapitolu dohrál dřív: stavy semínka za tímto dnem patří starému běhu
+for f in "$OUT"/*.log; do
+	end=$(grep -oE "INFO úsek seed [0-9]+ den [0-9]+ až [0-9]+, kapitola" "$f" | grep -oE "[0-9]+" | sed -n '1p;3p' | tr '
+' ' ')
+	[ -n "$end" ] || continue
+	set -- $end
+	for g in "$DIR"/seed$1_day*.json; do
+		d=${g##*_day}; d=${d%.json}
+		[ "$d" -gt "$2" ] 2>/dev/null && rm -f "$g" "$g.bot"
+	done
+done
 for f in "$OUT"/*.log; do
 	grep -E "FAIL|SCRIPT ERROR|INFO den|INFO úsek" "$f" | tail -3
 done

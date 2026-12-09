@@ -47,6 +47,13 @@ func save_snapshot() -> void:
 		f.store_string(JSON.stringify({"stats": stats, "milestones": milestones, "boss_day": boss_day}))
 
 
+## Celý běh smaže stavy svého semínka z minula: jinak by zůstaly dny za koncem kapitoly z delšího staršího běhu.
+func clear_snapshots() -> void:
+	for f in DirAccess.get_files_at(SNAP_DIR):
+		if f.begins_with("seed%d_day" % bot_seed):
+			DirAccess.remove_absolute(SNAP_DIR + "/" + f)
+
+
 func load_snapshot(d: int) -> bool:
 	if not main.load_game(snap_path(d)):
 		return false
@@ -499,6 +506,8 @@ func _initialize() -> void:
 	main.fixed_rng = RandomNumberGenerator.new()  # boje a těžba: stejný běh pokaždé
 	main.fixed_rng.seed = 3 + bot_seed
 	main.group_rng.seed = 4 + bot_seed
+	if from == 0:
+		clear_snapshots()
 	if from > 0:
 		await settle()
 		if not load_snapshot(from):
