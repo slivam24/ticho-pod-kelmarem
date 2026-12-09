@@ -461,12 +461,12 @@ func talk(id: String, speaker := "") -> PackedStringArray:
 				if paid.get("done", false):
 					state[id].progress = q.count
 				for item in paid.get("give", {}):
-					Inventory.add(item, paid.give[item])
+					Inventory.add(item, paid.give[item], true)
 			for item in q.get("give", {}):
-				Inventory.add(item, q.give[item])
+				Inventory.add(item, q.give[item], true)
 			for id2 in q.get("give_gear", {}):
 				var g: Dictionary = q.give_gear[id2]
-				if Gear.add_piece(id2, g.q):
+				if Gear.add_piece(id2, g.q, {}, true):
 					Gear.owned[-1].dur = g.dur
 			changed.emit()
 			return lines
@@ -589,7 +589,7 @@ func choose(id: String, index: int) -> PackedStringArray:
 		for k in o.get("set", {}):
 			f[k] = o.set[k]
 		for item in o.get("give", {}):
-			Inventory.add(item, o.give[item])
+			Inventory.add(item, o.give[item], true)
 		if o.get("complete", false):
 			state[id].progress = QUESTS[id].count
 		changed.emit()
@@ -748,7 +748,7 @@ func _give_reward(reward: Dictionary) -> PackedStringArray:
 		Gear.give_worn(id)
 		parts.append(tr(ItemData.ITEMS[id].name))
 	for id in reward.get("items", {}):
-		Inventory.add(id, reward.items[id])
+		Inventory.add(id, reward.items[id], true)
 		parts.append("%s ×%d" % [tr(ItemData.ITEMS[id].name), reward.items[id]])
 	if reward.get("gold", 0) > 0:
 		Inventory.gold += reward.gold

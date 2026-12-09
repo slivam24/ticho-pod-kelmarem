@@ -91,7 +91,7 @@ static func choose(id: String, index: int, rng: RandomNumberGenerator) -> Packed
 		Inventory.gold += gain.gold
 		out.append(_t("REWARD_GOLD") % gain.gold)
 	for item in gain.get("items", {}):
-		Inventory.add(item, gain.items[item])
+		Inventory.add(item, gain.items[item], true)
 	Inventory.changed.emit()
 	for who in c.get("rep", {}):
 		var s: String = _t("REWARD_REP_" + who.to_upper()) % Reputation.add(who, c.rep[who])

@@ -49,8 +49,8 @@ func piece(uid: int) -> Dictionary:
 
 
 ## Přidá kus do inventáře. False, když není místo (Inventory.slots()). src = suroviny vložené při výrobě (pro rozebírání).
-func add_piece(id: String, q := NORMAL, src := {}) -> bool:
-	if not ItemData.ITEMS.has(id) or ItemData.ITEMS[id].kind != "gear" or Inventory.used_slots() >= Inventory.slots():
+func add_piece(id: String, q := NORMAL, src := {}, overfill := false) -> bool:
+	if not ItemData.ITEMS.has(id) or ItemData.ITEMS[id].kind != "gear" or (not overfill and Inventory.used_slots() >= Inventory.slots()):
 		return false
 	var p := _make(id, clampi(q, 1, 10))
 	if not src.is_empty():

@@ -164,6 +164,11 @@ func _initialize() -> void:
 	ws._refresh()
 	ws.salvage("cloth_cap")
 	check(gear.bag_count("cloth_cap") == 2 and ws.detail.text.contains(tr("SALVAGE_WARN_GOOD")), "dobrý kus: nejdřív upozornění")
+	ws.open("sewing")  # odchod a návrat: upozornění znovu
+	ws.counts["salvage:cloth_cap"] = 2
+	ws._refresh()
+	ws.salvage("cloth_cap")
+	check(gear.bag_count("cloth_cap") == 2, "po novém otevření dílny upozorní znovu")
 	ws.salvage("cloth_cap")
 	check(gear.bag_count("cloth_cap") == 0, "druhý Enter rozebere")
 	ws.close_result()
@@ -182,6 +187,22 @@ func _initialize() -> void:
 	check(seen.has(tr("CRAFT_BONUS_SPIRIT_DONE")) and seen.has(tr("CRAFT_BONUS_MASTER_DONE")) and not seen.any(func(t): return t.begins_with("CRAFT_")), "bonusy ve výsledku přeložené")
 	hero.points.erase("mdr")
 	hero.points.erase("int")
+
+	# Plný batoh: kořist a odměny se vejdou (přeplní), nákup ocasu nic nestrhne
+	inv.reset()
+	gear.reset()
+	inv.gold = 50
+	for i in inv.slots():
+		inv.add("ore", 99)
+	check(inv.used_slots() == inv.slots() and not inv.add("rag"), "batoh plný")
+	inv.add("rat_tail", 1, true)
+	q._give_reward({"items": {"potion_healing": 1, "past_pickaxe": 1}})
+	check(inv.count("rat_tail") == 1 and inv.count("potion_healing") == 1 and gear.bag_count("past_pickaxe") == 1 and inv.used_slots() == inv.slots() + 3, "kořist a odměna se do plného batohu vejdou")
+	q.state = {"q_package": {"status": "done", "progress": 1}, "q_pests": {"status": "active", "progress": 0}}
+	ui.open("NPC_PISTIK", true)
+	ui.buy_tail()
+	check(inv.gold == 50 and inv.count("big_rat_tail") == 0, "plný batoh: ocas nekoupí a zlaťáky zůstanou")
+	ui.hide()
 
 	# Moudrost: meditace +1 energie za 2 body
 	c.energy = 5

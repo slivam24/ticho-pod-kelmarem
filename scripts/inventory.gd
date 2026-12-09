@@ -22,18 +22,20 @@ func count(id: String) -> int:
 
 
 ## Přidá předmět, vrátí false, když není místo (vybavení po kusech, suroviny vždy zaplní stávající stack).
-func add(id: String, amount := 1) -> bool:
+## overfill: věc, kterou hra dává sama (kořist, nález, ruda, odměna), se vejde i do plného batohu, jinak by se ztratila.
+## Přeplněný batoh hra zná (Síla z jídla do rána): nic se nekoupí ani nevyrobí, dokud hráč neuvolní místo.
+func add(id: String, amount := 1, overfill := false) -> bool:
 	if not ItemData.ITEMS.has(id) or amount <= 0:
 		return false
 	if ItemData.is_gear(id):
 		for i in amount:
-			if not Gear.add_piece(id):
+			if not Gear.add_piece(id, Gear.NORMAL, {}, overfill):
 				return false
 		changed.emit()
 		return true
 	var before := used_slots()
 	items[id] = count(id) + amount
-	if used_slots() > slots() and used_slots() > before:
+	if not overfill and used_slots() > slots() and used_slots() > before:
 		items[id] -= amount
 		if items[id] <= 0:
 			items.erase(id)

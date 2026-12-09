@@ -528,7 +528,7 @@ func start_battle(enemy_id: String, node: Enemy = null, extra: Array = []) -> vo
 			var loot := CombatData.roll_drops([enemy_id] + companions, Reputation.rng)
 			var found := PackedStringArray()
 			for item in loot:
-				Inventory.add(item, loot[item])
+				Inventory.add(item, loot[item], true)
 				found.append("%s ×%d" % [tr(ItemData.ITEMS[item].name), loot[item]])
 			if not found.is_empty():
 				hud.show_message(tr("LOOT") % ", ".join(found))
@@ -723,7 +723,7 @@ func _interact_at(cell: Vector2i) -> bool:
 			return true
 		if node is Pickup and node.cell() == cell:
 			Sound.sfx("pickup")
-			Inventory.add(node.item)
+			Inventory.add(node.item, 1, true)
 			Quests.report(node.event)
 			if node.name.begins_with("Mushroom"):
 				Day.picked.append(mushroom_key(map, node.name))
@@ -914,7 +914,7 @@ func start_mining(vein: Vein) -> void:
 	var ore := game.ore()
 	var msg := tr("MINE_ORE") % ore
 	if ore > 0:
-		Inventory.add("ore", ore)
+		Inventory.add("ore", ore, true)
 		Quests.report("mine_ore", ore)
 		if Hero.add_mining_xp(ore) > 0:
 			msg += "  " + tr("MINE_LEVEL") % Hero.mining_level()

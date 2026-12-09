@@ -95,6 +95,7 @@ static func items_text(items: Dictionary) -> String:
 
 func open(station_ := "lubor") -> void:
 	station = station_
+	_armed = ""  # upozornění před rozebráním platí jen v téhle návštěvě
 	show()
 	_refresh()
 	var all := UiList.buttons(list)

@@ -91,8 +91,10 @@ func buy_tail() -> void:
 	if Inventory.gold < Shop.BLACK_TAIL:
 		_say(tr("SHOP_NO_GOLD") % [tr("IT_BIG_RAT_TAIL"), Shop.BLACK_TAIL, Inventory.gold], BAD)
 		return
+	if not Inventory.add("big_rat_tail"):  # plný batoh: peníze zůstanou, riziko nehrozí
+		_say(tr("SHOP_BAG_FULL") % tr("IT_BIG_RAT_TAIL"), BAD)
+		return
 	Inventory.gold -= Shop.BLACK_TAIL
-	Inventory.add("big_rat_tail")
 	Sound.sfx("coin")
 	var caught := Reputation.rng.randf() < Shop.BLACK_TAIL_RISK
 	if caught:

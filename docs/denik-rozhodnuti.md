@@ -12,6 +12,9 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech.
 
+**Audit 9. 12. 2026** (opravy Claude, uživatel schválil)
+- Kořist, nálezy, ruda a odměny přeplní plný batoh místo tiché ztráty (hra přitom napsala „Našel jsi…“, houba se zapsala jako sebraná). Nákup ocasu u Pištíka s plným batohem nic nestrhne. Upozornění před rozebráním platí jen do zavření dílny.
+
 **Z hraní uživatele** (dohráno 15. den, úroveň 10 už 13. den; robot 22 až 28 dní)
 - Předák s tebou chce mluvit: první řádek HUD, když má Valek nový úkol (uživatel). Proč: hráč nemusí chodit ráno a večer do kanceláře kontrolovat nabídky. Jen předák, ostatní postavy mají vykřičník.
 - Večer ticha jde splnit i po ranní meditaci (uživatel: zbytečná podmínka). Meditace se tím nezdvojí, energii a manu dá jen jednou denně.

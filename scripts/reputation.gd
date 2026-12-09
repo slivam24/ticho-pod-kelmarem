@@ -205,7 +205,7 @@ func event_choose(id: String, index: int) -> PackedStringArray:
 	hero_c.energy -= cost.get("energy", 0)
 	hero_c.hp = maxi(1, hero_c.hp - cost.get("hp", 0))
 	for item in c.get("items", {}):
-		Inventory.add(item, c.items[item])
+		Inventory.add(item, c.items[item], true)
 	var out := PackedStringArray(c.lines)
 	for who in c.get("rep", {}):
 		var s: String = tr("REWARD_REP_" + who.to_upper()) % add(who, c.rep[who])
