@@ -2,9 +2,9 @@ extends SceneTree
 ## Test tří těžebních oblastí (bez okna): godot --headless --path . -s res://tests/test_mines.gd
 
 const AREAS := {
-	"res://scenes/maps/mine.tscn": {"min": 3, "max": 8, "yield": 3, "rat": 0.05, "rats": 3},
-	"res://scenes/maps/mine2.tscn": {"min": 5, "max": 10, "yield": 4, "rat": 0.10, "rats": 5},
-	"res://scenes/maps/mine3.tscn": {"min": 8, "max": 13, "yield": 5, "rat": 0.15, "rats": 6},
+	"res://scenes/maps/mine.tscn": {"min": 3, "max": 8, "yield": 2, "rat": 0.05, "rats": 3},
+	"res://scenes/maps/mine2.tscn": {"min": 7, "max": 13, "yield": 3, "rat": 0.10, "rats": 5},
+	"res://scenes/maps/mine3.tscn": {"min": 12, "max": 20, "yield": 4, "rat": 0.15, "rats": 6},
 }
 
 var failed := false
@@ -118,7 +118,7 @@ func _initialize() -> void:
 		if main.battle_ui.visible and bt.outcome == "" and bt.current().side == 0 and main.battle_ui.menu.get_child_count() > 0:
 			main.battle_ui.flee()
 		await process_frame
-	check(inv.count("ore") == 5 or day.day > 1, "ložisko v nejlepší oblasti = 5 rudy (%d)" % inv.count("ore"))
+	check(inv.count("ore") == 4 or day.day > 1, "ložisko v nejlepší oblasti = 4 rudy (%d)" % inv.count("ore"))
 
 	# Skupiny krys stojí při každém vstupu jinde: v otevřeném prostoru, dál od vstupu a od sebe
 	var seen := {}

@@ -70,7 +70,7 @@ func sell(id: String, amount: int) -> void:
 
 func _price(id: String) -> int:
 	if black:
-		return Shop.black_price(Reputation.inmates) if id == "ore" else Shop.BLACK_BUY[id]
+		return Shop.BLACK_ORE if id == "ore" else Shop.BLACK_BUY[id]
 	return Shop.sell_price(id, Reputation.staff)
 
 

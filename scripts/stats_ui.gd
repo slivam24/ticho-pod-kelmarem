@@ -90,7 +90,7 @@ func describe(key: String) -> String:
 			from = PackedStringArray([tr("SRC_BASE") % 2, tr("SRC_LEVELS") % (2 * lvl), tr("SRC_STAT") % [tr("STAT_MDR"), Hero.mod("mdr")]]) + _gear("mana")
 			does = tr("STATS_DO_MANA")
 		"def":
-			from = PackedStringArray([tr("SRC_BASE") % 10, tr("SRC_STAT") % [tr("STAT_OBR"), Hero.mod("obr")]]) + _gear("def")
+			from = _gear("def")
 			does = tr("STATS_DO_DEF")
 		"prof":
 			from = [tr("SRC_PROF") % lvl]
@@ -100,7 +100,7 @@ func describe(key: String) -> String:
 			from = PackedStringArray([tr("SRC_MINING") % [Hero.mining_level(), Hero.mining_xp, need] if need > 0 else tr("SRC_MINING_MAX") % Hero.mining_level()]) + _gear("mining")
 			does = tr("STATS_DO_MINING")
 		"zone":
-			from = PackedStringArray([tr("SRC_ZONE_LEVEL"), tr("SRC_STAT") % [tr("STAT_SIL"), Hero.mod("sil")]]) + _gear("zone", " %")
+			from = PackedStringArray([tr("SRC_ZONE_LEVEL"), tr("SRC_STAT") % [tr("STAT_INT"), Hero.mod("int")]]) + _gear("zone", " %")
 			does = tr("STATS_DO_ZONE")
 		"craft":
 			var need: int = Hero.CRAFT_XP[Hero.craft_level()] if Hero.craft_level() < Hero.CRAFT_XP.size() else -1

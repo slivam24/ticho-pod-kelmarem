@@ -124,14 +124,14 @@ func _initialize() -> void:
 	# Dočasná vlastnost do rána
 	fresh(0, 0)
 	hero.add_temp("obr", -1)
-	check(hero.mod("obr") == 1 and hero.c.defense == 11, "pokažené jídlo: Obratnost −1, obrana dolů")
+	check(hero.mod("obr") == 1 and hero.c.mods.obr == 1, "pokažené jídlo: Obratnost −1 i v boji")
 	var saved = JSON.parse_string(JSON.stringify(hero.to_save()))
 	hero.reset()
 	check(hero.can_load(saved), "dočasná vlastnost jde uložit")
 	hero.load_state(saved)
 	check(hero.mod("obr") == 1, "a načíst")
 	day.sleep(true)
-	check(hero.mod("obr") == 2 and hero.c.defense == 12 and hero.temp.is_empty(), "ráno je pryč")
+	check(hero.mod("obr") == 2 and hero.c.mods.obr == 2 and hero.temp.is_empty(), "ráno je pryč")
 	saved.temp = {"xxx": 1}
 	check(not hero.can_load(saved), "vadná dočasná vlastnost odmítnuta")
 

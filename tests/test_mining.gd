@@ -15,13 +15,15 @@ func _initialize() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
 
-	# Parametry podle úrovně a Síly
+	# Parametry podle úrovně a Inteligence
 	var g := Mining.new(1, 0, rng)
 	check(is_equal_approx(g.zone, 0.10) and is_equal_approx(g.cross_time, 1.0), "úroveň 1: zóna 10 %, přejetí 1 s")
 	g = Mining.new(10, 0, rng)
 	check(is_equal_approx(g.zone, 0.25) and is_equal_approx(g.cross_time, 1.6), "úroveň 10: zóna 25 %, přejetí 1,6 s")
-	check(is_equal_approx(Mining.new(1, 1, rng).zone, 0.12), "Síla +1 = zóna +2 %")
-	check(is_equal_approx(Mining.new(10, 5, rng).zone, 0.35) and Mining.new(10, 20, rng).zone <= Mining.MAX_ZONE, "zóna má strop 40 %")
+	check(is_equal_approx(Mining.new(1, 0, rng, Vector2i(3, 8), 0.0, 1).zone, 0.12) and is_equal_approx(Mining.new(1, 5, rng).zone, 0.10), "Inteligence +1 = zóna +2 %, Síla zónu nemění")
+	check(is_equal_approx(Mining.new(10, 0, rng, Vector2i(3, 8), 0.0, 5).zone, 0.35) and Mining.new(10, 0, rng, Vector2i(3, 8), 0.0, 20).zone <= Mining.MAX_ZONE, "zóna má strop 40 %")
+	g = Mining.new(13, 0, rng)
+	check(g.reduction("hit") == 15 and is_equal_approx(g.zone, 0.25), "úroveň s krumpáčem nad 10: úder ubere víc, zóna jako na 10")
 
 	# Ukazatel tam a zpět
 	g = Mining.new(1, 0, rng)
@@ -58,7 +60,7 @@ func _initialize() -> void:
 	g.strike(g.center)
 	check(not g.done() and g.resistance == 2 and g.hero.energy == 9 and g.ore() == 0 and not g.rat_appears(), "zásah: odolnost 5 -> 2, energie -1, ještě nic nevytěženo")
 	g.strike(g.center)
-	check(g.done() and g.broken() and g.ore() == 3 and g.misses() == 0 and is_equal_approx(g.rat_chance(), 0.05), "2 zásahy rozbijí ložisko: 3 kusy, krysa 5 %")
+	check(g.done() and g.broken() and g.ore() == 2 and g.misses() == 0 and is_equal_approx(g.rat_chance(), 0.05), "2 zásahy rozbijí ložisko: 2 kusy, krysa 5 %")
 	check(g.strike(g.center) == "" and g.results.size() == 2, "po vytěžení už nic")
 	g = Mining.new(1, 0, rng, Vector2i(5, 5))
 	g.hero = Combatant.new()
@@ -66,7 +68,7 @@ func _initialize() -> void:
 	g.strike(-1.0)
 	g.strike(-1.0)
 	g.strike(g.center)
-	check(g.done() and g.misses() == 2 and g.ore() == 3 and is_equal_approx(g.rat_chance(), 0.45) and g.hero.energy == 7, "2× mimo + zásah, krysa 45 %")
+	check(g.done() and g.misses() == 2 and g.ore() == 2 and is_equal_approx(g.rat_chance(), 0.45) and g.hero.energy == 7, "2× mimo + zásah, krysa 45 %")
 	g.results.append_array(["miss", "miss", "miss"])
 	check(is_equal_approx(g.rat_chance(), 0.8), "krysa nejvýš 80 %")
 	g.results.resize(3)
@@ -143,7 +145,7 @@ func _initialize() -> void:
 		await process_frame
 	await process_frame
 	check(not main.player.busy and not main.mining_ui.visible, "po těžbě zpátky na mapě")
-	check(inv.count("ore") == 3 and hero.mining_xp == 3, "ruda +3 a zkušenosti těžby +3")
+	check(inv.count("ore") == 2 and hero.mining_xp == 2, "ruda +2 a zkušenosti těžby +2")
 	check(main.map.get_children().filter(func(n): return n is Vein and not n.is_queued_for_deletion()).size() == 5, "vytěžená žíla zmizí")
 
 	hero.c.energy = 0

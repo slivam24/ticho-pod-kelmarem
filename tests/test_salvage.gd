@@ -75,8 +75,10 @@ func _initialize() -> void:
 
 	# Pištík: houby dráž, ocasy jen do Hlášení o škůdcích, Charisma u rudy z celé dávky
 	check(Shop.BLACK_BUY.cave_bolete > ItemData.ITEMS.cave_bolete.sell and Shop.BLACK_BUY.glowcap > ItemData.ITEMS.glowcap.sell, "Pištík vykupuje houby dráž než Grim")
-	check(Shop.sell_total("ore", 20) == 20 and Shop.sell_total("ore", 20, 0, 2) == 21 and Shop.sell_total("ore", 20, 0, -3) == 20, "Charisma +2: 20 rud za 21 zl, záporná nesníží pod 1 za kus")
-	check(Shop.sell_total("ore", 10, 50) == 12, "reputace +50: 10 rud za 12 zl (počítá se z dávky)")
+	check(Shop.sell_total("ore", 20) == 20 and Shop.sell_total("ore", 20, 0, 2) == 22 and Shop.sell_total("ore", 20, 0, -3) == 20, "Charisma +2: 20 rud za 22 zl, záporná nesníží pod 1 za kus")
+	check(Shop.sell_total("ore", 10, 50) == 15, "reputace +50: 10 rud za 15 zl (reputace u rudy dvojnásobně, z dávky)")
+	check(Shop.sell_total("ore", 10, 100, 10) == 20 and Shop.sell_total("ore", 10, 100, 30) == 20, "nejvýš 2 zl za kus")
+	check(Shop.sell_total("ore", 10, 100, 10, Shop.BLACK_ORE) == 20, "Pištík vždy 2 zl, reputace ani Charisma nic nezvednou")
 	var main = load("res://scenes/main.tscn").instantiate()
 	root.add_child(main)
 	await process_frame

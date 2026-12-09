@@ -48,7 +48,8 @@ LOG_START,Útočí na tebe: %s!
 LOG_USES,%s: %s
 LOG_HIT,%s dostane %d poškození.
 LOG_CRIT,Kritický zásah! %s dostane %d poškození.
-LOG_MISS,%s uhne.
+LOG_MISS,%s netrefí.
+LOG_DODGE,%s uhne.
 LOG_DOWN,%s padá.
 LOG_HEAL,%s se uzdraví o %d.
 LOG_BLESS,%s cítí posilu.
@@ -400,7 +401,7 @@ INTRO_G_2,"Normu odevzdáváš mně. Co vytěžíš navíc, vykoupím za dva zla
 INTRO_G_3,"A až nějaké budeš mít, nos mi večer krysí ocasy. Za každý ti stráže zapíšou plus."
 INTRO_J_WORKSHOP,"Dílnu pro vězně vede mistr Lubor Šik. Dnes je zavřená, od zítřka tam smíš kdykoli. Teď k šachtě."
 INTRO_J_MINE_1,"Ložisko mědi poznáš podle oranžového krystalu. Stoupni k němu a stiskni Enter. Ukazatel běhá po liště, udeř, když je v zelené. Každý úder stojí energii a ubere z odolnosti ložiska."
-INTRO_J_MINE_2,"Čím jsi silnější, tím líp trefíš a tím větší je zelená zóna. Krumpáč je i zbraň: Úder stojí dvě energie a trefíš ho hůř, než si myslíš. Zatím je to jediné, co umíš."
+INTRO_J_MINE_2,"Čím jsi silnější, tím víc ložisku ubereš. Čím jsi chytřejší, tím větší je zelená zóna. Krumpáč je i zbraň: Úder stojí dvě energie a trefíš ho hůř, než si myslíš. Zatím je to jediné, co umíš."
 INTRO_J_MINE_3,"Krysy nech být. Než jednu zabiješ, nemáš sílu na těžbu. Když nějakou uvidíš, zdrhej, před krysou ti to vyjde skoro vždycky."
 INTRO_J_MINE_4,"Dnes žádná nebude. Vytěž dva kusy, odnes je Grimovi a lehni si. Ráno tě čeká nový den."
 INTRO_GOAL_1,"Cíl: jdi za Jirkou na nádvoří (k Dorganovi)."
@@ -723,6 +724,7 @@ HELP_STRIKE_DMG,Poškození Úderu
 HELP_ZONE,Zelená zóna těžby
 HELP_DEFENSE,Obrana
 HELP_FLEE,Útěk od krysy
+HELP_DODGE,Úhyb před krysou
 HELP_MAX_HP,Život max
 HELP_MAX_ENERGY,Energie max
 HELP_MAX_MANA,Mana max
@@ -730,12 +732,12 @@ HELP_BOLT_HIT,Blesk na krysu
 HELP_CURE,Léčení
 HELP_STAT_HEAD,"%s %+d"
 HELP_AFFECTS,Ovlivňuje:
-HELP_STAT_SIL,"Úder (zásah a poškození 2d8 + 2× Síla), zelenou zónu těžby a minihru Napětí (+2 % za bod), úder do ložiska (+1 za 2 body) a místa v batohu (+1 za 2 body)."
-HELP_STAT_OBR,"Obranu (10 + Obratnost), pořadí v boji, útěk, plížení, pomalejší ukazatel těžby, minihru Steh a bonus Bez odpadu."
+HELP_STAT_SIL,"Úder (poškození 2d8 + 2× Síla), minihru Napětí (+2 % za bod), úder do ložiska (+1 za 2 body) a místa v batohu (+1 za 2 body)."
+HELP_STAT_OBR,"Úhyb (5 % za bod nad Obratností útočníka, nejvýš 25 %) a jak těžko tě trefí, pořadí v boji, útěk, plížení, pomalejší ukazatel těžby, minihru Steh a bonus Bez odpadu."
 HELP_STAT_ODL,"Životy (8 + Odolnost + 7 za každou další úroveň), energii (10 + Odolnost) a minihru Žár (+2 % za bod)."
-HELP_STAT_MDR,"Sílu kouzel (Léčení, Blesk, Bouře: zásah a +1 za bod), manu (2 + 2× úroveň + Moudrost), minihru Buben, bonus Dar ducha a energii z první meditace dne (+1 za 2 body)."
-HELP_STAT_INT,"Minihru Kroužek (+2 % za bod), bonusy Hladký krok a Mistrovské dílo ve výrobě (5 % za bod, nejvýš 30 %), zkušenosti z lekce u Lubora (+1 za bod) a od +1 bohaté žíly vidět zdálky."
-HELP_STAT_CHA,"Zisk reputace (+10 % za bod), odměnu zakázek a výkup vyrobených kusů (+3 % za bod), cenu rudy (±3 % za bod z celé dávky), od +3 tři zakázky, rozhovory."
+HELP_STAT_MDR,"Sílu kouzel (Léčení, Blesk, Bouře: +1 za bod), manu (2 + 2× úroveň + Moudrost), minihru Buben, bonus Dar ducha a energii z první meditace dne (+1 za 2 body)."
+HELP_STAT_INT,"Zásah Úderem a Bleskem (+1 za bod proti Obratnosti cíle), zónu těžby a Kroužek (+2 % za bod), Hladký krok a Mistrovské dílo (5 % za bod, nejvýš 30 %), lekci u Lubora (+1 zk. za bod), od +1 bohaté žíly zdálky."
+HELP_STAT_CHA,"Zisk reputace (+10 % za bod), odměnu zakázek a výkup vyrobených kusů (+3 % za bod), cenu rudy (+5 % za bod, s reputací nejvýš 2 zl za kus), od +3 tři zakázky, rozhovory."
 HELP_PREVIEW,"%s %+d → %+d:"
 HELP_IMPROVES,Zlepšuje:
 HELP_GEAR_DEF,"Obrana +%d (nepřátelé tě trefí asi o %d %% méně)"
@@ -814,7 +816,7 @@ SRC_TEMP,jídlo do rána %+d
 STATS_DO_HP,"Při nule prohraješ souboj. Spánek je doplní."
 STATS_DO_ENERGY,"Stojí ji úder krumpáčem, krok výroby a schopnosti. Při nule hrdina usne. Spánek ji doplní."
 STATS_DO_MANA,"Stojí ji kouzla. Doplní ji meditace a spánek."
-STATS_DO_DEF,"Každý bod ubere nepříteli 5 % šance zasáhnout."
+STATS_DO_DEF,"Každý bod ubere 1 poškození zásahu, nejvýš polovinu. Kouzla Obranu ignorují."
 STATS_DO_PROF,"Přičítá se k zásahu schopnostmi."
 STATS_DO_MINING,"Denní norma je 2 rudy za úroveň. Hlubší části dolu se otevírají od úrovně 4 a 7. Bonus krumpáče platí jen při těžbě."
 STATS_DO_ZONE,"Šířka zelené zóny při úderu krumpáčem. Širší zóna, snazší zásah."

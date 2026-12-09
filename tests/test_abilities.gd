@@ -83,12 +83,12 @@ func _initialize() -> void:
 	b.turn = b.order.find(hero.c)
 	check(b.use("cure").is_empty(), "schopnost mimo výběr do boje nejde použít")
 
-	# Úder: zásah d20 + Síla + bonus - 5, poškození 2d8 + 2x Síla
+	# Úder: zásah d20 + Inteligence + bonus - 3 proti 11 + Obratnost cíle, poškození 2d8 + 2x Síla
 	hero.reset()
 	var tough := Combatant.from_enemy("rat")
 	tough.hp = 1000
 	tough.max_hp = 1000
-	tough.defense = 14
+	tough.mods.obr = 3  # obratná krysa
 	var hits := 0
 	var lo := 999
 	var hi := 0
@@ -103,7 +103,7 @@ func _initialize() -> void:
 			hits += 1
 			lo = mini(lo, before - tough.hp)
 			hi = maxi(hi, before - tough.hp)
-	check(hits > 30 and hits < 150, "Úder proti Obraně 14 zasáhne málokdy (%d ze 300)" % hits)
+	check(hits > 30 and hits < 150, "Úder proti obratné kryse zasáhne málokdy (%d ze 300)" % hits)
 	check(lo >= 2 + 2 and hi <= 32 + 2, "poškození Úderu 2d8 + 2x Síla, při kritu 4d8 (%d až %d)" % [lo, hi])
 
 	# Útěk podle nepřítele

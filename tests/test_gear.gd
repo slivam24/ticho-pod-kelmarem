@@ -19,7 +19,7 @@ func _initialize() -> void:
 
 	# Začátek
 	check(gear.equipped.keys().size() == 3 and gear.equipped.has("tool") and gear.defense() == 0, "start: košile, cokle a Věznický krumpáč")
-	check(hero.c.defense == 12 and hero.c.max_energy == 12, "Obrana 12, energie 12 bez bonusů")
+	check(hero.c.defense == 0 and hero.c.max_energy == 12, "Obrana 0, energie 12 bez bonusů")
 
 	# Kvalita a odolnost
 	gear.add_piece("leather_helmet", 1)
@@ -29,7 +29,7 @@ func _initialize() -> void:
 	check(inv.used_slots() == 2 and inv.count("leather_helmet") == 2, "dva kusy v inventáři")
 
 	# Nasazení
-	check(gear.equip(gear.bag()[1].uid) and hero.c.defense == 14, "přilba: Obrana +2")
+	check(gear.equip(gear.bag()[1].uid) and hero.c.defense == 2, "přilba: Obrana +2")
 	check(gear.bag().size() == 1 and gear.equipped.head == gear.owned[-1].uid, "druhá přilba zůstala v inventáři")
 	var player = load("res://scenes/player.tscn").instantiate()
 	root.add_child(player)
@@ -37,7 +37,7 @@ func _initialize() -> void:
 		player._ready()  # strom v _initialize ještě neběží
 	check(player.get_node("Sprite").texture.resource_path.contains("/helma/"), "kožená přilba je na hrdinovi vidět")
 	gear.unequip("head")
-	check(hero.c.defense == 12, "sundaná přilba nechrání")
+	check(hero.c.defense == 0, "sundaná přilba nechrání")
 	check(player.get_node("Sprite").texture.resource_path.contains("/zaklad/"), "bez přilby základní vzhled")
 	root.get_node("Gear").give_worn("shaman_cloak")
 	check(player.get_node("Sprite").texture.resource_path.contains("/plast/"), "šamanský plášť je na hrdinovi vidět")
@@ -55,7 +55,7 @@ func _initialize() -> void:
 	helmet.dur = 1
 	c.hits_taken = 1
 	gear.wear_battle(c)
-	check(helmet.dur == 0 and hero.c.defense == 12, "rozbitá přilba nedá Obranu")
+	check(helmet.dur == 0 and hero.c.defense == 0, "rozbitá přilba nedá Obranu")
 
 	# Krumpáč a zóna
 	gear.add_piece("sturdy_pickaxe")
@@ -112,6 +112,6 @@ func _initialize() -> void:
 	check(gear.can_load(saved), "uložení je platné")
 	hero.reset()
 	gear.load_state(saved)
-	check(gear.piece(gear.equipped.head).q == 5 and gear.piece(gear.equipped.head).max == 63 and hero.c.defense == 14, "uložená kvalita Dobrá, odolnost 63, Obrana 14")
+	check(gear.piece(gear.equipped.head).q == 5 and gear.piece(gear.equipped.head).max == 63 and hero.c.defense == 2, "uložená kvalita Dobrá, odolnost 63, Obrana 2")
 	check(gear.equipped.has("tool") and gear.equipped.has("body"), "uložené nasazení")
 	quit(1 if failed else 0)

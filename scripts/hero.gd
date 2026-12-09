@@ -109,7 +109,7 @@ func _recompute() -> void:
 		c.mods[stat] = mod(stat)
 	c.level = lvl
 	c.prof = 2 + (lvl - 1) / 4  # +2 na úrovních 1-4, +3 na 5-8, +4 od 9
-	c.defense = 10 + c.mod("obr") + Gear.defense()
+	c.defense = Gear.defense()  # Obrana jen z výbavy, snižuje poškození (Obratnost dává úhyb)
 	c.strike_sil = Gear.strike_bonus()
 	c.max_hp = 8 + c.mod("odl") + (lvl - 1) * 7  # Odolnost jen jednou (rozhodl uživatel 6. 12. 2026), 7 za úroveň jako dřív s Odolností +2
 	c.max_energy = maxi(1, 10 + c.mod("odl") + Gear.energy_bonus())

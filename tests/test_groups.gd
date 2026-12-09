@@ -26,7 +26,7 @@ func near(n: int, runs: int, pct: float) -> bool:
 func _initialize() -> void:
 	TranslationServer.set_locale("cs")
 	var g := Combatant.from_enemy("rat_guardian")
-	check(g.max_hp == 20 and g.defense == 13 and g.xp == 6 and g.flee_dc == 12 and g.abilities == ["guardian_bite"], "Krysí strážce: 20 životů, Obrana 13, 6 xp, útěk 12")
+	check(g.max_hp == 20 and g.defense == 2 and g.xp == 6 and g.flee_dc == 12 and g.abilities == ["guardian_bite"], "Krysí strážce: 20 životů, Obrana 2, 6 xp, útěk 12")
 	check(g.mod("obr") + g.prof == 5 and CombatData.ABILITIES.guardian_bite.dice == [1, 6] and CombatData.ABILITIES.guardian_bite.add_mod == 1, "kousnutí +5 za 1d6 + 3")
 
 	var s := shares(1, false, 4000)

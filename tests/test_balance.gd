@@ -71,19 +71,33 @@ func combat() -> void:
 	band("velká krysa a 2 krysy, úroveň 3, bez Bouře", 3, NO_STORM, [["big_rat", "rat", "rat"]], 0, 0.8, 1.0)
 	band("3 strážci, úroveň 5, s Bouří", 5, ALL, [["rat_guardian", "rat_guardian", "rat_guardian"]], 2, 0.6, 1.0)
 	band("3 strážci, úroveň 5, bez Bouře", 5, NO_STORM, [["rat_guardian", "rat_guardian", "rat_guardian"]], 2, 0.0, 0.5)
-	# Dungeon: dvě dvojice strážců a Krysí matka bez odpočinku. Hrdina bez výbavy je slabší než skutečný hráč.
+	# Dungeon: dvě dvojice strážců a Krysí matka bez odpočinku. Hrdina bez prstenů a krumpáče je slabší než skutečný hráč.
 	band("dungeon, úroveň 7, s Bouří, 2 lektvary", 7, ALL, DUNGEON, 2, 0.1, 0.6)
 	band("dungeon, úroveň 7, bez Bouře, 2 lektvary", 7, NO_STORM, DUNGEON, 2, 0.0, 0.1)
 	band("dungeon, úroveň 10, s Bouří, 2 lektvary", 10, ALL, DUNGEON, 2, 0.7, 1.0)
 	band("(přehled) Krysí matka sama, úroveň 7, bez Bouře", 7, NO_STORM, [["rat_mother"]], 0, 0.0, 1.0)
 
 
-## Hrdina bez vybavení, body za úrovně jako robot (Moudrost a Odolnost střídavě).
+## Běžná zbroj podle úrovně (Obrana 0, 1, 5, 6, 8): co si hráč do té doby vyrobí nebo koupí.
+const KIT := {1: [], 3: ["cloth_cap"], 5: ["leather_helmet", "leather_vest", "leather_boots"],
+		7: ["leather_helmet", "leather_vest", "leather_boots", "leather_gloves"], 10: ["mine_helmet", "sturdy_vest", "leather_boots", "leather_gloves"]}
+
+
+## Hrdina s běžnou zbrojí, body za úrovně jako robot (nejnižší z Moudrosti, Odolnosti a Inteligence).
 func make_hero(level: int, abilities: Array) -> void:
 	hero.reset()
+	var gear = root.get_node("Gear")
+	var kit: Array = KIT[KIT.keys().filter(func(k): return k <= level).max()]
+	for id in kit:
+		gear.add_piece(id)
+		gear.equip(gear.bag().back().uid)
 	hero.add_xp(hero.XP_TABLE[level - 1])
 	for i in level - 1:
-		hero.add_point("mdr" if hero.mod("mdr") <= hero.mod("odl") else "odl")
+		var pick := "mdr"
+		for s in ["odl", "int"]:
+			if hero.mod(s) < hero.mod(pick):
+				pick = s
+		hero.add_point(pick)
 	hero.unlocked.assign(abilities)
 	hero.c.abilities.assign(abilities)
 
@@ -147,11 +161,11 @@ func hero_move(b: Battle) -> void:
 # --- 4: norma proti denní energii ---
 
 ## [oblast, od úrovně těžby, odolnost ložiska, výnos] (docs: Oblasti dolů)
-const AREAS := [[1, 1, Vector2i(3, 8), 3], [2, 4, Vector2i(5, 10), 4], [3, 7, Vector2i(8, 13), 5]]
+const AREAS := [[1, 1, Vector2i(3, 8), 2], [2, 4, Vector2i(7, 13), 3], [3, 7, Vector2i(12, 20), 4]]
 const AIM_ERROR := 0.15  ## průměrný hráč: úder padne nejvýš 15 % lišty od středu zóny
 const VEINS := 300
 const NORM_SHARE := 0.6  ## norma smí vzít nejvýš tolik denní energie
-const DAY_ENERGY := 12  ## hrdina bez bodů do Odolnosti a bez jídla
+const DAY_ENERGY := 18  ## 12 základ + snídaně 2 + meditace 2 + houbová polévka 2 (uživatel: s tím se počítá)
 
 
 func norm() -> void:

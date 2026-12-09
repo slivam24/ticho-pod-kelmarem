@@ -73,13 +73,16 @@ func use(id: String, target: Combatant = null) -> PackedStringArray:
 				var r := roll(20)
 				var bonus := roll(4) if u.bless > 0 else 0
 				var m := u.mod(ab.stat) + (u.strike_sil if id == "strike" else 0)
-				if r != 1 and (r == 20 or r + m + u.prof + ab.get("hit", 0) + bonus >= t.defense):
+				var acc: int = u.mod(ab.get("acc", ab.stat)) + u.prof + ab.get("hit", 0) + bonus
+				if r == 1 or (r != 20 and r + acc < CombatData.HIT_BASE + t.mod("obr")):
+					out.append(tr("LOG_MISS") % tr(u.name_key))
+				elif r != 20 and roll(20) >= CombatData.dodge_need(u.mod("obr"), t.mod("obr")):
+					out.append(tr("LOG_DODGE") % tr(t.name_key))
+				else:
 					var dice: Array = ab.upgrade[1] if ab.has("upgrade") and u.level >= ab.upgrade[0] else ab.dice
 					var dice_count: int = dice[0] * (2 if r == 20 else 1)
-					var dmg: int = roll(dice[1], dice_count) + m * int(ab.get("add_mod", 0))
-					_damage(t, maxi(dmg, 0), out, r == 20)
-				else:
-					out.append(tr("LOG_MISS") % tr(t.name_key))
+					var dmg: int = maxi(0, roll(dice[1], dice_count) + m * int(ab.get("add_mod", 0)))
+					_damage(t, dmg if ab.get("magic", false) else CombatData.armored(dmg, t.defense), out, r == 20)
 			"save":
 				var dmg := roll(ab.dice[1], ab.dice[0]) + u.mod(ab.stat) * int(ab.get("add_mod", 0))
 				var bonus := roll(4) if t.bless > 0 else 0

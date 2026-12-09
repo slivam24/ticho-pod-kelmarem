@@ -5,12 +5,15 @@ const GOODS: Array[String] = ["potion_healing", "potion_energy", "potion_mana", 
 const REP_STEP := 0.05  ## každých 10 bodů reputace ±5 %
 const REP_CAP := 0.25
 const BLACK_RISK := 0.1  ## šance, že stráže při návštěvě černého trhu něco zahlédnou
-const BLACK_ORE := 2  ## rudu Pištík vykupuje dráž než obchodník
-const BLACK_ORE_FRIEND := 3  ## při reputaci u vězňů 30+
+const BLACK_ORE := 2  ## Pištík vykupuje rudu vždy za 2, nic to nezvedne (uživatel 9. 12. 2026)
 const BLACK_BUY := {"cave_bolete": 2, "glowcap": 3}  ## houby Pištík vykupuje dráž než Grim (docs: Houby)
 const BLACK_TAIL := 8  ## ocas velké krysy pod pultem, jen dokud běží Hlášení o škůdcích
 const BLACK_TAIL_RISK := 0.2
-const CHA_ORE := 0.03  ## Charisma: cena rudy +3 % za bod, počítá se z celé prodávané dávky (po kusu by ji zaokrouhlení spolklo)
+## Ruda u obchodníka: 1 zl, reputace dvojnásobně (až +50 %) a Charisma +5 % za bod, nejvýš 2 zl za kus (uživatel 9. 12. 2026).
+## Počítá se z celé prodávané dávky (po kusu by to zaokrouhlení spolklo).
+const CHA_ORE := 0.05
+const ORE_REP := 2.0
+const ORE_MAX := 2.0
 ## Hodnota hotových kusů (základ prodeje i zakázek, docs: Prodej vyrobených kusů).
 const PIECE_VALUE := {"cloth_cap": 6, "rag_gloves": 6, "leather_boots": 15, "leather_gloves": 18, "leather_helmet": 24, "leather_vest": 36, "sturdy_vest": 54,
 		"ring_sil": 12, "ring_obr": 12, "ring_odl": 12, "ring_int": 12, "ring_mdr": 12, "ring_cha": 12, "ring_endurance": 12,
@@ -55,12 +58,12 @@ static func sellable(inv: Node, id: String, reserved := 0) -> int:
 
 
 ## Kolik dostane hráč za dávku. unit = cena za kus, když ji neurčuje obchodník (černý trh).
-## Ruda: reputace a Charisma se počítají z celé dávky, aspoň 1 zlaťák za kus.
+## Ruda: reputace a Charisma se počítají z celé dávky, aspoň 1 zlaťák za kus. Černý trh (unit) nic nezvedne.
 static func sell_total(id: String, amount: int, rep := 0, cha := 0, unit := 0) -> int:
-	if id != "ore":
+	if id != "ore" or unit > 0:
 		return (unit if unit > 0 else sell_price(id, rep)) * amount
-	var each: float = unit if unit > 0 else ItemData.ITEMS.ore.sell * (1.0 + rep_factor(rep))
-	return maxi(amount, floori(each * (1.0 + CHA_ORE * cha) * amount + 0.001))
+	var each := minf(ORE_MAX, ItemData.ITEMS.ore.sell * (1.0 + ORE_REP * rep_factor(rep) + CHA_ORE * cha))
+	return maxi(amount, floori(each * amount + 0.001))
 
 
 static func sell(inv: Node, id: String, amount := 1, rep := 0, reserved := 0, unit := 0, cha := 0) -> bool:
@@ -69,11 +72,6 @@ static func sell(inv: Node, id: String, amount := 1, rep := 0, reserved := 0, un
 	inv.gold += sell_total(id, amount, rep, cha, unit)
 	inv.changed.emit()
 	return true
-
-
-## Výkupní cena rudy na černém trhu podle reputace u vězňů.
-static func black_price(inmates := 0) -> int:
-	return BLACK_ORE_FRIEND if inmates >= 30 else BLACK_ORE
 
 
 ## Výkup kusu: 50 % hodnoty × koeficient kvality × stav (odolnost), reputace u zaměstnanců jako u rudy. 0 = kus se nevykupuje.

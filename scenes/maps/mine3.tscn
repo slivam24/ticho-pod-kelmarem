@@ -15,9 +15,9 @@
 
 [node name="Mine3" type="Node2D" unique_id=631850169]
 script = ExtResource("5_area")
-resist_min = 8
-resist_max = 13
-ore_yield = 5
+resist_min = 12
+resist_max = 20
+ore_yield = 4
 rat_base = 0.15
 area = 3
 

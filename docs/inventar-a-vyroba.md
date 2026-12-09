@@ -7,7 +7,7 @@ Stav: zkráceno 7. 12. 2026 na platný stav hry. Čísla jsou první odhad k lad
 - **HUD:** život, energie a mana s čísly, zlaťáky, den a část dne, ruda vytěženo / norma, stavy (Hladový). Při energii pod 3 pruh bliká. V dialogu a v menu se schová.
 - **Hráč nic nepočítá z hlavy** (uživatel): hra ukazuje konkrétní čísla pro aktuální postavu.
   - Vlastnosti (Postava, Staty, nová úroveň): co ovlivňují a o kolik, při výběru bodu změna čísel („Moudrost 3 → 4: mana 7 → 8“).
-  - Vybavení: řádek „Zlepšuje“ s dopadem („Obrana 12 → 14, o 10 % méně zásahů“), odolnost a co ji ubírá, porovnání s nasazeným.
+  - Vybavení: řádek „Zlepšuje“ s dopadem („Obrana 0 → 2“), odolnost a co ji ubírá, porovnání s nasazeným.
   - Schopnosti: velký popis s cenou, šancí zásahu na jednotlivé nepřátele, poškozením a průměrem, „Roste s“. V boji krátký popis na řádek.
   - Valek v Š1 vysvětlí vlastnosti jednou větou na každou.
 
@@ -15,7 +15,7 @@ Stav: zkráceno 7. 12. 2026 na platný stav hry. Čísla jsou první odhad k lad
 
 - **Batoh:** 24 míst a +1 za každé 2 body Síly (uživatel 7. 12. 2026), suroviny po 99, vybavení po kuse. Úkolové věci nejdou prodat ani zahodit a nezabírají místo (proč: při plném batohu by se ztratily a úkol by nešel odevzdat). Výroba nezačne, když se výrobek nevejde. Co hra dává sama (kořist, nález, vytěžená ruda, odměna za úkol nebo událost), se vejde vždy a batoh přeplní; nakoupit ani vyrobit pak nic nejde, dokud hráč neuvolní místo (audit 9. 12. 2026: dřív se tiše ztratilo). V obchodě a dílně jsou věci seskupené podle druhu.
 - **Sloty:** Hlava, Tělo, Nohy, Ruce, Nástroj (krumpáč), Talisman, Plášť a 5 prstenů. Zbraň ve vězení není, „zbraní“ je krumpáč (Úder).
-- **Obrana** = 10 + Obratnost + vybavení. Rozbitý kus nedává nic.
+- **Obrana** = jen vybavení, každý bod ubere 1 poškození zásahu, nejvýš polovinu (kouzla ji ignorují). Rozbitý kus nedává nic.
 - **Začátek:** Vězeňská košile, kalhoty, Dřevěné cokle a Věznický krumpáč, vše nezničitelné. Proč: hráč se nikdy nezasekne bez krumpáče.
 
 ## Materiály a řetězce

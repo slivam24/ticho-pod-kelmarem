@@ -35,7 +35,11 @@ Příběhové RPG v pixel artu, pohled shora, vizuálně blízké původním Pok
 
 - **Tahový jako Pokémoni.** Menu Schopnost, Předmět, Útěk. Hrdina zná víc schopností, do boje bere čtyři (stejně nepřátelé). V kapitole 1 bojuje sám, systém je ale stavěný pro skupiny (totem, spojenci později).
 - **Ceny:** každá schopnost má energii, manu a cooldown. Proč jedna energie za tah: počítání je jednoduché a platí, že při 0 energii hrdina usne. Výjimky: Úder 2, Meditace 0.
-- **Zásah:** d20 + modifikátor + bonus dovednosti ≥ Obrana. 20 kritický zásah (kostky dvakrát), 1 vždy mine.
+- **Útok** (uživatel 9. 12. 2026) má tři kroky:
+  - **Zásah:** d20 + vlastnost zásahu + bonus dovednosti (+ postih schopnosti) ≥ 11 + Obratnost cíle. Hrdina míří Inteligencí, nepřátelé vlastností útoku (krysy Obratností, matka Sílou). 20 kritický zásah (kostky dvakrát), 1 vždy mine.
+  - **Úhyb:** zasažený cíl uhne, když d20 + jeho Obratnost ≥ 20 + Obratnost útočníka, tedy 5 % při stejné Obratnosti, +5 % za bod rozdílu, nejvýš 25 %. Kritickému zásahu uhnout nejde.
+  - **Obrana** ubere 1 poškození za bod, nejvýš polovinu zásahu. Blesk a Bouře jsou magie a Obranu ignorují.
+  - Proč: dřív Obrana jen ubírala šanci na zásah a Inteligence v boji nic nedělala. Teď Inteligence stojí proti Obratnosti nepřítele (zásah neroste donekonečna), Obratnost dává úhyb a zbroj je vidět na poškození. Strop poloviny proto, aby zbroj neudělala krysy neškodnými. Mrštnost krys (postih rušený Inteligencí) byla zkoušená a zahozená: stejné hodnoty se vyrušily.
 - **Iniciativa:** d20 + Obratnost jednou na začátku boje. Proč: trocha napětí, krysa může začít.
 - **Útěk:** d20 + Obratnost ≥ obtížnost nejsilnějšího nepřítele: krysa 5, velká krysa 10, Krysí strážce 12, Krysí matka 14 (s Obratností +2: 90, 65, 55, 45 %). Neúspěch stojí tah, po útěku skupina zmizí do dalšího vstupu. Proč: první dny má hrdina jen Úder a útěk před krysou musí být spolehlivý.
 - **Setkání:** skupiny stojí na mapě a nehoní hrdinu, boj začne dotykem. Krysa může přiběhnout i po vytěžení ložiska. **Plížení:** skupina si hrdiny všimne ze 3 dlaždic, s Obratností +4 ze 2, od +6 z 1.
@@ -50,7 +54,7 @@ Kapitola 1 má pět schopností, do boje se berou čtyři. Proč pět místo pů
 
 | Schopnost | Energie | Mana | Cooldown | Účinek | Kdy |
 |---|---|---|---|---|---|
-| **Úder** (krumpáč, Síla) | 2 | 0 | 0 | zásah −5, poškození 2d8 + 2 × Síla | od začátku |
+| **Úder** (krumpáč, Síla) | 2 | 0 | 0 | zásah −3, poškození 2d8 + 2 × Síla | od začátku |
 | **Léčení** (Moudrost) | 1 | 2 | 1 | 2d8 + Moudrost životů, od úrovně 3 ukončí otravu | Š1, den 3 |
 | **Blesk** (Moudrost) | 1 | 2 | 0 | 1d8 + Moudrost jednomu | Š2, den 5, úroveň 2 |
 | **Meditace** | 0 | 0 | 4 | +4 many, první použití za den +2 energie a +1 za 2 body Moudrosti | Š1, pak i u podložky |
@@ -67,19 +71,19 @@ Kapitola 1 má pět schopností, do boje se berou čtyři. Proč pět místo pů
 Bereme z D&D SRD, co jde, čísla zmenšená.
 
 - **Šest vlastností,** hráč vidí jen modifikátor. Každá dává jiný druh užitku (proč: specializace nemá být nutná, ale má být cítit):
-  - Síla: Úder, zelená zóna těžby (+2 % za bod), minihra Napětí, úder do ložiska +1 za 2 body (žíla padne za méně úderů), batoh +1 místo za 2 body.
-  - Obratnost: Obrana, iniciativa, útěk, pomalejší ukazatel těžby (−3 % za bod), plížení, minihra Steh, bonus Bez odpadu.
+  - Síla: poškození Úderu, minihra Napětí, úder do ložiska +1 za 2 body (žíla padne za méně úderů), batoh +1 místo za 2 body.
+  - Obratnost: úhyb a jak těžko hrdinu trefí, iniciativa, útěk, pomalejší ukazatel těžby (−3 % za bod), plížení, minihra Steh, bonus Bez odpadu.
   - Odolnost: životy, energie, minihra Žár.
-  - Moudrost: mana a kouzla, minihra Buben, bonus Dar ducha, první meditace dne +1 energie za 2 body.
-  - Inteligence: minihra Kroužek, bonusy Hladký krok a Mistrovské dílo, lekce u Lubora +1 zkušenost za bod, od +1 vidí bohaté žíly zdálky (jinak se pozná až při těžbě).
-  - Charisma: kladný zisk reputace +10 % za bod (zlomky se sčítají), zakázky a výkup kusů +3 % za bod, cena rudy ±3 % za bod, od +3 tři zakázky.
+  - Moudrost: mana a síla kouzel, minihra Buben, bonus Dar ducha, první meditace dne +1 energie za 2 body.
+  - Inteligence: zásah Úderem a Bleskem (+1 za bod), zelená zóna těžby (+2 % za bod), minihra Kroužek, bonusy Hladký krok a Mistrovské dílo, lekce u Lubora +1 zkušenost za bod, od +1 vidí bohaté žíly zdálky (jinak se pozná až při těžbě).
+  - Charisma: kladný zisk reputace +10 % za bod (zlomky se sčítají), zakázky a výkup kusů +3 % za bod, cena rudy +5 % za bod (nejvýš 2 zl za kus), od +3 tři zakázky.
 - **Kontroly mimo boj:** d20 + modifikátor ≥ 11 až 14. Volba ukazuje vlastnost, obtížnost a šanci, například „Usmířit je [Charisma 12: 45 %]“. Neúspěch nezavře hlavní cestu, jen něco stojí a znovu jde až další den.
 - **Počáteční vlastnosti:** Moudrost +3, Odolnost +2, Obratnost +2, Síla +1, Inteligence 0, Charisma 0 („bojový šaman“), zatím pevně.
 - **Růst:** každá úroveň dá 1 bod, modifikátor +1 hned. Stejně +1 z vybavení. Bez stropu. Proč: dílčí body (4 = +1) byly málo cítit.
 - **Bonus dovednosti:** +2 (úroveň 1 až 4), +3 (5 až 8), +4 (od 9).
 - **Životy:** 8 + Odolnost + 7 za každou další úroveň. Proč: dřív se Odolnost počítala za každou úroveň a hráč měl na úrovni 7 asi 130 životů.
 - **Energie:** 10 + Odolnost, s úrovní neroste. Proč: šetření energie má platit celou kapitolu.
-- **Obrana:** 10 + Obratnost + vybavení.
+- **Obrana:** jen z vybavení (nepřátelé mají přirozenou: krysa 0, velká krysa 1, strážce a matka 2). Snižuje poškození, viz Útok.
 - **Zkušenosti:** součty 5, 15, 30, 50, 75, 105, 140, 180, 225 pro úroveň 2 až 10. Proč: tvar z D&D, ale úroveň 10 je v kapitole dosažitelná.
 
 ## Energie, den a jídlo
@@ -98,7 +102,7 @@ Bereme z D&D SRD, co jde, čísla zmenšená.
 ## Ekonomika a norma
 
 - **Norma = 2 × úroveň těžby**, určí se ráno a odevzdává se celá najednou Grimovi. Odevzdání +1 u stráží, nesplnění −1. Dokud není odevzdaná, prodat jde jen přebytek. Zásoba nemá limit.
-- **Měna zlaťáky,** na začátku 0. Výkup rudy 1 zl za kus (uživatel 7. 12. 2026, dřív 2). Proč: při 2 zl šel Mistrovský krumpáč koupit už 10. den; ověřuje se hrou. Reputace a Charisma se u rudy počítají z celé prodávané dávky (proč: z 1 zl za kus by je zaokrouhlení spolklo), aspoň 1 zl za kus.
+- **Měna zlaťáky,** na začátku 0. Výkup rudy u Grima 1 zl za kus (uživatel 7. 12. 2026, dřív 2), reputace u rudy platí dvojnásobně (až +50 %) a Charisma +5 % za bod, nejvýš 2 zl za kus (uživatel 9. 12. 2026). Pištík vykupuje rudu vždy za 2 zl, nic to nezvedne (dřív 3 zl od reputace u vězňů 30). Proč: ruda přes Pištíka vydělávala víc než jakákoli výroba a lektvar energie se vyplácel. Reputace a Charisma se počítají z celé prodávané dávky (proč: z 1 zl za kus by je zaokrouhlení spolklo), aspoň 1 zl za kus.
 - **Obchodník Grim Taler,** neomezené zásoby. Reputace u stráží mění ceny o 5 % za 10 bodů (nejvýš 25 %). Černý trh u Pištíka po úkolu 4.
 - Obsah se odemyká rozhovory a událostmi.
 - [OTEVŘENÉ] Přebytek mědi u hráče, který jen těží (od úrovně 7 asi 30 a víc kusů za den proti normě 14 až 20): výkup snížen na 1 zl (uživatel 7. 12. 2026), jestli stačí nebo zvednout i normu, ověřit hrou.
@@ -107,10 +111,10 @@ Bereme z D&D SRD, co jde, čísla zmenšená.
 
 Minihra „úder na správném místě“: ukazatel běží tam a zpět po liště se zelenou zónou, jedno tlačítko, bez časového limitu (proč: bez stresu, čistá dovednost).
 
-- **Zóna** 10 % (těžba 1) až 25 % (těžba 10), Síla +2 % za bod, krumpáč může přidat. **Ukazatel** přejede lištu za 1,0 až 1,6 s, Obratnost ho zpomalí o 3 % za bod. Těsně vedle = polovina zóny po obou stranách.
-- **Ložisko má odolnost** (oblast 1: 3 až 8, 2: 5 až 10, 3: 8 až 13). Úder mimo ubere těžba / 2 (aspoň 1), těsně vedle těžba, zásah těžba + 2. Proč: dřív byla těžba moc rychlá a růst úrovně nebyl vidět.
-- **Výnos** 3, 4, 5 kusů mědi podle oblasti, bohaté ložisko (asi třetina) +1. Bohaté je zdálky vidět jen od Inteligence +1, jinak se pozná při těžbě.
-- **Krumpáče** zvyšují těžbu při kopání: Pevný +1, Mistrovský +3 (ne pro vstup do oblastí a normu).
+- **Zóna** 10 % (těžba 1) až 25 % (těžba 10), Inteligence +2 % za bod (uživatel 9. 12. 2026, dřív Síla), krumpáč může přidat. **Ukazatel** přejede lištu za 1,0 až 1,6 s, Obratnost ho zpomalí o 3 % za bod. Těsně vedle = polovina zóny po obou stranách.
+- **Ložisko má odolnost** (oblast 1: 3 až 8, 2: 7 až 13, 3: 12 až 20). Úder mimo ubere těžba / 2 (aspoň 1), těsně vedle těžba, zásah těžba + 2, Síla +1 za 2 body. Proč: dřív byla těžba moc rychlá a růst úrovně nebyl vidět. Oblasti 2 a 3 zvětšené 9. 12. 2026 (uživatel): s dobrým krumpáčem padalo všechno na jeden úder a zlepšování nebylo cítit.
+- **Výnos** 2, 3, 4 kusy mědi podle oblasti (uživatel 9. 12. 2026, dřív 3, 4, 5), bohaté ložisko (asi třetina) +1. Bohaté je zdálky vidět jen od Inteligence +1, jinak se pozná při těžbě.
+- **Krumpáče** zvyšují těžbu při kopání: Pevný +1, Mistrovský +3 (ne pro vstup do oblastí a normu). Síla úderu může přesáhnout těžbu 10 (dřív strop 10 a Mistrovský krumpáč na konci nic nepřidal), zóna a rychlost ukazatele se drží na hodnotách těžby 10.
 - **Úroveň těžby:** 1 zkušenost za kus, součty 10, 30, 60, 100, 150, 210, 280, 360, 450. Proč tak rychle: s dvojnásobnou křivkou přišla těžba 7 až kolem dne 23 a oblast 3 by hráč skoro neviděl.
 - **Krysa po ložisku:** 5, 10, 15 % podle oblasti + 20 % za každý úder mimo (nejvýš 80 %).
 - **6 ložisek v oblasti,** ložiska i nepřátelé se obnoví při každém vstupu do oblasti (uživatel). Limit dává energie, ne mapa.
@@ -121,9 +125,9 @@ Vstup hlídá stráž, pustí od úrovně těžby 4 a 7 a doporučí úroveň po
 
 | Oblast | Vstup | Doporučená úroveň | Ložiska | Skupin na mapě | Útok po ložisku |
 |---|---|---|---|---|---|
-| 1 Horní štoly | hned | 1 | 3 až 8, 3 kusy | 3 | 5 % |
-| 2 Střední štoly | těžba 4 | 3 | 5 až 10, 4 kusy | 5 | 10 % |
-| 3 Hluboké chodby | těžba 7 | 5 s Bouří | 8 až 13, 5 kusů | 6 | 15 % |
+| 1 Horní štoly | hned | 1 | 3 až 8, 2 kusy | 3 | 5 % |
+| 2 Střední štoly | těžba 4 | 3 | 7 až 13, 3 kusy | 5 | 10 % |
+| 3 Hluboké chodby | těžba 7 | 5 s Bouří | 12 až 20, 4 kusy | 6 | 15 % |
 
 Skupiny stojí při každém vstupu na náhodném místě (dosažitelném, s volným okolím, daleko od hrdiny a od sebe). Skupin je o polovinu víc než v původním návrhu, protože hráč krysy skoro vždy obešel.
 

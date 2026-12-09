@@ -56,8 +56,11 @@ func settle() -> void:
 	while guard < 20000:
 		guard += 1
 		if main.level_up.visible:
-			var open: Array = ["mdr", "odl"]
-			main.level_up.choose(open[0] if open.size() < 2 or hero().mod(open[0]) <= hero().mod(open[1]) else open[1])
+			var pick := "mdr"
+			for s in ["odl", "int"]:  # nejnižší z Moudrosti, Odolnosti a Inteligence (Mrštnost krys)
+				if hero().mod(s) < hero().mod(pick):
+					pick = s
+			main.level_up.choose(pick)
 		elif main.dialog.visible:
 			if main.dialog.choice_box.get_child_count() > 0:
 				main.dialog.choose(0)  # Rozepře: nahlásit strážím (nejrychlejší cesta k propuštění)

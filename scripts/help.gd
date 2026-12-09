@@ -16,9 +16,22 @@ static func avg(dice: Array, add: int) -> float:
 	return dice[0] * (dice[1] + 1) / 2.0 + add
 
 
+## Šance, že útok hrdiny nepřítele zraní: trefí (proti 12 + jeho Obratnost) a on neuhne (kritický zásah uhnout nejde).
+static func attack_chance(id: String, foe: String) -> int:
+	var obr: int = CombatData.ENEMIES[foe].mods.get("obr", 0)
+	var hit := hit_chance(_attack_bonus(id), CombatData.HIT_BASE + obr) / 100.0
+	var dodge := (21 - CombatData.dodge_need(Hero.c.mod("obr"), obr)) / 20.0
+	return roundi(100 * (0.05 + (hit - 0.05) * (1.0 - dodge)))
+
+
+## Šance, že hrdina uhne útoku nepřítele.
+static func dodge_chance(foe: String) -> int:
+	return (21 - CombatData.dodge_need(CombatData.ENEMIES[foe].mods.get("obr", 0), Hero.c.mod("obr"))) * 5
+
+
 static func _attack_bonus(id: String) -> int:
 	var ab: Dictionary = CombatData.ABILITIES[id]
-	return Hero.c.mod(ab.stat) + (Hero.c.strike_sil if id == "strike" else 0) + Hero.c.prof + ab.get("hit", 0)
+	return Hero.c.mod(ab.get("acc", ab.stat)) + Hero.c.prof + ab.get("hit", 0)
 
 
 ## Čísla, která vlastnost ovlivňuje: [[popis, hodnota], ...]. Čísla vlastností viz design-dokument, Postava a staty.
@@ -26,22 +39,22 @@ static func stat_numbers(stat: String) -> Array:
 	var c := Hero.c
 	match stat:
 		"sil":
-			return [[_t("HELP_STRIKE_HIT"), "%d %%" % hit_chance(_attack_bonus("strike"), CombatData.ENEMIES.rat.defense)],
-					[_t("HELP_STRIKE_DMG"), "2d8 %+d" % (2 * (c.mod("sil") + c.strike_sil))],
-					[_t("HELP_ZONE"), "%d %%" % roundi(mining_zone() * 100)],
+			return [[_t("HELP_STRIKE_DMG"), "2d8 %+d" % (2 * (c.mod("sil") + c.strike_sil))],
 					[_t("HELP_VEIN_STRIKE"), "+%d" % (maxi(0, c.mod("sil")) / Mining.STRENGTH_STRIKE)],
 					[_t("HELP_BAG"), str(Inventory.slots())]]
 		"obr":
-			return [[_t("HELP_DEFENSE"), str(c.defense)], [_t("HELP_FLEE"), "%d %%" % hit_chance(c.mod("obr"), CombatData.ENEMIES.rat.flee_dc)]]
+			return [[_t("HELP_DODGE"), "%d %%" % dodge_chance("rat")], [_t("HELP_FLEE"), "%d %%" % hit_chance(c.mod("obr"), CombatData.ENEMIES.rat.flee_dc)]]
 		"odl":
 			return [[_t("HELP_MAX_HP"), str(c.max_hp)], [_t("HELP_MAX_ENERGY"), str(c.max_energy)]]
 		"mdr":
 			return [[_t("HELP_MAX_MANA"), str(c.max_mana)],
-					[_t("HELP_BOLT_HIT"), "%d %%" % hit_chance(_attack_bonus("lightning_bolt"), CombatData.ENEMIES.rat.defense)],
 					[_t("HELP_CURE"), "2d8 %+d" % c.mod("mdr")],
 					[_t("HELP_MEDITATE"), "+%d" % (2 + maxi(0, c.mod("mdr")) / Day.WIS_MEDITATE)]]
 		"int":
-			return [[_t("HELP_LESSON"), "+%d" % (5 + maxi(0, c.mod("int")))],
+			return [[_t("HELP_STRIKE_HIT"), "%d %%" % attack_chance("strike", "rat")],
+					[_t("HELP_BOLT_HIT"), "%d %%" % attack_chance("lightning_bolt", "rat")],
+					[_t("HELP_ZONE"), "%d %%" % roundi(mining_zone() * 100)],
+					[_t("HELP_LESSON"), "+%d" % (5 + maxi(0, c.mod("int")))],
 					[_t("HELP_RICH"), _t("HELP_YES" if c.mod("int") >= Vein.SEE_RICH_INT else "HELP_NO")]]
 		"cha":
 			return [[_t("HELP_ORE_PRICE"), "%+d %%" % roundi(Shop.CHA_ORE * 100 * c.mod("cha"))]]
@@ -49,7 +62,7 @@ static func stat_numbers(stat: String) -> Array:
 
 
 static func mining_zone() -> float:
-	return Mining.new(Hero.mining_level() + Gear.mining_bonus(), Hero.mod("sil"), null, Vector2i(3, 8), Gear.zone_bonus() / 100.0).zone
+	return Mining.new(Hero.mining_level() + Gear.mining_bonus(), Hero.mod("sil"), null, Vector2i(3, 8), Gear.zone_bonus() / 100.0, Hero.mod("int")).zone
 
 
 ## Řádek vlastnosti a "Ovlivňuje" s aktuálními čísly.
@@ -159,7 +172,7 @@ static func ability_text(id: String) -> String:
 		"attack":
 			var ch := PackedStringArray()
 			for f in FOES:
-				ch.append("%s %d %%" % [_t(CombatData.ENEMIES[f].name), hit_chance(_attack_bonus(id), CombatData.ENEMIES[f].defense)])
+				ch.append("%s %d %%" % [_t(CombatData.ENEMIES[f].name), attack_chance(id, f)])
 			lines.append(_t("HELP_HIT") + " " + ", ".join(ch))
 			lines.append(_t("HELP_DMG") % [ab.dice[0], ab.dice[1], add, str(avg(ab.dice, add)).replace(".", ",")])
 		"save":

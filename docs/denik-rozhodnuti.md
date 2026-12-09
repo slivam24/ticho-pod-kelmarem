@@ -12,6 +12,14 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech.
 
+**Těžba, ruda a nový útok 9. 12. 2026** (uživatel zadal, čísla Claude)
+- Ložiska větší: oblast 2 odolnost 7 až 13 (dřív 5 až 10), oblast 3 12 až 20 (dřív 8 až 13). Výnos 2, 3, 4 (dřív 3, 4, 5). Síla úderu může přesáhnout těžbu 10, takže Mistrovský krumpáč pomáhá i na konci. Proč: s dobrým krumpáčem padalo všechno na jeden úder a zlepšování nebylo cítit, ruda vydělávala moc.
+- Norma zůstává 2 × úroveň těžby (uživatel): hráč má i snídani, meditaci a houbovou polévku. Test vyvážení proto počítá s 18 energiemi denně.
+- Výkup rudy: Grim 1 zl, s reputací (dvojnásobně) a Charismou (+5 % za bod) nejvýš 2 zl. Pištík vždy 2 zl. Proč: ruda přes Pištíka vydělávala víc než výroba (až 16 zl za energii) a lektvar energie se vyplácel.
+- Inteligence rozšiřuje zelenou zónu (+2 % za bod), Síla jen sílu úderu (uživatel).
+- Útok: zásah Inteligencí proti 11 + Obratnost cíle, úhyb Obratností (5 až 25 %), Obrana ubírá poškození, nejvýš polovinu (uživatel navrhl, základ 11 a Úder −3 vybral Claude simulací). Mrštnost krys (postih k zásahu rušený Inteligencí) zahozena, protože se stejné hodnoty vyrušily a hrdinu výrazně oslabila.
+- Simulace soubojů teď počítá s běžnou zbrojí podle úrovně (Obrana 0, 1, 5, 6, 8), protože bez ní nová Obrana nic nedělá. Robot dává body do nejnižší z Moudrosti, Odolnosti a Inteligence.
+
 **Test vyvážení 9. 12. 2026** (uživatel: „Rychlé testy 1–4“, pásma Claude)
 - `tests/test_balance.gd`: koupit a prodat zpět je vždy ztráta (každá reputace), marže 2× po slevách, koupit hadry, vyrobit a prodat nevydělá ani s Dobrou kvalitou, maximální reputací a Charismou 10, rozebrání vrátí méně. Souboje: hrdina bez výbavy, body a tahy jako robot, 400 bojů. Norma: průměrný hráč (úder nejvýš 15 % lišty od středu), nejhlubší přístupná oblast, nejvýš 60 % z 12 energie.
 - Lektvary zdraženy (uživatel: „zdraž prodej, nezlevňuj výkup“): léčivý 20 → 32 zl, energie a many 15 → 21 zl, výkup zůstává 10 a 7. Nejnižší ceny, kdy po plné slevě platí marže 2× (24 proti 12, 16 proti 8). Nahrazuje ceny ze 4. 12. 2026.

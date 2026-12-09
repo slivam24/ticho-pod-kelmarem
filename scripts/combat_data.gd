@@ -8,9 +8,9 @@ const ENERGY_COST := 1  ## cena jednoho úderu při těžbě (platí jen pro tě
 ## při úspěchu polovina), heal, bless, cleanse (zruší stavy jako otrava), meditate (mana + první použití za den energie).
 ## target: enemy, all_enemies, self. dice: [počet, stěny]. add_mod: kolikrát se přičte modifikátor stat k zásahu kostek.
 const ABILITIES := {
-	"strike": {"name": "AB_STRIKE", "energy": 2, "kind": "attack", "stat": "sil", "hit": -5, "dice": [2, 8], "add_mod": 2, "target": "enemy"},
+	"strike": {"name": "AB_STRIKE", "energy": 2, "kind": "attack", "stat": "sil", "acc": "int", "hit": -3, "dice": [2, 8], "add_mod": 2, "target": "enemy"},
 	"cure": {"name": "AB_CURE", "mana": 2, "cd": 1, "kind": "heal", "stat": "mdr", "dice": [2, 8], "add_mod": 1, "cleanse_from": 3, "target": "self"},
-	"lightning_bolt": {"name": "AB_LIGHTNING_BOLT", "mana": 2, "kind": "attack", "stat": "mdr", "dice": [1, 8], "add_mod": 1, "target": "enemy"},
+	"lightning_bolt": {"name": "AB_LIGHTNING_BOLT", "mana": 2, "kind": "attack", "stat": "mdr", "acc": "int", "magic": true, "dice": [1, 8], "add_mod": 1, "target": "enemy"},
 	"meditate": {"name": "AB_MEDITATE", "energy": 0, "cd": 4, "kind": "meditate", "mana_gain": 4, "energy_gain": 2, "target": "self"},
 	"thunderstorm": {"name": "AB_THUNDERSTORM", "mana": 5, "cd": 3, "kind": "save", "stat": "mdr", "save": "obr", "dice": [3, 8], "add_mod": 1, "target": "all_enemies"},
 	"bite": {"name": "AB_BITE", "kind": "attack", "stat": "obr", "dice": [1, 3], "target": "enemy"},
@@ -33,23 +33,40 @@ static func cooldown(id: String) -> int:
 
 ## Krysa je oproti SRD zesílená (4 životy, 1d3), rozhodnuto 3. 12. 2026.
 const ENEMIES := {
-	"rat": {"name": "EN_RAT", "hp": 4, "defense": 10, "energy": 10, "mana": 0, "prof": 2,
+	"rat": {"name": "EN_RAT", "hp": 4, "defense": 0, "energy": 10, "mana": 0, "prof": 2,
 		"mods": {"obr": 0, "odl": -1}, "abilities": ["bite"], "xp": 1,
 		"flee_dc": 5, "drops": {"rat_tail": 0.5, "rat_pelt": 0.5, "rat_meat": 0.4}},
-	## Velká krysa podle SRD (7 životů, Obrana 13, kousnutí +5 za 1d4 + 3), bez Pack Tactics. Rozhodnuto 4. 12. 2026.
-	"big_rat": {"name": "EN_BIG_RAT", "hp": 7, "defense": 13, "energy": 12, "mana": 0, "prof": 2,
+	## Velká krysa podle SRD (7 životů, kousnutí +5 za 1d4 + 3, Obrana 1 = přirozená zbroj od 9. 12. 2026), bez Pack Tactics. Rozhodnuto 4. 12. 2026.
+	"big_rat": {"name": "EN_BIG_RAT", "hp": 7, "defense": 1, "energy": 12, "mana": 0, "prof": 2,
 		"mods": {"obr": 3, "odl": 0}, "abilities": ["big_bite"], "xp": 3,
 		"flee_dc": 10, "sprite": "res://assets/ninja/actors/MouseBlack/SpriteSheet.png",
 		"drops": {"big_rat_tail": 1.0, "rat_pelt": 1.0, "rat_meat": 0.8}},
-	## Krysí strážce (vlastní, 5. 12. 2026, oblast 3): 20 životů, Obrana 13, kousnutí +5 za 1d6 + 3, 6 zkušeností.
-	"rat_guardian": {"name": "EN_RAT_GUARDIAN", "hp": 20, "defense": 13, "energy": 14, "mana": 0, "prof": 2,
+	## Krysí strážce (vlastní, 5. 12. 2026, oblast 3): 20 životů, Obrana 2, kousnutí +5 za 1d6 + 3, 6 zkušeností.
+	"rat_guardian": {"name": "EN_RAT_GUARDIAN", "hp": 20, "defense": 2, "energy": 14, "mana": 0, "prof": 2,
 		"mods": {"obr": 3, "odl": 2}, "abilities": ["guardian_bite"], "xp": 6, "flee_dc": 12,
 		"sprite": "res://assets/ninja/actors/MouseBlack/SpriteSheet.png", "tint": Color(1.0, 0.7, 0.5),
 		"drops": {"big_rat_tail": 1.0, "rat_pelt": 1.0, "rat_meat": 0.8}},
 	## Boss: Krysí matka, síla podle Goblin Boss ze SRD (CR 1). Drtivé kousnutí stojí manu, pak drápy. Rozhodnuto 4. 12. 2026.
-	"rat_mother": {"name": "EN_RAT_MOTHER", "hp": 40, "defense": 14, "energy": 30, "mana": 6, "prof": 3,
+	"rat_mother": {"name": "EN_RAT_MOTHER", "hp": 40, "defense": 2, "energy": 30, "mana": 6, "prof": 3,
 		"mods": {"sil": 3, "obr": 2, "odl": 2}, "abilities": ["crushing_bite", "claw"], "xp": 15, "flee_dc": 14},
 }
+
+
+## Útok (uživatel 9. 12. 2026): zásah d20 + vlastnost zásahu + dovednost + "hit" >= HIT_BASE + Obratnost cíle (1 vždy mine, 20 vždy trefí),
+## pak úhyb cíle d20 + Obratnost >= 20 + Obratnost útočníka (5 až 25 %, kritický zásah nejde), pak Obrana ubere 1 poškození
+## za bod, nejvýš polovinu (magie Obranu ignoruje). Hrdina míří Inteligencí ("acc"), nepřátelé vlastností útoku.
+const HIT_BASE := 11
+const DODGE_MIN_ROLL := 16  ## úhyb nejvýš 25 %
+
+
+## Hod d20, od kterého cíl uhne (16 až 20).
+static func dodge_need(attacker_obr: int, target_obr: int) -> int:
+	return clampi(20 + attacker_obr - target_obr, DODGE_MIN_ROLL, 20)
+
+
+## Poškození po Obraně: 1 za bod, nejvýš polovina (zaokrouhleno ve prospěch útočníka).
+static func armored(dmg: int, armor: int) -> int:
+	return dmg - mini(maxi(armor, 0), dmg / 2)
 
 
 ## Kořist z poražených nepřátel: {předmět: počet}. Každý předmět padá se svou šancí.

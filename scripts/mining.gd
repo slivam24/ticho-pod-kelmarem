@@ -6,7 +6,7 @@ extends RefCounted
 
 const ZONE := [0.10, 0.25]  ## šířka zóny na úrovni těžby 1 a 10
 const CROSS_TIME := [1.0, 1.6]  ## s na přejetí lišty na úrovni těžby 1 a 10
-const STRENGTH_BONUS := 0.02  ## + šířka zóny za bod Síly
+const INT_ZONE := 0.02  ## + šířka zóny za bod Inteligence (uživatel 9. 12. 2026, dřív Síla)
 const STRENGTH_STRIKE := 2  ## úder ubere ložisku o 1 víc za každé 2 body Síly (docs: Vlastnosti, Síla)
 const DEX_SLOW := 0.03  ## o tolik pomaleji jede ukazatel za kladný bod Obratnosti (docs: další plány 2.1)
 const MAX_ZONE := 0.4
@@ -20,18 +20,18 @@ var cross_time: float
 var center: float  ## střed zóny pro aktuální úder
 var results: Array[String] = []
 var resistance := 5  ## zbývající odolnost ložiska
-var ore_yield := 3  ## kusů mědi z vytěženého ložiska
+var ore_yield := 2  ## kusů mědi z vytěženého ložiska
 var strike_bonus := 0  ## o kolik víc ubere každý úder (Síla)
 var rat_base := RAT_BASE
 var hero: Combatant  ## když je zadaný, každý úder mu vezme 1 energii a těžba končí s jeho energií
 var rng: RandomNumberGenerator
 
 
-func _init(level: int, strength_mod: int, rng_: RandomNumberGenerator = null, resist_range := Vector2i(3, 8), zone_bonus := 0.0) -> void:
+func _init(level: int, strength_mod: int, rng_: RandomNumberGenerator = null, resist_range := Vector2i(3, 8), zone_bonus := 0.0, int_mod := 0) -> void:
 	rng = rng_ if rng_ else RandomNumberGenerator.new()
-	mining_level = clampi(level, 1, 10)
-	var t := (mining_level - 1) / 9.0
-	zone = clampf(lerpf(ZONE[0], ZONE[1], t) + STRENGTH_BONUS * strength_mod + zone_bonus, 0.02, MAX_ZONE)
+	mining_level = maxi(level, 1)  # úroveň s krumpáčem může být nad 10, úder pak ubere víc
+	var t := (mini(mining_level, 10) - 1) / 9.0
+	zone = clampf(lerpf(ZONE[0], ZONE[1], t) + INT_ZONE * int_mod + zone_bonus, 0.02, MAX_ZONE)
 	cross_time = lerpf(CROSS_TIME[0], CROSS_TIME[1], t)
 	strike_bonus = maxi(0, strength_mod) / STRENGTH_STRIKE
 	resistance = rng.randi_range(resist_range.x, resist_range.y)

@@ -34,9 +34,11 @@ func battle_hero_first(h: Combatant, enemies: Array) -> Battle:
 func _initialize() -> void:
 	TranslationServer.set_locale("cs")
 	var h := hero()
-	check(h.max_hp == 10 and h.max_energy == 12 and h.max_mana == 7 and h.defense == 12, "hrdina: život 10, energie 12, mana 7, obrana 12")
+	check(h.max_hp == 10 and h.max_energy == 12 and h.max_mana == 7 and h.defense == 0, "hrdina: život 10, energie 12, mana 7, Obrana 0 (jen z výbavy)")
 	var r := rat()
-	check(r.hp == 4 and r.defense == 10 and r.abilities == ["bite"], "krysa: 4 životy, obrana 10, kousnutí")
+	check(r.hp == 4 and r.defense == 0 and r.abilities == ["bite"], "krysa: 4 životy, Obrana 0, kousnutí")
+	check(CombatData.armored(10, 3) == 7 and CombatData.armored(10, 9) == 5 and CombatData.armored(3, 5) == 2 and CombatData.armored(1, 5) == 1, "Obrana ubere 1 za bod, nejvýš polovinu")
+	check(CombatData.dodge_need(2, 2) == 20 and CombatData.dodge_need(2, 4) == 18 and CombatData.dodge_need(0, 9) == 16 and CombatData.dodge_need(5, 0) == 20, "úhyb 5 % za bod rozdílu Obratnosti, 5 až 25 %")
 
 	# Pořadí podle iniciativy
 	var b := Battle.new([h, ], [rat(), rat()])

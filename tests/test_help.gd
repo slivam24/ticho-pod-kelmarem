@@ -17,7 +17,7 @@ func _initialize() -> void:
 	var help = load("res://scripts/help.gd")
 	check(help.hit_chance(0, 10) == 55 and help.hit_chance(30, 10) == 95 and help.hit_chance(-30, 10) == 5, "šance zásahu: 55 %, nejvýš 95 %, nejméně 5 %")
 	# Úder na krysu: d20 + Síla 1 + dovednost 2 − 5 proti 10 → potřeba 12 → 45 %
-	check(help.stat_text("sil").contains("Úder na krysu: 45 %"), "Síla: " + help.stat_text("sil"))
+	check(help.stat_text("int").contains("Úder na krysu: 43 %") and not help.stat_text("sil").contains("Úder na krysu"), "Inteligence: zásah Úderu, Síla už ne: " + help.stat_text("int"))
 	check(help.stat_text("odl").contains("Energie max: %d" % hero.c.max_energy), "Odolnost: energie max")
 	hero.points["mdr"] = 1
 	hero._recompute()

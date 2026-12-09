@@ -230,7 +230,6 @@ func _initialize() -> void:
 	main.shop_ui.closed.emit()
 	await process_frame
 	rep.inmates = 30
-	check(Shop.black_price(rep.inmates) == 3 and Shop.black_price(29) == 2, "od +30 u vězňů za 3")
 	var seen := 0
 	for i in 300:
 		rep.staff = 0
