@@ -21,12 +21,14 @@ func _init() -> void:
 	reset()
 
 
-func reset() -> void:
+## keep_gear: při načtení hry je výbava už načtená (main.load_game načítá Gear před hrdinou), nesmí se smazat.
+func reset(keep_gear := false) -> void:
 	c = Combatant.new()
 	c.name_key = "HERO_NAME"
 	c.abilities.assign(["strike"])
 	unlocked = ["strike"]
-	Gear.reset()
+	if not keep_gear:
+		Gear.reset()
 	xp = 0
 	mining_xp = 0
 	craft_xp = 0
@@ -141,7 +143,7 @@ func can_load(d) -> bool:
 
 
 func load_state(d) -> void:
-	reset()
+	reset(true)
 	if d == null:
 		return
 	xp = maxi(int(d.xp), 0)

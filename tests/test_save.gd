@@ -36,6 +36,11 @@ func _initialize() -> void:
 	var hero = root.get_node("Hero")
 	hero.c.energy = 5
 	hero.xp = 3
+	var gear = root.get_node("Gear")
+	var boots: Dictionary = gear._make("leather_boots", 4)
+	gear.unequip(ItemData.ITEMS.leather_boots.slot)
+	check(gear.equip(boots.uid) and hero.c.defense > 0, "kožené boty nasazené")
+	var def_before: int = hero.c.defense
 	check(main.save_game(PATH), "uložení")
 	check(main.save_game(PATH), "druhé uložení přepíše soubor")
 
@@ -47,6 +52,7 @@ func _initialize() -> void:
 	await process_frame
 	check(main.map.name == "Mine" and main.player.cell == Vector2i(5, 6), "mapa a pozice obnoveny")
 	check(main.player.facing == Vector2i.LEFT, "směr pohledu obnoven")
+	check(gear.equipped.get(ItemData.ITEMS.leather_boots.slot) == boots.uid and hero.c.defense == def_before, "výbava po načtení zůstane nasazená, Obrana %d" % hero.c.defense)
 	check(q.status("q_pickaxe") == "active" and q.state.q_pickaxe.progress == 0, "úkol obnoven, vstup na mapu se nezapočítal znovu")
 	check(typeof(q.state.q_pickaxe.progress) == TYPE_INT, "průběh je zase celé číslo")
 	check(hero.c.energy == 5 and hero.xp == 3 and hero.c.hp == 10, "hrdina obnoven (energie, zkušenosti, život)")

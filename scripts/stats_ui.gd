@@ -91,6 +91,8 @@ func describe(key: String) -> String:
 			does = tr("STATS_DO_MANA")
 		"def":
 			from = _gear("def")
+			if from.is_empty():
+				from.append(tr("SRC_BASE") % 0)  # bez zbroje by rozpis zůstal prázdný
 			does = tr("STATS_DO_DEF")
 		"prof":
 			from = [tr("SRC_PROF") % lvl]

@@ -1,6 +1,7 @@
 extends Node2D
 ## Drží aktuální mapu a hráče, přepíná mapy přes Warp uzly, ukládá a načítá hru.
 
+const Help = preload("res://scripts/help.gd")
 const TILE := 16
 const SAVE_PATH := "user://save.json"
 const SAVE_VERSION := 1
@@ -898,11 +899,11 @@ func start_mining(vein: Vein) -> void:
 	Day.pickaxe_hidden = false
 	var game: Mining
 	if map is MineArea:
-		game = Mining.new(Hero.mining_level() + Gear.mining_bonus(), Hero.mod("sil"), fixed_rng, Vector2i(map.resist_min, map.resist_max), Gear.zone_bonus() / 100.0, Hero.mod("int"))
+		game = Help.mining_for_hero(fixed_rng, Vector2i(map.resist_min, map.resist_max))
 		game.ore_yield = map.ore_yield + (1 if vein.rich else 0)
 		game.rat_base = map.rat_base
 	else:
-		game = Mining.new(Hero.mining_level() + Gear.mining_bonus(), Hero.mod("sil"), fixed_rng, Vector2i(3, 8), Gear.zone_bonus() / 100.0, Hero.mod("int"))
+		game = Help.mining_for_hero(fixed_rng)
 	game.cross_time *= 1.0 + Mining.DEX_SLOW * maxi(0, Hero.mod("obr"))
 	game.hero = Hero.c
 	vein.disguised = false  # při těžbě se pozná, jestli je bohatá

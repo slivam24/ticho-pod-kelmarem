@@ -63,6 +63,7 @@ func _initialize() -> void:
 	check(Mining.new(1, hero.mod("sil")).reduction("hit") == 1 + 2 + 2, "Síla +3: úder do ložiska o 2 víc (každý bod nad +1)")
 	hero.points.erase("sil")
 	check(Mining.new(1, hero.mod("sil")).reduction("hit") == 3, "Síla +1: bez bonusu")
+	check(Mining.STRENGTH_FREE == hero.BASE_MODS.sil, "těžba počítá Sílu nad počáteční hodnotou z hero.gd")
 
 	# Houbový steak: nejhorší steak a hřib, nikdy Těžký žaludek
 	inv.add("rat_steak_1")

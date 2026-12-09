@@ -3,6 +3,8 @@ extends SceneTree
 ## godot --headless --path . -s res://tests/test_playthrough.gd   (jiný průběh: proměnná BOT_SEED=číslo)
 ## Hraje jako průměrný hráč: těží s chybou, každé ráno obejde postavy, odevzdá normu, spí v posteli.
 ## Vypíše, kolik herních dní co trvalo (podklad pro ladění čísel).
+## Každý 5. den ráno uloží stav do user://bot/seedN_dayD.json. BOT_FROM=D načte ten stav a odehraje jen BOT_DAYS dní (výchozí 5),
+## na konci uloží další stav. Všechny úseky souběžně: bash tests/bot_parallel.sh (uživatel 9. 12. 2026: rychlejší zpětná vazba).
 ## BOT=hunter: hraje lovce, který krysy vyhledává (ocasy pro reputaci). Bez něj hraje těžaře, který se bojům vyhýbá.
 
 const MAX_DAYS := 150
@@ -22,6 +24,35 @@ const CRAFT_SHARE := 0.1  ## kolik energie si robot nechá na večerní výrobu 
 const ARMOR := ["sturdy_vest", "leather_vest", "leather_helmet", "leather_gloves", "leather_boots"]
 var milestones := {}
 var boss_day := -9  ## den posledního pokusu o bosse; po prohře den pauza (uživatel 9. 12. 2026)
+var bot_seed := 0
+var from := 0  ## úsek: den, odkud robot začíná (BOT_FROM)
+const SNAP_DIR := "user://bot"
+
+
+## Úseky ukládají do bot/next, aby nepřepsaly stav, který jiný úsek právě čte (bot_parallel.sh je pak přesune).
+func snap_path(d: int, write := false) -> String:
+	return "%s%s/seed%d_day%d.json" % [SNAP_DIR, "/next" if write and from > 0 else "", bot_seed, d]
+
+
+## Stav hry (uložení hry) a k němu stav robota (počítadla do hlášení).
+func save_snapshot() -> void:
+	var path := snap_path(day().day, true)
+	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
+	if main.save_game(path):
+		var f := FileAccess.open(path + ".bot", FileAccess.WRITE)
+		f.store_string(JSON.stringify({"stats": stats, "milestones": milestones, "boss_day": boss_day}))
+
+
+func load_snapshot(d: int) -> bool:
+	if not main.load_game(snap_path(d)):
+		return false
+	var bot = JSON.parse_string(FileAccess.get_file_as_string(snap_path(d) + ".bot"))
+	if bot is Dictionary:
+		for k in bot.stats:
+			stats[k] = int(bot.stats[k])
+		milestones = bot.milestones
+		boss_day = int(bot.boss_day)
+	return true
 
 
 func check(ok: bool, msg: String) -> void:
@@ -393,8 +424,10 @@ func dungeon() -> void:
 
 func _initialize() -> void:
 	TranslationServer.set_locale("cs")
-	var bot_seed := int(OS.get_environment("BOT_SEED")) if OS.has_environment("BOT_SEED") else 0  # jiný průběh: BOT_SEED=5
-	rng.seed = 1 + bot_seed
+	bot_seed = int(OS.get_environment("BOT_SEED")) if OS.has_environment("BOT_SEED") else 0  # jiný průběh: BOT_SEED=5
+	from = int(OS.get_environment("BOT_FROM")) if OS.has_environment("BOT_FROM") else 0
+	var stop := from + (int(OS.get_environment("BOT_DAYS")) if OS.has_environment("BOT_DAYS") else 5) if from > 0 else MAX_DAYS + 1
+	rng.seed = 1 + bot_seed + 1000 * from  # úsek: jiná, ale pevná náhoda
 	main = load("res://scenes/main.tscn").instantiate()
 	root.add_child(main)
 	main.field_events = true  # náhodné události v dolech a na nádvoří (volí první možnost)
@@ -408,6 +441,13 @@ func _initialize() -> void:
 	main.fixed_rng = RandomNumberGenerator.new()  # boje a těžba: stejný běh pokaždé
 	main.fixed_rng.seed = 3 + bot_seed
 	main.group_rng.seed = 4 + bot_seed
+	if from > 0:
+		await settle()
+		if not load_snapshot(from):
+			check(false, "chybí uložený stav %s (nejdřív celý běh)" % snap_path(from))
+			quit(1)
+			return
+		await process_frame
 	var last_day := 0
 	while day().day <= MAX_DAYS and not ended:
 		if day().day == last_day:
@@ -416,7 +456,11 @@ func _initialize() -> void:
 		last_day = day().day
 		if day().day % 5 == 0:  # průběžné hlášení
 			var done: int = q().QUESTS.keys().filter(func(id): return q().status(id) == "done").size()
+			if day().day != from:
+				save_snapshot()
 			print("INFO den %d: úroveň %d, těžba %d, výroba %d (kroků %d, polévek %d, Obrana %d, Odolnost %+d), úkoly %d/%d, zlato %d, ruda %d, stráže %+d, vězni %+d, souboje %d, kolapsy %d, bossové %d" % [day().day, hero().level(), hero().mining_level(), hero().craft_level(), stats.crafted, stats.soups, hero().c.defense, hero().mod("odl"), done, q().QUESTS.size(), inv().gold, inv().count("ore"), rep().staff, rep().inmates, stats.battles, stats.collapses, stats.boss_tries])
+		if day().day >= stop:
+			break
 		update_loadout()
 		await visit("Food")
 		if not q().wants("q_s3"):  # meditace jen jednou denně, příběh Š3 je až večer
@@ -457,6 +501,10 @@ func _initialize() -> void:
 				print("s5=%s casts=%s quests=%s" % [q().gate_missing("q_s5"), hero().c.casts, q().active_text().replace("
 ", "|")]); print("den %d: stráže %+d, norma %d %s, ruda %d, zlato %d, energie %d, úroveň %d, těžba %d, mapa %s" % [day().day, rep().staff, day().norm, "ok" if day().norm_done else "NE", inv().count("ore"), inv().gold, hero().c.energy, hero().level(), hero().mining_level(), main.map.name])
 			await visit("Bed")
+	if from > 0:  # úsek: jen hlášení, kapitola se dohraje jinde
+		print("INFO úsek seed %d den %d až %d%s" % [bot_seed, from, day().day, ", kapitola dohraná" if ended else ""])
+		quit(1 if failed else 0)
+		return
 	note("propuštění")
 	for k in milestones:
 		print("INFO %s: %s" % [k, milestones[k]])
