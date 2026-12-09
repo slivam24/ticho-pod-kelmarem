@@ -46,7 +46,7 @@ func _initialize() -> void:
 
 	# Ceny podle reputace v obchodě
 	rep.staff = 20
-	check(Shop.buy_price("potion_healing", rep.staff) == 18, "reputace +20 zlevní lektvar na 18")
+	check(Shop.buy_price("potion_healing", rep.staff) == 29, "reputace +20 zlevní lektvar na 29")
 	rep.reset()
 
 	# Uložení

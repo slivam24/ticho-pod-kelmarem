@@ -91,7 +91,8 @@ Bereme z D&D SRD, co jde, čísla zmenšená.
 - **Části dne:** ráno od probuzení, těžba od vstupu do dolů, večer od odevzdání normy, spánek v posteli začne nový den.
 - **Spánek v posteli** doplní vše. **Kolaps** (0 energie mimo boj): hrdina usne na místě, ráno má vše nejvýš na polovinu.
 - **Jídlo:** snídaně v jídelně ráno zdarma (+2 energie i nad maximum, +2 životy) a nejvýš jedno další jídlo z batohu. Kdo za den nejí, je Hladový (ráno jen polovina energie). Podrobnosti v inventar-a-vyroba.
-- **Lektvary:** léčivý 20 zl, energie (+4) a many (+4) po 15 zl, výkup za polovinu. V boji stojí tah, ne energii.
+- **Lektvary:** léčivý 32 zl, energie (+4) a many (+4) po 21 zl, výkup 10 a 7 zl (marže obchodníka aspoň 2× i po slevě za reputaci, hlídá `test_balance`).
+- **Marže obchodníka** (uživatel 7. 12. 2026): co obchodník vykoupí za 20, prodává aspoň za 40, i po všech slevách (reputace ±25 %, Charisma u výkupu kusů). Platí pro každé zboží i budoucí obchody. Proč: koupit a prodat dokola nesmí vydělat. V boji stojí tah, ne energii.
 - **Události přes den:** v dolech po ložisku 10 %, na nádvoří při příchodu 15 %, nejvýš jedna denně. Ranní události po spánku 70 %.
 
 ## Ekonomika a norma

@@ -15,10 +15,10 @@ func _initialize() -> void:
 	var inv = root.get_node("Inventory")
 
 	# Ceny a reputace
-	check(Shop.buy_price("potion_healing") == 20 and Shop.sell_price("potion_healing") == 10 and Shop.sell_price("ore") == 1, "ceny: lektvar 20/10, ruda 1")
-	check(Shop.buy_price("potion_healing", 20) == 18 and Shop.sell_price("ore", 20) == 1, "reputace +20: lektvar o 10 % levnější, ruda zaokrouhlená dolů")
-	check(Shop.buy_price("potion_healing", 100) == 15 and Shop.buy_price("potion_healing", -100) == 25, "strop ±25 %")
-	check(Shop.buy_price("potion_healing", 9) == 20 and Shop.buy_price("potion_healing", -15) == 21, "počítá se po celých 10 bodech, nahoru zaokrouhlená přirážka")
+	check(Shop.buy_price("potion_healing") == 32 and Shop.sell_price("potion_healing") == 10 and Shop.sell_price("ore") == 1, "ceny: lektvar 32/10, ruda 1")
+	check(Shop.buy_price("potion_healing", 20) == 29 and Shop.sell_price("ore", 20) == 1, "reputace +20: lektvar o 10 % levnější, ruda zaokrouhlená dolů")
+	check(Shop.buy_price("potion_healing", 100) == 24 and Shop.buy_price("potion_healing", -100) == 40, "strop ±25 %")
+	check(Shop.buy_price("potion_healing", 9) == 32 and Shop.buy_price("potion_healing", -15) == 34, "počítá se po celých 10 bodech, nahoru zaokrouhlená přirážka")
 	check(Shop.sell_price("ore", -100) == 1, "výkup aspoň 1 zlaťák")
 	check(not Shop.can_sell("neexistuje") and Shop.can_sell("ore"), "neznámý předmět nejde prodat")
 
@@ -26,10 +26,10 @@ func _initialize() -> void:
 	inv.reset()
 	check(inv.gold == 0, "začátek s 0 zlaťáky")
 	check(not Shop.buy(inv, "potion_healing") and inv.count("potion_healing") == 0, "bez peněz nic nekoupí")
-	inv.add("ore", 22)
-	check(Shop.sell(inv, "ore", 20) and inv.gold == 20 and inv.count("ore") == 2, "prodej 20 rudy = 20 zlaťáků")
-	check(not Shop.sell(inv, "ore", 3) and inv.gold == 20, "nejde prodat víc, než má")
-	check(Shop.buy(inv, "potion_healing") and inv.gold == 0 and inv.count("potion_healing") == 1, "koupě lektvaru za 20")
+	inv.add("ore", 34)
+	check(Shop.sell(inv, "ore", 32) and inv.gold == 32 and inv.count("ore") == 2, "prodej 32 rudy = 32 zlaťáků")
+	check(not Shop.sell(inv, "ore", 3) and inv.gold == 32, "nejde prodat víc, než má")
+	check(Shop.buy(inv, "potion_healing") and inv.gold == 0 and inv.count("potion_healing") == 1, "koupě lektvaru za 32")
 	check(not Shop.buy(inv, "ore"), "rudu obchodník neprodává")
 	check(Shop.sell(inv, "potion_healing") and inv.gold == 10, "lektvar vykoupí za 10")
 
@@ -69,7 +69,7 @@ func _initialize() -> void:
 	check(ui.visible and main.player.busy, "Enter u obchodníka otevře obchod")
 	check(ui.title.text == "Grim Taler · 0 zl", "nadpis: " + ui.title.text)
 	var texts: Array = ui.list.get_children().map(func(b): return b.text)
-	check(texts == ["Lektvary:", "Léčivý lektvar  (20 zl)", "Lektvar energie  (15 zl)", "Lektvar many  (15 zl)", "Jídlo:", "Chléb se sýrem  (3 zl)", "Dušené maso  (8 zl)", "Kovové vybavení a nástroje:", "Důlní přilba  (60 zl)", "Pevný krumpáč  (100 zl)", "Mistrovský krumpáč  (300 zl)", "Suroviny:", "Hadry  (2 zl)"], "záložka Nákup seskupená podle druhu: %s" % [texts])
+	check(texts == ["Lektvary:", "Léčivý lektvar  (32 zl)", "Lektvar energie  (21 zl)", "Lektvar many  (21 zl)", "Jídlo:", "Chléb se sýrem  (3 zl)", "Dušené maso  (8 zl)", "Kovové vybavení a nástroje:", "Důlní přilba  (60 zl)", "Pevný krumpáč  (100 zl)", "Mistrovský krumpáč  (300 zl)", "Suroviny:", "Hadry  (2 zl)"], "záložka Nákup seskupená podle druhu: %s" % [texts])
 	var e_key := InputEventKey.new()
 	e_key.physical_keycode = KEY_E
 	e_key.pressed = true
@@ -81,7 +81,7 @@ func _initialize() -> void:
 	ui.tab = 0
 	ui._refresh()
 	ui.buy("potion_healing")
-	check(inv.count("potion_healing") == 0 and ui.detail.text == "Na Léčivý lektvar nemáš dost zlaťáků: stojí 20 zl, máš 5 zl." and ui.detail.get_theme_color("font_color") == ui.BAD, "hláška při nedostatku peněz (červeně, s důvodem)")
+	check(inv.count("potion_healing") == 0 and ui.detail.text == "Na Léčivý lektvar nemáš dost zlaťáků: stojí 32 zl, máš 5 zl." and ui.detail.get_theme_color("font_color") == ui.BAD, "hláška při nedostatku peněz (červeně, s důvodem)")
 	var bread: Button = UiList.buttons(ui.list)[3]
 	bread.grab_focus()
 	ui.buy("bread_cheese")

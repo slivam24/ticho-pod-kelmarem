@@ -12,9 +12,6 @@ var day
 const MAX_REP := 100
 const MAX_CHA := 10  ## 9 bodů za úrovně a prsten Charismy
 const FIGHTS := 400
-## Lektvary marži obchodníka 2× po slevě za reputaci zatím nesplňují (dalsi-plany 6.5), test je jen vypíše.
-## shortcut: až se ceny lektvarů upraví, seznam vyprázdnit, pak je hlídá jako ostatní zboží.
-const MARGIN_TODO := ["potion_healing", "potion_energy", "potion_mana"]
 
 
 func check(ok: bool, msg: String) -> void:
@@ -46,10 +43,7 @@ func economy() -> void:
 		check(not loop, "%s: koupit a prodat zpět je vždy ztráta" % id)
 		var buy := Shop.buy_price(id, MAX_REP)
 		var sell := Shop.sell_price(id, MAX_REP)
-		if id in MARGIN_TODO:
-			print("INFO %s: po slevách koupě %d, výkup %d (marže %.2f×, pravidlo chce 2×)" % [id, buy, sell, float(buy) / sell])
-		else:
-			check(buy >= 2 * sell, "%s: marže aspoň 2× i po slevách (%d proti %d)" % [id, buy, sell])
+		check(buy >= 2 * sell, "%s: marže aspoň 2× i po slevách (%d proti %d)" % [id, buy, sell])
 	for id in craft.RECIPES:
 		var r: Dictionary = craft.RECIPES[id]
 		if not r.has("piece"):

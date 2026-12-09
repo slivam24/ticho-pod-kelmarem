@@ -14,7 +14,9 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 **Test vyvážení 9. 12. 2026** (uživatel: „Rychlé testy 1–4“, pásma Claude)
 - `tests/test_balance.gd`: koupit a prodat zpět je vždy ztráta (každá reputace), marže 2× po slevách, koupit hadry, vyrobit a prodat nevydělá ani s Dobrou kvalitou, maximální reputací a Charismou 10, rozebrání vrátí méně. Souboje: hrdina bez výbavy, body a tahy jako robot, 400 bojů. Norma: průměrný hráč (úder nejvýš 15 % lišty od středu), nejhlubší přístupná oblast, nejvýš 60 % z 12 energie.
-- Zjištění: lektvary pravidlo marže 2× po slevách nesplňují (léčivý 15 proti 12, energie a many 12 proti 8), test je zatím jen vypíše. Krysí matka sama je i bez Bouře na úrovni 7 snadná (99 %), těžká je cesta přes strážce (úroveň 7 s Bouří 22 %, úroveň 10 83 %, bez výbavy). Rukavice z hadrů se při Charismě 10 prodají přesně za cenu hadrů (6 zl), od Charismy 14 by vydělaly.
+- Lektvary zdraženy (uživatel: „zdraž prodej, nezlevňuj výkup“): léčivý 20 → 32 zl, energie a many 15 → 21 zl, výkup zůstává 10 a 7. Nejnižší ceny, kdy po plné slevě platí marže 2× (24 proti 12, 16 proti 8). Nahrazuje ceny ze 4. 12. 2026.
+- Simulovaný hrdina je bez výbavy schválně (uživatel): čísla se drží nízko, aby byl vliv výbavy hodně znát.
+- Zjištění: Krysí matka sama je i bez Bouře na úrovni 7 snadná (99 %), těžká je cesta přes strážce (úroveň 7 s Bouří 22 %, úroveň 10 83 %, bez výbavy). Rukavice z hadrů se při Charismě 10 prodají přesně za cenu hadrů (6 zl), od Charismy 14 by vydělaly.
 
 **Audit 9. 12. 2026** (opravy Claude, uživatel schválil)
 - Kořist, nálezy, ruda a odměny přeplní plný batoh místo tiché ztráty (hra přitom napsala „Našel jsi…“, houba se zapsala jako sebraná). Nákup ocasu u Pištíka s plným batohem nic nestrhne. Upozornění před rozebráním platí jen do zavření dílny.

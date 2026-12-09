@@ -44,8 +44,8 @@ func _initialize() -> void:
 	check(c.mana == 4 and c.energy == e, "lektvar many v boji: nestojí energii")
 
 	# Obchod
-	check(Shop.buy_price("potion_energy") == 15 and Shop.sell_price("potion_mana") == 7, "ceny: 15 zl, výkup 7")
-	inv.gold = 30
+	check(Shop.buy_price("potion_energy") == 21 and Shop.sell_price("potion_mana") == 7, "ceny: 21 zl, výkup 7")
+	inv.gold = 42
 	check(Shop.buy(inv, "potion_energy") and Shop.buy(inv, "potion_mana") and inv.gold == 0, "obchodník oba prodává")
 
 	# Meditace

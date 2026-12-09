@@ -7,9 +7,9 @@ class_name ItemData
 const ITEMS := {
 	"ore": {"name": "IT_ORE", "desc": "IT_ORE_DESC", "kind": "material", "sell": 1, "icon": "res://assets/ninja/objects/GemYellow.png"},
 	# Potion of Healing z D&D SRD 5.2.1 (CC-BY-4.0): 2d4 + 2.
-	"potion_healing": {"name": "IT_POTION_HEALING", "desc": "IT_POTION_HEALING_DESC", "kind": "consumable", "hp": [2, 4, 2], "buy": 20, "sell": 10, "icon": "res://assets/ninja/objects/LifePot.png"},
-	"potion_energy": {"name": "IT_POTION_ENERGY", "desc": "IT_POTION_ENERGY_DESC", "kind": "consumable", "energy": 4, "buy": 15, "sell": 7, "icon": "res://assets/ninja/objects/MilkPot.png"},
-	"potion_mana": {"name": "IT_POTION_MANA", "desc": "IT_POTION_MANA_DESC", "kind": "consumable", "mana": 4, "buy": 15, "sell": 7, "icon": "res://assets/ninja/objects/WaterPot.png"},
+	"potion_healing": {"name": "IT_POTION_HEALING", "desc": "IT_POTION_HEALING_DESC", "kind": "consumable", "hp": [2, 4, 2], "buy": 32, "sell": 10, "icon": "res://assets/ninja/objects/LifePot.png"},
+	"potion_energy": {"name": "IT_POTION_ENERGY", "desc": "IT_POTION_ENERGY_DESC", "kind": "consumable", "energy": 4, "buy": 21, "sell": 7, "icon": "res://assets/ninja/objects/MilkPot.png"},
+	"potion_mana": {"name": "IT_POTION_MANA", "desc": "IT_POTION_MANA_DESC", "kind": "consumable", "mana": 4, "buy": 21, "sell": 7, "icon": "res://assets/ninja/objects/WaterPot.png"},
 	# Kořist z krys (rozhodnuto 4. 12. 2026): ocasy pro stráže za reputaci, kožichy na pozdější výrobu. Nejdou prodat.
 	"rat_tail": {"name": "IT_RAT_TAIL", "desc": "IT_RAT_TAIL_DESC", "kind": "material", "icon": "res://assets/own/rat_tail.png"},
 	"rat_pelt": {"name": "IT_RAT_PELT", "desc": "IT_RAT_PELT_DESC", "kind": "material", "icon": "res://assets/own/rat_pelt.png"},
