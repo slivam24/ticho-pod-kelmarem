@@ -39,8 +39,8 @@ Odolnost platí pro kvalitu Normální.
 | Nohy | Kožené boty | Obrana +1 | 3 kůže, Výroba 2 | 30 |
 | Ruce | Hadrové rukavice | zóna těžby +2 % | hadry, Výroba 1 | 20 |
 | Ruce | Kožené rukavice | zóna +3 %, Obrana +1 | 2 kůže, Výroba 4 | 30 |
-| Nástroj | Pevný krumpáč | zóna +5 %, těžba +1, Síla při Úderu +1 | koupit 100 zl, nebo úkol 8 | 40 |
-| Nástroj | Mistrovský krumpáč | zóna +8 %, těžba +3, Síla při Úderu +2 | koupit 300 zl | 60 |
+| Nástroj | Pevný krumpáč | zóna +5 %, těžba +1, Síla při Úderu +1 | koupit 100 zl, nebo úkol 8 | 80 |
+| Nástroj | Mistrovský krumpáč | zóna +8 %, těžba +3, Síla při Úderu +2 | koupit 300 zl | 120 |
 | Talisman | Kamenný amulet | Moudrost +1 | úkol 3 | nemá |
 | Talisman | Zub velké krysy | Obrana +1 | dungeon | nemá |
 | Plášť | Šamanský plášť | mana +3, Moudrost +1 | Š3, nezničitelný | nemá |

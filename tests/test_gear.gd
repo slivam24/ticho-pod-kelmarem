@@ -63,10 +63,10 @@ func _initialize() -> void:
 	check(gear.zone_bonus() == 5, "Pevný krumpáč: zelená zóna +5 %")
 	check(hero.c.strike_sil == 1 and gear.strike_bonus() == 1, "Pevný krumpáč: Síla při Úderu +1")
 	gear.wear_mine()
-	check(gear.piece(gear.equipped.tool).dur == 39, "těžba −1 krumpáč")
+	check(gear.piece(gear.equipped.tool).dur == 79, "těžba −1 krumpáč")
 	c.strikes_used = 4
 	gear.wear_battle(c)
-	check(gear.piece(gear.equipped.tool).dur == 35, "Údery −1 krumpáč")
+	check(gear.piece(gear.equipped.tool).dur == 75, "Údery −1 krumpáč")
 	var m := Mining.new(3, 0, null, Vector2i(3, 8), 0.05)
 	var m0 := Mining.new(3, 0, null, Vector2i(3, 8))
 	check(absf(m.zone - m0.zone - 0.05) < 0.001, "Mining dostane bonus zóny")

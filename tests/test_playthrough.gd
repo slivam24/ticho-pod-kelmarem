@@ -29,6 +29,7 @@ const ARMOR := ["sturdy_vest", "leather_vest", "leather_helmet", "leather_gloves
 var milestones := {}
 var boss_day := -9  ## den posledního pokusu o bosse; po prohře den pauza (uživatel 9. 12. 2026)
 var bot_seed := 0
+var pickaxes := ""  ## které krumpáče a kdy koupil
 var from := 0  ## úsek: den, odkud robot začíná (BOT_FROM)
 const SNAP_DIR := "user://bot"
 
@@ -151,16 +152,23 @@ func battle_move(ui) -> void:
 		ui.flee()
 
 
-## Obchod: odevzdá normu, přebytek rudy prodá, nakoupí lektvary na dungeon.
+## Obchod: odevzdá normu, přebytek rudy prodá, za zlaťáky lepší krumpáč (lektvary nekupuje).
 func shop(ui) -> void:
 	if not ui.black:
 		ui.deliver()
 		var extra: int = Shop.sellable(inv(), "ore", day().reserved() + (6 if hero().craft_level() >= 2 else 0))  # 6 rud = 2 cihly = 4 dráty = 1 prsten, nad normu
 		if extra > 0:
 			ui.sell("ore", extra)
-		for id in ["potion_healing", "potion_energy"]:
-			while inv().count(id) < 2 and inv().gold >= Shop.buy_price(id, rep().staff):
+		# lektvary nekupuje, zlaťáky dá na lepší krumpáč (uživatel 9. 12. 2026: bosse porazí i bez lektvarů, lektvary mu braly všechno zlato)
+		var gear = root.get_node("Gear")
+		var tool: Dictionary = gear.piece(gear.equipped.get("tool", -1))
+		var now: int = ItemData.ITEMS[tool.id].get("mining", 0) if not tool.is_empty() and tool.dur != 0 else 0
+		for id in ["master_pickaxe", "sturdy_pickaxe"]:
+			if ItemData.ITEMS[id].mining > now and inv().gold >= Shop.buy_price(id, rep().staff):
 				ui.buy(id)
+				gear.equip(gear.bag().filter(func(p): return p.id == id).back().uid)
+				pickaxes += "%s den %d " % [id, day().day]
+				break
 	ui.hide()
 	ui.closed.emit()
 
@@ -553,7 +561,7 @@ func _initialize() -> void:
 		if day().can_eat():
 			await visit("Food")  # bez jídla by spánek doplnil jen polovinu energie
 		var today: int = day().day
-		# po prohře s bossem se hráč nejdřív vyspí a nakoupí lektvary (den těžby končí u obchodníka a v posteli)
+		# po prohře s bossem se hráč nejdřív vyspí a zajde k obchodníkovi (den těžby končí u obchodníka a v posteli)
 		if q().wants("q_dungeon") and day().day > boss_day + 1 and hero().level() >= 5 and hero().c.hp >= hero().c.max_hp * 0.8:
 			craft_evening()  # po dungeonu večer nebývá (prohra = nový den), zbroj se opraví ráno
 			await dungeon()
@@ -575,7 +583,7 @@ func _initialize() -> void:
 	note("propuštění")
 	for k in milestones:
 		print("INFO %s: %s" % [k, milestones[k]])
-	print("INFO souboje %d, kolapsy %d, pokusy o bosse %d, zlato %d, úroveň těžby %d" % [stats.battles, stats.collapses, stats.boss_tries, inv().gold, hero().mining_level()])
+	print("INFO souboje %d, kolapsy %d, pokusy o bosse %d, zlato %d, úroveň těžby %d, krumpáč %s" % [stats.battles, stats.collapses, stats.boss_tries, inv().gold, hero().mining_level(), pickaxes])
 	check(ended, "kapitola dohraná do %d dní (den %d)" % [MAX_DAYS, day().day])
 	for id in q().RELEASE_QUESTS:
 		check(q().status(id) == "done", "úkol " + id)
