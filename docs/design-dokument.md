@@ -71,7 +71,7 @@ Kapitola 1 má pět schopností, do boje se berou čtyři. Proč pět místo pů
 Bereme z D&D SRD, co jde, čísla zmenšená.
 
 - **Šest vlastností,** hráč vidí jen modifikátor. Každá dává jiný druh užitku (proč: specializace nemá být nutná, ale má být cítit):
-  - Síla: poškození Úderu, minihra Napětí, úder do ložiska +1 za každý bod nad počáteční +1 (žíla padne za méně úderů; dřív za 2 body, uživatel 9. 12. 2026), batoh +1 místo za 2 body.
+  - Síla: poškození Úderu, minihra Napětí, úder do ložiska +1 za každý bod nad počáteční +1 (žíla padne za méně úderů, uživatel 9. 12. 2026), batoh +1 místo za 2 body.
   - Obratnost: úhyb a jak těžko hrdinu trefí, iniciativa, útěk, pomalejší ukazatel těžby (−3 % za bod), plížení, minihra Steh, bonus Bez odpadu.
   - Odolnost: životy, energie, minihra Žár.
   - Moudrost: mana a síla kouzel, minihra Buben, bonus Dar ducha, první meditace dne +1 energie za 2 body.
