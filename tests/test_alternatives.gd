@@ -84,7 +84,8 @@ func _initialize() -> void:
 	check(inv.gold == 0 and rep.inmates == 1 and q.status("q_dispute") == "done", "koupit rudy: −3 zl, vězni +1")
 
 	# Úkol 3: houbový odvar (Inteligence 11) místo bylinky a Léčení
-	q.state = {"q_sick": {"status": "active", "progress": 0}}
+	q.state = {"q_sick": {"status": "active", "progress": 1}}
+	inv.add("herb")  # bylinku už našel, ale Léčení ještě nemá: alternativa ji nechá ležet
 	hero.c.energy = 10
 	out = attempt("q_sick", 1, true, "Q3_ALT_OK")
 	check(out[0] == "Q3_ALT_OK" and hero.c.energy == 9 and q.can_turn_in("q_sick"), "odvar: 1 energie, bez bylinky a kouzla jde odevzdat")
@@ -92,6 +93,10 @@ func _initialize() -> void:
 	var xp: int = hero.xp
 	out = q.talk("q_sick", "NPC_HANUS")
 	check(out[0] == "Q3_ALT_TURN_IN" and hero.c.mana >= mana and hero.xp == xp + 5, "odevzdání bez many, 5 zkušeností místo 6 %s %d %d" % [out, hero.xp - xp, hero.c.mana - mana])
+	check(inv.count("herb") == 0, "nepotřebná bylinka po dokončení zmizí z batohu")
+	inv.add("herb")
+	q.drop_leftovers()
+	check(inv.count("herb") == 0, "i ze starší uložené hry (úkol hotový, bylinka v batohu)")
 
 	# Úkol 4: předat nepozorovaně, nebo strážím
 	q.state = {"q_package": {"status": "active", "progress": 1}}

@@ -679,6 +679,16 @@ func _needs_met(q: Dictionary, id: String) -> bool:
 	return n.is_empty() or (n.ability in Hero.known() and Hero.c.mana >= n.mana)
 
 
+## Úkolové předměty hotových úkolů, které úkol spotřebovává, zmizí z batohu, i když se úkol vyřešil bez nich
+## (alternativa u Nemocného spoluvězně nechávala bylinku, se kterou nešlo nic dělat). Volá se i po načtení hry.
+func drop_leftovers() -> void:
+	for id in state:
+		if state[id].status == "done":
+			for item in QUESTS[id].get("consume", {}):
+				if ItemData.ITEMS[item].kind == "quest" and Inventory.count(item) > 0:
+					Inventory.remove(item, Inventory.count(item))
+
+
 ## Předměty k odevzdání (alternativa za zlaťáky nebo s kontrolou může některé vynechat nebo snížit).
 func _consume(q: Dictionary, id := "") -> Dictionary:
 	var f: Dictionary = state.get(id, {}).get("flags", {})
@@ -703,6 +713,7 @@ func _finish(id: String, extra_rep: Dictionary, choice := {}) -> PackedStringArr
 	if q.has("needs") and not flag(id, "no_needs"):
 		Hero.c.mana -= q.needs.mana
 	state[id].status = "done"
+	drop_leftovers()
 	Sound.sfx("quest_done")
 	var out := PackedStringArray()
 	if q.has("risk") and rng.randf() < choice.get("risk", q.risk.chance):  # volba může riziko změnit

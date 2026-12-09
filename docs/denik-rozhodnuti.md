@@ -12,6 +12,9 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech. (Prvních pár vět při propuštění 9. 12. 2026.)
 
+**Zbylé úkolové věci 10. 12. 2026** (uživatel: „oprav to“)
+- Po dokončení úkolu zmizí z batohu úkolové věci, které úkol spotřebovává, i když se vyřešil alternativou. Totéž po načtení hry. Proč: u Nemocného spoluvězně zůstala bylinka, když hrdina úkol vyřešil Inteligencí nebo odvarem, a nešlo s ní nic dělat. Ostatní úkoly to nemají (Dorganův krumpáč se při nalezení rovnou odevzdá, balík a střepy alternativu bez předmětu nemají). Tichý kámen a zlomek pečeti zůstávají (spotřebuje je jiný úkol, nebo jsou památka).
+
 **Krumpáče nezničitelné 10. 12. 2026** (uživatel)
 - Žádný krumpáč nemá odolnost, neopotřebí se těžbou ani Úderem a neopravuje se. Platí už v kapitole 1. Krumpáč ze starší uložené hry se při načtení stane nezničitelným. Nahrazuje odolnost 80 a 120 z 9. 12. 2026. Proč: plán na další kapitoly počítá s nezničitelnými krumpáči a sekerami, opotřebení nástroje jen nutilo kupovat druhý.
 

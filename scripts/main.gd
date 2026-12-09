@@ -425,6 +425,7 @@ func load_game(path := SAVE_PATH) -> bool:
 	Gear.load_state(data.get("gear"))  # před hrdinou: maxima many a energie z vybavení platí už při jeho načtení
 	Hero.load_state(data.get("hero"))
 	Inventory.load_state(data.get("inventory"))
+	Quests.drop_leftovers()  # starší hra: úkolový předmět, který po alternativě zůstal v batohu
 	Inventory.gold = maxi(int(data.get("gold", 0)), 0)  # chybí ve starších uložených hrách
 	Reputation.load_state(data.get("reputation"))
 	Day.load_state(data.get("day"))  # po hrdinovi: bez uloženého dne se norma spočítá z jeho úrovně těžby

@@ -13,7 +13,7 @@ Stav: zkráceno 7. 12. 2026 na platný stav hry. Čísla jsou první odhad k lad
 
 ## Inventář a sloty
 
-- **Batoh:** 24 míst a +1 za každé 2 body Síly (uživatel 7. 12. 2026), suroviny po 99, vybavení po kuse. Úkolové věci nejdou prodat ani zahodit a nezabírají místo (proč: při plném batohu by se ztratily a úkol by nešel odevzdat). Výroba nezačne, když se výrobek nevejde. Co hra dává sama (kořist, nález, vytěžená ruda, odměna za úkol nebo událost), se vejde vždy a batoh přeplní; nakoupit ani vyrobit pak nic nejde, dokud hráč neuvolní místo (audit 9. 12. 2026: dřív se tiše ztratilo). V obchodě a dílně jsou věci seskupené podle druhu.
+- **Batoh:** 24 míst a +1 za každé 2 body Síly (uživatel 7. 12. 2026), suroviny po 99, vybavení po kuse. Úkolové věci nejdou prodat ani zahodit a nezabírají místo. Když úkol skončí, úkolové věci, které měl spotřebovat, z batohu zmizí, i když se vyřešil jinak (uživatel 10. 12. 2026: bylinka zůstávala po alternativě) (proč: při plném batohu by se ztratily a úkol by nešel odevzdat). Výroba nezačne, když se výrobek nevejde. Co hra dává sama (kořist, nález, vytěžená ruda, odměna za úkol nebo událost), se vejde vždy a batoh přeplní; nakoupit ani vyrobit pak nic nejde, dokud hráč neuvolní místo (audit 9. 12. 2026: dřív se tiše ztratilo). V obchodě a dílně jsou věci seskupené podle druhu.
 - **Sloty:** Hlava, Tělo, Nohy, Ruce, Nástroj (krumpáč), Talisman, Plášť a 5 prstenů. Zbraň ve vězení není, „zbraní“ je krumpáč (Úder).
 - **Obrana** = jen vybavení, každý bod ubere 1 poškození zásahu, nejvýš polovinu, i u kouzel. Rozbitý kus nedává nic.
 - **Začátek:** Vězeňská košile, kalhoty, Dřevěné cokle a Věznický krumpáč, vše nezničitelné. Proč: hráč se nikdy nezasekne bez krumpáče.
