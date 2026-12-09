@@ -13,7 +13,7 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech.
 
 **Robot vyrábí 9. 12. 2026** (uživatel zadal, postup Claude)
-- Robot si nechá 10 % energie na výrobu (uživatel). Pořadí: 3 cihly pro Podpěry, úkoly stopy V u Lubora, oprava nasazené zbroje pod polovinou, houbová polévka do zásoby, kožená zbroj, činění kožichů. Bez kožichů cihly, drát a prsteny Odolnosti (uživatel). Ve dny s dungeonem vyrábí ráno, protože po prohře večer nebývá.
+- Robot si nechá 10 % energie na výrobu (uživatel). Pořadí: 3 cihly pro Podpěry, úkoly stopy V u Lubora, oprava nasazené zbroje pod polovinou, houbová polévka do zásoby, kožená zbroj, činění kožichů. Bez kožichů cihly, drát a prsteny Odolnosti (uživatel). Ve dny s dungeonem vyrábí ráno, protože po prohře večer nebývá. Na bosse jde nejvýš každý druhý den (uživatel).
 - Každé ráno snídaně, meditace a vlastní houbová polévka (uživatel). Rychlejší Výroba 2 (uživatel): úkoly V a lekce u Lubora do Výroby 3, Výroba 2 do 5. dne (dřív kolem 18.).
 - Výsledek, semínka 1 až 3: kapitola 24., 30. a 22. den (bez výroby 30 až 54 dní), Obrana kolem 20. dne 4 až 6, Odolnost +4 až +5. Chyby robota po cestě: cihly hned tažené na drát, takže Podpěry stály, a rozbitá zbroj se po prohře s bossem neopravila.
 

@@ -21,6 +21,7 @@ const CRAFT_SHARE := 0.1  ## kolik energie si robot nechá na večerní výrobu 
 ## Zbroj, kterou si robot šije, od nejlepší: první, která je lepší než nasazená a jde vyrobit.
 const ARMOR := ["sturdy_vest", "leather_vest", "leather_helmet", "leather_gloves", "leather_boots"]
 var milestones := {}
+var boss_day := -9  ## den posledního pokusu o bosse; po prohře den pauza (uživatel 9. 12. 2026)
 
 
 func check(ok: bool, msg: String) -> void:
@@ -373,6 +374,7 @@ func craft_evening() -> void:
 
 func dungeon() -> void:
 	stats.boss_tries += 1
+	boss_day = day().day
 	await visit("Tunnel")
 	await process_frame
 	if main.map.name != "Dungeon":
@@ -441,7 +443,7 @@ func _initialize() -> void:
 			await visit("Food")  # bez jídla by spánek doplnil jen polovinu energie
 		var today: int = day().day
 		# po prohře s bossem se hráč nejdřív vyspí a nakoupí lektvary (den těžby končí u obchodníka a v posteli)
-		if q().wants("q_dungeon") and hero().level() >= 5 and hero().c.hp >= hero().c.max_hp * 0.8:
+		if q().wants("q_dungeon") and day().day > boss_day + 1 and hero().level() >= 5 and hero().c.hp >= hero().c.max_hp * 0.8:
 			craft_evening()  # po dungeonu večer nebývá (prohra = nový den), zbroj se opraví ráno
 			await dungeon()
 		else:
