@@ -827,11 +827,24 @@ func talk_to(npc: Npc) -> void:
 			hud.show_message(tr("BLACK_CAUGHT"))
 		player.busy = false
 		return
-	if npc.releases and Quests.status("q_dungeon") == "done":
-		var missing := Quests.release_missing()
-		if not missing.is_empty():
-			dialog.start(npc.speaker, PackedStringArray(["RELEASE_NOT_YET"]) + missing)
-			return
+	# Propuštění jen jednou: po „Hrát dál“ Valek mluví normálně (vedlejší úkoly, odpovědi z úvodu).
+	# Když k propuštění něco chybí: rozpracovaný úkol má přednost, nový Valek nabídne až po výčtu, co chybí
+	# (vedlejší úkoly zvednou třeba důvěru stráží, dřív je výčet blokoval).
+	var releasing := npc.releases and Quests.status("q_dungeon") == "done" and not Quests.flag("q_dungeon", "released")
+	if releasing and not Quests.release_missing().is_empty():
+		releasing = false
+		var next := Quests.status(Quests.pick(npc.quests, npc.speaker))
+		if next != "active":
+			dialog.start(npc.speaker, PackedStringArray(["RELEASE_NOT_YET"]) + Quests.release_missing())
+			if next != "new":
+				return
+			await dialog.finished
+			await _settle()
+			if not is_instance_valid(npc):
+				return
+			player.busy = true
+	if releasing:
+		Quests._flags("q_dungeon").released = true
 		var lines := PackedStringArray(["RELEASE_1", "RELEASE_2", "RELEASE_3", "RELEASE_4"])
 		if Hero.mod("int") >= RELEASE_INT:
 			lines.append("RELEASE_INT")  # Inteligence: falešný podpis ve složce

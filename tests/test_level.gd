@@ -90,6 +90,13 @@ func _initialize() -> void:
 	var rat_cell: Vector2i = main.map.get_node("Rat1").cell()
 	main.player.place(rat_cell + Vector2i.DOWN)
 	main._on_player_moved(rat_cell + Vector2i.DOWN)
+	var hb: Battle = main.battle_ui.battle  # Úder často mine: hrdina nesmí prohrát ani usnout, krysy padnou na jeden zásah
+	hb.fighters[0].hp = 100
+	hb.fighters[0].max_hp = 100
+	hb.fighters[0].max_energy = 100
+	hb.fighters[0].energy = 100
+	for f in hb.foes(hb.fighters[0]):
+		f.hp = 1
 	var guard := 0
 	while not main.level_up.visible and guard < 300:
 		guard += 1

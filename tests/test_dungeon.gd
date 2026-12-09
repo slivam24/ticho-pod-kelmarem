@@ -220,6 +220,7 @@ func _initialize() -> void:
 	for id in ["q_trace", "q_supports", "q_pests"]:
 		q.state[id] = {"status": "done", "progress": 1}
 	main.load_map(YARD, Vector2i(14, 10))
+	root.get_node("Orders").last_end["NPC_DORGAN"] = 999  # po hotovém úkolu 1 by Dorgan mohl nejdřív nabídnout zakázku
 	check(talk(dorgan)[0].begins_with("Tunel je čistý. Jestli"), "Dorgan po dokončení")
 	main._on_player_interact(tunnel)
 	await process_frame

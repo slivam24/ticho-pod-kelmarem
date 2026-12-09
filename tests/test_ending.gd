@@ -50,6 +50,14 @@ func _initialize() -> void:
 	check(lines.size() == 3 and lines[0].begins_with("Tunel je čistý, to ti nezapomenu"), "propuštění zatím ne: " + str(lines))
 	check(lines[1] == "Důvěra stráží: potřeba +50, máš +49." and lines[2] == "Nedokončené: Nemocný spoluvězeň", "vypíše, co chybí")
 	await process_frame
+	await process_frame
+	check(main.dialog.visible and main.dialog.text_label.text.begins_with("V první štole"), "pak nabídne nový vedlejší úkol (Podpěry)")
+	for i in 5:  # úkol přijme, oznámení nového úkolu
+		if main.dialog.visible:
+			read_dialog()
+		await process_frame
+	await process_frame
+	await process_frame
 	check(not main.ending.visible and not main.player.busy, "hra běží dál")
 
 	# Propuštění
@@ -76,10 +84,33 @@ func _initialize() -> void:
 	main.ending.keep_playing()
 	await process_frame
 
+	# Po „Hrát dál“ Valek znovu nepropouští, mluví normálně
+	main.load_map("res://scenes/maps/kancelar.tscn", Vector2i(5, 3))
+	main._on_player_interact(valek)
+	lines = read_dialog()
+	await process_frame
+	await process_frame
+	check(not lines[0].begins_with("Varn. Tunel je čistý") and not main.ending.visible and main.map.name == "Kancelar", "propuštění jen jednou: " + str(lines))
+
+	# Chybí důvěra stráží, ale Valek má úkol: přednost má úkol
+	rep.staff = 20
+	q.state = {"q_pickaxe": done, "q_dispute": done, "q_package": done, "q_sick": done, "q_dungeon": {"status": "done", "progress": 1}, "q_s1": done, "q_s2": done, "q_s3": done, "q_s4": done, "q_s5": done,
+		"q_supports": {"status": "active", "progress": 0}}
+	main._on_player_interact(valek)
+	lines = read_dialog()
+	await process_frame
+	check(not lines[0].begins_with("Tunel je čistý, to ti nezapomenu"), "rozpracovaný úkol má přednost před „ještě něco chybí“: " + str(lines))
+	q.state.q_supports = done
+	main._on_player_interact(valek)
+	lines = read_dialog()
+	await process_frame
+	check(lines[0].begins_with("Tunel je čistý, to ti nezapomenu"), "bez úkolu Valek vyjmenuje, co chybí")
+
 	# Inteligence a Moudrost přidají Valkovi věty navíc
+	rep.staff = 50
+	q.state.q_supports = {"status": "done", "progress": 1}
 	var hero = root.get_node("Hero")
 	hero.points = {"int": main.RELEASE_INT, "mdr": main.RELEASE_MDR - hero.BASE_MODS.mdr}
-	main.load_map("res://scenes/maps/kancelar.tscn", Vector2i(5, 3))
 	main._on_player_interact(valek)
 	lines = read_dialog()
 	check(" ".join(lines).contains("obkresloval") and " ".join(lines).contains("Duchové"), "Inteligence: podpis, Moudrost: duch " + str(lines))
