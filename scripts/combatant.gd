@@ -24,7 +24,6 @@ var flee_dc := 10  ## obtížnost útěku před tímto nepřítelem (d20 + Obrat
 var meditated := false  ## dnes už použil Meditaci (první použití za den dá energii)
 var casts := {}  ## kolikrát použil schopnost (odemykání Bouře)
 var hits_taken := 0  ## zásahy, které dostal od posledního opotřebení vybavení
-var strikes_used := 0  ## Údery od posledního opotřebení krumpáče
 var strike_sil := 0  ## Síla navíc při Úderu z krumpáče (zásah i poškození)
 
 

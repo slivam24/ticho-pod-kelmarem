@@ -194,17 +194,15 @@ func _wear(slots: Array, amount := 1) -> void:
 	changed.emit()
 
 
-## Po boji: za každý přijatý zásah −1 oblečení a zbroji, za každý Úder −1 krumpáči.
+## Po boji: za každý přijatý zásah −1 oblečení a zbroji (krumpáč je nezničitelný, Údery ho neopotřebí).
 func wear_battle(c: Combatant) -> void:
 	for i in c.hits_taken:
 		_wear(["head", "body", "legs", "hands"])
-	_wear(["tool"], c.strikes_used)
 	c.hits_taken = 0
-	c.strikes_used = 0
 
 
 func wear_mine() -> void:
-	_wear(["tool", "hands"])
+	_wear(["hands"])
 
 
 func wear_night() -> void:
@@ -228,7 +226,7 @@ func load_state(d) -> void:
 	for p in d.owned:
 		if p is Dictionary and ItemData.ITEMS.has(p.get("id", "")) and ItemData.ITEMS[p.id].kind == "gear":
 			var q := clampi(int(p.get("q", NORMAL)), 1, 10)
-			var m := int(p.get("max", -1))
+			var m := int(p.get("max", -1)) if ItemData.ITEMS[p.id].has("dur") else -1  # kus bez odolnosti (krumpáč ze starší hry) je nezničitelný
 			var piece := {"uid": int(p.uid), "id": p.id, "q": q, "dur": clampi(int(p.get("dur", m)), -1, maxi(m, -1)), "max": m}
 			if p.get("src") is Dictionary:
 				piece.src = {}

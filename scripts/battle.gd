@@ -56,8 +56,6 @@ func use(id: String, target: Combatant = null) -> PackedStringArray:
 	u.mana -= CombatData.mana_cost(id)
 	u.cooldowns[id] = CombatData.cooldown(id)
 	u.casts[id] = u.casts.get(id, 0) + 1
-	if id == "strike":
-		u.strikes_used += 1
 	out.append(tr("LOG_USES") % [tr(u.name_key), tr(ab.name)])
 	var targets: Array
 	match ab.target:

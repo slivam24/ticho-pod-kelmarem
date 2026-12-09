@@ -39,8 +39,8 @@ Odolnost platí pro kvalitu Normální.
 | Nohy | Kožené boty | Obrana +1 | 3 kůže, Výroba 2 | 30 |
 | Ruce | Hadrové rukavice | zóna těžby +2 % | hadry, Výroba 1 | 20 |
 | Ruce | Kožené rukavice | zóna +3 %, Obrana +1 | 2 kůže, Výroba 4 | 30 |
-| Nástroj | Pevný krumpáč | zóna +5 %, těžba +1, Síla při Úderu +1 | koupit 100 zl, nebo úkol 8 | 80 |
-| Nástroj | Mistrovský krumpáč | zóna +8 %, těžba +3, Síla při Úderu +2 | koupit 300 zl | 120 |
+| Nástroj | Pevný krumpáč | zóna +5 %, těžba +1, Síla při Úderu +1 | koupit 100 zl, nebo úkol 8 | nemá |
+| Nástroj | Mistrovský krumpáč | zóna +8 %, těžba +3, Síla při Úderu +2 | koupit 300 zl | nemá |
 | Talisman | Kamenný amulet | Moudrost +1 | úkol 3 | nemá |
 | Talisman | Zub velké krysy | Obrana +1 | dungeon | nemá |
 | Plášť | Šamanský plášť | mana +3, Moudrost +1 | Š3, nezničitelný | nemá |
@@ -69,7 +69,7 @@ Deset stupňů, aby bylo kam růst v dalších kapitolách (uživatel). V kapito
 
 ## Odolnost a oprava
 
-- **Opotřebení:** oděv −1 za přijatý zásah, krumpáč −1 za Úder a za ložisko, rukavice −1 za ložisko, prsteny −1 za noc. Rozbitý kus nemizí, jde opravit.
+- **Opotřebení:** oděv −1 za přijatý zásah, rukavice −1 za ložisko, prsteny −1 za noc. Krumpáče jsou nezničitelné (uživatel 10. 12. 2026), neopotřebí se ani neopravují. Rozbitý kus nemizí, jde opravit.
 - **Vlastní oprava** u pracovního stolu: jedno kolo minihry materiálu, 1 materiál a 1 energie, odolnost podle přesnosti, maximum −10 % (po V3 −5 %). Proč: kus nemá žít věčně a hráč má důvod vyrábět nové.
 - **Oprava u Lubora:** úplná, 1 zl za bod (po V5 za 2 body), maximum také −10 %. Proč: zlaťáky nahrazují energii pro toho, kdo nechce minihru.
 

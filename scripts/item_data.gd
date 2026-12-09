@@ -35,7 +35,7 @@ const ITEMS := {
 	"big_rat_tail": {"name": "IT_BIG_RAT_TAIL", "desc": "IT_BIG_RAT_TAIL_DESC", "kind": "material", "icon": "res://assets/own/items/big_rat_tail.png"},
 	"copper_brick": {"name": "IT_COPPER_BRICK", "desc": "IT_COPPER_BRICK_DESC", "kind": "material", "icon": "res://assets/own/copper_brick.png"},
 	"seal_fragment": {"name": "IT_SEAL_FRAGMENT", "desc": "IT_SEAL_FRAGMENT_DESC", "kind": "quest", "icon": "res://assets/own/seal_fragment.png"},
-	# Vybavení kapitoly 1 (docs: inventar-a-vyroba). slot, def (Obrana), zone (zelená zóna těžby v % bodech), mining (+ úroveň těžby při těžbě), points (+N k vlastnosti), energy (max energie), dur (základní odolnost, bez dur = nezničitelné).
+	# Vybavení kapitoly 1 (docs: inventar-a-vyroba). slot, def (Obrana), zone (zelená zóna těžby v % bodech), mining (+ úroveň těžby při těžbě), points (+N k vlastnosti), energy (max energie), dur (základní odolnost, bez dur = nezničitelné; krumpáče nezničitelné, uživatel 10. 12. 2026).
 	"prison_shirt": {"name": "IT_PRISON_SHIRT", "desc": "IT_PRISON_SHIRT_DESC", "kind": "gear", "slot": "body", "icon": "res://assets/own/items/prison_shirt.png"},
 	"leather_vest": {"name": "IT_LEATHER_VEST", "desc": "IT_LEATHER_VEST_DESC", "kind": "gear", "group": "leather", "slot": "body", "def": 2, "dur": 40, "icon": "res://assets/own/items/leather_vest.png"},
 	"sturdy_vest": {"name": "IT_STURDY_VEST", "desc": "IT_STURDY_VEST_DESC", "kind": "gear", "group": "leather", "slot": "body", "def": 3, "points": {"sil": 1}, "dur": 50, "icon": "res://assets/own/items/sturdy_vest.png"},
@@ -48,9 +48,9 @@ const ITEMS := {
 	"rag_gloves": {"name": "IT_RAG_GLOVES", "desc": "IT_RAG_GLOVES_DESC", "kind": "gear", "group": "rag", "slot": "hands", "zone": 2, "dur": 20, "icon": "res://assets/own/items/rag_gloves.png"},
 	"leather_gloves": {"name": "IT_LEATHER_GLOVES", "desc": "IT_LEATHER_GLOVES_DESC", "kind": "gear", "group": "leather", "slot": "hands", "zone": 3, "def": 1, "dur": 30, "icon": "res://assets/own/items/leather_gloves.png"},
 	"prison_pickaxe": {"name": "IT_PRISON_PICKAXE", "desc": "IT_PRISON_PICKAXE_DESC", "kind": "gear", "group": "metal", "slot": "tool", "icon": "res://assets/own/items/prison_pickaxe.png"},
-	"sturdy_pickaxe": {"name": "IT_STURDY_PICKAXE", "desc": "IT_STURDY_PICKAXE_DESC", "kind": "gear", "group": "metal", "slot": "tool", "zone": 5, "mining": 1, "strike": 1, "dur": 80, "buy": 100, "icon": "res://assets/own/items/sturdy_pickaxe.png"},
-	"past_pickaxe": {"name": "IT_PAST_PICKAXE", "desc": "IT_PAST_PICKAXE_DESC", "kind": "gear", "group": "metal", "slot": "tool", "zone": 5, "mining": 1, "strike": 1, "dur": 80, "icon": "res://assets/own/items/sturdy_pickaxe.png"},  # odměna úkolu 8, jinak stejný jako Pevný
-	"master_pickaxe": {"name": "IT_MASTER_PICKAXE", "desc": "IT_MASTER_PICKAXE_DESC", "kind": "gear", "group": "metal", "slot": "tool", "zone": 8, "mining": 3, "strike": 2, "dur": 120, "buy": 300, "icon": "res://assets/own/items/master_pickaxe.png"},
+	"sturdy_pickaxe": {"name": "IT_STURDY_PICKAXE", "desc": "IT_STURDY_PICKAXE_DESC", "kind": "gear", "group": "metal", "slot": "tool", "zone": 5, "mining": 1, "strike": 1, "buy": 100, "icon": "res://assets/own/items/sturdy_pickaxe.png"},
+	"past_pickaxe": {"name": "IT_PAST_PICKAXE", "desc": "IT_PAST_PICKAXE_DESC", "kind": "gear", "group": "metal", "slot": "tool", "zone": 5, "mining": 1, "strike": 1, "icon": "res://assets/own/items/sturdy_pickaxe.png"},  # odměna úkolu 8, jinak stejný jako Pevný
+	"master_pickaxe": {"name": "IT_MASTER_PICKAXE", "desc": "IT_MASTER_PICKAXE_DESC", "kind": "gear", "group": "metal", "slot": "tool", "zone": 8, "mining": 3, "strike": 2, "buy": 300, "icon": "res://assets/own/items/master_pickaxe.png"},
 	"stone_amulet": {"name": "IT_STONE_AMULET", "desc": "IT_STONE_AMULET_DESC", "kind": "gear", "slot": "talisman", "points": {"mdr": 1}, "icon": "res://assets/own/gear_amulet.png"},
 	"rat_tooth": {"name": "IT_RAT_TOOTH", "desc": "IT_RAT_TOOTH_DESC", "kind": "gear", "slot": "talisman", "def": 1, "icon": "res://assets/own/items/rat_tooth.png"},
 	"ring_sil": {"name": "IT_RING_SIL", "desc": "IT_RING_DESC", "kind": "gear", "slot": "ring", "points": {"sil": 1}, "dur": 30, "icon": "res://assets/own/items/ring_sil.png"},

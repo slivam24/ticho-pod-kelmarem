@@ -12,6 +12,9 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech. (Prvních pár vět při propuštění 9. 12. 2026.)
 
+**Krumpáče nezničitelné 10. 12. 2026** (uživatel)
+- Žádný krumpáč nemá odolnost, neopotřebí se těžbou ani Úderem a neopravuje se. Platí už v kapitole 1. Krumpáč ze starší uložené hry se při načtení stane nezničitelným. Nahrazuje odolnost 80 a 120 z 9. 12. 2026. Proč: plán na další kapitoly počítá s nezničitelnými krumpáči a sekerami, opotřebení nástroje jen nutilo kupovat druhý.
+
 **Hodnoty kusů podle vzorce 9. 12. 2026** (uživatel: „sjednotit“, hodnoty surovin Claude)
 - Hodnota kusu = 2 × hodnota surovin z receptu: hadr 1, vyčiněná kůže 4, drát 1,5. Změny: boty 15 → 24, čapka 6 → 8, kožené rukavice 18 → 16, vesta 36 → 40, prsten Strážce a Many 15 → 12. Proč: boty a přilba ze stejných 3 kůží měly různou hodnotu; kůže 4 zachová přilbu i Pevnou vestu. Shodu s recepty hlídá test_orders.
 

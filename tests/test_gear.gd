@@ -48,7 +48,6 @@ func _initialize() -> void:
 	var helmet: Dictionary = gear.piece(gear.equipped.head)
 	var c: Combatant = hero.c
 	c.hits_taken = 3
-	c.strikes_used = 2
 	gear.wear_battle(c)
 	check(helmet.dur == 27 and c.hits_taken == 0, "3 zásahy: přilba −3")
 	check(gear.piece(gear.equipped.tool).dur == -1, "Věznický krumpáč se neopotřebuje")
@@ -63,10 +62,12 @@ func _initialize() -> void:
 	check(gear.zone_bonus() == 5, "Pevný krumpáč: zelená zóna +5 %")
 	check(hero.c.strike_sil == 1 and gear.strike_bonus() == 1, "Pevný krumpáč: Síla při Úderu +1")
 	gear.wear_mine()
-	check(gear.piece(gear.equipped.tool).dur == 79, "těžba −1 krumpáč")
-	c.strikes_used = 4
 	gear.wear_battle(c)
-	check(gear.piece(gear.equipped.tool).dur == 75, "Údery −1 krumpáč")
+	check(gear.piece(gear.equipped.tool).max == -1 and gear.piece(gear.equipped.tool).dur == -1, "krumpáč je nezničitelný (těžba ani Údery ho neopotřebí)")
+	var old_save: Dictionary = gear.to_save().duplicate(true)
+	old_save.owned.append({"uid": 900, "id": "sturdy_pickaxe", "q": 4, "dur": 0, "max": 80})  # starší hra: krumpáč s odolností, rozbitý
+	gear.load_state(old_save)
+	check(gear.piece(900).max == -1 and gear.piece(900).dur == -1, "krumpáč ze starší hry je po načtení nezničitelný")
 	var m := Mining.new(3, 0, null, Vector2i(3, 8), 0.05)
 	var m0 := Mining.new(3, 0, null, Vector2i(3, 8))
 	check(absf(m.zone - m0.zone - 0.05) < 0.001, "Mining dostane bonus zóny")
