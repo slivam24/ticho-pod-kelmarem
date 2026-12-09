@@ -7,7 +7,7 @@ extends RefCounted
 const ZONE := [0.10, 0.25]  ## šířka zóny na úrovni těžby 1 a 10
 const CROSS_TIME := [1.0, 1.6]  ## s na přejetí lišty na úrovni těžby 1 a 10
 const INT_ZONE := 0.02  ## + šířka zóny za bod Inteligence (uživatel 9. 12. 2026, dřív Síla)
-const STRENGTH_STRIKE := 2  ## úder ubere ložisku o 1 víc za každé 2 body Síly (docs: Vlastnosti, Síla)
+const STRENGTH_FREE := 1  ## počáteční Síla; úder ubere ložisku o 1 víc za každý bod nad ni (uživatel 9. 12. 2026, docs: Vlastnosti, Síla)
 const DEX_SLOW := 0.03  ## o tolik pomaleji jede ukazatel za kladný bod Obratnosti (docs: další plány 2.1)
 const MAX_ZONE := 0.4
 const RAT_BASE := 0.05  ## výchozí šance (začátečnická oblast)
@@ -27,13 +27,17 @@ var hero: Combatant  ## když je zadaný, každý úder mu vezme 1 energii a tě
 var rng: RandomNumberGenerator
 
 
+static func strength_strike(sil: int) -> int:
+	return maxi(0, sil - STRENGTH_FREE)
+
+
 func _init(level: int, strength_mod: int, rng_: RandomNumberGenerator = null, resist_range := Vector2i(3, 8), zone_bonus := 0.0, int_mod := 0) -> void:
 	rng = rng_ if rng_ else RandomNumberGenerator.new()
 	mining_level = maxi(level, 1)  # úroveň s krumpáčem může být nad 10, úder pak ubere víc
 	var t := (mini(mining_level, 10) - 1) / 9.0
 	zone = clampf(lerpf(ZONE[0], ZONE[1], t) + INT_ZONE * int_mod + zone_bonus, 0.02, MAX_ZONE)
 	cross_time = lerpf(CROSS_TIME[0], CROSS_TIME[1], t)
-	strike_bonus = maxi(0, strength_mod) / STRENGTH_STRIKE
+	strike_bonus = strength_strike(strength_mod)
 	resistance = rng.randi_range(resist_range.x, resist_range.y)
 	_new_zone()
 

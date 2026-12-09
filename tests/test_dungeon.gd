@@ -178,6 +178,8 @@ func _initialize() -> void:
 	check(b.fighters[1].name_key == "EN_RAT_MOTHER" and b.fighters[1].max_hp == 40, "Krysí matka 40 životů")
 	b.fighters[0].hp = 100
 	b.fighters[0].max_hp = 100
+	b.fighters[0].max_energy = 100  # Úder od 9. 12. 2026 často mine, bez energie by hrdina usnul
+	b.fighters[0].energy = 100
 	for f in b.foes(b.fighters[0]):
 		f.hp = 1
 		f.defense = 0

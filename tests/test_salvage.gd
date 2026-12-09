@@ -59,6 +59,8 @@ func _initialize() -> void:
 	check(inv.slots() == 25, "Síla +2: 25 míst")
 	var m := Mining.new(1, hero.mod("sil"))
 	check(m.reduction("hit") == 1 + 2 + 1 and m.reduction("miss") == 1 + 1, "Síla +2: úder do ložiska o 1 víc")
+	hero.points["sil"] = 2
+	check(Mining.new(1, hero.mod("sil")).reduction("hit") == 1 + 2 + 2, "Síla +3: úder do ložiska o 2 víc (každý bod nad +1)")
 	hero.points.erase("sil")
 	check(Mining.new(1, hero.mod("sil")).reduction("hit") == 3, "Síla +1: bez bonusu")
 

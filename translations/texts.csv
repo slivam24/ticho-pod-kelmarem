@@ -732,7 +732,7 @@ HELP_BOLT_HIT,Blesk na krysu
 HELP_CURE,Léčení
 HELP_STAT_HEAD,"%s %+d"
 HELP_AFFECTS,Ovlivňuje:
-HELP_STAT_SIL,"Úder (poškození 2d8 + 2× Síla), minihru Napětí (+2 % za bod), úder do ložiska (+1 za 2 body) a místa v batohu (+1 za 2 body)."
+HELP_STAT_SIL,"Úder (poškození 2d8 + 2× Síla), minihru Napětí (+2 % za bod), úder do ložiska (+1 za bod nad +1) a místa v batohu (+1 za 2 body)."
 HELP_STAT_OBR,"Úhyb (5 % za bod nad Obratností útočníka, nejvýš 25 %) a jak těžko tě trefí, pořadí v boji, útěk, plížení, pomalejší ukazatel těžby, minihru Steh a bonus Bez odpadu."
 HELP_STAT_ODL,"Životy (8 + Odolnost + 7 za každou další úroveň), energii (10 + Odolnost) a minihru Žár (+2 % za bod)."
 HELP_STAT_MDR,"Sílu kouzel (Léčení, Blesk, Bouře: +1 za bod), manu (2 + 2× úroveň + Moudrost), minihru Buben, bonus Dar ducha a energii z první meditace dne (+1 za 2 body)."

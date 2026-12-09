@@ -40,7 +40,7 @@ static func stat_numbers(stat: String) -> Array:
 	match stat:
 		"sil":
 			return [[_t("HELP_STRIKE_DMG"), "2d8 %+d" % (2 * (c.mod("sil") + c.strike_sil))],
-					[_t("HELP_VEIN_STRIKE"), "+%d" % (maxi(0, c.mod("sil")) / Mining.STRENGTH_STRIKE)],
+					[_t("HELP_VEIN_STRIKE"), "+%d" % Mining.strength_strike(c.mod("sil"))],
 					[_t("HELP_BAG"), str(Inventory.slots())]]
 		"obr":
 			return [[_t("HELP_DODGE"), "%d %%" % dodge_chance("rat")], [_t("HELP_FLEE"), "%d %%" % hit_chance(c.mod("obr"), CombatData.ENEMIES.rat.flee_dc)]]

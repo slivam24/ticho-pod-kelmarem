@@ -71,7 +71,7 @@ Kapitola 1 má pět schopností, do boje se berou čtyři. Proč pět místo pů
 Bereme z D&D SRD, co jde, čísla zmenšená.
 
 - **Šest vlastností,** hráč vidí jen modifikátor. Každá dává jiný druh užitku (proč: specializace nemá být nutná, ale má být cítit):
-  - Síla: poškození Úderu, minihra Napětí, úder do ložiska +1 za 2 body (žíla padne za méně úderů), batoh +1 místo za 2 body.
+  - Síla: poškození Úderu, minihra Napětí, úder do ložiska +1 za každý bod nad počáteční +1 (žíla padne za méně úderů; dřív za 2 body, uživatel 9. 12. 2026), batoh +1 místo za 2 body.
   - Obratnost: úhyb a jak těžko hrdinu trefí, iniciativa, útěk, pomalejší ukazatel těžby (−3 % za bod), plížení, minihra Steh, bonus Bez odpadu.
   - Odolnost: životy, energie, minihra Žár.
   - Moudrost: mana a síla kouzel, minihra Buben, bonus Dar ducha, první meditace dne +1 energie za 2 body.
@@ -112,7 +112,7 @@ Bereme z D&D SRD, co jde, čísla zmenšená.
 Minihra „úder na správném místě“: ukazatel běží tam a zpět po liště se zelenou zónou, jedno tlačítko, bez časového limitu (proč: bez stresu, čistá dovednost).
 
 - **Zóna** 10 % (těžba 1) až 25 % (těžba 10), Inteligence +2 % za bod (uživatel 9. 12. 2026, dřív Síla), krumpáč může přidat. **Ukazatel** přejede lištu za 1,0 až 1,6 s, Obratnost ho zpomalí o 3 % za bod. Těsně vedle = polovina zóny po obou stranách.
-- **Ložisko má odolnost** (oblast 1: 3 až 8, 2: 7 až 13, 3: 12 až 20). Úder mimo ubere těžba / 2 (aspoň 1), těsně vedle těžba, zásah těžba + 2, Síla +1 za 2 body. Proč: dřív byla těžba moc rychlá a růst úrovně nebyl vidět. Oblasti 2 a 3 zvětšené 9. 12. 2026 (uživatel): s dobrým krumpáčem padalo všechno na jeden úder a zlepšování nebylo cítit.
+- **Ložisko má odolnost** (oblast 1: 3 až 8, 2: 7 až 13, 3: 12 až 20). Úder mimo ubere těžba / 2 (aspoň 1), těsně vedle těžba, zásah těžba + 2, Síla +1 za každý bod nad +1. Proč: dřív byla těžba moc rychlá a růst úrovně nebyl vidět. Oblasti 2 a 3 zvětšené 9. 12. 2026 (uživatel): s dobrým krumpáčem padalo všechno na jeden úder a zlepšování nebylo cítit.
 - **Výnos** 2, 3, 4 kusy mědi podle oblasti (uživatel 9. 12. 2026, dřív 3, 4, 5), bohaté ložisko (asi třetina) +1. Bohaté je zdálky vidět jen od Inteligence +1, jinak se pozná při těžbě.
 - **Krumpáče** zvyšují těžbu při kopání: Pevný +1, Mistrovský +3 (ne pro vstup do oblastí a normu). Síla úderu může přesáhnout těžbu 10 (dřív strop 10 a Mistrovský krumpáč na konci nic nepřidal), zóna a rychlost ukazatele se drží na hodnotách těžby 10.
 - **Úroveň těžby:** 1 zkušenost za kus, součty 10, 30, 60, 100, 150, 210, 280, 360, 450. Proč tak rychle: s dvojnásobnou křivkou přišla těžba 7 až kolem dne 23 a oblast 3 by hráč skoro neviděl.

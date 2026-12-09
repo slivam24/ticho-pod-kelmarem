@@ -17,6 +17,9 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Každé ráno snídaně, meditace a vlastní houbová polévka (uživatel). Rychlejší Výroba 2 (uživatel): úkoly V a lekce u Lubora do Výroby 3, Výroba 2 do 5. dne (dřív kolem 18.).
 - Výsledek, semínka 1 až 3: kapitola 24., 30. a 22. den (bez výroby 30 až 54 dní), Obrana kolem 20. dne 4 až 6, Odolnost +4 až +5. Chyby robota po cestě: cihly hned tažené na drát, takže Podpěry stály, a rozbitá zbroj se po prohře s bossem neopravila.
 
+**Síla 9. 12. 2026** (uživatel)
+- Úder do ložiska +1 za každý bod Síly nad počáteční +1 (dřív za 2 body). Proč: Síla byla nejslabší vlastnost, Úder v boji je schválně slabý (bez šamanských schopností se vězeň krysám vyhýbá), takže Síla dostala jasnou roli horníka. Počáteční Síla dál nic nepřidává, aby se nezrychlila těžba všem.
+
 **Těžba, ruda a nový útok 9. 12. 2026** (uživatel zadal, čísla Claude)
 - Ložiska větší: oblast 2 odolnost 7 až 13 (dřív 5 až 10), oblast 3 12 až 20 (dřív 8 až 13). Výnos 2, 3, 4 (dřív 3, 4, 5). Síla úderu může přesáhnout těžbu 10, takže Mistrovský krumpáč pomáhá i na konci. Proč: s dobrým krumpáčem padalo všechno na jeden úder a zlepšování nebylo cítit, ruda vydělávala moc.
 - Norma zůstává 2 × úroveň těžby (uživatel): hráč má i snídani, meditaci a houbovou polévku. Test vyvážení proto počítá s 18 energiemi denně.
