@@ -285,6 +285,42 @@ func stairs() -> Image:
 	return outline(img)
 
 
+## Voda potoka (vlastní): dva odstíny modré, světlé vlnky a odlesky podle varianty, kraje tmavší, ať potok nesplývá v plochu.
+func water(v: int) -> Image:
+	var img := blank()
+	rect(img, 0, 0, 16, 16, Color("3576a8"))
+	for y in 16:
+		for x in 16:
+			if (x * 7 + y * 13 + v * 5) % 11 == 0:
+				px(img, x, y, Color("2c6594"))
+	var waves := [[2, 3, 5], [9, 7, 4], [4, 12, 6]]
+	for i in waves.size():
+		var w: Array = waves[(i + v) % waves.size()]
+		var x0: int = (w[0] + v * 3) % 12
+		rect(img, x0, w[1], w[2], 1, Color("7fb9e0"))
+		rect(img, x0 + 1, w[1] - 1, w[2] - 2, 1, Color("5b9cce"))
+	px(img, (5 + v * 4) % 16, (10 + v * 3) % 16, Color("d8eef8"))
+	return img
+
+
+## Travnatá zem (vlastní): zelený základ, tmavší skvrny a světlá stébla podle varianty.
+func meadow(v: int) -> Image:
+	var img := blank()
+	rect(img, 0, 0, 16, 16, Color("5a8a3a"))
+	for y in 16:
+		for x in 16:
+			var h := (x * 31 + y * 17 + v * 7) % 23
+			if h == 0 or h == 9:
+				px(img, x, y, Color("4b7631"))
+			elif h == 5 and y > 0:
+				px(img, x, y, Color("7aa94c"))
+				px(img, x, y - 1, Color("6b9a43"))
+	if v == 2:
+		px(img, 4, 11, Color("e8d26a"))  # drobný kvítek
+		px(img, 11, 4, Color("f2f2f2"))
+	return img
+
+
 func torch() -> Image:
 	var img := blank()
 	rect(img, 7, 7, 2, 7, Color("6e3b2c"))
@@ -593,7 +629,11 @@ func prison() -> void:
 	var win := blank()
 	window_(win, 4, 4)
 	add("window", win, true)
-	add("creek", cut("TilesetWater", 1, 7), true)  # potok v lese (K2-M5), na konci, aby se starým dlaždicím nezměnila pozice v atlasu
+	add("creek", water(0), true)  # potok v lese (K2-M5), na konci, aby se starým dlaždicím nezměnila pozice v atlasu
+	add("creek", water(1), true)  # varianty vlnek (oko nevidí opakující se dlaždici)
+	add("creek", water(2), true)
+	for v in 3:
+		add("meadow", meadow(v))  # travnatá zem v lese (vlastní), vesnice zůstává udusaná hlína; "grass" je ozdoba trsu
 	save("prison")
 
 

@@ -25,14 +25,14 @@ lines = PackedStringArray("SMITH_1", "SMITH_2")
 sprite = ExtResource("s_Hunter")
 faceset = ExtResource("f_Hunter")
 
-[node name="Warp" type="Node2D" parent="." unique_id=1687988362]
+[node name="Warp" type="Node2D" parent="." unique_id=412069669]
 position = Vector2(80, 128)
 script = ExtResource("5_7giog")
 target_map = "res://scenes/maps/vesnice.tscn"
 target_cell = Vector2i(28, 19)
 metadata/generated = true
 
-[node name="Station1" type="Node2D" parent="." unique_id=486669695 instance=ExtResource("spot")]
+[node name="Station1" type="Node2D" parent="." unique_id=792907547 instance=ExtResource("spot")]
 position = Vector2(16, 16)
 script = ExtResource("7_3pg2w")
 action = "station"
@@ -40,7 +40,7 @@ station = "forge"
 width = 2
 metadata/generated = true
 
-[node name="Station2" type="Node2D" parent="." unique_id=1045571057 instance=ExtResource("spot")]
+[node name="Station2" type="Node2D" parent="." unique_id=1228729321 instance=ExtResource("spot")]
 position = Vector2(128, 16)
 script = ExtResource("7_3pg2w")
 action = "station"
@@ -48,7 +48,7 @@ station = "anvil"
 width = 2
 metadata/generated = true
 
-[node name="Station3" type="Node2D" parent="." unique_id=1663540238 instance=ExtResource("spot")]
+[node name="Station3" type="Node2D" parent="." unique_id=1800142680 instance=ExtResource("spot")]
 position = Vector2(16, 80)
 script = ExtResource("7_3pg2w")
 action = "station"

@@ -14,7 +14,7 @@ func _initialize() -> void:
 	var sizes := {"nadvori": Vector2i(40, 25), "kancelar": Vector2i(12, 9), "ubikace": Vector2i(22, 12), "jidelna": Vector2i(18, 10),
 			"dilna": Vector2i(16, 10), "kout_goblina": Vector2i(10, 8), "doly_1": Vector2i(48, 28), "doly_2": Vector2i(56, 32),
 			"doly_3": Vector2i(60, 34), "dungeon": Vector2i(72, 28),
-			"vesnice": Vector2i(40, 25), "hajovna": Vector2i(10, 8), "radnice": Vector2i(12, 9), "hostinec": Vector2i(14, 9), "obchod": Vector2i(10, 8), "kovarna": Vector2i(12, 9), "kozeluzna": Vector2i(12, 9), "bylinkarka": Vector2i(10, 8), "les": Vector2i(40, 25), "dul_2": Vector2i(30, 20), "dul_3": Vector2i(30, 20)}  # vesnice: docs/mapa-vesnice.md
+			"vesnice": Vector2i(40, 25), "hajovna": Vector2i(10, 8), "radnice": Vector2i(12, 9), "hostinec": Vector2i(14, 9), "obchod": Vector2i(10, 8), "kovarna": Vector2i(12, 9), "kozeluzna": Vector2i(12, 9), "bylinkarka": Vector2i(10, 8), "les": Vector2i(40, 25), "dul": Vector2i(40, 25), "dul_2": Vector2i(30, 20), "dul_3": Vector2i(30, 20)}  # vesnice: docs/mapa-vesnice.md
 	var groups := {"doly_1": 3, "doly_2": 5, "doly_3": 6}  # o 50 % víc než docs (uživatel 6. 12. 2026)
 	for nm in sizes:
 		var d := MapData.load_file("res://data/maps/%s.txt" % nm)
@@ -23,6 +23,25 @@ func _initialize() -> void:
 			check(MapData.cells(d, "v").size() == 6 and MapData.cells(d, "R").size() == groups[nm], "%s: 6 ložisek a %d skupiny" % [nm, groups[nm]])
 	var d1 := MapData.load_file("res://data/maps/doly_1.txt")
 	check(MapData.cells(d1, "Y") == [Vector2i(5, 2)] and MapData.cells(d1, "H") == [Vector2i(45, 12)], "doly_1: Šeptající žíla (5, 2), Hřmotný kámen (45, 12)")
+
+	# Každé místo akce stojí na předmětu (jinak svítí prázdný plácek) a přechod v dole je vidět (schody), uživatel 10. 12. 2026
+	for f in DirAccess.get_files_at("res://scenes/maps"):
+		if not f.ends_with(".tscn"):
+			continue
+		var sc: Node = load("res://scenes/maps/" + f).instantiate()
+		var deco: TileMapLayer = sc.get_node_or_null("Deco")
+		for n in sc.get_children():
+			if n is Spot:
+				var size := Vector2i(n.width if n.width > 0 else Spot.WIDTH.get(n.action, 1), n.height)
+				var c0 := Vector2i(n.position / 16)
+				var any: bool = Spot.LOOKS.has(n.action)  # vlastní obrázek (miska v hostinci)
+				for dx in size.x:
+					for dy in size.y:
+						any = any or (deco != null and deco.get_cell_source_id(c0 + Vector2i(dx, dy)) != -1)
+				check(any, "%s: %s na %s stojí na předmětu" % [f, n.name, c0])
+			if n is Warp and sc is MineArea:
+				check(deco != null and deco.get_cell_source_id(n.cell()) != -1, "%s: přechod %s je vidět" % [f, n.cell()])
+		sc.free()
 
 	# Chybné mapy
 	var bad := MapData.parse("scene: x\nlegend:\n# tile 4\n. tile 3\nmap:\n###\n#.X\n##")

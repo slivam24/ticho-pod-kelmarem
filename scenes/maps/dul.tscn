@@ -17,7 +17,7 @@ tile_map_data = PackedByteArray("AAAAAAAAAAACAAEAAAABAAAAAAACAAEAAAACAAAAAAACAAE
 tile_set = ExtResource("2_gm4ch")
 
 [node name="Deco" type="TileMapLayer" parent="." unique_id=913316271]
-tile_map_data = PackedByteArray("AAAWAAQAAAAOAAIAAAAUAAUAAAAAAAIAAAAVAAUAAAAIAAIAAAAWAAUAAAAJAAIAAAAXAAUAAAAMAAIAAAAYAAUAAAAGAAIAAAAXAAYAAAADAAIAAAAXAAcAAAAPAAEAAAAWAAgAAAACAAIAAAAWAAkAAAADAAIAAAAOAAoAAAAAAAIAAAAPAAoAAAAIAAIAAAAQAAoAAAAIAAIAAAARAAoAAAAIAAIAAAASAAoAAAAIAAIAAAATAAoAAAAIAAIAAAAUAAoAAAAIAAIAAAAVAAoAAAAIAAIAAAAWAAoAAAAJAAIAAAAXAAoAAAAIAAIAAAAYAAoAAAAKAAIAAAAYAAsAAAADAAIAAAAYAAwAAAADAAIAAAAYAA0AAAADAAIAAAAYAA4AAAADAAIAAAAYAA8AAAADAAIAAAAYABAAAAAPAAEAAAAXABEAAAACAAIAAAAXABIAAAADAAIAAAAXABMAAAADAAIAAAAXABQAAAADAAIAAAAXABUAAAADAAIAAAAXABYAAAAPAAEAAAAWABYAAAALAAUAAAANAAcAAAALAAUAAAAhAAoAAAABAAMAAAA=")
+tile_map_data = PackedByteArray("AAAWAAQA//////////8UAAUA//////////8VAAUA//////////8WAAUA//////////8XAAUA//////////8YAAUAAAADAAIAAAAXAAYA//////////8XAAcA//////////8WAAgA//////////8WAAkA//////////8OAAoAAAAAAAIAAAAPAAoAAAAIAAIAAAAQAAoAAAAIAAIAAAARAAoAAAAIAAIAAAASAAoAAAAIAAIAAAATAAoAAAAIAAIAAAAUAAoAAAAIAAIAAAAVAAoAAAAIAAIAAAAWAAoAAAAIAAIAAAAXAAoAAAAIAAIAAAAYAAoAAAALAAIAAAAYAAsAAAADAAIAAAAYAAwAAAADAAIAAAAYAA0AAAADAAIAAAAYAA4AAAADAAIAAAAYAA8AAAADAAIAAAAYABAAAAADAAIAAAAXABEA//////////8XABIA//////////8XABMA//////////8XABQA//////////8XABUA//////////8XABYA//////////8WABYAAAALAAUAAAANAAcAAAALAAUAAAAhAAoAAAABAAMAAAAYAAQAAAAOAAIAAAAYAAYAAAADAAIAAAAYAAcAAAADAAIAAAAYAAgAAAADAAIAAAAYAAkAAAADAAIAAAAYABEAAAADAAIAAAAYABIAAAADAAIAAAAYABMAAAADAAIAAAAYABQAAAADAAIAAAAYABUAAAADAAIAAAAYABYAAAAPAAEAAAAfAAIAAAAGAAYAAAAXABcAAAAGAAYAAAA=")
 tile_set = ExtResource("2_gm4ch")
 
 [node name="Steward" parent="." unique_id=1782331901 instance=ExtResource("npc")]
@@ -27,7 +27,7 @@ lines = PackedStringArray("STEWARD_1", "STEWARD_2", "STEWARD_3")
 sprite = ExtResource("s_V3")
 faceset = ExtResource("f_V3")
 
-[node name="Warp" type="Node2D" parent="." unique_id=1767530190]
+[node name="Warp" type="Node2D" parent="." unique_id=1441092804]
 position = Vector2(496, 32)
 script = ExtResource("5_xhfbm")
 target_map = "res://scenes/maps/dul_2.tscn"
@@ -35,37 +35,37 @@ target_cell = Vector2i(10, 17)
 min_mining_level = 4
 metadata/generated = true
 
-[node name="Vein1" type="Node2D" parent="." unique_id=1712094599 instance=ExtResource("3_a1y2g")]
+[node name="Vein1" type="Node2D" parent="." unique_id=1991597451 instance=ExtResource("3_a1y2g")]
 position = Vector2(544, 96)
 script = ExtResource("4_7tshl")
 metadata/generated = true
 
-[node name="Vein2" type="Node2D" parent="." unique_id=1241551384 instance=ExtResource("3_a1y2g")]
+[node name="Vein2" type="Node2D" parent="." unique_id=1348486917 instance=ExtResource("3_a1y2g")]
 position = Vector2(240, 128)
 script = ExtResource("4_7tshl")
 metadata/generated = true
 
-[node name="Vein3" type="Node2D" parent="." unique_id=887868549 instance=ExtResource("3_a1y2g")]
+[node name="Vein3" type="Node2D" parent="." unique_id=536911356 instance=ExtResource("3_a1y2g")]
 position = Vector2(512, 176)
 script = ExtResource("4_7tshl")
 metadata/generated = true
 
-[node name="Vein4" type="Node2D" parent="." unique_id=832057166 instance=ExtResource("3_a1y2g")]
+[node name="Vein4" type="Node2D" parent="." unique_id=1847815085 instance=ExtResource("3_a1y2g")]
 position = Vector2(96, 208)
 script = ExtResource("4_7tshl")
 metadata/generated = true
 
-[node name="Vein5" type="Node2D" parent="." unique_id=1750179777 instance=ExtResource("3_a1y2g")]
+[node name="Vein5" type="Node2D" parent="." unique_id=649391824 instance=ExtResource("3_a1y2g")]
 position = Vector2(224, 272)
 script = ExtResource("4_7tshl")
 metadata/generated = true
 
-[node name="Vein6" type="Node2D" parent="." unique_id=884911789 instance=ExtResource("3_a1y2g")]
+[node name="Vein6" type="Node2D" parent="." unique_id=753714043 instance=ExtResource("3_a1y2g")]
 position = Vector2(416, 320)
 script = ExtResource("4_7tshl")
 metadata/generated = true
 
-[node name="Warp2" type="Node2D" parent="." unique_id=1876152884]
+[node name="Warp2" type="Node2D" parent="." unique_id=1394197044]
 position = Vector2(368, 368)
 script = ExtResource("5_xhfbm")
 target_map = "res://scenes/maps/les.tscn"

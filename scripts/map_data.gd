@@ -210,6 +210,9 @@ static func build(d: Dictionary, root: Node2D) -> void:
 			objects.append([e.cell, e])
 	for o in objects:
 		_place(root, o[0], o[1], counts)
+		# v dolech je přechod vidět: schody na buňce přechodu, když tam ozdoba není (uživatel 10. 12. 2026)
+		if o[1].kind == "warp" and d.root.ends_with("mine_area.gd") and names.has("stairs") and deco.get_cell_source_id(o[0]) == -1:
+			deco.set_cell(o[0], 0, names.stairs[0])
 
 
 static var _names_cache := {}

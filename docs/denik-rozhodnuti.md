@@ -12,6 +12,14 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech. (Prvních pár vět při propuštění 9. 12. 2026.)
 
+**Revize map (10. 12. 2026)**
+- Uživatel: rozpůlené stromy, svítící prázdná místa, přechody v dolech poznat jen z mapy, koleje nekonzistentní. Mapu zkrášlit, chybějící grafiku nakreslit.
+- Rozpůlené stromy: strom 2 × 2 se skládá z dílů podle polohy v bloku, stromy dotčené s posunem o jedno políčko se rozpadly na půlky. Generátor lesa teď klade stromy v mřížce a předem vyhradí místa (domek, tábořiště, kameník, kácení), nic se po stromech nevyklízí.
+- Místa ke kácení v lese mají strom (dřív prázdný svítící plácek). Test map hlídá, že každé místo akce stojí na předmětu.
+- Přechody v dolech: na buňce přechodu bez ozdoby kreslí stavba mapy schody (všechny doly, i v kapitole 1). Test hlídá, že každý přechod v dole je vidět.
+- Koleje v civilním dole jedou jednou souvislou tratí od vstupu k vozíku s jednou odbočkou, vozík stojí na konci trati.
+- Vlastní kresby: voda potoka (vlnky, 3 varianty) a travnatá zem lesa (3 varianty), les je zelený a odliší se od udusané hlíny vesnice. Ve vesnici zrušena slepá cestička u východní palisády.
+
 **Oprava po hraní a auditu (10. 12. 2026)**
 - Úkol jen na přinesení věcí (bez počítadla) se po přijetí hlásil jako splněný, deník pak místo věcí psal „Vrať se“. Teď je splněný, až hrdina věci má (v batohu nebo v truhle).
 - Portrét v dialogu patří mluvčímu, který ho nastavil; jinak zůstával z minulého rozhovoru (u podložky portrét postavy z dolů). Hotový úkol přestane být sledovaný.

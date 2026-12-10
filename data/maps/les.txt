@@ -3,10 +3,10 @@
 scene: res://scenes/maps/les.tscn
 tileset: res://assets/ninja/tiles/prison.tres
 legend:
-. tile 1 look=yard detail=10
+. tile 1 look=meadow detail=35
 : tile 3 look=floor
 + tile 3 look=floor
-~ tile 1 look=creek
+~ tile 1 look=creek detail=60
 h deco bush
 t deco tree
 g deco grass
@@ -23,27 +23,27 @@ at:
 36,11 node Kamenik
 map:
 hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh
-h..tt.ttttg.h...g...g...~~.h.h.tt.ttgtth
-htttt.tttt.tttttttttt...~~g....tt.tthtth
-htt.ttg.ttgtttttttttth..~~......ttg.gtth
-h...tt.httftttttt......g~~...gtttt.tttth
-htt.tt.tth.tttttttt.tt.f~~....ttttgtttth
-htt.tt.ttfgtt.tt.tt.tt...~~.f.tttt...tth
-h....tt..tttt.tt.tt...h..~~.h.tttt..tt.h
-htttttthhtt..tttttttt....~~......t..tt.h
-htttt....f.tttttttttt.g..~~...ll.tth.tth
-hg.........tt....tt..gg..~~......tt.gtth
-h.f..............g...g...~~g...........h
+h.tttttttttttttttttttt.g~~....tttttttt.h
+h.tttttttttttttttttttt.g~~....tttttttthh
+h.tttttttttttttttttttt.g~~g..gtttttttt.h
+h.tttttttttttttttttttt.g~~...gtttttttt.h
+h.tttttttttttttttttttt..~~g...tttttttt.h
+h.ttttttttttttttttttttf..~~g..tttttttt.h
+h.tt.h...gtttttttttttt...~~g......tt.f.h
+hgttf..g..ttttttttttttf..~~.......ttfg.h
+h.....tt.f......g.h......~~g..ll....h..h
+h...g.tt..g.g...g...g....~~g.......g..gh
+h.....g.....g.g.gg......f~~.......g..g.h
 :::::::::::::::::::::::::++:::::::::::::
-h..g..g.:................~~..g.....f...h
-h.....g.:YYYYY..h..h.....~~..g........fh
-h...tt..:YYYYY...tt.tt...~~.g...t..tttth
-h.tttt..:YY+YY.t.tt.tt...~~...ttt..tttth
-h.tt.tt.::::...tttgttg....~~f.tttt...tth
-hhhtttt........ttt.tt...f.~~..g.tt.tttth
-hh.tttttt.ttghtt.h..tt....~~.......tttth
-h.tt.tttt.ttf...tttttt..f.~~..gtt..tttth
-h.tt.tt..tttthg.tttt..f...~~...tttttt..h
-htttttttttttttttttttt....f~~..ftttt..tth
-htttt..tt....tttttttt.....~~...tt.g..tth
+h...gf..:....g...g...g..g~~g....g..fg..h
+h.....f.:YYYYY...........~~g..g...g....h
+hhttttg.:YYYYY..tttttt..g~~g..tt.tt.tt.h
+h.tttt.f:YY+YY..ttttttg.g~~g..tt.ttgtt.h
+hgtttt..::::....tttttt...g~~..tt.gg.tt.h
+h.tttt..g...g.f.tttttt...f~~g.tt....tt.h
+h.tttttttttttttttttttt.g..~~ggtttttt...h
+hhtttttttttttttttttttt...f~~..tttttt...h
+h.tttttttttttttttttttt...g~~..ttttttg..h
+h.tttttttttttttttttttt...f~~g.tttttt...h
+h........g.....f........gg~~g.....h.h..h
 hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh

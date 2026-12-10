@@ -23,7 +23,7 @@ shop = true
 sprite = ExtResource("s_Woman")
 faceset = ExtResource("f_Woman")
 
-[node name="Warp" type="Node2D" parent="." unique_id=105466462]
+[node name="Warp" type="Node2D" parent="." unique_id=149107106]
 position = Vector2(64, 112)
 script = ExtResource("5_y45e7")
 target_map = "res://scenes/maps/vesnice.tscn"

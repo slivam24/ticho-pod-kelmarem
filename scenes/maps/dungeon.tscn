@@ -70,14 +70,14 @@ lines = PackedStringArray("COLLAPSE_1", "COLLAPSE_2")
 sprite = ExtResource("own_rubble")
 color = Color(0.45, 0.4, 0.35, 1)
 
-[node name="Warp" type="Node2D" parent="." unique_id=1444498645]
+[node name="Warp" type="Node2D" parent="." unique_id=181163765]
 position = Vector2(16, 208)
 script = ExtResource("2_warp")
 target_map = "res://scenes/maps/prison.tscn"
 target_cell = Vector2i(38, 11)
 metadata/generated = true
 
-[node name="Collapse2" type="Node2D" parent="." unique_id=854111168 instance=ExtResource("4_npc")]
+[node name="Collapse2" type="Node2D" parent="." unique_id=1471411547 instance=ExtResource("4_npc")]
 position = Vector2(1136, 208)
 script = ExtResource("8_ekyh1")
 speaker = "COLLAPSE_NAME"
@@ -86,7 +86,7 @@ sprite = ExtResource("own_rubble")
 color = Color(0.45, 0.4, 0.35, 1)
 metadata/generated = true
 
-[node name="Warp2" type="Node2D" parent="." unique_id=669047441]
+[node name="Warp2" type="Node2D" parent="." unique_id=295904333]
 position = Vector2(16, 224)
 script = ExtResource("2_warp")
 target_map = "res://scenes/maps/prison.tscn"

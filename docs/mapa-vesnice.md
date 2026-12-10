@@ -16,12 +16,12 @@ Stav: 10. 12. 2026, K2-M1 a K2-M2 (jádro vesnice). Mapy jsou text v `data/maps`
 ## Les u potoka (40 × 25, `les.txt`, scéna `les.tscn`, K2-M5)
 
 - Vstup ze západu z vesnice (0,12), cesta napříč v řádku 12, potok sever-jih (sloupce 24 až 27) s brodem na cestě. Na východě cesta vede do civilního dolu (39,12).
-- Hustý les ze stromů 2 × 2, keře, tráva a květiny, rozmístěné ze seedu. **Domek bylinkářky** Liduše (došky, x 9 až 13, y 14 až 16, dveře 11,16, cestička k hlavní cestě), **kameník Hynek** u cesty k dolu (36,11). Dvě místa ke kácení (6,9 a 33,15) a **tábořiště** s ohništěm (30,9) u cesty za potokem.
+- Travnatá zem (vlastní dlaždice), potok s vlnkami. Hustý les ze stromů 2 × 2 v mřížce (žádné useknuté stromy), keře, tráva a květiny, rozmístěné ze seedu. **Domek bylinkářky** Liduše (došky, x 9 až 13, y 14 až 16, dveře 11,16, cestička k hlavní cestě), **kameník Hynek** u cesty k dolu (36,11). Dvě místa ke kácení se stromem (6,9 a 33,15) a **tábořiště** s ohništěm (30,9) u cesty za potokem.
 - **Nebezpečná zóna:** přepadení podle napětí (design-dokument, Venku). 
 
 ## Civilní důl (40 × 25, `dul.txt`, scéna `dul.tscn`, K2-M5)
 
-- Vstup z lesa na jihu (23,23), koleje se dvěma odbočkami, 6 žil. Na severozápadě zavalená stará štola (zatím skála, otevře se ve finále, 9.8).
+- Vstup z lesa na jihu (23,23), koleje jednou tratí od vstupu k vozíku s odbočkou na západ, 6 žil. Přechody v dolech mají schody. Na severozápadě zavalená stará štola (zatím skála, otevře se ve finále, 9.8).
 - Tři oblasti jako doly kapitoly 1: **oblast 1** (`dul`, 40 × 25, odolnost 3 až 8, výnos 2), **oblast 2** (`dul_2`, 30 × 20, 6 žil, od úrovně těžby 4, odolnost 7 až 13, výnos 3, přechod na severu 31,2), **oblast 3** (`dul_3`, 30 × 20, 6 žil, od úrovně 7, odolnost 12 až 20, výnos 4). Přechody mezi oblastmi nestojí hodinu ani energii (jeden kraj). Přepadení krys podle napětí (slabší než les). V dole je tma, svítí pochodeň (a drak). U vstupu stojí **správce Kubát** (21,22): řekne, jak důl funguje, a zmíní zavalenou štolu z doby, kdy byl štajgrem Dorgan.
 
 ## Interiéry

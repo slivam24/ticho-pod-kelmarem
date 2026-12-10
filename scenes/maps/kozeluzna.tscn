@@ -15,14 +15,14 @@ tile_set = ExtResource("1_lfwoc")
 tile_map_data = PackedByteArray("AAABAAEAAAACAAoAAAACAAEAAAADAAoAAAADAAEAAAAGAAgAAAAIAAEAAAAHAAgAAAAJAAEAAAAIAAgAAAABAAQAAAAOAAkAAAAKAAQAAAAOAAMAAAABAAcAAAAIAAQAAAAKAAcAAAAPAAMAAAADAAAAAAANAAgAAAAGAAAAAAADAAsAAAA=")
 tile_set = ExtResource("1_lfwoc")
 
-[node name="Warp" type="Node2D" parent="." unique_id=428604655]
+[node name="Warp" type="Node2D" parent="." unique_id=2071646871]
 position = Vector2(80, 128)
 script = ExtResource("2_secvw")
 target_map = "res://scenes/maps/vesnice.tscn"
 target_cell = Vector2i(16, 20)
 metadata/generated = true
 
-[node name="Station1" type="Node2D" parent="." unique_id=1396722218 instance=ExtResource("spot")]
+[node name="Station1" type="Node2D" parent="." unique_id=1619193989 instance=ExtResource("spot")]
 position = Vector2(16, 16)
 script = ExtResource("4_iao1l")
 action = "station"
@@ -30,7 +30,7 @@ station = "tanning"
 width = 3
 metadata/generated = true
 
-[node name="Station2" type="Node2D" parent="." unique_id=1816451358 instance=ExtResource("spot")]
+[node name="Station2" type="Node2D" parent="." unique_id=817674252 instance=ExtResource("spot")]
 position = Vector2(128, 16)
 script = ExtResource("4_iao1l")
 action = "station"

@@ -24,7 +24,7 @@ tile_map_data = PackedByteArray("AAAAAAAAAAACAAEAAAABAAAAAAACAAEAAAACAAAAAAACAAE
 tile_set = ExtResource("1_tiles")
 
 [node name="Deco" type="TileMapLayer" parent="." unique_id=2054952097]
-tile_map_data = PackedByteArray("AAATAAgAAAAPAAIAAAATAAkAAAADAAIAAAATAAoAAAADAAIAAAATAAsAAAADAAIAAAATAAwAAAADAAIAAAATAA0AAAADAAIAAAATAA4AAAADAAIAAAATAA8AAAADAAIAAAATABAAAAADAAIAAAATABEAAAADAAIAAAATABIAAAADAAIAAAATABMAAAADAAIAAAATABQAAAADAAIAAAATABUAAAADAAIAAAATABYAAAAFAAIAAAAUABYAAAAIAAIAAAAVABYAAAAIAAIAAAAWABYAAAAIAAIAAAAXABYAAAAIAAIAAAAYABYAAAAIAAIAAAAZABYAAAAIAAIAAAAaABYAAAAIAAIAAAAbABYAAAAIAAIAAAAcABYAAAAIAAIAAAAdABYAAAAIAAIAAAAeABYAAAAIAAIAAAAfABYAAAAIAAIAAAAgABYAAAAIAAIAAAAhABYAAAAIAAIAAAAiABYAAAAIAAIAAAAjABYAAAAIAAIAAAAkABYAAAAIAAIAAAAlABYAAAAIAAIAAAAmABYAAAAIAAIAAAAnABYAAAAIAAIAAAAoABYAAAAIAAIAAAApABYAAAAIAAIAAAAqABYAAAAGAAIAAAATABcAAAADAAIAAAATABgAAAADAAIAAAATABkAAAADAAIAAAATABoAAAADAAIAAAATABsAAAADAAIAAAATABwAAAADAAIAAAATAB0AAAAPAAEAAAALAAEAAAALAAUAAAAPAAEAAAABAAMAAAATAAEAAAALAAUAAAAFAAIAAAABAAMAAAAiAAEAAAABAAMAAAAoAAEAAAALAAUAAAAuAAEAAAABAAMAAAAzAAEAAAALAAUAAAAPAA8AAAALAAUAAAAWAA8AAAABAAMAAAAmABEAAAALAAUAAAAwABEAAAABAAMAAAAzABEAAAALAAUAAAAOABwAAAALAAUAAAAXABwAAAABAAMAAAAJAAIA//////////8VAAcAAAACAAYAAAAOABkA//////////8YABEA//////////8kABkAAAACAAYAAAA0ABkA//////////8hAAcA//////////8MAAYA//////////8vABQA//////////8yAAgA//////////8WAAIA//////////8NAB4A//////////8YABoA//////////8kABIAAAAGAAUAAAA0ABcA//////////8OABAAAAAOAAUAAAAYABQA//////////8oAAYA//////////8RABkA//////////8IAAIAAAAMAAUAAAAgAAIAAAAMAAUAAAA0AAIAAAAMAAUAAAAYAB0AAAAMAAUAAAAyAB0A//////////83AAQAAAAGAAYAAAA3AAUAAAAGAAYAAAA=")
+tile_map_data = PackedByteArray("AAATAAgAAAAPAAIAAAATAAkAAAADAAIAAAATAAoAAAADAAIAAAATAAsAAAADAAIAAAATAAwAAAADAAIAAAATAA0AAAADAAIAAAATAA4AAAADAAIAAAATAA8AAAADAAIAAAATABAAAAADAAIAAAATABEAAAADAAIAAAATABIAAAADAAIAAAATABMAAAADAAIAAAATABQAAAADAAIAAAATABUAAAADAAIAAAATABYAAAAFAAIAAAAUABYAAAAIAAIAAAAVABYAAAAIAAIAAAAWABYAAAAIAAIAAAAXABYAAAAIAAIAAAAYABYAAAAIAAIAAAAZABYAAAAIAAIAAAAaABYAAAAIAAIAAAAbABYAAAAIAAIAAAAcABYAAAAIAAIAAAAdABYAAAAIAAIAAAAeABYAAAAIAAIAAAAfABYAAAAIAAIAAAAgABYAAAAIAAIAAAAhABYAAAAIAAIAAAAiABYAAAAIAAIAAAAjABYAAAAIAAIAAAAkABYAAAAIAAIAAAAlABYAAAAIAAIAAAAmABYAAAAIAAIAAAAnABYAAAAIAAIAAAAoABYAAAAIAAIAAAApABYAAAAIAAIAAAAqABYAAAAGAAIAAAATABcAAAADAAIAAAATABgAAAADAAIAAAATABkAAAADAAIAAAATABoAAAADAAIAAAATABsAAAADAAIAAAATABwAAAADAAIAAAATAB0AAAAPAAEAAAALAAEAAAALAAUAAAAPAAEAAAABAAMAAAATAAEAAAALAAUAAAAFAAIAAAABAAMAAAAiAAEAAAABAAMAAAAoAAEAAAALAAUAAAAuAAEAAAABAAMAAAAzAAEAAAALAAUAAAAPAA8AAAALAAUAAAAWAA8AAAABAAMAAAAmABEAAAALAAUAAAAwABEAAAABAAMAAAAzABEAAAALAAUAAAAOABwAAAALAAUAAAAXABwAAAABAAMAAAAJAAIA//////////8VAAcAAAACAAYAAAAOABkA//////////8YABEA//////////8kABkAAAACAAYAAAA0ABkA//////////8hAAcA//////////8MAAYA//////////8vABQA//////////8yAAgA//////////8WAAIA//////////8NAB4A//////////8YABoA//////////8kABIAAAAGAAUAAAA0ABcA//////////8OABAAAAAOAAUAAAAYABQA//////////8oAAYA//////////8RABkA//////////8IAAIAAAAMAAUAAAAgAAIAAAAMAAUAAAA0AAIAAAAMAAUAAAAYAB0AAAAMAAUAAAAyAB0A//////////83AAQAAAAGAAYAAAA3AAUAAAAGAAYAAAAzAB8AAAAGAAYAAAA0AB8AAAAGAAYAAAA=")
 tile_set = ExtResource("1_tiles")
 
 [node name="SilentStone" parent="." unique_id=245706360 instance=ExtResource("7_spot")]
@@ -38,24 +38,24 @@ item = "herb"
 quest_id = "q_sick"
 event = "find_herb"
 
-[node name="Vein1" type="Node2D" parent="." unique_id=1125620638 instance=ExtResource("4_vein")]
+[node name="Vein1" type="Node2D" parent="." unique_id=1802670658 instance=ExtResource("4_vein")]
 position = Vector2(544, 48)
 script = ExtResource("6_55i8h")
 metadata/generated = true
 
-[node name="Rat1" type="Node2D" parent="." unique_id=994248390 instance=ExtResource("3_enemy")]
+[node name="Rat1" type="Node2D" parent="." unique_id=532673999 instance=ExtResource("3_enemy")]
 position = Vector2(736, 48)
 script = ExtResource("9_dp7db")
 sprite = ExtResource("10_sibp8")
 metadata/generated = true
 
-[node name="Rat2" type="Node2D" parent="." unique_id=1229620767 instance=ExtResource("3_enemy")]
+[node name="Rat2" type="Node2D" parent="." unique_id=265085092 instance=ExtResource("3_enemy")]
 position = Vector2(192, 64)
 script = ExtResource("9_dp7db")
 sprite = ExtResource("10_sibp8")
 metadata/generated = true
 
-[node name="Warp" type="Node2D" parent="." unique_id=46054927]
+[node name="Warp" type="Node2D" parent="." unique_id=1140023659]
 position = Vector2(880, 64)
 script = ExtResource("2_warp")
 target_map = "res://scenes/maps/mine3.tscn"
@@ -63,13 +63,13 @@ target_cell = Vector2i(3, 4)
 min_mining_level = 7
 metadata/generated = true
 
-[node name="Rat3" type="Node2D" parent="." unique_id=444171421 instance=ExtResource("3_enemy")]
+[node name="Rat3" type="Node2D" parent="." unique_id=703371635 instance=ExtResource("3_enemy")]
 position = Vector2(640, 80)
 script = ExtResource("9_dp7db")
 sprite = ExtResource("10_sibp8")
 metadata/generated = true
 
-[node name="Warp2" type="Node2D" parent="." unique_id=668002456]
+[node name="Warp2" type="Node2D" parent="." unique_id=1696883642]
 position = Vector2(880, 80)
 script = ExtResource("2_warp")
 target_map = "res://scenes/maps/mine3.tscn"
@@ -77,51 +77,51 @@ target_cell = Vector2i(3, 4)
 min_mining_level = 7
 metadata/generated = true
 
-[node name="Vein2" type="Node2D" parent="." unique_id=1179344858 instance=ExtResource("4_vein")]
+[node name="Vein2" type="Node2D" parent="." unique_id=1823330421 instance=ExtResource("4_vein")]
 position = Vector2(800, 96)
 script = ExtResource("6_55i8h")
 metadata/generated = true
 
-[node name="Vein3" type="Node2D" parent="." unique_id=60531808 instance=ExtResource("4_vein")]
+[node name="Vein3" type="Node2D" parent="." unique_id=1826126555 instance=ExtResource("4_vein")]
 position = Vector2(256, 288)
 script = ExtResource("6_55i8h")
 metadata/generated = true
 
-[node name="Vein4" type="Node2D" parent="." unique_id=68442653 instance=ExtResource("4_vein")]
+[node name="Vein4" type="Node2D" parent="." unique_id=1142868158 instance=ExtResource("4_vein")]
 position = Vector2(608, 304)
 script = ExtResource("6_55i8h")
 metadata/generated = true
 
-[node name="Rat4" type="Node2D" parent="." unique_id=2062784582 instance=ExtResource("3_enemy")]
+[node name="Rat4" type="Node2D" parent="." unique_id=1197613090 instance=ExtResource("3_enemy")]
 position = Vector2(288, 336)
 script = ExtResource("9_dp7db")
 sprite = ExtResource("10_sibp8")
 metadata/generated = true
 
-[node name="Rat5" type="Node2D" parent="." unique_id=1923660682 instance=ExtResource("3_enemy")]
+[node name="Rat5" type="Node2D" parent="." unique_id=1065136330 instance=ExtResource("3_enemy")]
 position = Vector2(704, 352)
 script = ExtResource("9_dp7db")
 sprite = ExtResource("10_sibp8")
 metadata/generated = true
 
-[node name="Vein5" type="Node2D" parent="." unique_id=652843790 instance=ExtResource("4_vein")]
+[node name="Vein5" type="Node2D" parent="." unique_id=1108113761 instance=ExtResource("4_vein")]
 position = Vector2(816, 352)
 script = ExtResource("6_55i8h")
 metadata/generated = true
 
-[node name="Vein6" type="Node2D" parent="." unique_id=1319641889 instance=ExtResource("4_vein")]
+[node name="Vein6" type="Node2D" parent="." unique_id=74270167 instance=ExtResource("4_vein")]
 position = Vector2(368, 384)
 script = ExtResource("6_55i8h")
 metadata/generated = true
 
-[node name="Warp3" type="Node2D" parent="." unique_id=974876635]
+[node name="Warp3" type="Node2D" parent="." unique_id=411130860]
 position = Vector2(816, 496)
 script = ExtResource("2_warp")
 target_map = "res://scenes/maps/mine.tscn"
 target_cell = Vector2i(42, 6)
 metadata/generated = true
 
-[node name="Warp4" type="Node2D" parent="." unique_id=1140368783]
+[node name="Warp4" type="Node2D" parent="." unique_id=939880003]
 position = Vector2(832, 496)
 script = ExtResource("2_warp")
 target_map = "res://scenes/maps/mine.tscn"

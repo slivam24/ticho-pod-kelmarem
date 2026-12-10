@@ -26,7 +26,7 @@ faceset = ExtResource("f_Noble")
 quests = PackedStringArray("q_k2_roof", "q_k2_well")
 mayor = true
 
-[node name="Warp" type="Node2D" parent="." unique_id=392106512]
+[node name="Warp" type="Node2D" parent="." unique_id=1979279330]
 position = Vector2(80, 128)
 script = ExtResource("5_4lsc0")
 target_map = "res://scenes/maps/vesnice.tscn"

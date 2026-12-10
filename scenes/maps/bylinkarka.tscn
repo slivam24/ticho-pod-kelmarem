@@ -26,14 +26,14 @@ shop = true
 sprite = ExtResource("s_OldWoman")
 faceset = ExtResource("f_OldWoman")
 
-[node name="Warp" type="Node2D" parent="." unique_id=1636242223]
+[node name="Warp" type="Node2D" parent="." unique_id=664470188]
 position = Vector2(64, 112)
 script = ExtResource("5_vvyjt")
 target_map = "res://scenes/maps/les.tscn"
 target_cell = Vector2i(11, 17)
 metadata/generated = true
 
-[node name="Station1" type="Node2D" parent="." unique_id=1381436944 instance=ExtResource("spot")]
+[node name="Station1" type="Node2D" parent="." unique_id=1499749529 instance=ExtResource("spot")]
 position = Vector2(16, 16)
 script = ExtResource("7_xg1q0")
 action = "station"

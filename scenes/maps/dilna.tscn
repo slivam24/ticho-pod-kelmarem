@@ -28,14 +28,14 @@ color = Color(0.5, 0.4, 0.3, 1)
 quests = PackedStringArray("q_v1", "q_v2", "q_v3", "q_v4", "q_v5")
 workshop = true
 
-[node name="Warp" type="Node2D" parent="." unique_id=1645296807]
+[node name="Warp" type="Node2D" parent="." unique_id=1403136270]
 position = Vector2(128, 0)
 script = ExtResource("2_warp")
 target_map = "res://scenes/maps/prison.tscn"
 target_cell = Vector2i(24, 17)
 metadata/generated = true
 
-[node name="Station1" type="Node2D" parent="." unique_id=1595765424 instance=ExtResource("6_bf4rj")]
+[node name="Station1" type="Node2D" parent="." unique_id=1873854090 instance=ExtResource("6_bf4rj")]
 position = Vector2(16, 16)
 script = ExtResource("7_88f0p")
 action = "station"
@@ -43,7 +43,7 @@ station = "bench"
 width = 2
 metadata/generated = true
 
-[node name="Station2" type="Node2D" parent="." unique_id=2011914737 instance=ExtResource("6_bf4rj")]
+[node name="Station2" type="Node2D" parent="." unique_id=1917578201 instance=ExtResource("6_bf4rj")]
 position = Vector2(16, 64)
 script = ExtResource("7_88f0p")
 action = "station"
@@ -51,7 +51,7 @@ station = "tanning"
 width = 3
 metadata/generated = true
 
-[node name="Station3" type="Node2D" parent="." unique_id=476555810 instance=ExtResource("6_bf4rj")]
+[node name="Station3" type="Node2D" parent="." unique_id=1851740686 instance=ExtResource("6_bf4rj")]
 position = Vector2(16, 112)
 script = ExtResource("7_88f0p")
 action = "station"
@@ -59,7 +59,7 @@ station = "sewing"
 width = 2
 metadata/generated = true
 
-[node name="Station4" type="Node2D" parent="." unique_id=1270158487 instance=ExtResource("6_bf4rj")]
+[node name="Station4" type="Node2D" parent="." unique_id=618384627 instance=ExtResource("6_bf4rj")]
 position = Vector2(176, 16)
 script = ExtResource("7_88f0p")
 action = "station"
@@ -67,7 +67,7 @@ station = "forge"
 width = 2
 metadata/generated = true
 
-[node name="Station5" type="Node2D" parent="." unique_id=1633861793 instance=ExtResource("6_bf4rj")]
+[node name="Station5" type="Node2D" parent="." unique_id=827899379 instance=ExtResource("6_bf4rj")]
 position = Vector2(208, 16)
 script = ExtResource("7_88f0p")
 action = "station"
@@ -75,7 +75,7 @@ station = "oven"
 width = 2
 metadata/generated = true
 
-[node name="Station6" type="Node2D" parent="." unique_id=2121869063 instance=ExtResource("6_bf4rj")]
+[node name="Station6" type="Node2D" parent="." unique_id=352574232 instance=ExtResource("6_bf4rj")]
 position = Vector2(176, 64)
 script = ExtResource("7_88f0p")
 action = "station"

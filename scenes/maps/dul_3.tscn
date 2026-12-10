@@ -19,40 +19,40 @@ tile_map_data = PackedByteArray("AAAAAAAAAAACAAEAAAABAAAAAAACAAEAAAACAAAAAAACAAE
 tile_set = ExtResource("2_cwwqq")
 
 [node name="Deco" type="TileMapLayer" parent="." unique_id=28280780]
-tile_map_data = PackedByteArray("AAAQAAcAAAACAAIAAAAQAAgAAAAPAAEAAAATAAwAAAACAAIAAAATAA0AAAADAAIAAAATAA4AAAADAAIAAAATAA8AAAADAAIAAAATABAAAAAPAAEAAAAQAAYAAAALAAUAAAAEAAEAAAABAAMAAAA=")
+tile_map_data = PackedByteArray("AAAQAAcA//////////8QAAgA//////////8TAAwAAAADAAIAAAATAA0AAAAHAAIAAAATAA4A//////////8TAA8A//////////8TABAA//////////8QAAYAAAALAAUAAAAEAAEAAAABAAMAAAATAAYAAAAOAAIAAAATAAcAAAADAAIAAAATAAgAAAADAAIAAAATAAkAAAADAAIAAAATAAoAAAADAAIAAAATAAsAAAADAAIAAAAOAA0AAAAEAAIAAAAPAA0AAAAIAAIAAAAQAA0AAAAIAAIAAAARAA0AAAAIAAIAAAASAA0AAAAIAAIAAAAOAA4AAAADAAIAAAAOAA8AAAADAAIAAAAOABAAAAAPAAEAAAAOABEAAAAGAAYAAAA=")
 tile_set = ExtResource("2_cwwqq")
 
-[node name="Vein1" type="Node2D" parent="." unique_id=1175557466 instance=ExtResource("3_cts5k")]
+[node name="Vein1" type="Node2D" parent="." unique_id=1539329989 instance=ExtResource("3_cts5k")]
 position = Vector2(144, 16)
 script = ExtResource("4_yff7b")
 metadata/generated = true
 
-[node name="Vein2" type="Node2D" parent="." unique_id=628472638 instance=ExtResource("3_cts5k")]
+[node name="Vein2" type="Node2D" parent="." unique_id=1609616836 instance=ExtResource("3_cts5k")]
 position = Vector2(368, 32)
 script = ExtResource("4_yff7b")
 metadata/generated = true
 
-[node name="Vein3" type="Node2D" parent="." unique_id=1475432888 instance=ExtResource("3_cts5k")]
+[node name="Vein3" type="Node2D" parent="." unique_id=919260748 instance=ExtResource("3_cts5k")]
 position = Vector2(384, 96)
 script = ExtResource("4_yff7b")
 metadata/generated = true
 
-[node name="Vein4" type="Node2D" parent="." unique_id=1082171232 instance=ExtResource("3_cts5k")]
+[node name="Vein4" type="Node2D" parent="." unique_id=490484021 instance=ExtResource("3_cts5k")]
 position = Vector2(64, 112)
 script = ExtResource("4_yff7b")
 metadata/generated = true
 
-[node name="Vein5" type="Node2D" parent="." unique_id=253969289 instance=ExtResource("3_cts5k")]
+[node name="Vein5" type="Node2D" parent="." unique_id=119471508 instance=ExtResource("3_cts5k")]
 position = Vector2(320, 160)
 script = ExtResource("4_yff7b")
 metadata/generated = true
 
-[node name="Vein6" type="Node2D" parent="." unique_id=1849982497 instance=ExtResource("3_cts5k")]
+[node name="Vein6" type="Node2D" parent="." unique_id=26238273 instance=ExtResource("3_cts5k")]
 position = Vector2(112, 176)
 script = ExtResource("4_yff7b")
 metadata/generated = true
 
-[node name="Warp" type="Node2D" parent="." unique_id=409650681]
+[node name="Warp" type="Node2D" parent="." unique_id=1085890888]
 position = Vector2(224, 272)
 script = ExtResource("5_4peff")
 target_map = "res://scenes/maps/dul_2.tscn"

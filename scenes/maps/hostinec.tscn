@@ -29,14 +29,14 @@ faceset = ExtResource("f_Villager4")
 position = Vector2(128, 16)
 action = "food"
 
-[node name="Warp" type="Node2D" parent="." unique_id=1499870817]
+[node name="Warp" type="Node2D" parent="." unique_id=1987788923]
 position = Vector2(96, 128)
 script = ExtResource("6_rc7ob")
 target_map = "res://scenes/maps/vesnice.tscn"
 target_cell = Vector2i(31, 7)
 metadata/generated = true
 
-[node name="Station1" type="Node2D" parent="." unique_id=1595484946 instance=ExtResource("spot")]
+[node name="Station1" type="Node2D" parent="." unique_id=1217907105 instance=ExtResource("spot")]
 position = Vector2(160, 16)
 script = ExtResource("7_rc7ob")
 action = "station"

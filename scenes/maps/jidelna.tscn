@@ -33,7 +33,7 @@ next_quest = "q_soup"
 only_phase = "morning"
 hide_on_tour = true
 
-[node name="Warp" type="Node2D" parent="." unique_id=1812000187]
+[node name="Warp" type="Node2D" parent="." unique_id=1387476128]
 position = Vector2(144, 0)
 script = ExtResource("2_warp")
 target_map = "res://scenes/maps/prison.tscn"
