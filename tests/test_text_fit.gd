@@ -280,10 +280,12 @@ func _initialize() -> void:
 	root.get_node("Hero").split_crafts()  # řemesla: Kování 1 a Šití 1 ukážou obtížnost receptů nad úrovní
 	root.get_node("Hero").craft_sub["smithing"] = 0
 	root.get_node("Hero").craft_sub["sewing"] = 0
+	root.get_node("Hero").craft_xp = root.get_node("Hero").CRAFT_XP[8]  # Výroba 9: čeká volba stromu
 	for st in ["anvil", "sewing", "oven", "hearth"]:
 		main.workshop_ui.open(st)
 		await sweep(main.workshop_ui, "dílna kapitoly 2 " + st)
 		main.workshop_ui.hide()
+	root.get_node("Hero").craft_perks = {3: "steady_hand", 5: "regular", 7: "apprentice", 9: "workshop_master"}
 	main.stats_ui.open()
 	await sweep(main.stats_ui, "staty kapitoly 2")
 	main.stats_ui.hide()
@@ -298,6 +300,7 @@ func _initialize() -> void:
 	main.chest_ui.hide()
 	village.reset()
 	root.get_node("Hero").craft_sub = {}
+	root.get_node("Hero").craft_perks = {}
 	main.ending.open()
 	for _p in main.ending.PAGES.size():
 		main.ending.next()

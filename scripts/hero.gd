@@ -33,6 +33,8 @@ func reset(keep_gear := false) -> void:
 	mining_xp = 0
 	craft_xp = 0
 	craft_sub = {}
+	craft_perks = {}
+	perk_day = -1
 	points = {}
 	temp = {}
 	_recompute()
@@ -124,7 +126,7 @@ func _recompute() -> void:
 
 
 func to_save() -> Dictionary:
-	return {"hp": c.hp, "energy": c.energy, "mana": c.mana, "xp": xp, "points": points, "loadout": c.abilities, "mining_xp": mining_xp, "craft_xp": craft_xp, "craft_sub": craft_sub, "temp": temp, "unlocked": unlocked, "meditated": c.meditated, "casts": c.casts}
+	return {"hp": c.hp, "energy": c.energy, "mana": c.mana, "xp": xp, "points": points, "loadout": c.abilities, "mining_xp": mining_xp, "craft_xp": craft_xp, "craft_sub": craft_sub, "craft_perks": craft_perks, "perk_day": perk_day, "temp": temp, "unlocked": unlocked, "meditated": c.meditated, "casts": c.casts}
 
 
 ## null = starší uložená hra bez hrdiny (platí, hrdina začne s plnými zdroji).
@@ -150,6 +152,11 @@ func load_state(d) -> void:
 	xp = maxi(int(d.xp), 0)
 	mining_xp = maxi(int(d.get("mining_xp", 0)), 0)
 	craft_xp = maxi(int(d.get("craft_xp", 0)), 0)
+	var perks = d.get("craft_perks", {})
+	if perks is Dictionary:
+		for lvl in perks:
+			craft_perks[int(lvl)] = str(perks[lvl])
+	perk_day = int(d.get("perk_day", -1))
 	var sub = d.get("craft_sub", {})
 	if sub is Dictionary:
 		for k in CRAFTS:
@@ -264,6 +271,33 @@ static func level_of(points_: int) -> int:
 ## Prázdné = kapitola 1, jedna Výroba. Alchymie, Truhlařství a Kamenictví přibudou u učitelů (začnou od 1).
 const CRAFTS := ["tanning", "sewing", "smithing", "cooking"]
 var craft_sub := {}
+
+## Strom voleb Výroby (kapitola 2, docs: inventar-a-vyroba): na celkové Výrobě 3, 5, 7 a 9 jedna ze dvou schopností.
+const PERKS := {3: ["steady_hand", "quick_hands"], 5: ["quick_start", "regular"], 7: ["master_touch", "apprentice"], 9: ["workshop_master", "mender"]}
+var craft_perks := {}  ## úroveň -> zvolená schopnost
+var perk_day := -1  ## den, kdy už byla použita Rychlá práce
+
+
+func has_perk(id: String) -> bool:
+	return id in craft_perks.values()
+
+
+## Nejnižší dosažená úroveň stromu bez volby, 0 = nic nečeká (kapitola 1 nic).
+func pending_perk() -> int:
+	if craft_sub.is_empty():
+		return 0
+	for lvl in PERKS:
+		if craft_level() >= lvl and not craft_perks.has(lvl):
+			return lvl
+	return 0
+
+
+func pick_perk(id: String) -> bool:
+	var lvl := pending_perk()
+	if lvl == 0 or not id in PERKS[lvl]:
+		return false
+	craft_perks[lvl] = id
+	return true
 
 
 func sub_level(k: String) -> int:

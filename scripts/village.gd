@@ -204,7 +204,7 @@ var fee_paid := {}  ## místo -> den zaplacení
 
 
 func fee() -> int:
-	return maxi(0, FEE - Reputation.crafters / 10)
+	return 0 if Hero.has_perk("regular") else maxi(0, FEE - Reputation.crafters / 10)  # Dílenská známost: vstup zdarma
 
 
 ## "" = smí dovnitř k pracovišti, "pay" = musí zaplatit, "closed" = zavřeno.

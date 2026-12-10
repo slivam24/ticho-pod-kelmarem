@@ -274,11 +274,12 @@ func load_state(d) -> void:
 
 
 ## Oprava: obnoví odolnost na (snížené) maximum. Každá oprava sníží maximum o 10 % (Pečlivá oprava o 5 %), zaokrouhleno nahoru.
-func repair(uid: int, careful := false, accuracy := 1.0) -> bool:
+func repair(uid: int, careful := false, accuracy := 1.0, keep_max := false) -> bool:
 	var p := piece(uid)
 	if p.is_empty() or p.max < 0 or p.dur >= p.max:
 		return false
-	p.max = maxi(1, p.max - ceili(p.max * (0.05 if careful else 0.10)))
+	if not keep_max:
+		p.max = maxi(1, p.max - ceili(p.max * (0.05 if careful else 0.10)))
 	p.dur = clampi(p.dur + roundi((p.max - p.dur) * accuracy), 0, p.max)
 	changed.emit()
 	return true

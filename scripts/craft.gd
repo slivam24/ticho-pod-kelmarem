@@ -41,7 +41,7 @@ const MIN_QUALITY_EVENT := 3  ## Slabá
 
 ## Kvalita 1 až 4 z přesnosti 0 až 1 (docs: Kvalita, výsledek minihry). gap = o kolik je recept nad úrovní (kapitola 2): prahy o 5 % výš za bod.
 func quality_of(accuracy: float, gap_ := 0) -> int:
-	var pct := accuracy * 100.0 - GAP_STEP * gap_
+	var pct := accuracy * 100.0 - gap_step() * gap_
 	if pct < 30.0:
 		return 1
 	if pct < 55.0:
@@ -137,6 +137,8 @@ func batch_max(id: String) -> int:
 		if Hero.craft_level() >= row[0]:
 			n = row[1]
 			break
+	if Hero.has_perk("quick_hands"):  # Rychlé ruce: dávka o 1 větší
+		n += 1
 	for item in r["in"]:
 		n = mini(n, have(item) / r["in"][item])
 	if r.has("piece"):
@@ -146,7 +148,8 @@ func batch_max(id: String) -> int:
 
 ## Zúžení okna minihry pro dávku hotových kusů.
 func narrow_for(id: String, count: int) -> float:
-	return 1.0 if is_process(id) else maxf(0.5, 1.0 - BATCH_NARROW * (count - 1))
+	var n := 1.0 if is_process(id) else maxf(0.5, 1.0 - BATCH_NARROW * (count - 1))
+	return n * (1.1 if Hero.has_perk("steady_hand") else 1.0)  # Pevná ruka: okno o 10 % širší
 
 
 func bonus_chance(stat: String) -> float:
@@ -154,7 +157,26 @@ func bonus_chance(stat: String) -> float:
 
 
 func master_chance() -> float:
-	return clampf(MASTER_BASE + BONUS_PER_POINT * maxi(0, Hero.mod("int")), 0.0, BONUS_CAP)
+	return clampf(MASTER_BASE + BONUS_PER_POINT * maxi(0, Hero.mod("int")), 0.0, BONUS_CAP) + (0.1 if Hero.has_perk("master_touch") else 0.0)
+
+
+## Mistr řemesla: Mistrovské dílo už od přesnosti 90 %.
+func master_acc() -> float:
+	return 0.9 if Hero.has_perk("master_touch") else MASTER_ACC
+
+
+## Zkušený učeň: recepty nad úrovní jen +3 % za úroveň a suroviny se zničí až od 5 nad.
+func gap_step() -> float:
+	return 3.0 if Hero.has_perk("apprentice") else GAP_STEP
+
+
+func gap_ruin() -> int:
+	return GAP_RUIN + (1 if Hero.has_perk("apprentice") else 0)
+
+
+## Mistr dílny: Dobrá od úrovně řemesla 4.
+func good_level() -> int:
+	return 4 if Hero.has_perk("workshop_master") else GOOD_LEVEL
 
 
 ## Šance bonusů, které u receptu platí: [klíč textu, šance 0 až 1].
@@ -216,11 +238,17 @@ func finish(id: String, accuracy: float, count := 1, rein := "") -> Dictionary:
 		used[item] = ins[item] * made
 		Village.take(_any(item) if item == "rat_steak" else item, used[item])
 	Hero.c.energy -= ENERGY
+	var free := Hero.has_perk("quick_start") and Hero.perk_day != Day.day  # Rychlá práce: první krok dne bez energie
+	if free:
+		Hero.c.energy += ENERGY
+		Hero.perk_day = Day.day
 	var q := quality_of(accuracy, gap(id))
 	var xp0: int = Hero.craft_sub.get(sub_of(id), Hero.craft_xp) if not Hero.craft_sub.is_empty() else Hero.craft_xp
 	var lvl0 := level_for(id)
-	var out := {"quality": q, "count": made, "wanted": count, "accuracy": accuracy, "bonus": [], "used": used, "energy": ENERGY, "pieces": []}
-	if gap(id) >= GAP_RUIN and q <= 3:  # příliš náročný recept: suroviny přijdou vniveč (rozhodl uživatel 10. 12. 2026)
+	var out := {"quality": q, "count": made, "wanted": count, "accuracy": accuracy, "bonus": [], "used": used, "energy": 0 if free else ENERGY, "pieces": []}
+	if free:
+		out.bonus.append(tr("PERK_QUICK_START_DONE"))
+	if gap(id) >= gap_ruin() and q <= 3:  # příliš náročný recept: suroviny přijdou vniveč (rozhodl uživatel 10. 12. 2026)
 		_xp(id, 1)
 		out.ruined = true
 		out.item = r.piece if r.has("piece") else r.get("food_out", r.get("out", {"rat_steak_1": 1}).keys()[0])
@@ -228,7 +256,7 @@ func finish(id: String, accuracy: float, count := 1, rein := "") -> Dictionary:
 		out.xp = 1
 		out.level = level_for(id) if level_for(id) > lvl0 else 0
 		return out
-	if rng.randf() < bonus_chance("int"):  # Hladký krok
+	if not free and rng.randf() < bonus_chance("int"):  # Hladký krok
 		Hero.c.energy += ENERGY
 		out.energy = 0
 		out.bonus.append(tr("CRAFT_BONUS_SMOOTH_DONE"))
@@ -243,7 +271,7 @@ func finish(id: String, accuracy: float, count := 1, rein := "") -> Dictionary:
 		Inventory.add(out.item)
 		_xp(id, 2)
 	elif r.has("piece"):
-		if q == Gear.NORMAL and accuracy >= MASTER_ACC and (Hero.craft_sub.is_empty() or level_for(id) >= GOOD_LEVEL) and rng.randf() < master_chance():  # Mistrovské dílo
+		if q == Gear.NORMAL and accuracy >= master_acc() and (Hero.craft_sub.is_empty() or level_for(id) >= good_level()) and rng.randf() < master_chance():  # Mistrovské dílo
 			q += 1
 			out.quality = q
 			out.bonus.append(tr("CRAFT_BONUS_MASTER_DONE"))
@@ -422,7 +450,7 @@ func repair(uid: int, accuracy: float) -> bool:
 	if not Inventory.remove(mat):
 		return false
 	Hero.c.energy -= ENERGY
-	Gear.repair(uid, Quests.status("q_v3") == "done", accuracy)
+	Gear.repair(uid, Quests.status("q_v3") == "done", accuracy, Hero.has_perk("mender"))  # Opravář: maximum neklesne
 	if not Hero.craft_sub.is_empty():  # kapitola 2: oprava dá 1 zkušenost řemeslu kusu (kůže a látka Šití, měď Kování)
 		Hero.add_sub_xp(sub_of(p.id), 1)
 	if p.id == "cloth_cap" and accuracy * 100.0 >= 55.0:

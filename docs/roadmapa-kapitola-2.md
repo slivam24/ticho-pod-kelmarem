@@ -35,8 +35,9 @@ Podkategorie (Činění, Šití, Kování, Vaření, Alchymie, Truhlařství, Ka
   - Recept nad úrovní: prahy +5 % za bod rozdílu, Slabá od 4 nad úrovní zničí suroviny.
   - Denní vstup do dílny 4 zl nebo 3 dřeva, zdarma od 40 u výrobců. Krumpáče a sekery nezničitelné. Truhlařství učí kovář. Šamanská hůl až v kapitole 3.
 - **Hotovo (10. 12. 2026):** řemesla Činění, Šití, Kování a Vaření s převodem z kapitoly 1, zkušenosti řemeslu a polovina celkové Výrobě, obtížnost receptů nad úrovní a zkažené suroviny, Dobrá od úrovně řemesla 6, záporné efekty kvality, koželužna a krejčovství, pec v hostinci, denní vstup za zlaťáky, řemesla na obrazovce Staty, krb v hájovně (jednoduché Vaření zdarma), oprava dá 1 zkušenost řemeslu kusu. Pravidla v inventar-a-vyroba (Výroba v kapitole 2).
+- **Hotovo (10. 12. 2026, strom voleb):** Výroba 3, 5, 7 a 9, dvě schopnosti na úroveň (inventar-a-vyroba).
 - **Hotovo (10. 12. 2026, výztuž):** druhý slot materiálu u kožených kusů (drát, plát, hadr), měděný plát.
-- **Zbývá:** ozdoba (třetí slot) s jádry, nové tiery (bronz, silná kůže, plátno), Alchymie, Truhlařství a Kamenictví u učitelů, nářadí, sekyra a Kácení (s lesem v K2-M5), placení dřevem, strom voleb Výroby.
+- **Zbývá:** ozdoba (třetí slot) s jádry, nové tiery (bronz, silná kůže, plátno), Alchymie, Truhlařství a Kamenictví u učitelů, nářadí, sekyra a Kácení (s lesem v K2-M5), placení dřevem.
 - **Rozhodnuto (uživatel 10. 12. 2026):** Zmetek a Špatná bez denního stropu zkušeností, hodnota kusu = 2 × cena všech surovin (třetí slot se přičte), pracovní stůl v hájovně bez poplatku.
 
 ## K2-M4 Šaman

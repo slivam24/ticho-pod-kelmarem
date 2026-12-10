@@ -63,6 +63,8 @@ func open() -> void:
 	_row(tr("STATS_CRAFT") % Hero.craft_level(), "craft")
 	for k in Hero.craft_sub:  # kapitola 2: řemesla pod celkovou Výrobou
 		_row(tr("STATS_SUB") % [tr("CRAFT_SUB_" + k.to_upper()), Hero.sub_level(k)], "sub_" + k)
+	for lvl in Hero.craft_perks:  # zvolené schopnosti stromu Výroby
+		_row(tr("STATS_SUB") % [tr("PERK_" + Hero.craft_perks[lvl].to_upper()), lvl], "perk_" + Hero.craft_perks[lvl])
 	UiList.header(list, tr("STATS_H_REP"))
 	if Village.chapter == 2:  # vesnice: průměr nahoře, pod ním zapnuté skupiny (docs: další plány 9.2)
 		_row(tr("STATS_REP_VILLAGE") % Reputation.average(), "village")
@@ -120,6 +122,9 @@ func describe(key: String) -> String:
 			var need: int = Hero.CRAFT_XP[Hero.sub_level(k)] if Hero.sub_level(k) < Hero.CRAFT_XP.size() else -1
 			from = [tr("SRC_CRAFT") % [Hero.craft_sub[k], need] if need > 0 else tr("SRC_CRAFT_MAX")]
 			does = tr("STATS_DO_SUB")
+		_ when key.begins_with("perk_"):
+			from = [tr("SRC_PERK")]
+			does = tr("PERK_" + key.trim_prefix("perk_").to_upper() + "_DESC")
 		"staff", "inmates", "village", "mayor", "crafters", "merchants":
 			from = [tr("SRC_REP")]
 			does = tr("STATS_DO_" + key.to_upper())

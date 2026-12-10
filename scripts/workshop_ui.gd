@@ -243,6 +243,7 @@ func _refresh() -> void:
 			_table_repairs()
 			_orders()
 		_:
+			_perk_choice()
 			_recipes()
 			_salvage_list()
 	if not UiList.keep($Scroll, list, index, scroll_value):
@@ -298,6 +299,23 @@ func deliver_order(id: String) -> bool:
 	return true
 
 
+## Strom voleb Výroby (kapitola 2): na dosažené úrovni 3, 5, 7 a 9 nabídne obě schopnosti, volba platí napořád.
+func _perk_choice() -> void:
+	var lvl := Hero.pending_perk()
+	if lvl == 0:
+		return
+	UiList.header(list, tr("PERK_H") % lvl)
+	for id in Hero.PERKS[lvl]:
+		_add(tr("PERK_" + id.to_upper()), pick_perk.bind(id), tr("PERK_" + id.to_upper() + "_DESC") + "\n" + tr("PERK_FOREVER"), "")
+
+
+func pick_perk(id: String) -> void:
+	if Hero.pick_perk(id):
+		Sound.sfx("level")
+		_refresh()
+		_say(tr("PERK_PICKED") % tr("PERK_" + id.to_upper()), Color(0.5, 1, 0.5))
+
+
 ## Recepty tohoto pracoviště, seskupené podle toho, co vyrobí.
 func _recipes() -> void:
 	var recipes := Craft.RECIPES.keys().filter(func(id): return Craft.listed(id) and Craft.made_at(id, station))
@@ -345,10 +363,10 @@ func gap_text(id: String) -> String:
 	var g := Craft.gap(id)
 	if g == 0:
 		return ""
-	var best := Gear.NORMAL if 80.0 + Craft.GAP_STEP * g <= 100.0 else 3
+	var best := Gear.NORMAL if 80.0 + Craft.gap_step() * g <= 100.0 else 3
 	var line := "
-" + tr("CRAFT_GAP") % [g, tr(Gear.QUALITY[best - 1].name), roundi(29 + Craft.GAP_STEP * g)]
-	return line + (" " + tr("CRAFT_GAP_RUIN") if g >= Craft.GAP_RUIN else "")
+" + tr("CRAFT_GAP") % [g, tr(Gear.QUALITY[best - 1].name), roundi(29 + Craft.gap_step() * g)]
+	return line + (" " + tr("CRAFT_GAP_RUIN") if g >= Craft.gap_ruin() else "")
 
 
 ## Náhled dávky a šance bonusů: "Dávka 2 z 3 (←/→): 2× Kůže, 1 energie".

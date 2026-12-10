@@ -12,6 +12,9 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech. (Prvních pár vět při propuštění 9. 12. 2026.)
 
+**Kapitola 2, strom voleb Výroby (uživatel 10. 12. 2026: „nějak to vymysli a vytvoř, poté doladíme“)**
+- Vymyslel Claude, zatím: 3 Pevná ruka / Rychlé ruce, 5 Rychlá práce / Dílenská známost, 7 Mistr řemesla / Zkušený učeň, 9 Mistr dílny / Opravář. Proč: původní kandidáti z plánů (Šetrné zpracování, Kvalita před množstvím, oprava −5 %) se překrývali s Bez odpadu, s Charismou u prodeje a s V3. Volí se v dílně, platí napořád, jen v kapitole 2. Hrdina z kapitoly 1 s Výrobou 5 až 7 volí hned po příchodu dvakrát nebo třikrát.
+
 **Kapitola 2, výztuž (K2-M3, uživatel 10. 12. 2026)**
 - Druhý slot materiálu jako výztuž kožených kusů hned se stávajícími surovinami: měděný drát Obrana +1 a Obratnost −1, hadr mana +1 a Obrana −1 (návrh Claude, schválil uživatel), **měděný plát** Obrana +2 a Obratnost −2 (nápad uživatele). Plát ze 2 cihel na kovadlině, Kování 3. Rozhodl Claude, zatím: 1 kus výztuže na kus, varianty jako samostatné řádky v dílně, výztuž jen u kožených kusů. Ozdoba až s jádry.
 

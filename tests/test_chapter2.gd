@@ -101,6 +101,22 @@ func _initialize() -> void:
 		if x.q == 6:
 			gear.owned.erase(x)
 
+	# Strom voleb Výroby: Výroba 5 nabídne nejdřív úroveň 3, pak 5
+	check(hero.pending_perk() == 3 and not hero.pick_perk("regular"), "čeká volba úrovně 3, cizí volba nejde")
+	inv.add("copper_brick", 9, true)
+	var b0: int = craft.batch_max("draw")
+	check(hero.pick_perk("quick_hands") and craft.batch_max("draw") == b0 + 1 and hero.pending_perk() == 5, "Rychlé ruce: dávka +1, čeká úroveň 5")
+	check(hero.pick_perk("regular") and village.fee() == 0 and hero.pending_perk() == 0, "Dílenská známost: vstup zdarma")
+	hero.craft_perks.erase(5)
+	hero.craft_perks[5] = "quick_start"
+	var e0: int = hero.c.energy
+	inv.add("copper_brick", 1, true)
+	res = craft.finish("draw", 1.0)
+	check(res.energy == 0 and hero.c.energy == e0, "Rychlá práce: první krok dne bez energie")
+	res = craft.finish("draw", 1.0)
+	check(res.energy == 1 or res.bonus.size() > 0, "druhý krok už stojí energii (nebo Hladký krok)")
+	hero.craft_perks = {}
+
 	# Denní vstup do kovárny: 4 zl jednou za den, podruhé zdarma
 	main.load_map("res://scenes/maps/kovarna.tscn", Vector2i(2, 2))
 	inv.gold = 10

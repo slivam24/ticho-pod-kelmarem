@@ -849,6 +849,27 @@ STATS_MINING,Těžba %d
 STATS_ZONE,Zóna těžby %d %%
 STATS_CRAFT,Výroba %d
 STATS_SUB,"   %s %d"
+SRC_PERK,"volba stromu Výroby (číslo je úroveň, na které padla)"
+PERK_H,"Volba Výroby, úroveň %d (vyber jednu):"
+PERK_FOREVER,"Volba platí napořád."
+PERK_PICKED,"Zvoleno: %s."
+PERK_STEADY_HAND,Pevná ruka
+PERK_STEADY_HAND_DESC,"Okno všech miniher výroby je o 10 % širší."
+PERK_QUICK_HANDS,Rychlé ruce
+PERK_QUICK_HANDS_DESC,"Dávka výroby je o 1 kus větší (zpracování i hotové kusy)."
+PERK_QUICK_START,Rychlá práce
+PERK_QUICK_START_DONE,"Rychlá práce: první krok dne bez energie."
+PERK_QUICK_START_DESC,"První krok výroby každý den nestojí energii."
+PERK_REGULAR,Dílenská známost
+PERK_REGULAR_DESC,"Denní vstup do cizích dílen je zdarma."
+PERK_MASTER_TOUCH,Mistr řemesla
+PERK_MASTER_TOUCH_DESC,"Mistrovské dílo má o 10 % větší šanci a padá už od přesnosti 90 %."
+PERK_APPRENTICE,Zkušený učeň
+PERK_APPRENTICE_DESC,"Recepty nad úrovní zpřísní prahy jen o 3 % za úroveň a suroviny zkazí až od 5 nad úrovní."
+PERK_WORKSHOP_MASTER,Mistr dílny
+PERK_WORKSHOP_MASTER_DESC,"Kvalita Dobrá už od úrovně řemesla 4."
+PERK_MENDER,Opravář
+PERK_MENDER_DESC,"Oprava u stolu nesníží maximum odolnosti."
 STATS_DO_CRAFT_K2,"Okno miniher a velikost dávek. Roste o polovinu zkušeností z každého řemesla."
 STATS_DO_SUB,"Recepty tohoto řemesla: jak těžké jsou a jakou nejlepší kvalitu dají (Dobrá od 6)."
 STATS_REP_STAFF,Stráže %+d
