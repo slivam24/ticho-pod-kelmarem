@@ -6,8 +6,54 @@ extends Node
 const XP_TABLE := [0, 5, 15, 30, 50, 75, 105, 140, 180, 225]
 const BASE_MODS := {"sil": 1, "obr": 2, "odl": 2, "int": 0, "mdr": 3, "cha": 0}
 ## Schopnosti hrdiny v pořadí nabídky. Hrdina začíná jen s Úderem, ostatní se odemykají (docs: Schopnosti hrdiny).
-const ABILITY_ORDER := ["strike", "cure", "meditate", "lightning_bolt", "thunderstorm"]
-const LOADOUT_SIZE := 4  ## do boje se berou nejvýš 4 schopnosti
+const ABILITY_ORDER := ["strike", "cure", "meditate", "lightning_bolt", "thunderstorm", "water_jet_1", "water_jet_2", "water_jet_3", "stone_shot_1", "stone_shot_2", "stone_shot_3"]
+const LOADOUT_SIZE := 4  ## do boje se berou nejvýš 4 schopnosti, po šamanské zkoušce 6 (loadout_size)
+
+## Šamanský strom (kapitola 2, docs: dalsi-plany 4): větev se otevře setkáním s elementálem u Valka, stupně 1 až 3.
+## Body: 1 za každou úroveň od 2 a body z úkolů (tree_bonus). První stupeň stojí 2, další 1.
+const BRANCH_SKILL := {"water": "water_jet_", "earth": "stone_shot_"}
+var branches := {}  ## živel -> stupeň (0 = otevřená, bez bodu)
+var tree_bonus := 0
+var dragon := false  ## po šamanské zkoušce: drak a 6 slotů
+
+
+func loadout_size() -> int:
+	return 6 if dragon else LOADOUT_SIZE
+
+
+func tree_spent() -> int:
+	var n := 0
+	for e in branches:
+		n += 0 if branches[e] == 0 else 1 + branches[e]
+	return n
+
+
+func tree_points() -> int:
+	return maxi(0, level() - 1) + tree_bonus - tree_spent()
+
+
+func raise_cost(e: String) -> int:
+	return 2 if branches.get(e, 0) == 0 else 1
+
+
+func can_raise(e: String) -> bool:
+	return branches.has(e) and branches[e] < 3 and tree_points() >= raise_cost(e)
+
+
+## Posílí větev: nový stupeň nahradí schopnost předchozího v odemčených i v boji.
+func raise(e: String) -> bool:
+	if not can_raise(e):
+		return false
+	var old: String = BRANCH_SKILL[e] + str(branches[e])
+	branches[e] += 1
+	var id: String = BRANCH_SKILL[e] + str(branches[e])
+	if old in unlocked:
+		unlocked[unlocked.find(old)] = id
+		if old in c.abilities:
+			c.abilities[c.abilities.find(old)] = id
+	else:
+		unlock(id)
+	return true
 
 var c: Combatant
 var xp := 0
@@ -33,6 +79,9 @@ func reset(keep_gear := false) -> void:
 	mining_xp = 0
 	craft_xp = 0
 	craft_sub = {}
+	branches = {}
+	tree_bonus = 0
+	dragon = false
 	wood_xp = 0
 	craft_perks = {}
 	perk_day = -1
@@ -127,7 +176,7 @@ func _recompute() -> void:
 
 
 func to_save() -> Dictionary:
-	return {"hp": c.hp, "energy": c.energy, "mana": c.mana, "xp": xp, "points": points, "loadout": c.abilities, "mining_xp": mining_xp, "craft_xp": craft_xp, "craft_sub": craft_sub, "wood_xp": wood_xp, "craft_perks": craft_perks, "perk_day": perk_day, "temp": temp, "unlocked": unlocked, "meditated": c.meditated, "casts": c.casts}
+	return {"hp": c.hp, "energy": c.energy, "mana": c.mana, "xp": xp, "points": points, "loadout": c.abilities, "mining_xp": mining_xp, "craft_xp": craft_xp, "craft_sub": craft_sub, "branches": branches, "tree_bonus": tree_bonus, "dragon": dragon, "wood_xp": wood_xp, "craft_perks": craft_perks, "perk_day": perk_day, "temp": temp, "unlocked": unlocked, "meditated": c.meditated, "casts": c.casts}
 
 
 ## null = starší uložená hra bez hrdiny (platí, hrdina začne s plnými zdroji).
@@ -159,6 +208,12 @@ func load_state(d) -> void:
 			craft_perks[int(lvl)] = str(perks[lvl])
 	perk_day = int(d.get("perk_day", -1))
 	wood_xp = maxi(int(d.get("wood_xp", 0)), 0)
+	if d.get("branches") is Dictionary:
+		for e in d.branches:
+			if BRANCH_SKILL.has(e):
+				branches[e] = clampi(int(d.branches[e]), 0, 3)
+	tree_bonus = maxi(int(d.get("tree_bonus", 0)), 0)
+	dragon = d.get("dragon", false) == true
 	var sub = d.get("craft_sub", {})
 	if sub is Dictionary:
 		for k in CRAFTS:
@@ -183,7 +238,7 @@ func load_state(d) -> void:
 	# Výběr do boje: jen známé schopnosti, nejvýš 4. Prázdný (nebo starší uložená hra) = výchozí.
 	var loadout: Array[String] = []
 	for id in d.get("loadout", []):
-		if id in known() and not id in loadout and loadout.size() < LOADOUT_SIZE:
+		if id in known() and not id in loadout and loadout.size() < loadout_size():
 			loadout.append(id)
 	if not loadout.is_empty():
 		c.abilities = loadout
@@ -203,7 +258,7 @@ func unlock(id: String) -> bool:
 	if not ABILITY_ORDER.has(id) or id in unlocked:
 		return false
 	unlocked.append(id)
-	if c.abilities.size() < LOADOUT_SIZE:
+	if c.abilities.size() < loadout_size():
 		c.abilities.append(id)
 	return true
 
@@ -216,7 +271,7 @@ func toggle_loadout(id: String) -> bool:
 			return false
 		c.abilities.erase(id)
 		return true
-	if not id in known() or c.abilities.size() >= LOADOUT_SIZE:
+	if not id in known() or c.abilities.size() >= loadout_size():
 		return false
 	c.abilities.append(id)
 	return true

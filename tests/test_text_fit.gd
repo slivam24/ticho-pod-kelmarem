@@ -158,6 +158,7 @@ func _initialize() -> void:
 	hero.points = {"cha": 10, "int": 10, "mdr": 10}  # šance 100 %, volby pro vysokou Inteligenci a Moudrost vidět
 	d.portrait = load("res://assets/own/lubor/Faceset.png")
 	for set in [quests_choices(quests, "q_sick", false), quests_choices(quests, "q_dispute"), quests_choices(quests, "q_package"), quests_choices(quests, "q_dungeon"), quests_choices(quests, "q_trace"), quests_choices(quests, "q_s1"), quests_choices(quests, "q_s4"), quests_choices(quests, "q_s5"), quests_choices(quests, "q_pests"),
+			PackedStringArray([tr("E1_TITLE"), tr("E2_TITLE"), "VALEK_TREE", "VALEK_BYE"]), PackedStringArray([tr("VALEK_RAISE") % [tr("ELEM_WATER"), 3, 1], tr("VALEK_RAISE") % [tr("ELEM_EARTH"), 3, 1], "VALEK_BYE"]), PackedStringArray(["MAT_MEDITATE", "MAT_VALEK", "MAT_DRAGON_AWAY", "MAT_LEAVE"]),
 			load("res://scripts/field_events.gd").choices("fe_beg"), load("res://scripts/field_events.gd").choices("fe_lost"), root.get_node("Reputation").event_choices("ev_injured")]:
 		if set.is_empty():
 			failed = true
@@ -301,6 +302,19 @@ func _initialize() -> void:
 	main.character.open("stats")
 	await sweep(main.character, "postava kapitoly 2")
 	main.character.hide()
+	var hero2 = root.get_node("Hero")  # šaman po zkoušce: 6 schopností v boji i na záložce
+	hero2.dragon = true
+	hero2.unlocked.append_array(["water_jet_3", "stone_shot_3"])
+	hero2.c.abilities.assign(["strike", "cure", "lightning_bolt", "thunderstorm", "water_jet_3", "stone_shot_3"])
+	main.character.open("abilities")
+	await sweep(main.character, "schopnosti šamana")
+	main.character.hide()
+	main.battle_ui.start(Battle.new([hero2.c], [Combatant.from_enemy("stone_shadow")]))
+	await process_frame
+	main.battle_ui._ability_menu()
+	await process_frame
+	check_fit(main.battle_ui, "boj se 6 schopnostmi")
+	main.battle_ui.hide()
 	for id in ["potion_healing", "potion_energy", "glow_tonic", "mushroom_brew", "tanned_leather", "copper_wire"]:
 		village.chest[id] = 99
 		root.get_node("Inventory").add(id, 99, true)

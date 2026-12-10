@@ -152,7 +152,7 @@ func new_chapter2() -> void:
 	for id in Quests.RELEASE_QUESTS:  # kapitola 1 dohraná (bez odměn, ty dává hrdina níž)
 		Quests.state[id] = {"status": "done", "progress": Quests.QUESTS[id].count, "since": 0, "flags": {}}
 	Quests._flags("q_dungeon").released = true
-	for id in Hero.ABILITY_ORDER:
+	for id in Hero.ABILITY_ORDER.slice(0, 5):  # schopnosti kapitoly 1, elementálové až u Valka
 		Hero.unlock(id)
 	Hero.xp = Hero.XP_TABLE[PREPARED.level - 1]
 	Hero.points = PREPARED.points.duplicate()
@@ -730,6 +730,9 @@ func sleep_in_bed() -> void:
 
 
 func meditate() -> void:
+	if Village.chapter == 2:
+		await _mat()
+		return
 	var c := Hero.c
 	var before := [c.mana, c.energy]
 	if Day.meditate():
@@ -861,6 +864,8 @@ func talk_to(npc: Npc) -> void:
 		await _workshop(npc)
 		return
 	if Village.chapter == 2 and Village.TEACH.has(npc.speaker) and await _teacher(npc.speaker):
+		return
+	if Village.chapter == 2 and npc.speaker == "NPC_VALEK" and not await _valek2(npc):
 		return
 	if npc.takes_tails and (Inventory.count("rat_tail") > 0 or Inventory.count("big_rat_tail") > 0):
 		var big := Inventory.count("big_rat_tail")
@@ -1141,6 +1146,9 @@ func open_station(spot: Spot) -> void:
 	if spot.station == "tree":
 		await chop_tree(spot)
 		return
+	if spot.station == "well":
+		draw_water()
+		return
 	player.busy = true
 	if not await _station_fee():
 		player.busy = false
@@ -1169,6 +1177,167 @@ func chop_tree(spot: Spot) -> void:
 	var before := Hero.wood_level()
 	Hero.wood_xp += wood
 	hud.show_message(tr("CHOP_WOOD") % wood + ("  " + tr("CHOP_LEVEL") % Hero.wood_level() if Hero.wood_level() > before else ""))
+
+
+## Podložka v kapitole 2 (K2-M4): meditace (s předmětem úkolu vize elementálu nebo zkouška), zjevení Valka, drak.
+const E_QUESTS := ["q_e_water", "q_e_earth", "q_e_trial"]
+const VISIONS := {"water": ["q_e_water", "well_water", "SPIRIT_WATER"], "earth": ["q_e_earth", "cut_stone", "SPIRIT_EARTH"]}
+var dragon_pet: DragonPet
+
+
+func _mat() -> void:
+	player.busy = true
+	var keys := PackedStringArray(["MAT_MEDITATE", "MAT_VALEK"])
+	var acts := ["meditate", "valek"]
+	if Hero.dragon:
+		keys.append("MAT_DRAGON_AWAY" if dragon_pet else "MAT_DRAGON")
+		acts.append("dragon")
+	keys.append("MAT_LEAVE")
+	acts.append("leave")
+	dialog.start("", PackedStringArray(["MAT_ASK"]), keys)
+	var i: int = await dialog.chosen
+	await _settle()
+	player.busy = true
+	match acts[i] if i >= 0 and i < acts.size() else "leave":
+		"meditate":
+			await _meditate2()
+		"valek":
+			await summon_valek()
+		"dragon":
+			await toggle_dragon()
+	player.busy = false
+
+
+## Meditace: s vodou ze studny nebo opracovaným kamenem při úkolu přijde elementál, při zkoušce boj ve vizi.
+func _meditate2() -> void:
+	var c := Hero.c
+	var before := [c.mana, c.energy]
+	var rested := Day.meditate()
+	for e in VISIONS:
+		var v: Array = VISIONS[e]
+		if Quests.wants(v[0]) and Inventory.count(v[1]) > 0:
+			Inventory.remove(v[1], 1)
+			dialog.start(v[2], PackedStringArray(["VISION_%s_1" % e.to_upper(), "VISION_%s_2" % e.to_upper(), "VISION_%s_3" % e.to_upper()]))
+			await dialog.finished
+			Quests.report("vision_" + e)
+			hud.show_message(tr("VISION_DONE"))
+			return
+	if Quests.wants("q_e_trial"):
+		await shadow_trial()
+		return
+	hud.show_message(tr("DAY_MEDITATED") % [c.mana - before[0], c.energy - before[1]] if rested else tr("DAY_NO_MEDITATION"))
+
+
+## Šamanská zkouška: boj s Kamenným stínem ve vizi. Je to vize, takže prohra nebere rudu a hrdina se probudí na podložce.
+const TRIAL_COST := 2  ## energie za nepovedenou zkoušku
+
+
+func shadow_trial() -> void:
+	dialog.start("NPC_VALEK", PackedStringArray(["TRIAL_1", "TRIAL_2", "TRIAL_3"]))
+	await dialog.finished
+	var hp_before: int = Hero.c.hp
+	var battle := Battle.new([Hero.c], [Combatant.from_enemy("stone_shadow")], fixed_rng)
+	Sound.music("boss")
+	battle_ui.start(battle)
+	var outcome: String = await battle_ui.ended
+	map_music()
+	Hero.c.hp = maxi(Hero.c.hp, mini(hp_before, Hero.c.max_hp)) if outcome != "won" else Hero.c.hp
+	if outcome == "won":
+		Quests.report("shadow_won")
+		Hero.add_xp(battle.xp_gain)
+		dialog.start("", PackedStringArray(["TRIAL_WON_1", "TRIAL_WON_2", "TRIAL_WON_3"]))
+		await dialog.finished
+		if Hero.pending_points() > 0:
+			level_up.open()
+			await level_up.done
+		return
+	Hero.c.hp = maxi(1, hp_before)
+	Hero.c.energy = maxi(1, Hero.c.energy - TRIAL_COST)
+	dialog.start("", PackedStringArray(["TRIAL_LOST"]))
+	await dialog.finished
+
+
+## Valek se zjeví nad podložkou: nabídne úkoly šamanské cesty a posílení stromu.
+func summon_valek() -> void:
+	var v: Npc = load("res://scenes/npc.tscn").instantiate()
+	v.speaker = "NPC_VALEK"
+	v.sprite = load("res://assets/own/valek/SpriteSheet.png")
+	v.faceset = load("res://assets/own/valek/Faceset.png")
+	v.position = Vector2(player.cell + player.facing) * TILE
+	v.modulate = Color(0.75, 0.9, 1.0, 0.7)  # zjevení
+	map.add_child(v)
+	await talk_to(v)
+	if dialog.visible:
+		await dialog.finished
+	await _settle()
+	if is_instance_valid(v):
+		v.queue_free()
+
+
+## Valkova nabídka u podložky. True = rozhovor pokračuje vybraným úkolem.
+func _valek2(npc: Npc) -> bool:
+	var keys := PackedStringArray()
+	var acts := []
+	for id in E_QUESTS:
+		if Quests.is_complete(id) or Quests.status(id) == "active" or (Quests.status(id) == "new" and Quests.available(id, npc.speaker)):
+			keys.append(tr(Quests.QUESTS[id].title))
+			acts.append(id)
+	if Hero.branches.values().any(func(t): return t < 3):
+		keys.append("VALEK_TREE")
+		acts.append("tree")
+	keys.append("VALEK_BYE")
+	acts.append("bye")
+	dialog.start(npc.speaker, PackedStringArray([tr("VALEK_HELLO") % Hero.tree_points()]), keys)
+	var i: int = await dialog.chosen
+	var a: String = acts[i] if i >= 0 and i < acts.size() else "bye"
+	if a.begins_with("q_"):
+		npc.quests = PackedStringArray([a])
+		npc.quest_id = a
+		await _settle()
+		player.busy = true
+		return true
+	if a == "tree":  # posílení větve: podnabídka, aby se volby vešly
+		var raise := PackedStringArray()
+		var els := []
+		for e in Hero.branches:
+			if Hero.branches[e] < 3:
+				raise.append(tr("VALEK_RAISE") % [tr("ELEM_" + e.to_upper()), Hero.branches[e] + 1, Hero.raise_cost(e)])
+				els.append(e)
+		raise.append("VALEK_BYE")
+		dialog.start(npc.speaker, PackedStringArray([tr("VALEK_HELLO") % Hero.tree_points()]), raise)
+		var j: int = await dialog.chosen
+		if j >= 0 and j < els.size():
+			var e: String = els[j]
+			dialog.start(npc.speaker, PackedStringArray([tr("VALEK_RAISED") % [tr("ELEM_" + e.to_upper()), Hero.branches[e] + 1] if Hero.raise(e) else "VALEK_NO_POINTS"]))
+		else:
+			dialog.start(npc.speaker, PackedStringArray(["VALEK_BYE_LINE"]))
+		return false
+	dialog.start(npc.speaker, PackedStringArray(["VALEK_BYE_LINE"]))
+	return false
+
+
+## Drak: vyvolání (chodí za hrdinou a promluví) nebo návrat do odrazu.
+func toggle_dragon() -> void:
+	if dragon_pet:
+		dragon_pet.queue_free()
+		dragon_pet = null
+		dialog.start("", PackedStringArray(["DRAGON_AWAY"]))
+	else:
+		dragon_pet = DragonPet.new()
+		dragon_pet.target = player
+		dragon_pet.position = player.position
+		add_child(dragon_pet)
+		dialog.start("DRAGON_NAME", PackedStringArray(["DRAGON_HELLO", "DRAGON_TALK_%d" % (1 + Day.day % 3)]))
+	await dialog.finished
+
+
+## Studna na návsi: voda pro úkol Hlas vody.
+func draw_water() -> void:
+	if Quests.wants("q_e_water") and Inventory.count("well_water") == 0:
+		Inventory.add("well_water", 1, true)
+		hud.show_message(tr("WELL_DRAWN"))
+	else:
+		hud.show_message(tr("WELL_NOTHING"))
 
 
 ## Učitel řemesla (kapitola 2, Village.TEACH): lekce a sada na stůl. True = rozhovor skončil nákupem.

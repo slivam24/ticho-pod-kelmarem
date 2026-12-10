@@ -26,56 +26,65 @@ shop = true
 sprite = ExtResource("s_OldMan3")
 faceset = ExtResource("f_OldMan3")
 
-[node name="Warp" type="Node2D" parent="." unique_id=502541712]
+[node name="Warp" type="Node2D" parent="." unique_id=1840433829]
 position = Vector2(112, 96)
 script = ExtResource("2_blso2")
 target_map = "res://scenes/maps/obchod.tscn"
 target_cell = Vector2i(4, 6)
 metadata/generated = true
 
-[node name="Warp2" type="Node2D" parent="." unique_id=800747801]
+[node name="Warp2" type="Node2D" parent="." unique_id=188642964]
 position = Vector2(304, 96)
 script = ExtResource("2_blso2")
 target_map = "res://scenes/maps/radnice.tscn"
 target_cell = Vector2i(5, 7)
 metadata/generated = true
 
-[node name="Warp3" type="Node2D" parent="." unique_id=287621701]
+[node name="Warp3" type="Node2D" parent="." unique_id=563233640]
 position = Vector2(496, 96)
 script = ExtResource("2_blso2")
 target_map = "res://scenes/maps/hostinec.tscn"
 target_cell = Vector2i(6, 7)
 metadata/generated = true
 
-[node name="Warp4" type="Node2D" parent="." unique_id=1543239155]
+[node name="Warp4" type="Node2D" parent="." unique_id=1378372297]
 position = Vector2(80, 304)
 script = ExtResource("2_blso2")
 target_map = "res://scenes/maps/hajovna.tscn"
 target_cell = Vector2i(4, 6)
 metadata/generated = true
 
-[node name="Warp5" type="Node2D" parent="." unique_id=1389760997]
+[node name="Warp5" type="Node2D" parent="." unique_id=399044708]
 position = Vector2(448, 288)
 script = ExtResource("2_blso2")
 target_map = "res://scenes/maps/kovarna.tscn"
 target_cell = Vector2i(5, 7)
 metadata/generated = true
 
-[node name="Warp6" type="Node2D" parent="." unique_id=196524193]
+[node name="Warp6" type="Node2D" parent="." unique_id=1367356667]
 position = Vector2(256, 304)
 script = ExtResource("2_blso2")
 target_map = "res://scenes/maps/kozeluzna.tscn"
 target_cell = Vector2i(5, 7)
 metadata/generated = true
 
-[node name="Warp7" type="Node2D" parent="." unique_id=979424008]
+[node name="Warp7" type="Node2D" parent="." unique_id=2105550020]
 position = Vector2(560, 336)
 script = ExtResource("2_blso2")
 target_map = "res://scenes/maps/bylinkarka.tscn"
 target_cell = Vector2i(4, 6)
 metadata/generated = true
 
-[node name="Station1" type="Node2D" parent="." unique_id=345247609 instance=ExtResource("3_kxfyl")]
+[node name="Station1" type="Node2D" parent="." unique_id=951775236 instance=ExtResource("3_kxfyl")]
+position = Vector2(352, 144)
+script = ExtResource("4_klkt0")
+action = "station"
+station = "well"
+width = 2
+height = 2
+metadata/generated = true
+
+[node name="Station2" type="Node2D" parent="." unique_id=158633519 instance=ExtResource("3_kxfyl")]
 position = Vector2(208, 128)
 script = ExtResource("4_klkt0")
 action = "station"
@@ -84,7 +93,7 @@ width = 2
 height = 2
 metadata/generated = true
 
-[node name="Station2" type="Node2D" parent="." unique_id=513828556 instance=ExtResource("3_kxfyl")]
+[node name="Station3" type="Node2D" parent="." unique_id=1253888125 instance=ExtResource("3_kxfyl")]
 position = Vector2(576, 256)
 script = ExtResource("4_klkt0")
 action = "station"

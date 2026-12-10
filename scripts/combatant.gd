@@ -24,11 +24,23 @@ var flee_dc := 10  ## obtížnost útěku před tímto nepřítelem (d20 + Obrat
 var meditated := false  ## dnes už použil Meditaci (první použití za den dá energii)
 var casts := {}  ## kolikrát použil schopnost (odemykání Bouře)
 var hits_taken := 0  ## zásahy, které dostal od posledního opotřebení vybavení
-var strike_sil := 0  ## Síla navíc při Úderu z krumpáče (zásah i poškození)
+var strike_sil := 0
+var elem := ""  ## živel nepřítele (slabina proti protilehlému)
+var resist := {}  ## odolnost nepřítele: živel -> podíl (0.5 = polovina)  ## Síla navíc při Úderu z krumpáče (zásah i poškození)
 
 
 func mod(stat: String) -> int:
 	return mods.get(stat, 0)
+
+
+## Odolnost proti živlu: vlastní (nepřítel) nebo nasazená schopnost toho živlu, platí nejvyšší.
+func resist_of(e: String) -> float:
+	var r: float = resist.get(e, 0.0)
+	for id in abilities:
+		var ab: Dictionary = CombatData.ABILITIES.get(id, {})
+		if ab.get("elem", "") == e:
+			r = maxf(r, ab.get("resist", 0.0))
+	return r
 
 
 func alive() -> bool:
@@ -52,4 +64,6 @@ static func from_enemy(id: String) -> Combatant:
 	c.abilities.assign(d.abilities)
 	c.xp = d.xp
 	c.flee_dc = d.get("flee_dc", 10)
+	c.elem = d.get("elem", "")
+	c.resist = d.get("resist", {})
 	return c

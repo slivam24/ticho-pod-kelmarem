@@ -184,6 +184,8 @@ static func ability_text(id: String) -> String:
 			lines.append(_t("HELP_DMG") % [ab.dice[0], ab.dice[1], add, str(avg(ab.dice, add)).replace(".", ",")])
 		"heal":
 			lines.append(_t("HELP_HEAL") % [ab.dice[0], ab.dice[1], add, str(avg(ab.dice, add)).replace(".", ",")])
+	if ab.has("resist"):  # elementál: odolnost, dokud je nasazený
+		lines.append(_t("HELP_RESIST") % [_t("ELEM_" + ab.elem.to_upper()), roundi(ab.resist * 100)])
 	if ABILITY_STAT.has(id):
 		lines.append(_t("HELP_GROWS") % _t("STAT_" + ABILITY_STAT[id].to_upper()))
 	if not id in Hero.unlocked:

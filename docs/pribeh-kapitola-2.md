@@ -38,6 +38,16 @@ Jména starosty, Elišky a kováře vymyslel Claude (zatím, lze změnit). Matě
 
 Suroviny prodává Eliška. Předměty k odevzdání se berou nejdřív z batohu, pak z truhly.
 
+## Šamanská cesta (K2-M4)
+
+- **Valek** do vesnice nepřijde. Hrdina ho zavolá na podložce v hájovně a zjeví se jako průsvitná postava. Nabízí úkoly šamanské cesty a posílení stromu.
+- **Hlas vody:** nabrat vodu ze studny na návsi vlastníma rukama a s ní meditovat. Ve vizi přijde vodní elementál a otevře větev vody (Vodní proud).
+- **Hlas země:** přinést kámen, který hrdina sám opracoval (Kamenictví u kameníka Hynka), a meditovat s ním. Přijde zemní elementál a otevře větev země (Kamenná střela).
+- **Šamanská zkouška** (po obou živlech): Valek vede hrdinu ve vizi k prameni pod Kelmarem, kde má uvidět svůj odraz. Místo něj z vody vystoupí **Kamenný stín**, pouto poskládané cizí rukou (země, Blesk ho bere jen napůl). Po vítězství zbyde černé lano z kořenů a z hladiny vystoupí malý **drak**, spirituální odraz hrdiny. Valek: někdo v okolí váže duchy násilím a o hrdinovi ví, o drakovi nemá nikomu říkat. Háček k temnému šamanovi a prokletým kamenům (K2-M6, K2-M7), kdo to je, zatím není rozhodnuté.
+- Prohra ve vizi nebere rudu ani den, stojí 2 energie a zkouška jde znovu. Odměna: 10 zk., 2 body do stromu, drak a 6 schopností do boje.
+- **Drak** se volá na podložce, chodí za hrdinou a občas něco řekne. Svícení v dole a ukazování bohaté žíly přijde s dolem (K2-M5), do boje až v kapitole 3.
+- **Strom:** 1 bod za každou úroveň od 2 (zpětně, hrdina z kapitoly 1 jich má hned několik) a body z úkolů. Větev se otevře setkáním, první stupeň stojí 2 body, druhý a třetí po 1. Vyšší stupeň nahradí schopnost nižšího (Vodní proud I až III, Kamenná střela I až III).
+
 ## Zakázky
 
 - Kovář: 2 hadrové rukavice, pak prsten Síly (výrobci).

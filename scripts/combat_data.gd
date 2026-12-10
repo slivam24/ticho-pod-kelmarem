@@ -10,9 +10,17 @@ const ENERGY_COST := 1  ## cena jednoho úderu při těžbě (platí jen pro tě
 const ABILITIES := {
 	"strike": {"name": "AB_STRIKE", "energy": 2, "kind": "attack", "stat": "sil", "acc": "int", "hit": -3, "dice": [2, 8], "add_mod": 2, "target": "enemy"},
 	"cure": {"name": "AB_CURE", "mana": 2, "cd": 1, "kind": "heal", "stat": "mdr", "dice": [2, 8], "add_mod": 1, "cleanse_from": 3, "target": "self"},
-	"lightning_bolt": {"name": "AB_LIGHTNING_BOLT", "mana": 2, "kind": "attack", "stat": "mdr", "acc": "int", "dice": [1, 8], "add_mod": 1, "target": "enemy"},
+	"lightning_bolt": {"name": "AB_LIGHTNING_BOLT", "mana": 2, "kind": "attack", "stat": "mdr", "acc": "int", "dice": [1, 8], "add_mod": 1, "target": "enemy", "elem": "air"},
 	"meditate": {"name": "AB_MEDITATE", "energy": 0, "cd": 4, "kind": "meditate", "mana_gain": 4, "energy_gain": 2, "target": "self"},
-	"thunderstorm": {"name": "AB_THUNDERSTORM", "mana": 5, "cd": 3, "kind": "save", "stat": "mdr", "save": "obr", "dice": [3, 8], "add_mod": 1, "target": "all_enemies"},
+	"thunderstorm": {"name": "AB_THUNDERSTORM", "mana": 5, "cd": 3, "kind": "save", "stat": "mdr", "save": "obr", "dice": [3, 8], "add_mod": 1, "target": "all_enemies", "elem": "air"},
+	## Elementálové (kapitola 2, docs: dalsi-plany 4): stupeň větve nahradí schopnost silnější, "resist" platí, dokud je nasazená.
+	"water_jet_1": {"name": "AB_WATER_JET_1", "mana": 2, "kind": "attack", "stat": "mdr", "acc": "int", "dice": [1, 6], "add_mod": 1, "target": "enemy", "elem": "water", "resist": 0.1},
+	"water_jet_2": {"name": "AB_WATER_JET_2", "mana": 2, "kind": "attack", "stat": "mdr", "acc": "int", "dice": [2, 6], "add_mod": 1, "target": "enemy", "elem": "water", "resist": 0.2},
+	"water_jet_3": {"name": "AB_WATER_JET_3", "mana": 3, "kind": "attack", "stat": "mdr", "acc": "int", "dice": [3, 6], "add_mod": 1, "target": "enemy", "elem": "water", "resist": 0.3},
+	"stone_shot_1": {"name": "AB_STONE_SHOT_1", "mana": 3, "kind": "attack", "stat": "mdr", "acc": "int", "dice": [1, 8], "add_mod": 1, "target": "enemy", "elem": "earth", "resist": 0.1},
+	"stone_shot_2": {"name": "AB_STONE_SHOT_2", "mana": 3, "kind": "attack", "stat": "mdr", "acc": "int", "dice": [2, 8], "add_mod": 1, "target": "enemy", "elem": "earth", "resist": 0.2},
+	"stone_shot_3": {"name": "AB_STONE_SHOT_3", "mana": 4, "kind": "attack", "stat": "mdr", "acc": "int", "dice": [3, 8], "add_mod": 1, "target": "enemy", "elem": "earth", "resist": 0.3},
+	"shadow_fist": {"name": "AB_SHADOW_FIST", "kind": "attack", "stat": "sil", "dice": [1, 8], "add_mod": 1, "target": "enemy", "elem": "earth"},
 	"bite": {"name": "AB_BITE", "kind": "attack", "stat": "obr", "dice": [1, 3], "target": "enemy"},
 	"big_bite": {"name": "AB_BITE", "kind": "attack", "stat": "obr", "dice": [1, 4], "add_mod": 1, "target": "enemy"},
 	"guardian_bite": {"name": "AB_BITE", "kind": "attack", "stat": "obr", "dice": [1, 6], "add_mod": 1, "target": "enemy"},
@@ -47,9 +55,24 @@ const ENEMIES := {
 		"sprite": "res://assets/ninja/actors/MouseBlack/SpriteSheet.png", "tint": Color(1.0, 0.7, 0.5),
 		"drops": {"big_rat_tail": 1.0, "rat_pelt": 1.0, "rat_meat": 0.8}},
 	## Boss: Krysí matka, síla podle Goblin Boss ze SRD (CR 1). Drtivé kousnutí stojí manu, pak drápy. Rozhodnuto 4. 12. 2026.
+	## Kamenný stín (šamanská zkouška, kapitola 2): stopa cizí vůle ve vizi, zemní, blesk ho skoro nebere.
+	"stone_shadow": {"name": "EN_STONE_SHADOW", "hp": 30, "defense": 2, "energy": 30, "mana": 0, "prof": 3,
+		"mods": {"sil": 3, "obr": 0, "odl": 3}, "abilities": ["shadow_fist"], "xp": 12, "flee_dc": 30,
+		"elem": "earth", "resist": {"air": 0.5}, "sprite": "res://assets/ninja/actors/Spirit/SpriteSheet.png", "tint": Color(0.55, 0.5, 0.45)},
 	"rat_mother": {"name": "EN_RAT_MOTHER", "hp": 40, "defense": 2, "energy": 30, "mana": 6, "prof": 3,
 		"mods": {"sil": 3, "obr": 2, "odl": 2}, "abilities": ["crushing_bite", "claw"], "xp": 15, "flee_dc": 14},
 }
+
+
+## Živly (docs: dalsi-plany 4.3): odolnost cíle ubere poškození, protilehlý živel cíle přidá 25 %.
+const OPPOSITE := {"water": "fire", "fire": "water", "earth": "air", "air": "earth"}
+const WEAK := 1.25
+
+
+static func elem_mult(elem: String, t: Combatant) -> float:
+	if elem == "":
+		return 1.0
+	return (1.0 - t.resist_of(elem)) * (WEAK if t.elem != "" and OPPOSITE.get(elem) == t.elem else 1.0)
 
 
 ## Útok (uživatel 9. 12. 2026): zásah d20 + vlastnost zásahu + dovednost + "hit" >= HIT_BASE + Obratnost cíle (1 vždy mine, 20 vždy trefí),

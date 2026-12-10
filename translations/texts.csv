@@ -67,6 +67,94 @@ STAT_INT,Inteligence
 STAT_MDR,Moudrost
 STAT_CHA,Charisma
 AB_LIGHTNING_BOLT,Blesk
+AB_WATER_JET_1,Vodní proud I
+AB_WATER_JET_2,Vodní proud II
+AB_WATER_JET_3,Vodní proud III
+AB_STONE_SHOT_1,Kamenná střela I
+AB_STONE_SHOT_2,Kamenná střela II
+AB_STONE_SHOT_3,Kamenná střela III
+AB_SHADOW_FIST,Kamenná pěst
+HELP_SRC_WATER_JET_1,vodní elementál a Moudrost
+HELP_SRC_WATER_JET_2,vodní elementál a Moudrost
+HELP_SRC_WATER_JET_3,vodní elementál a Moudrost
+HELP_SRC_STONE_SHOT_1,zemní elementál a Moudrost
+HELP_SRC_STONE_SHOT_2,zemní elementál a Moudrost
+HELP_SRC_STONE_SHOT_3,zemní elementál a Moudrost
+HELP_AB_WATER_JET_1,"Proud vody do jednoho nepřítele. Posílí se u Valka body ze stromu."
+HELP_AB_WATER_JET_2,"Silnější proud vody do jednoho nepřítele."
+HELP_AB_WATER_JET_3,"Plný proud vody do jednoho nepřítele."
+HELP_AB_STONE_SHOT_1,"Kamenná střela do jednoho nepřítele. Posílí se u Valka body ze stromu."
+HELP_AB_STONE_SHOT_2,"Těžší kamenná střela do jednoho nepřítele."
+HELP_AB_STONE_SHOT_3,"Balvan do jednoho nepřítele."
+HELP_RESIST,"Dokud je nasazená: odolnost proti živlu %s %d %%."
+EN_STONE_SHADOW,Kamenný stín
+LOG_RESIST,"%s odolává."
+LOG_WEAK,"%s je proti tomu slabý."
+ELEM_WATER,voda
+ELEM_EARTH,země
+REWARD_BRANCH,"větev %s ve stromu"
+REWARD_TREE,"%d b. do stromu"
+REWARD_DRAGON,"drak a 6 schopností do boje"
+IT_WELL_WATER,Voda ze studny
+IT_WELL_WATER_DESC,"Miska vody nabraná vlastníma rukama. S ní se medituje na podložce."
+WELL_DRAWN,"Nabral jsi vodu ze studny."
+WELL_NOTHING,"Studna. Voda je studená a čistá."
+MAT_ASK,"Podložka. Co uděláš?"
+MAT_MEDITATE,Meditovat
+MAT_VALEK,Zavolat Valka
+MAT_DRAGON,Zavolat draka
+MAT_DRAGON_AWAY,Poslat draka zpět
+MAT_LEAVE,Nic
+VISION_DONE,"Vize skončila. Řekni o ní Valkovi."
+VALEK_HELLO,"„Volal jsi. Do stromu máš %d b.“"
+VALEK_RAISE,"Posílit: %s, stupeň %d (%d b.)"
+VALEK_RAISED,"„%s teď na stupni %d. Cítíš to?“"
+VALEK_NO_POINTS,"„Na to ještě nemáš body. Přijdou s úrovní.“"
+VALEK_BYE,Sbohem
+VALEK_TREE,Posílit živel
+VALEK_BYE_LINE,"„Medituj.“ Valkova postava se rozplyne v dýmu."
+SPIRIT_WATER,Vodní elementál
+SPIRIT_EARTH,Zemní elementál
+E1_TITLE,Hlas vody
+E1_OFFER_1,"„Živel nepřijde, když ho zavoláš. Přijde, když mu přineseš kus sebe.“"
+E1_OFFER_2,"„Naber vodu z vesnické studny vlastníma rukama. S ní pak medituj na podložce.“"
+E1_GOAL,"Naber vodu ze studny na návsi a medituj s ní na podložce v hájovně."
+E1_TURN_1,"„Slyšel jsem ji až sem. Voda ti dala svůj proud.“"
+E1_TURN_2,"„Body ze zkušeností ho u mě posílíš. První stupeň stojí dva.“"
+VISION_WATER_1,"Voda v misce se rozvlní, i když se jí nikdo nedotkl."
+VISION_WATER_2,"Z hladiny se zvedne průzračná postava a protéká ti mezi prsty."
+VISION_WATER_3,"„Neseš mě sám a nepřikazuješ. Poteču, kam budeš potřebovat.“"
+E2_TITLE,Hlas země
+E2_OFFER_1,"„Země nemluví s tím, kdo jen bere. Mluví s tím, kdo ji opracuje.“"
+E2_OFFER_2,"„Přines kámen, který jsi sám opracoval, a medituj s ním. Kameník tě naučí, jak na to.“"
+E2_GOAL,"Opracuj kámen (Kamenictví u kameníka Hynka) a medituj s ním na podložce v hájovně."
+E2_TURN_1,"„Země je pomalá, ale nezapomíná. Teď tě zná.“"
+E2_TURN_2,"„Kamenná střela bije tvrdě a drží tě pevně proti ranám země.“"
+VISION_EARTH_1,"Kámen v dlani ztěžkne, jako by v něm bilo srdce."
+VISION_EARTH_2,"Podlaha hájovny se pohne a z prachu vystoupí široká, pomalá postava."
+VISION_EARTH_3,"„Vydržel jsi práci se mnou. Půjčím ti svou tíhu.“"
+E3_TITLE,Šamanská zkouška
+E3_OFFER_1,"„Oba živly tě poznaly. Teď zkouška, kterou jsem kdysi skládal i já.“"
+E3_OFFER_2,"„Při meditaci tě dovedu k prameni pod Kelmarem. Kdo tam dojde, uvidí svůj odraz.“"
+E3_OFFER_3,"„Poslední noci tam ale cítím něco cizího. Kámen, který nemá vlastní hlas. Buď opatrný.“"
+E3_GOAL,"Medituj na podložce v hájovně a projdi zkouškou u pramene."
+E3_TURN_1,"„Pouto z kořenů. Takové jsem neviděl od chvíle, co jsem odešel z hor.“"
+E3_TURN_2,"„Někdo v okolí nutí duchy sloužit. Dokud nevíme kdo, nikomu o drakovi neříkej.“"
+E3_TURN_3,"„Drak přijde, když ho zavoláš u podložky. A uneseš víc: šest schopností do boje.“"
+E_DONE,"„Medituj dál. Živly rostou s tebou.“"
+TRIAL_1,"Valkův hlas tě vede tmou ke studenému prameni pod horou."
+TRIAL_2,"Na hladině se něco pohne. Místo tvého odrazu se z vody zvedne postava z kamene, poskládaná cizí rukou."
+TRIAL_3,"„To není duch,“ zašeptá Valek. „To je pouto. Někdo ho uvázal a poslal sem. Blesk ho nezlomí, použij vodu a zemi.“"
+TRIAL_WON_1,"Kamenný stín se rozpadne. Mezi úlomky leží černé lano z kořenů, ještě teplé od cizí vůle."
+TRIAL_WON_2,"Hladina se uklidní a vystoupí z ní malý drak barvy vody před bouřkou. Dívá se na tebe tvýma očima."
+TRIAL_WON_3,"Valek: „Tvůj odraz. Ten stín ho chtěl odvést dřív, než se s tebou potká. Kdo váže duchy, ví o tobě.“"
+TRIAL_LOST,"Kamenná pěst tě srazí a vize se roztříští. Probudíš se na podložce, zpocený a vyčerpaný (−2 energie). Zkusit to můžeš znovu."
+DRAGON_NAME,Drak
+DRAGON_HELLO,"Malý drak se ti stočí u nohou a tiše zabručí."
+DRAGON_TALK_1,"Drak natáhne krk k oknu, jako by cítil horu."
+DRAGON_TALK_2,"Drak ti olízne dlaň. Je studený jako voda v prameni."
+DRAGON_TALK_3,"Drak se zadívá na tvůj stín a zavrčí. Nic tam není. Zatím."
+DRAGON_AWAY,"Drak se rozplyne v páru a je zase tvým odrazem."
 LOG_CLEANSE,%s je očištěn.
 CHAR_LEVEL,Úroveň %d
 CHAR_XP,Zkušenosti %d/%d

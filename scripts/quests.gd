@@ -195,6 +195,22 @@ const QUESTS := {
 	},
 	## Vedlejší úkol z hub (docs: další plány 4.4): Jirka po rozepři, 6 hřibů, snídaně pak dává +1 energii navíc.
 	## Kapitola 2, radnice (docs: roadmapa-kapitola-2, K2-M2): úkoly starosty, každý +10 u starosty (návrh 9.10).
+	## Šamanská cesta v kapitole 2 (K2-M4, docs: pribeh-kapitola-2): Valek se zjeví u podložky v hájovně. Setkání s elementálem je vize při meditaci.
+	"q_e_water": {
+		"title": "E1_TITLE", "track": "e", "event": "vision_water", "count": 1,
+		"offer": ["E1_OFFER_1", "E1_OFFER_2"], "goal": ["E1_GOAL"], "turn_in": ["E1_TURN_1", "E1_TURN_2"], "done": ["E_DONE"],
+		"reward": {"xp": 5, "branch": "water"},
+	},
+	"q_e_earth": {
+		"title": "E2_TITLE", "track": "e", "event": "vision_earth", "count": 1,
+		"offer": ["E2_OFFER_1", "E2_OFFER_2"], "goal": ["E2_GOAL"], "turn_in": ["E2_TURN_1", "E2_TURN_2"], "done": ["E_DONE"],
+		"reward": {"xp": 5, "branch": "earth"},
+	},
+	"q_e_trial": {
+		"title": "E3_TITLE", "track": "e", "gate": {"after": ["q_e_water", "q_e_earth"]}, "event": "shadow_won", "count": 1,
+		"offer": ["E3_OFFER_1", "E3_OFFER_2", "E3_OFFER_3"], "goal": ["E3_GOAL"], "turn_in": ["E3_TURN_1", "E3_TURN_2", "E3_TURN_3"], "done": ["E_DONE"],
+		"reward": {"xp": 10, "tree": 2, "dragon": true},
+	},
 	"q_k2_roof": {
 		"title": "K2Q1_TITLE",
 		"event": "none",
@@ -796,6 +812,15 @@ func _give_reward(reward: Dictionary) -> PackedStringArray:
 	for id in reward.get("unlock", []):
 		Hero.unlock(id)
 		parts.append(tr("CHAR_LEARNED") % tr(CombatData.ABILITIES[id].name))
+	if reward.has("branch"):  # setkání s elementálem otevře větev stromu
+		Hero.branches[reward.branch] = Hero.branches.get(reward.branch, 0)
+		parts.append(tr("REWARD_BRANCH") % tr("ELEM_" + reward.branch.to_upper()))
+	if reward.get("tree", 0) > 0:
+		Hero.tree_bonus += reward.tree
+		parts.append(tr("REWARD_TREE") % reward.tree)
+	if reward.get("dragon", false):
+		Hero.dragon = true
+		parts.append(tr("REWARD_DRAGON"))
 	for id in reward.get("gear", []):
 		Gear.give_worn(id)
 		parts.append(tr(ItemData.ITEMS[id].name))

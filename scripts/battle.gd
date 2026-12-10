@@ -80,12 +80,14 @@ func use(id: String, target: Combatant = null) -> PackedStringArray:
 					var dice: Array = ab.upgrade[1] if ab.has("upgrade") and u.level >= ab.upgrade[0] else ab.dice
 					var dice_count: int = dice[0] * (2 if r == 20 else 1)
 					var dmg: int = maxi(0, roll(dice[1], dice_count) + m * int(ab.get("add_mod", 0)))
+					dmg = _elem(ab, t, dmg, out)
 					_damage(t, CombatData.armored(dmg, t.defense), out, r == 20)
 			"save":
 				var dmg := roll(ab.dice[1], ab.dice[0]) + u.mod(ab.stat) * int(ab.get("add_mod", 0))
 				var bonus := roll(4) if t.bless > 0 else 0
 				if roll(20) + t.mod(ab.save) + bonus >= 8 + u.mod(ab.stat) + u.prof:
 					dmg /= 2
+				dmg = _elem(ab, t, dmg, out)
 				_damage(t, CombatData.armored(dmg, t.defense), out, false)
 			"heal":
 				var amount: int = roll(ab.dice[1], ab.dice[0]) + u.mod(ab.stat)
@@ -144,6 +146,16 @@ func enemy_turn() -> PackedStringArray:
 	var out := PackedStringArray([tr("LOG_WAIT") % tr(u.name_key)])
 	_end_turn(u, "", out)
 	return out
+
+
+## Živel útoku: odolnost a slabina cíle (log řekne, když se poškození změnilo).
+func _elem(ab: Dictionary, t: Combatant, dmg: int, out: PackedStringArray) -> int:
+	var mult := CombatData.elem_mult(ab.get("elem", ""), t)
+	if mult < 1.0:
+		out.append(tr("LOG_RESIST") % tr(t.name_key))
+	elif mult > 1.0:
+		out.append(tr("LOG_WEAK") % tr(t.name_key))
+	return roundi(dmg * mult)
 
 
 func _damage(t: Combatant, dmg: int, out: PackedStringArray, crit: bool) -> void:

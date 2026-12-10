@@ -91,7 +91,7 @@ func _refresh() -> void:
 	$Rep.text = tr("CHAR_REP_VILLAGE") % [Reputation.average(), Reputation.mayor] if Village.chapter == 2 else tr("CHAR_REP") % [Reputation.staff, Reputation.inmates]
 	points_button.visible = Hero.pending_points() > 0 and page == "stats"
 	points_button.text = tr("CHAR_POINTS") % Hero.pending_points()
-	header.text = tr("CHAR_ABILITIES") % [c.abilities.size(), Hero.LOADOUT_SIZE]
+	header.text = tr("CHAR_ABILITIES") % [c.abilities.size(), Hero.loadout_size()]
 	for box in [stats, abilities]:
 		for child in box.get_children():
 			box.remove_child(child)

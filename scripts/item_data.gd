@@ -65,6 +65,7 @@ const ITEMS := {
 	"ring_miner": {"name": "IT_RING_MINER", "desc": "IT_RING_MINER_DESC", "kind": "gear", "slot": "ring", "zone": 3, "dur": 30, "icon": "res://assets/own/items/ring_miner.png"},
 	"rag": {"name": "IT_RAG", "desc": "IT_RAG_DESC", "kind": "material", "buy": 2, "icon": "res://assets/own/rag.png"},
 	"tanned_leather": {"name": "IT_TANNED_LEATHER", "desc": "IT_TANNED_LEATHER_DESC", "kind": "material", "buy": 8, "icon": "res://assets/own/tanned_leather.png"},
+	"well_water": {"name": "IT_WELL_WATER", "desc": "IT_WELL_WATER_DESC", "kind": "quest", "icon": "res://assets/ninja/objects/WaterPot.png"},  ## úkol Hlas vody (K2-M4)
 	"healing_herb": {"name": "IT_HEALING_HERB", "desc": "IT_HEALING_HERB_DESC", "kind": "material", "sell": 1, "buy": 3, "icon": "res://assets/ninja/objects/Plant.png"},  ## Alchymie (kapitola 2), prodává bylinkářka
 	"rough_stone": {"name": "IT_ROUGH_STONE", "desc": "IT_ROUGH_STONE_DESC", "kind": "material", "sell": 1, "buy": 3, "icon": "res://assets/ninja/objects/Rock.png"},  ## Kamenictví, prodává kameník
 	"cut_stone": {"name": "IT_CUT_STONE", "desc": "IT_CUT_STONE_DESC", "kind": "material", "sell": 8, "buy": 16, "icon": "res://assets/own/cut_stone.png"},

@@ -89,7 +89,8 @@ func _ability_menu() -> void:
 		if hero().cooldowns.get(id, 0) > 0:
 			text += " (%d)" % hero().cooldowns[id]
 		_add_button(text, choose_ability.bind(id)).disabled = not battle.can_use(hero(), id)
-	_add_button(tr("MENU_BACK"), _main_menu)
+	if hero().abilities.size() < 6:  # se 6 schopnostmi se tlačítko nevejde, zpět vede klávesa Zpět (Esc)
+		_add_button(tr("MENU_BACK"), _main_menu)
 	_focus()
 
 

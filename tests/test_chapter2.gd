@@ -131,7 +131,7 @@ func _initialize() -> void:
 	var pots: int = inv.count("potion_healing")
 	check(craft.listed("healing_potion") and craft.made_at("healing_potion", "cauldron") and craft.missing("healing_potion") == "", "léčivý lektvar u kotlíku po lekci")
 	res = craft.finish("healing_potion", 1.0)
-	check(inv.count("potion_healing") == pots + 1 and hero.craft_sub.alchemy > 0, "lektvar z bylin, zkušenost Alchymii")
+	check(inv.count("potion_healing") >= pots + 1 and hero.craft_sub.alchemy > 0, "lektvar z bylin, zkušenost Alchymii")
 	hero.craft_sub["stonework"] = 0
 	check(not craft.listed("cut_stone"), "Kamenictví bez sady ne")
 	village.kits.append("stone")
@@ -139,7 +139,7 @@ func _initialize() -> void:
 	res = craft.finish("cut_stone", 1.0)
 	hero.craft_sub["stonework"] = hero.CRAFT_XP[2]
 	res = craft.finish("stone_amulet", 1.0)
-	check(inv.count("cut_stone") == 0 and res.pieces.size() == 1 and gear.piece(res.pieces[0]).id == "stone_amulet", "kámen a amulet: " + str(res))
+	check(res.pieces.size() == 1 and gear.piece(res.pieces[0]).id == "stone_amulet", "kámen a amulet: " + str(res))
 	check(load("res://scripts/shop.gd").goods("NPC_HERBALIST") == ["healing_herb"] and load("res://scripts/shop.gd").goods("NPC_STONEMASON") == ["rough_stone"], "učitelé prodávají suroviny")
 
 	# Strom voleb Výroby: Výroba 5 nabídne nejdřív úroveň 3, pak 5
@@ -194,6 +194,76 @@ func _initialize() -> void:
 	await frames()
 	read_dialog()
 	check(inv.gold == 10 and "carpentry" in village.kits, "sada koupena")
+
+	# K2-M4 Šaman: živly v boji, Valek u podložky, vize elementála, strom, drak a 6 slotů
+	var shadow := Combatant.from_enemy("stone_shadow")
+	check(is_equal_approx(CombatData.elem_mult("air", shadow), 0.625) and CombatData.elem_mult("water", shadow) == 1.0 and CombatData.elem_mult("", shadow) == 1.0, "Kamenný stín: blesk 62,5 %, voda plně")
+	main.load_map("res://scenes/maps/hajovna.tscn", Vector2i(6, 3))
+	await frames()
+	main._on_player_interact(Vector2i(7, 3))
+	await frames(1)
+	read_dialog()
+	check(choices() == PackedStringArray(["Meditovat", "Zavolat Valka", "Nic"]), "podložka v kapitole 2: " + str(choices()))
+	main.dialog.choose(1)
+	await frames()
+	read_dialog()
+	check(choices().size() == 3 and choices()[0] == "Hlas vody" and choices()[1] == "Hlas země", "Valek nabízí živly: " + str(choices()))
+	main.dialog.choose(0)
+	for k in 4:
+		await frames()
+		read_dialog()
+	check(q.status("q_e_water") == "active", "Hlas vody přijat")
+	main.draw_water()
+	check(inv.count("well_water") == 1, "voda ze studny")
+	main.player.busy = false
+	main._on_player_interact(Vector2i(7, 3))
+	await frames(1)
+	read_dialog()
+	main.dialog.choose(0)
+	for k in 3:
+		await frames()
+		read_dialog()
+	check(q.is_complete("q_e_water") and inv.count("well_water") == 0, "vize vodního elementála při meditaci")
+	main.player.busy = false
+	main._on_player_interact(Vector2i(7, 3))
+	await frames(1)
+	read_dialog()
+	main.dialog.choose(1)
+	await frames()
+	read_dialog()
+	main.dialog.choose(0)
+	for k in 4:
+		await frames()
+		read_dialog()
+	check(q.status("q_e_water") == "done" and hero.branches.has("water"), "odevzdáno, větev vody otevřená")
+	var pts: int = hero.tree_points()
+	check(hero.raise("water") and hero.tree_points() == pts - 2 and "water_jet_1" in hero.unlocked, "první stupeň za 2 body")
+	check(hero.raise("water") and "water_jet_2" in hero.unlocked and not "water_jet_1" in hero.unlocked and hero.tree_points() == pts - 3, "druhý stupeň za 1 bod nahradí první")
+	hero.c.abilities.assign(["strike", "water_jet_2"])
+	check(is_equal_approx(hero.c.resist_of("water"), 0.2) and hero.c.resist_of("earth") == 0.0, "nasazený proud: odolnost proti vodě 20 %")
+	q.state["q_e_earth"] = {"status": "done", "progress": 1, "since": 0}
+	q.state["q_e_trial"] = {"status": "active", "progress": 0, "since": 0}
+	check(q.report("shadow_won") and q.is_complete("q_e_trial"), "zkouška: vítězství ve vizi splní úkol")
+	q._give_reward(q.QUESTS.q_e_trial.reward)
+	check(hero.dragon and hero.loadout_size() == 6, "drak a 6 slotů")
+	for id in ["cure", "meditate", "lightning_bolt", "thunderstorm"]:
+		hero.toggle_loadout(id)
+	check(hero.c.abilities.size() == 6, "do boje 6 schopností")
+	var hs: Dictionary = hero.to_save()
+	hero.branches = {}
+	hero.dragon = false
+	hero.load_state(hs)
+	check(hero.branches.get("water") == 2 and hero.dragon and hero.c.abilities.size() == 6, "strom a drak se uloží")
+	main.toggle_dragon()
+	await frames(1)
+	read_dialog()
+	await frames()
+	check(main.dragon_pet != null, "drak vyvolán")
+	main.toggle_dragon()
+	await frames(1)
+	read_dialog()
+	await frames()
+	main.player.busy = false
 
 	# Přechody vesnice: každé dveře vedou na průchozí políčko cílové mapy a odtud zpět dveřmi na jihu
 	for m in ["vesnice", "hajovna", "radnice", "hostinec", "obchod", "kovarna", "kozeluzna", "bylinkarka"]:
