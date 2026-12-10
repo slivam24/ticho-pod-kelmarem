@@ -12,6 +12,11 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech. (Prvních pár vět při propuštění 9. 12. 2026.)
 
+**Kapitola 2, robot (10. 12. 2026)**
+- Uživatel: robot má dávat průběžné výstupy a jít rozdělit do fází, aby se nemusela pouštět celá kapitola.
+- Rozhodl Claude: samostatný `test_playthrough2.gd` nad robotem kapitoly 1 (sdílí chůzi, boje, těžbu a dialogy), fáze podle postupu hrdiny (povolení, úroveň těžby 4 a 7) místo dnů, protože kapitola 2 nemá normu ani pevné dny. Robot odpočívá, když má ráno méně než 12 energie.
+- První běh (seed 0, 12 dní): skoro každý den v dole končí kolapsem z únavy. Cesta vesnice → důl stojí 2 hodiny a 2 energie za přechody, žíla asi 5 energie a 2 hodiny, přepadení v lese berou energii. Za den 1 až 2 žíly, zlato kleslo z 60 na 0. Čísla energie a cest čekají na rozhodnutí uživatele.
+
 **Kapitola 2, oblasti civilního dolu (K2-M5, sedmá část, 10. 12. 2026)**
 - Podle 9.14 (uživatel): důl má oblasti od úrovně těžby 1 a 7.
 - Rozhodl Claude, zatím: tři oblasti jako v kapitole 1 (od úrovně 1, 4 a 7, stejné odolnosti a výnosy). Dosavadní důl je teď oblast 1 (dřív měl hodnoty oblasti 2). Poplatek se platí jednou za den podle nejhlubší oblasti, kam hrdinu pustí, aby se nevyplatilo platit málo a jít hlouběji. Mezi oblastmi se chodí bez hodiny a energie navíc, odvod se počítá z rudy ze všech oblastí při odchodu z dolu.

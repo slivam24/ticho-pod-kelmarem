@@ -107,7 +107,7 @@ func settle() -> void:
 			main.level_up.choose(POINTS[given % POINTS.size()])
 		elif main.dialog.visible:
 			if main.dialog.choice_box.get_child_count() > 0:
-				main.dialog.choose(0)  # Rozepře: nahlásit strážím (nejrychlejší cesta k propuštění)
+				main.dialog.choose(pick_choice())
 			else:
 				main.dialog.advance()
 		elif main.mining_ui.visible and main.mining_ui.is_processing():
@@ -126,6 +126,11 @@ func settle() -> void:
 			return
 		await process_frame
 	check(false, "hra se zasekla (den %d, dialog %s, mapa %s, buňka %s, aktivní %s)" % [day().day, main.dialog.visible, main.map.name, main.player.cell, root.get_node("Orders").active])
+
+
+## Volba v dialogu: první (Rozepře: nahlásit strážím, nejrychlejší cesta k propuštění). Robot kapitoly 2 ji přepíše.
+func pick_choice() -> int:
+	return 0
 
 
 func battle_move(ui) -> void:
