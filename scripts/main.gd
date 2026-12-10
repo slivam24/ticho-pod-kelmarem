@@ -860,7 +860,7 @@ func talk_to(npc: Npc) -> void:
 	if npc.workshop:
 		await _workshop(npc)
 		return
-	if npc.speaker == "NPC_SMITH" and Village.chapter == 2 and await _smith():
+	if Village.chapter == 2 and Village.TEACH.has(npc.speaker) and await _teacher(npc.speaker):
 		return
 	if npc.takes_tails and (Inventory.count("rat_tail") > 0 or Inventory.count("big_rat_tail") > 0):
 		var big := Inventory.count("big_rat_tail")
@@ -1171,20 +1171,22 @@ func chop_tree(spot: Spot) -> void:
 	hud.show_message(tr("CHOP_WOOD") % wood + ("  " + tr("CHOP_LEVEL") % Hero.wood_level() if Hero.wood_level() > before else ""))
 
 
-## Kovář Bořek (kapitola 2): učí Truhlařství a prodává truhlářskou sadu. True = rozhovor skončil nákupem.
-func _smith() -> bool:
+## Učitel řemesla (kapitola 2, Village.TEACH): lekce a sada na stůl. True = rozhovor skončil nákupem.
+func _teacher(speaker: String) -> bool:
+	var t: Array = Village.TEACH[speaker]
 	var opts: Array[String] = []
-	if not Hero.craft_sub.has("carpentry"):
+	if not Hero.craft_sub.has(t[0]):
 		opts.append("lesson")
-	if not "carpentry" in Village.kits:
+	if t[1] != "" and not t[1] in Village.kits:
 		opts.append("kit")
 	if opts.is_empty():
 		return false
 	var labels := PackedStringArray()
 	for o in opts:
-		labels.append(tr("SMITH_" + o.to_upper()) % (Village.LESSON_PRICE if o == "lesson" else Village.KIT_PRICE))
-	labels.append("SMITH_JUST_TALK")
-	dialog.start("NPC_SMITH", PackedStringArray(["SMITH_OFFER"]), labels)
+		labels.append(tr("TEACH_LESSON") % [tr("CRAFT_SUB_" + t[0].to_upper()), Village.LESSON_PRICE] if o == "lesson" else tr("TEACH_KIT") % [tr("KIT_" + t[1].to_upper()), Village.KIT_PRICE])
+	labels.append("TEACH_JUST_TALK")
+	var who := speaker.trim_prefix("NPC_")
+	dialog.start(speaker, PackedStringArray([who + "_OFFER"]), labels)
 	var i: int = await dialog.chosen
 	if i < 0 or i >= opts.size():
 		await _settle()
@@ -1192,17 +1194,18 @@ func _smith() -> bool:
 		return false
 	var price: int = Village.LESSON_PRICE if opts[i] == "lesson" else Village.KIT_PRICE
 	if Inventory.gold < price:
-		dialog.start("NPC_SMITH", PackedStringArray(["SMITH_NO_GOLD"]))
+		dialog.start(speaker, PackedStringArray(["TEACH_NO_GOLD"]))
 		return true
 	Inventory.gold -= price
 	Inventory.changed.emit()
 	Sound.sfx("coin")
 	if opts[i] == "lesson":
-		Hero.craft_sub["carpentry"] = 0
+		Hero.craft_sub[t[0]] = 0
+		dialog.start(speaker, PackedStringArray([tr("TEACH_LESSON_DONE") % tr("CRAFT_SUB_" + t[0].to_upper())]))
 	else:
-		Village.kits.append("carpentry")
+		Village.kits.append(t[1])
 		Reputation.add("crafters", 1)
-	dialog.start("NPC_SMITH", PackedStringArray(["SMITH_" + opts[i].to_upper() + "_DONE"]))
+		dialog.start(speaker, PackedStringArray([who + "_KIT_DONE"]))
 	return true
 
 

@@ -10,8 +10,8 @@ const RECIPES := {
 	"draw": {"game": "tension", "level": 2, "in": {"copper_brick": 1}, "out": {"copper_wire": 2}},
 	"steak": {"game": "heat", "level": 2, "in": {"rat_meat": 1}, "out": {"rat_steak_1": 1}, "food": true},
 	"mushroom_soup": {"game": "heat", "level": 2, "in": {"cave_bolete": 3}, "out": {"mushroom_soup": 1}},
-	"mushroom_brew": {"game": "heat", "level": 2, "in": {"cave_bolete": 2}, "out": {"mushroom_brew": 1}},
-	"glow_tonic": {"game": "heat", "level": 2, "in": {"glowcap": 3}, "out": {"glow_tonic": 1}},
+	"mushroom_brew": {"game": "heat", "level": 2, "in": {"cave_bolete": 2}, "out": {"mushroom_brew": 1}, "alch": true},  ## v kapitole 2 Alchymie u kotlíku
+	"glow_tonic": {"game": "heat", "level": 2, "in": {"glowcap": 3}, "out": {"glow_tonic": 1}, "alch": true},
 	"mushroom_steak": {"game": "heat", "level": 4, "in": {"rat_steak": 1, "cave_bolete": 1}, "out": {"mushroom_steak": 1}, "food": true, "food_out": "mushroom_steak"},  ## jakýkoli steak + hřib, nikdy Těžký žaludek
 	"cloth_cap": {"game": "stitch", "level": 1, "in": {"rag": 4}, "piece": "cloth_cap"},
 	"rag_gloves": {"game": "stitch", "level": 1, "in": {"rag": 3}, "piece": "rag_gloves"},
@@ -34,6 +34,12 @@ const RECIPES := {
 	"axe": {"game": "tension", "level": 3, "in": {"copper_brick": 3, "wood": 1}, "out": {"copper_axe": 1}, "ch2": true},
 	## Truhlařství (kapitola 2): pracovní stůl s truhlářskou sadou, minihra Řezba.
 	"planks": {"game": "carve", "level": 1, "in": {"wood": 2}, "out": {"plank": 1}, "station": "bench", "sub": "carpentry", "kit": "carpentry"},
+	## Alchymie (kapitola 2): kotlík u bylinkářky, minihra Kapky.
+	"healing_potion": {"game": "drops", "level": 1, "in": {"healing_herb": 3}, "out": {"potion_healing": 1}, "station": "cauldron", "sub": "alchemy"},
+	"energy_potion": {"game": "drops", "level": 3, "in": {"healing_herb": 4}, "out": {"potion_energy": 1}, "station": "cauldron", "sub": "alchemy"},
+	## Kamenictví (kapitola 2): pracovní stůl s kamenickou sadou, minihra Štěpení.
+	"cut_stone": {"game": "split", "level": 1, "in": {"rough_stone": 2}, "out": {"cut_stone": 1}, "station": "bench", "sub": "stonework", "kit": "stone"},
+	"stone_amulet": {"game": "split", "level": 3, "in": {"rough_stone": 2, "cut_stone": 1}, "piece": "stone_amulet", "station": "bench", "sub": "stonework", "kit": "stone"},
 	"comfy_bed": {"game": "carve", "level": 3, "in": {"plank": 6}, "furniture": "bed", "icon": "plank", "station": "bench", "sub": "carpentry", "kit": "carpentry"},
 }
 ## Kusy s výztuží (druhý slot materiálu, kapitola 2): 1 kus výztuže na kus, účinky v Gear.REIN.
@@ -67,7 +73,7 @@ const MASTER_ACC := 0.95
 var rng := RandomNumberGenerator.new()
 
 ## Kapitola 2 (docs: inventar-a-vyroba, Výroba v kapitole 2): recept patří podkategorii podle pracoviště a jde zkusit až 6 úrovní nad ní.
-const SUB := {"tanning": "tanning", "sewing": "sewing", "forge": "smithing", "anvil": "smithing", "oven": "cooking", "hearth": "cooking"}
+const SUB := {"tanning": "tanning", "sewing": "sewing", "forge": "smithing", "anvil": "smithing", "oven": "cooking", "hearth": "cooking", "cauldron": "alchemy"}
 const HEARTH_LEVEL := 2  ## krb v hájovně: jen jednoduché Vaření (recepty pece do úrovně 2), bez vstupu (docs: další plány 7.9)
 const GAP_STEP := 5.0  ## procent za úroveň nad podkategorií
 const GAP_MAX := 6
@@ -76,7 +82,14 @@ const GOOD_LEVEL := 6  ## Dobrá (Mistrovské dílo) od úrovně podkategorie 6 
 
 
 func sub_of(id: String) -> String:
+	if RECIPES[id].get("alch") and not Hero.craft_sub.is_empty():
+		return "alchemy"
 	return RECIPES[id].get("sub", SUB.get(station(id), ""))
+
+
+## Minihra receptu: odvary v kapitole 2 jsou Alchymie (Kapky).
+func game_of(id: String) -> String:
+	return "drops" if RECIPES[id].get("alch") and not Hero.craft_sub.is_empty() else RECIPES[id].game
 
 
 ## Úroveň, podle které se recept posuzuje: podkategorie v kapitole 2, jinak celková Výroba.
@@ -99,7 +112,7 @@ func listed(id: String) -> bool:
 	var r: Dictionary = RECIPES[id]
 	if (r.get("ch2") or r.has("sub")) and Hero.craft_sub.is_empty():
 		return false
-	if r.has("sub") and not Hero.craft_sub.has(r.sub) or r.has("kit") and not r.kit in Village.kits:
+	if not Hero.craft_sub.is_empty() and not Hero.craft_sub.has(sub_of(id)) or r.has("kit") and not r.kit in Village.kits:
 		return false  # řemeslo od učitele a nářadí na stole
 	if r.has("furniture") and Village.furniture.get(r.furniture):
 		return false  # nábytek se staví jednou
@@ -118,6 +131,8 @@ func is_cooking(id: String) -> bool:
 
 
 func station(id: String) -> String:
+	if RECIPES[id].get("alch") and not Hero.craft_sub.is_empty():
+		return "cauldron"
 	if RECIPES[id].has("station"):
 		return RECIPES[id].station
 	if RECIPES[id].game == "heat":

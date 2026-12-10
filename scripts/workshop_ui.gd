@@ -421,7 +421,7 @@ func craft(id: String, rein := "") -> void:
 	var ins := Craft.inputs(id, rein)
 	for item in ins:
 		ins[item] *= n
-	var acc: float = await get_node("../CraftGame").play(r.game, Hero.craft_level(), Craft.narrow_for(id, n), ins, out, r.get("out", {}).get(out, 1) * n)
+	var acc: float = await get_node("../CraftGame").play(Craft.game_of(id), Hero.craft_level(), Craft.narrow_for(id, n), ins, out, r.get("out", {}).get(out, 1) * n)
 	if acc < 0.0:
 		return
 	finish_craft(id, acc, n, rein)

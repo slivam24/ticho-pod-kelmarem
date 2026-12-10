@@ -206,7 +206,7 @@ func fetch(id: String, amount: int) -> bool:
 ## shortcut: platí se jen zlaťáky, 3 dřeva a vstup zdarma za zakázku přibudou s dřevem (K2-M5).
 const FEE := 4
 const FEE_WOOD := 3  ## nebo 3 dřeva (palivo)
-const FEE_PLACES := ["kovarna", "kozeluzna", "hostinec"]
+const FEE_PLACES := ["kovarna", "kozeluzna", "hostinec", "bylinkarka"]
 var fee_paid := {}  ## místo -> den zaplacení
 
 
@@ -230,6 +230,8 @@ var kits := []
 ## Nábytek hájovny: "bed" = pohodlná postel (+1 energie ráno).
 var furniture := {}
 const KIT_PRICE := 30
+## Učitelé nových řemesel: postava -> [řemeslo, sada na stůl ("" = pracoviště má učitel)].
+const TEACH := {"NPC_SMITH": ["carpentry", "carpentry"], "NPC_HERBALIST": ["alchemy", ""], "NPC_STONEMASON": ["stonework", "stone"]}
 const LESSON_PRICE := 10  ## lekce nového řemesla u učitele
 
 

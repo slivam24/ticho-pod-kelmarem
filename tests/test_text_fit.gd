@@ -281,9 +281,10 @@ func _initialize() -> void:
 	root.get_node("Hero").craft_sub["smithing"] = 0
 	root.get_node("Hero").craft_sub["sewing"] = 0
 	root.get_node("Hero").craft_xp = root.get_node("Hero").CRAFT_XP[8]  # Výroba 9: čeká volba stromu
-	root.get_node("Hero").craft_sub["carpentry"] = 0
-	village.kits.append("carpentry")
-	for st in ["anvil", "sewing", "oven", "hearth", "bench"]:
+	for k in ["carpentry", "alchemy", "stonework"]:
+		root.get_node("Hero").craft_sub[k] = 0
+	village.kits.append_array(["carpentry", "stone"])
+	for st in ["anvil", "sewing", "oven", "hearth", "bench", "cauldron"]:
 		main.workshop_ui.open(st)
 		await sweep(main.workshop_ui, "dílna kapitoly 2 " + st)
 		main.workshop_ui.hide()

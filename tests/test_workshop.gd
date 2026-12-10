@@ -144,7 +144,7 @@ func _initialize() -> void:
 	# Pracoviště: každý recept má své místo, šipka ukáže další krok řetězce
 	var cr = root.get_node("Craft")
 	check(cr.station("tan") == "tanning" and cr.station("smelt") == "forge" and cr.station("steak") == "oven" and cr.station("draw") == "anvil", "recepty patří k pracovištím")
-	check(cr.RECIPES.keys().all(func(id): return cr.station(id) in cr.STATIONS), "každý recept má pracoviště")
+	check(cr.RECIPES.keys().all(func(id): return cr.station(id) in cr.STATIONS + ["cauldron"]), "každý recept má pracoviště")
 	check(cr.next_station("copper_brick") == "anvil" and cr.next_station("tanned_leather") == "sewing", "další krok: cihla na kovadlinu, kůže na šicí stůl")
 	var stations: Array = main.map.get_children().filter(func(n): return n is Spot).map(func(n): return n.station)
 	check(cr.STATIONS.all(func(st): return st in stations), "dílna má všechna pracoviště: %s" % [stations])

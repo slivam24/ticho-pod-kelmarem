@@ -686,7 +686,7 @@ STATION_OVEN,Pec
 STATION_OVEN_WELCOME,"Tady se vaří: steak z krysího masa a jídla a odvary z hub."
 STATION_OVEN_NOTHING,"Vařit se naučíš na Výrobě 2."
 STATION_HEARTH,Krb
-STATION_HEARTH_WELCOME,"Vlastní ohniště: jednoduché jídlo a odvary, bez vstupného."
+STATION_HEARTH_WELCOME,"Vlastní ohniště: jednoduché jídlo, bez vstupného."
 STATION_HEARTH_NOTHING,"Na krbu zatím nic neuvaříš."
 STATION_BENCH,Pracovní stůl
 STATION_BENCH_WELCOME,"Tvůj stůl. Tady si opravíš vybavení sám a na tabuli vidíš zakázky."
@@ -750,11 +750,34 @@ STATS_WOOD,"Kácení %d"
 STATS_DO_WOOD,"Víc dřeva ze stromu (zatím jen úroveň minihry)."
 FEE_PAY_WOOD,"Zaplatit %d dřeva"
 SMITH_OFFER,"Dřevo a železo k sobě patří. Naučím tě truhlařinu a prodám ti nářadí na stůl."
-SMITH_LESSON,"Lekce Truhlařství (%d zl)"
-SMITH_KIT,"Truhlářská sada (%d zl)"
-SMITH_JUST_TALK,Jen se zastavím
-SMITH_NO_GOLD,"Na to nemáš. Přijď, až budeš mít."
-SMITH_LESSON_DONE,"Pila, dláto, hoblík. Prkna se řežou po vláknu. Truhlařství máš na úrovni 1."
+TEACH_LESSON,"Lekce: %s (%d zl)"
+TEACH_KIT,"%s (%d zl)"
+TEACH_JUST_TALK,Jen se zastavím
+TEACH_NO_GOLD,"Na to nemáš. Přijď, až budeš mít."
+TEACH_LESSON_DONE,"Základy máš. %s máš na úrovni 1, zbytek je cvik."
+KIT_CARPENTRY,Truhlářská sada
+KIT_STONE,Kamenická sada
+NPC_HERBALIST,Liduše Mátová
+NPC_STONEMASON,Kameník Hynek
+HERBALIST_OFFER,"Byliny léčí, když víš, kolik kapek a kdy. Naučím tě to u svého kotlíku."
+HERBALIST_1,"„Liduše. Byliny ti prodám, kotlík půjčím, když zaplatíš vstup.“"
+HERBALIST_2,"„Kapky se počítají. Kdo spěchá, vaří pomyje.“"
+STONEMASON_OFFER,"Kámen má vlákno jako dřevo. Naučím tě ho štípat a prodám ti nářadí."
+STONEMASON_KIT_DONE,"Dláto, kladívko a brus ti donesu ke stolu v hájovně. Kámen štípej tam."
+STONEMASON_1,"„Hynek. Cesta k dolu je zatím zavřená, tak tu tesám, co je.“"
+STONEMASON_2,"„Měkký kámen ti prodám. Tvrdý si budeš muset natěžit sám.“"
+STATION_CAULDRON,Kotlík
+STATION_CAULDRON_WELCOME,"Kotlík bylinkářky: lektvary a odvary."
+STATION_CAULDRON_NOTHING,"Alchymii tě naučí Liduše."
+IT_HEALING_HERB,Léčivé byliny
+IT_HEALING_HERB_DESC,"Svazek bylin od Liduše. Na lektvary u kotlíku."
+IT_ROUGH_STONE,Měkký kámen
+IT_ROUGH_STONE_DESC,"Kus měkkého kamene od kameníka. Na Kamenictví."
+IT_CUT_STONE,Opracovaný kámen
+IT_CUT_STONE_DESC,"Hladký kvádr. Dá se prodat nebo použít na amulet."
+HEALING_POTION_NAME,Uvařit léčivý lektvar
+ENERGY_POTION_NAME,Uvařit lektvar energie
+CUT_STONE_NAME,Opracovat kámen
 SMITH_KIT_DONE,"Sadu ti donesu ke stolu v hájovně. Prkna a nábytek děláš tam."
 CRAFT_NEED_ITEMS,"Chybí suroviny."
 CRAFT_NEED_ENERGY,"Nemáš dost energie. Výroba nezačne, kdyby tě měla dorazit."
@@ -1160,6 +1183,7 @@ PLACE_INN,hostinec
 PLACE_SHOP,obchod
 PLACE_SMITHY,kovárna
 PLACE_TANNERY,koželužna
+PLACE_HERBALIST,bylinkářka
 FEE_ASK,"Cizí dílna: za den práce se platí %d zl (o 1 zl míň za každých 10 u výrobců, od 40 zdarma)."
 FEE_PAY,Zaplatit %d zl
 FEE_LEAVE,Odejít

@@ -44,13 +44,22 @@ static func can_sell(id: String) -> bool:
 const GOODS_VILLAGE: Array[String] = ["potion_healing", "potion_energy", "potion_mana", "rag", "tanned_leather", "copper_wire", "copper_brick", "copper_axe", "wood", "bread_cheese", "stew"]
 
 
-static func goods() -> Array[String]:
+## Učitelé kapitoly 2 prodávají suroviny svého řemesla.
+const GOODS_HERBALIST: Array[String] = ["healing_herb"]
+const GOODS_STONEMASON: Array[String] = ["rough_stone"]
+
+
+static func goods(speaker := "") -> Array[String]:
+	if speaker == "NPC_HERBALIST":
+		return GOODS_HERBALIST
+	if speaker == "NPC_STONEMASON":
+		return GOODS_STONEMASON
 	var v := (Engine.get_main_loop() as SceneTree).root.get_node_or_null("Village")  # Shop se načítá i bez autoloadů (testy)
 	return GOODS_VILLAGE if v and v.chapter == 2 else GOODS
 
 
-static func buy(inv: Node, id: String, rep := 0) -> bool:
-	if not id in goods():
+static func buy(inv: Node, id: String, rep := 0, speaker := "") -> bool:
+	if not id in goods(speaker):
 		return false
 	var price := buy_price(id, rep)
 	if inv.gold < price:

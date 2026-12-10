@@ -81,7 +81,7 @@ func _initialize() -> void:
 	var scrap: Dictionary = gear._make("ring_sil", 1)
 	check(gear.value(bad, 2, true) == 1 and gear.value(scrap, 1) == -1 and gear.value(gear._make("leather_vest", 6), 2, true) == 3, "Špatná −1, Zmetek −2 ke statistikám, Výborná +1")
 	check(load("res://scripts/help.gd").effects("ring_sil", scrap)[0].ends_with("-1"), "popis ukáže záporné číslo: " + str(load("res://scripts/help.gd").effects("ring_sil", scrap)))
-	check(craft.made_at("steak", "hearth") and craft.made_at("glow_tonic", "hearth") and not craft.made_at("mushroom_steak", "hearth") and not craft.made_at("smelt", "hearth"), "krb: jen jednoduché Vaření")
+	check(craft.made_at("steak", "hearth") and not craft.made_at("glow_tonic", "hearth") and not craft.made_at("mushroom_steak", "hearth") and not craft.made_at("smelt", "hearth"), "krb: jen jednoduché Vaření, odvary jsou Alchymie")
 	bad.dur = 5
 	inv.add("tanned_leather", 1, true)
 	var sew1: int = hero.craft_sub.sewing
@@ -123,6 +123,24 @@ func _initialize() -> void:
 	village.chopped[tk] = day.day
 	check(not village.can_chop(tk), "strom padl, do zítřka ne")
 	village.chopped = {}
+
+	# Alchymie u bylinkářky a Kamenictví u stolu se sadou od kameníka
+	check(craft.station("glow_tonic") == "cauldron" and craft.game_of("glow_tonic") == "drops" and not craft.listed("glow_tonic") and not craft.listed("healing_potion"), "odvary jsou v kapitole 2 Alchymie, bez lekce skryté")
+	hero.craft_sub["alchemy"] = 0
+	inv.add("healing_herb", 3, true)
+	var pots: int = inv.count("potion_healing")
+	check(craft.listed("healing_potion") and craft.made_at("healing_potion", "cauldron") and craft.missing("healing_potion") == "", "léčivý lektvar u kotlíku po lekci")
+	res = craft.finish("healing_potion", 1.0)
+	check(inv.count("potion_healing") == pots + 1 and hero.craft_sub.alchemy > 0, "lektvar z bylin, zkušenost Alchymii")
+	hero.craft_sub["stonework"] = 0
+	check(not craft.listed("cut_stone"), "Kamenictví bez sady ne")
+	village.kits.append("stone")
+	inv.add("rough_stone", 4, true)
+	res = craft.finish("cut_stone", 1.0)
+	hero.craft_sub["stonework"] = hero.CRAFT_XP[2]
+	res = craft.finish("stone_amulet", 1.0)
+	check(inv.count("cut_stone") == 0 and res.pieces.size() == 1 and gear.piece(res.pieces[0]).id == "stone_amulet", "kámen a amulet: " + str(res))
+	check(load("res://scripts/shop.gd").goods("NPC_HERBALIST") == ["healing_herb"] and load("res://scripts/shop.gd").goods("NPC_STONEMASON") == ["rough_stone"], "učitelé prodávají suroviny")
 
 	# Strom voleb Výroby: Výroba 5 nabídne nejdřív úroveň 3, pak 5
 	check(hero.pending_perk() == 3 and not hero.pick_perk("regular"), "čeká volba úrovně 3, cizí volba nejde")
@@ -178,7 +196,7 @@ func _initialize() -> void:
 	check(inv.gold == 10 and "carpentry" in village.kits, "sada koupena")
 
 	# Přechody vesnice: každé dveře vedou na průchozí políčko cílové mapy a odtud zpět dveřmi na jihu
-	for m in ["vesnice", "hajovna", "radnice", "hostinec", "obchod", "kovarna", "kozeluzna"]:
+	for m in ["vesnice", "hajovna", "radnice", "hostinec", "obchod", "kovarna", "kozeluzna", "bylinkarka"]:
 		var scene: Node = load("res://scenes/maps/%s.tscn" % m).instantiate()
 		var warps: Array = scene.get_children().filter(func(n): return n is Warp)
 		var targets := []

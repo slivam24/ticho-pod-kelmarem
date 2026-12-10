@@ -49,7 +49,7 @@ func deliver() -> void:
 func buy(id: String) -> void:
 	var price := Shop.buy_price(id, Reputation.shop_rep())
 	var name := tr(ItemData.ITEMS[id].name)
-	if Shop.buy(Inventory, id, Reputation.shop_rep()):
+	if Shop.buy(Inventory, id, Reputation.shop_rep(), speaker):
 		Sound.sfx("coin")
 		Village.trade(price)
 		_refresh()  # před hláškou: fokus tlačítka přepisuje popis
@@ -144,7 +144,7 @@ func _refresh() -> void:
 			_add(tr("NORM_DELIVER") % [Day.norm, Inventory.count("ore")], deliver, "ore")
 	if not black and tab == 0:
 		var last := ""
-		for id in ItemData.by_group(Shop.goods()):
+		for id in ItemData.by_group(Shop.goods(speaker)):
 			if ItemData.group(id) != last:
 				last = ItemData.group(id)
 				UiList.header(list, tr("SHOP_H_BUY") % tr("GROUP_" + last.to_upper()))

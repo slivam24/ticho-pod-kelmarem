@@ -12,6 +12,9 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech. (Prvních pár vět při propuštění 9. 12. 2026.)
 
+**Kapitola 2, Alchymie a Kamenictví (uživatel 10. 12. 2026: „tak je nějak vytvoř, co nevíš, rozhodni“)**
+- Rozhodl Claude, zatím: bylinkářka bydlí do K2-M5 v domku na kraji vesnice a kameník stojí u zavřené cesty k dolu, protože les ani cesta ještě nejsou. Lekce 10 zl, kamenická sada 30 zl (lepší až s tvrdými kameny). Suroviny prodávají učitelé (byliny a měkký kámen po 3 zl), než půjdou sbírat a těžit. Houbový odvar a svítivkový nálev jsou od kapitoly 2 Alchymie (minihra Kapky), v kapitole 1 zůstávají v peci. Kamenictví vyrábí kamenný amulet, stejný jako odměna z úkolu 3. Postavy: Liduše OldWoman, kameník Hynek OldMan3 (jméno vymyslel Claude).
+
 **Kapitola 2, dřevo a Truhlařství (uživatel 10. 12. 2026: „tak je nějak vytvoř, co nevíš, rozhodni“)**
 - Rozhodl Claude, zatím: sekyra jen měděná, v obchodě 25 zl nebo z kovadliny, nemusí být nasazená (slot Zbraň až s holí). Kácení samostatná úroveň s tabulkou Výroby, výnos 1 až 3 dřeva, 1 energie, strom doroste další den. Les chybí (K2-M5), proto 2 stromy ve vesnici. Lekce Truhlařství 10 zl, truhlářská sada 30 zl (lepší sady až s tvrdým dřevem). První nábytek je pohodlná postel (+1 energie), nic silnějšího. Nové minihry zatím převezmou mechaniku stávajících s vlastní nápovědou, aby šlo hrát hned.
 
