@@ -3,6 +3,7 @@ extends "res://tests/test_playthrough.gd"
 ## godot --headless --path . -s res://tests/test_playthrough2.gd   (BOT_SEED=číslo jiný průběh, BOT_K2_DAYS=počet dní, výchozí 30)
 ## Každý den vypíše řádek DEN (konec dne, energie ráno a večer, zlato, reputace, ruda, těžba, souboje): podklad pro délku dne a energii.
 ## Fáze (start, dul, oblast2, oblast3): při dosažení uloží stav do user://bot/k2_seedN_FÁZE.json.
+## BOT_MINE=tithe: v civilním dole odvádí polovinu rudy místo poplatku.
 ## BOT_PHASE=dul načte stav fáze a odehraje jen BOT_DAYS dní (výchozí 5), bez celé kapitoly (uživatel 10. 12. 2026).
 ## Zatím nehraje šamanskou cestu, les (kácení, tábořiště) ani výrobu mimo cihlu pro úkol.
 
@@ -77,6 +78,8 @@ func pick_choice() -> int:
 		prefs.append(tr("MAYOR_CHOICE_WORK"))
 	prefs.append(tr("MAYOR_CHOICE_BYE"))
 	var pay := _prefix("MINE_PAY")
+	if OS.get_environment("BOT_MINE") == "tithe":  # BOT_MINE=tithe: vždy odvod poloviny místo poplatku
+		prefs.append(_prefix("MINE_TITHE"))
 	for t in texts:
 		if t.begins_with(pay) and _number(t) > inv().gold - 3:  # na jídlo musí zbýt
 			prefs.append(_prefix("MINE_TITHE"))
@@ -167,6 +170,8 @@ func goto(target: String) -> bool:
 		while prev[step] != here:
 			step = prev[step]
 		trace("přechod do " + step.get_file().get_basename())
+		if not vil().in_mine(step):
+			k2_stats.tithe += mini(vil().tithe_due(), inv().count("ore"))  # odvod se vybere při odchodu z dolu
 		if not await warp_to(step) and (day().day != today or main.map.scene_file_path == here):
 			return false
 	return main.map.scene_file_path == target
@@ -291,7 +296,7 @@ func _initialize() -> void:
 		update_phase()
 	for k in milestones:
 		print("INFO %s: %s" % [k, milestones[k]])
-	print("INFO kapitola 2 seed %d, %d dní od fáze %s: kolapsy z únavy %d, poplatky v dole %d zl, prodáno rudy %d, %s" % [bot_seed, k2_stats.days, start_phase if start_phase != "" else "start", k2_stats.late, k2_stats.fee, k2_stats.sold, summary()])
+	print("INFO kapitola 2 seed %d, %d dní od fáze %s: kolapsy z únavy %d, poplatky v dole %d zl, odvedeno rudy %d, prodáno rudy %d, %s" % [bot_seed, k2_stats.days, start_phase if start_phase != "" else "start", k2_stats.late, k2_stats.fee, k2_stats.tithe, k2_stats.sold, summary()])
 	for id in ["q_k2_roof", "q_k2_well"]:
 		print("INFO úkol %s: %s" % [id, q().status(id)])
 	check(start_phase != "" or vil().has_permit(), "těžební povolení získané")
