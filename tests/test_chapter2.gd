@@ -452,9 +452,17 @@ func _initialize() -> void:
 	main.group_rng.seed = 1
 	await main._outdoor_step()
 	check(hero.c.energy == en0 - 2 and day.out_steps == 0, "100 kroků mimo vesnici = 1 energie")
-	day.danger = 200
+	var map_path: String = main.map.scene_file_path
+	main.map.scene_file_path = "res://scenes/maps/dul_2.tscn"
+	day.zone_rate = 0.0
+	day.out_steps = 99
+	await main._outdoor_step()
+	check(hero.c.energy == en0 - 2 and day.out_steps == 99, "v dole se energie za kroky nebere")
+	main.map.scene_file_path = map_path
+	day.zone_rate = main.ZONES.les
+	day.danger = 400
 	check(day.tension() == "threat", "po mnoha krocích hrozba")
-	check(day.to_save().danger == 200, "napětí se ukládá")
+	check(day.to_save().danger == 400, "napětí se ukládá")
 	day.zone_rate = 1.0  # jisté přepadení
 	main._outdoor_step()
 	await frames(2)
@@ -462,7 +470,7 @@ func _initialize() -> void:
 	main.battle_ui.battle.outcome = "fled"
 	main.battle_ui.ended.emit("fled")
 	await frames()
-	check(day.danger == 100, "po útěku napětí na polovinu: %d" % day.danger)
+	check(day.danger == 200, "po útěku napětí na polovinu: %d" % day.danger)
 	main.player.busy = false
 	# Stan a tábořiště (K2-M5)
 	inv.add("plank", 4, true)

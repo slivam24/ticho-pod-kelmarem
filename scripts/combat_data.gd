@@ -67,13 +67,13 @@ const ENEMIES := {
 	## Kamenný stín (šamanská zkouška, kapitola 2): stopa cizí vůle ve vizi, zemní, blesk ho skoro nebere.
 	## Les u potoka (K2-M5). Čísla rozhodl Claude, zatím, ladí se hraním (hrdina kapitoly 2 má úroveň 10).
 	"boar": {"name": "EN_BOAR", "hp": 18, "defense": 1, "energy": 20, "mana": 0, "prof": 3,
-		"mods": {"sil": 3, "obr": 1, "odl": 2}, "abilities": ["tusk"], "xp": 5, "flee_dc": 12, "drops": {"healing_herb": 0.3}},
+		"mods": {"sil": 3, "obr": 1, "odl": 2}, "abilities": ["tusk"], "xp": 5, "flee_dc": 12, "drops": {"boar_hide": 1.0, "healing_herb": 0.3}},
 	"newt": {"name": "EN_NEWT", "hp": 10, "defense": 0, "energy": 16, "mana": 0, "prof": 2,
 		"mods": {"obr": 2, "odl": 0}, "abilities": ["spit"], "xp": 3, "flee_dc": 8,
-		"elem": "water", "resist": {"water": 0.5}, "drops": {"healing_herb": 0.2}},
+		"elem": "water", "resist": {"water": 0.5}, "drops": {"healing_herb": 0.5, "glowcap": 0.2}},
 	"mole": {"name": "EN_MOLE", "hp": 14, "defense": 2, "energy": 18, "mana": 0, "prof": 2,
 		"mods": {"sil": 2, "obr": 0, "odl": 2}, "abilities": ["mole_claw"], "xp": 4, "flee_dc": 10,
-		"elem": "earth", "resist": {"air": 0.5}, "drops": {"rough_stone": 0.5}},
+		"elem": "earth", "resist": {"air": 0.5}, "drops": {"rough_stone": 0.6, "ore": 0.5}},
 	"stone_shadow": {"name": "EN_STONE_SHADOW", "hp": 30, "defense": 2, "energy": 30, "mana": 0, "prof": 3,
 		"mods": {"sil": 3, "obr": 0, "odl": 3}, "abilities": ["shadow_fist"], "xp": 12, "flee_dc": 30,
 		"elem": "earth", "resist": {"air": 0.5}, "sprite": "res://assets/ninja/actors/Spirit/SpriteSheet.png", "tint": Color(0.55, 0.5, 0.45)},

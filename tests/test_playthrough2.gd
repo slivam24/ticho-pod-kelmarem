@@ -13,6 +13,7 @@ const KOVARNA := "res://scenes/maps/kovarna.tscn"
 const HOME_RESERVE := 6  ## energie na cestu z dolu domů (dva přechody a kroky venku)
 const MINE_ENERGY := 12  ## s menší energií ráno do dolu nejde (cesta tam a zpět 4 až 6, žíla asi 5), den odpočívá
 const LEAVE_AT := 1080  ## v 18:00 robot končí s těžbou a jde domů
+const VEIN_ENERGY := 4  ## žíla v civilním dole stojí 2 až 4 energie, robot ji nezačne, když by mu pak nezbylo na cestu
 const PHASES := ["start", "dul", "oblast2", "oblast3"]
 
 var links := {}  ## mapa -> cílové mapy jejích přechodů
@@ -202,7 +203,7 @@ func civil_mine() -> void:
 		if day().day != today:
 			stats.collapses += 1
 			return
-		if hero().c.energy < HOME_RESERVE + 2 or day().clock >= LEAVE_AT or hero().c.hp < hero().c.max_hp * 0.4:
+		if hero().c.energy < HOME_RESERVE + VEIN_ENERGY or day().clock >= LEAVE_AT or hero().c.hp < hero().c.max_hp * 0.4:
 			break
 		var veins: Array = main.map.get_children().filter(func(n): return n is Vein and not n.is_queued_for_deletion())
 		if veins.is_empty():

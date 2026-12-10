@@ -43,6 +43,7 @@ func _initialize() -> void:
 	check(tails > 450 and tails < 550 and pelts > 450 and pelts < 550 and meat > 350 and meat < 450, "krysa: ocas 50 %%, kožich 50 %%, maso 40 %% (%d, %d, %d)" % [tails, pelts, meat])
 	check(CombatData.roll_drops(["big_rat", "big_rat"], rng).big_rat_tail == 2, "velká krysa vždy velký ocas")
 	check(CombatData.roll_drops(["rat_mother"], rng).is_empty(), "Krysí matka nic")
+	check(CombatData.roll_drops(["boar", "boar"], rng).boar_hide == 2 and ItemData.ITEMS.has("boar_hide"), "divočák vždy kančí kůži")
 	check(not Shop.can_sell("rat_tail") and not Shop.can_sell("rat_pelt"), "ocasy a kožichy nejdou prodat")
 	for id in ItemData.ITEMS:
 		check(ItemData.icon(id) is Texture2D and ItemData.icon(id).get_width() <= 16, "ikona " + id)

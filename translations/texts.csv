@@ -427,6 +427,8 @@ IT_RAT_TAIL,Krysí ocas
 IT_RAT_TAIL_DESC,"Důkaz, že v dolech ubyla jedna krysa. Stráže za něj ocení snahu."
 IT_RAT_PELT,Krysí kožich
 IT_RAT_PELT_DESC,"Kus kůže se srstí. Jednou se z něj dá něco vyrobit."
+IT_BOAR_HIDE,Kančí kůže
+IT_BOAR_HIDE_DESC,"Tuhá štětinatá kůže z divočáka. Vyčiněná dá dva kusy usně."
 LOOT,Kořist: %s
 TAILS_GIVEN,"Krysí ocasy? Dobře. Čím méně havěti v dolech, tím líp se tam pracuje."
 TAILS_REP,Reputace u stráží %+d

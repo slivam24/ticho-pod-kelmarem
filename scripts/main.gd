@@ -51,7 +51,7 @@ const LIGHTS := {"dul.tscn": Color(0.42, 0.4, 0.5), "dul_2.tscn": Color(0.36, 0.
 const EVENING := Color(0.62, 0.7, 1.0)  ## nádvoří po odevzdání normy
 const NIGHT_SHADE := Color(0.35, 0.38, 0.6)  ## venku ve 22:00 a později (kapitola 2)
 const OUTDOOR := ["vesnice", "les", "dul"]  ## venkovní mapy kapitoly 2: chůze stojí čas, přechod mezi nimi hodinu a energii
-const ZONES := {"les": 0.0005, "dul": 0.0003}  ## nebezpečné zóny: přírůstek šance přepadení za krok (docs: dalsi-plany 9.15)
+const ZONES := {"les": 0.0001, "dul": 0.00006}  ## nebezpečné zóny: přírůstek šance přepadení za krok, čtvrtina původní (uživatel 10. 12. 2026)
 const REGION_HOURS := 60
 var last_outcome := ""  ## výsledek posledního boje (přepadení: po útěku napětí klesne na polovinu)
 const TORCH_RADIUS := 72  ## kruh světla kolem hrdiny v tmavé oblasti (px)
@@ -595,7 +595,7 @@ func _outdoor_step() -> bool:
 		return false  # interiéry čas nestojí (docs: dalsi-plany 9.15)
 	Day.pass_time(Day.STEP_MIN)
 	apply_light()
-	if place != "vesnice":
+	if place == "les":  # v dole se energie za kroky nebere (uživatel 10. 12. 2026)
 		Day.out_steps += 1
 		if Day.out_steps >= Day.OUT_STEPS:
 			Day.out_steps = 0
@@ -1221,7 +1221,7 @@ func start_mining(vein: Vein) -> void:
 	var game: Mining
 	if map is MineArea:
 		game = Help.mining_for_hero(fixed_rng, Vector2i(map.resist_min, map.resist_max))
-		game.ore_yield = map.ore_yield + (1 if vein.rich else 0)
+		game.ore_yield = map.ore_yield + (maxi(1, map.ore_yield / 3) if vein.rich else 0)  # bohatá žíla: třetina navíc, aspoň 1
 		game.rat_base = map.rat_base
 	else:
 		game = Help.mining_for_hero(fixed_rng)

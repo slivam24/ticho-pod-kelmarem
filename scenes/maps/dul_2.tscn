@@ -8,9 +8,9 @@
 
 [node name="Dul2" type="Node2D" unique_id=619600062]
 script = ExtResource("1_66po4")
-resist_min = 7
-resist_max = 13
-ore_yield = 3
+resist_min = 18
+resist_max = 30
+ore_yield = 12
 rat_base = 0.1
 area = 2
 

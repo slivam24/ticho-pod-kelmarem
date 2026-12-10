@@ -6,6 +6,7 @@ const ENERGY := 1
 ## Recepty: game = minihra, level = nejnižší úroveň Výroby, in = suroviny, out = zpracovaná surovina (počet) nebo piece = kus vybavení.
 const RECIPES := {
 	"tan": {"game": "drum", "level": 1, "in": {"rat_pelt": 1}, "out": {"tanned_leather": 1}},
+	"tan_boar": {"game": "drum", "level": 2, "in": {"boar_hide": 1}, "out": {"tanned_leather": 2}},  ## kančí kůže dá dvě usně (uživatel 10. 12. 2026: loot z nestvůr)
 	"smelt": {"game": "heat", "level": 2, "in": {"ore": 3}, "out": {"copper_brick": 1}},
 	"draw": {"game": "tension", "level": 2, "in": {"copper_brick": 1}, "out": {"copper_wire": 2}},
 	"steak": {"game": "heat", "level": 2, "in": {"rat_meat": 1}, "out": {"rat_steak_1": 1}, "food": true},

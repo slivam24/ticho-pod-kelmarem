@@ -12,6 +12,12 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech. (Prvních pár vět při propuštění 9. 12. 2026.)
 
+**Civilní důl, přepadení a kořist (10. 12. 2026)**
+- Uživatel: v dolech větší a bohatší ložiska (hrdina už těží vysoko), menší šance přepadení, v dole se energie za kroky nebere, z nestvůr má padat kořist (např. kůže z divočáka).
+- Rozhodl Claude: výnos civilního dolu 8, 12 a 16 (dřív 2, 3, 4), bohatá žíla o třetinu víc (aspoň 1, kapitola 1 beze změny). Odolnost 12 až 20, 18 až 30, 25 až 40, aby žíla stála 2 až 4 údery při těžbě 7; větší odolnost by dala méně rudy na energii než dřív (robot: 10 energie za 16 rudy). Šance přepadení na čtvrtinu (les 0,01 %, důl 0,006 % za krok); poloviční by první přepadení oddálila jen o 40 %, protože šance roste s kroky.
+- Kořist: divočák vždy kančí kůži (nový předmět, Činění 2 ji vyčiní na 2 usně), mlok bylinu 50 % a svítivku 20 %, krtek kámen 60 % a rudu 50 %.
+- Robot (seed 0, 12 dní): 43 rudy prodáno, zlato 60 → 6. Brzdí poplatek (počítá se z výnosu všech 6 žil, takže s bohatšími žilami vzrostl, robot stihne 2 žíly) a cesta do dolu (dva přechody po hodině a energii, z 14 energie zbude na těžbu asi 8). Robot nově nezačne žílu, když by mu nezbylo na cestu domů.
+
 **Vydání pro Windows, macOS a web (10. 12. 2026)**
 - Uživatel: hra má jít i na MacBooku a na webu. Release má exe pro Windows a univerzální aplikaci pro macOS (čip M i Intel, podepsaná jen lokálně, ne od Applu: první spuštění přes pravé tlačítko → Otevřít). Webová verze běží na GitHub Pages z větve gh-pages (slivam24.github.io/ticho-pod-kelmarem), uložené hry drží prohlížeč.
 - Export pro Mac vyžaduje v projektu kompresi textur ETC2/ASTC (pixel art je bezztrátový, vzhled se nemění). Šablona macos.zip se ručně přidala do šablon Godotu 4.7.2.

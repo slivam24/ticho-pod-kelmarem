@@ -22,7 +22,7 @@ Stav: 10. 12. 2026, K2-M1 a K2-M2 (jádro vesnice). Mapy jsou text v `data/maps`
 ## Civilní důl (40 × 25, `dul.txt`, scéna `dul.tscn`, K2-M5)
 
 - Vstup z lesa na jihu (23,23), koleje jednou tratí od vstupu k vozíku s odbočkou na západ, 6 žil. Přechody v dolech mají schody. Na severozápadě zavalená stará štola (zatím skála, otevře se ve finále, 9.8).
-- Tři oblasti jako doly kapitoly 1: **oblast 1** (`dul`, 40 × 25, odolnost 3 až 8, výnos 2), **oblast 2** (`dul_2`, 30 × 20, 6 žil, od úrovně těžby 4, odolnost 7 až 13, výnos 3, přechod na severu 31,2), **oblast 3** (`dul_3`, 30 × 20, 6 žil, od úrovně 7, odolnost 12 až 20, výnos 4). Přechody mezi oblastmi nestojí hodinu ani energii (jeden kraj). Přepadení krys podle napětí (slabší než les). V dole je tma, svítí pochodeň (a drak). U vstupu stojí **správce Kubát** (21,22): řekne, jak důl funguje, a zmíní zavalenou štolu z doby, kdy byl štajgrem Dorgan.
+- Tři oblasti jako doly kapitoly 1: **oblast 1** (`dul`, 40 × 25, odolnost 12 až 20, výnos 8), **oblast 2** (`dul_2`, 30 × 20, 6 žil, od úrovně těžby 4, odolnost 18 až 30, výnos 12, přechod na severu 31,2), **oblast 3** (`dul_3`, 30 × 20, 6 žil, od úrovně 7, odolnost 25 až 40, výnos 16; bohatá žíla o třetinu víc). Žíly jsou větší a bohatší než v kapitole 1, hrdina už těží na vysoké úrovni (2 až 4 údery na žílu při těžbě 7, uživatel 10. 12. 2026). Přechody mezi oblastmi nestojí hodinu ani energii (jeden kraj). Přepadení krys podle napětí (slabší než les), kroky v dole energii neberou. V dole je tma, svítí pochodeň (a drak). U vstupu stojí **správce Kubát** (21,22): řekne, jak důl funguje, a zmíní zavalenou štolu z doby, kdy byl štajgrem Dorgan.
 
 ## Interiéry
 

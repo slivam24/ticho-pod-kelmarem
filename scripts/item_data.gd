@@ -13,6 +13,7 @@ const ITEMS := {
 	# Kořist z krys (rozhodnuto 4. 12. 2026): ocasy pro stráže za reputaci, kožichy na pozdější výrobu. Nejdou prodat.
 	"rat_tail": {"name": "IT_RAT_TAIL", "desc": "IT_RAT_TAIL_DESC", "kind": "material", "icon": "res://assets/own/rat_tail.png"},
 	"rat_pelt": {"name": "IT_RAT_PELT", "desc": "IT_RAT_PELT_DESC", "kind": "material", "icon": "res://assets/own/rat_pelt.png"},
+	"boar_hide": {"name": "IT_BOAR_HIDE", "desc": "IT_BOAR_HIDE_DESC", "kind": "material", "sell": 3, "icon": "res://assets/own/items/boar_hide.png"},
 	"rat_meat": {"name": "IT_RAT_MEAT", "desc": "IT_RAT_MEAT_DESC", "kind": "material", "icon": "res://assets/own/rat_meat.png"},
 	# Druhé jídlo dne (docs: Jídlo a hlad): nasytí a dá energii do spánku (i nad maximum), dušené maso navíc +1 vlastnost. Steak podle kvality: Zmetek −3, Špatná −1 (Těžký žaludek), Slabá 0, Normální +3.
 	"rat_steak_1": {"name": "IT_RAT_STEAK_1", "desc": "IT_RAT_STEAK_1_DESC", "kind": "food", "energy": -3, "icon": "res://assets/own/items/rat_steak_1.png"},
