@@ -12,6 +12,11 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech. (Prvních pár vět při propuštění 9. 12. 2026.)
 
+**Oprava po hraní a auditu (10. 12. 2026)**
+- Úkol jen na přinesení věcí (bez počítadla) se po přijetí hlásil jako splněný, deník pak místo věcí psal „Vrať se“. Teď je splněný, až hrdina věci má (v batohu nebo v truhle).
+- Portrét v dialogu patří mluvčímu, který ho nastavil; jinak zůstával z minulého rozhovoru (u podložky portrét postavy z dolů). Hotový úkol přestane být sledovaný.
+- Po kolapsu v civilním dole se ráno před těžbou platí znovu. Nová hra nuluje napětí a kroky venku. Napětí nuluje každý spánek (rozhodl Claude, dřív jen stan). Ve 23:00 už výroba nejde (čas stojí, práce by nic nestála). Starosta vítá nového obyvatele jen poprvé.
+
 **Kapitola 2, robot (10. 12. 2026)**
 - Uživatel: robot má dávat průběžné výstupy a jít rozdělit do fází, aby se nemusela pouštět celá kapitola.
 - Rozhodl Claude: samostatný `test_playthrough2.gd` nad robotem kapitoly 1 (sdílí chůzi, boje, těžbu a dialogy), fáze podle postupu hrdiny (povolení, úroveň těžby 4 a 7) místo dnů, protože kapitola 2 nemá normu ani pevné dny. Robot odpočívá, když má ráno méně než 12 energie.

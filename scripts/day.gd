@@ -48,6 +48,9 @@ var glow := false  ## svítivka zvětšila světlo v tmavé oblasti, do odchodu 
 
 func reset() -> void:
 	day = 1
+	danger = 0
+	out_steps = 0
+	camping = false
 	hungry = false
 	stomach = 0
 	Orders.reset()
@@ -191,6 +194,7 @@ func meditate() -> bool:
 ## rest > 0: spánek ve stanu doplní tento podíl (místo poloviny).
 func sleep(in_bed: bool, rest := 0.0) -> PackedStringArray:
 	camping = rest > 0.0
+	danger = 0  # napětí se spánkem vynuluje (postel, stan i kolaps)
 	Hero.clear_temp()  # dočasné vlastnosti z jídla platí do rána
 	Gear.wear_night()
 	var c := Hero.c

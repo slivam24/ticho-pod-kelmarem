@@ -30,23 +30,15 @@ func phase_path(name: String) -> String:
 
 
 func save_phase(name: String) -> void:
-	var path := phase_path(name)
-	DirAccess.make_dir_recursive_absolute(SNAP_DIR)
-	if main.save_game(path):
-		var f := FileAccess.open(path + ".bot", FileAccess.WRITE)
-		f.store_string(JSON.stringify({"stats": stats, "k2": k2_stats, "milestones": milestones}))
+	save_state(phase_path(name), {"k2": k2_stats})
 
 
 func load_phase(name: String) -> bool:
-	if not main.load_game(phase_path(name)):
+	var bot = load_state(phase_path(name))
+	if bot == null:
 		return false
-	var bot = JSON.parse_string(FileAccess.get_file_as_string(phase_path(name) + ".bot"))
-	if bot is Dictionary:
-		for k in bot.stats:
-			stats[k] = int(bot.stats[k])
-		for k in bot.k2:
-			k2_stats[k] = int(bot.k2[k])
-		milestones = bot.milestones
+	for k in bot.get("k2", {}):
+		k2_stats[k] = int(bot.k2[k])
 	return true
 
 

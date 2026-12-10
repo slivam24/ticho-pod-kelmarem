@@ -41,11 +41,15 @@ func snap_path(d: int, write := false) -> String:
 
 ## Stav hry (uložení hry) a k němu stav robota (počítadla do hlášení).
 func save_snapshot() -> void:
-	var path := snap_path(day().day, true)
+	save_state(snap_path(day().day, true), {"boss_day": boss_day})
+
+
+## Uloží hru a vedle ní (.bot) počítadla robota; extra = další stav robota (sdílí s robotem kapitoly 2).
+func save_state(path: String, extra := {}) -> void:
 	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
 	if main.save_game(path):
 		var f := FileAccess.open(path + ".bot", FileAccess.WRITE)
-		f.store_string(JSON.stringify({"stats": stats, "milestones": milestones, "boss_day": boss_day}))
+		f.store_string(JSON.stringify({"stats": stats, "milestones": milestones}.merged(extra)))
 
 
 ## Celý běh smaže stavy svého semínka z minula: jinak by zůstaly dny za koncem kapitoly z delšího staršího běhu.
@@ -56,15 +60,24 @@ func clear_snapshots() -> void:
 
 
 func load_snapshot(d: int) -> bool:
-	if not main.load_game(snap_path(d)):
+	var bot = load_state(snap_path(d))
+	if bot == null:
 		return false
-	var bot = JSON.parse_string(FileAccess.get_file_as_string(snap_path(d) + ".bot"))
-	if bot is Dictionary:
-		for k in bot.stats:
-			stats[k] = int(bot.stats[k])
-		milestones = bot.milestones
-		boss_day = int(bot.boss_day)
+	boss_day = int(bot.get("boss_day", -9))
 	return true
+
+
+## Načte hru a počítadla robota. Vrátí stav robota (slovník), null když hra nejde načíst.
+func load_state(path: String) -> Variant:
+	if not main.load_game(path):
+		return null
+	var bot = JSON.parse_string(FileAccess.get_file_as_string(path + ".bot"))
+	if not bot is Dictionary:
+		return {}
+	for k in bot.stats:
+		stats[k] = int(bot.stats[k])
+	milestones = bot.milestones
+	return bot
 
 
 func check(ok: bool, msg: String) -> void:

@@ -9,6 +9,7 @@ var lines: PackedStringArray
 var choice_keys: PackedStringArray
 var index := 0
 var portrait: Texture2D  ## portrét mluvčího (nastaví main před start), null = bez portrétu
+var portrait_speaker := ""  ## komu portrét patří: jiný mluvčí ho neukáže (jinak zůstával z minulého rozhovoru)
 var history: Array = []  ## [mluvčí, text] všech řádků, nejnovější na konci (záložka Deník)
 const HISTORY_MAX := 80
 
@@ -30,7 +31,7 @@ func start(speaker: String, keys: PackedStringArray, choices := PackedStringArra
 	index = 0
 	name_label.text = tr(speaker)
 	$Portrait.texture = portrait
-	$Portrait.visible = portrait != null
+	$Portrait.visible = portrait != null and speaker == portrait_speaker
 	text_label.text = lines[0]
 	show()
 	get_node("/root/Sound").sfx("talk")

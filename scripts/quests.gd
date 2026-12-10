@@ -314,7 +314,8 @@ func status(id: String) -> String:
 
 
 func is_complete(id: String) -> bool:
-	return status(id) == "active" and state[id].progress >= QUESTS[id].count
+	# úkol bez počítadla (jen přinést věci) je splněný, až hrdina věci má, jinak by deník hned hlásil Vrať se
+	return status(id) == "active" and state[id].progress >= QUESTS[id].count and (QUESTS[id].count > 0 or _needs_met(QUESTS[id], id))
 
 
 ## Běží úkol a ještě není splněný? (věci a boss úkolu jsou na mapě jen tehdy)
@@ -763,6 +764,8 @@ func _consume(q: Dictionary, id := "") -> Dictionary:
 
 ## Dokončí úkol: odebere předměty a manu, riziko, odměna. Vrátí řádky do dialogu.
 func _finish(id: String, extra_rep: Dictionary, choice := {}) -> PackedStringArray:
+	if tracked == id:
+		tracked = ""  # hotový úkol už šipku nepotřebuje, další nový ji dostane
 	var q: Dictionary = QUESTS[id]
 	var items := _consume(q, id)
 	for item in items:

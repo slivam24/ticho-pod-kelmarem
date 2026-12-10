@@ -157,6 +157,7 @@ func _initialize() -> void:
 	# Volby v dialogu: nejdelší s kontrolou vlastnosti a šancí, s portrétem mluvčího (volby ho nesmí překrýt)
 	hero.points = {"cha": 10, "int": 10, "mdr": 10}  # šance 100 %, volby pro vysokou Inteligenci a Moudrost vidět
 	d.portrait = load("res://assets/own/lubor/Faceset.png")
+	d.portrait_speaker = "NPC_DORGAN"
 	for set in [quests_choices(quests, "q_sick", false), quests_choices(quests, "q_dispute"), quests_choices(quests, "q_package"), quests_choices(quests, "q_dungeon"), quests_choices(quests, "q_trace"), quests_choices(quests, "q_s1"), quests_choices(quests, "q_s4"), quests_choices(quests, "q_s5"), quests_choices(quests, "q_pests"),
 			PackedStringArray([tr("E1_TITLE"), tr("E2_TITLE"), "VALEK_TREE", "VALEK_BYE"]), PackedStringArray([tr("VALEK_RAISE") % [tr("ELEM_WATER"), 3, 1], tr("VALEK_RAISE") % [tr("ELEM_EARTH"), 3, 1], "VALEK_BYE"]), PackedStringArray(["MAT_MEDITATE", "MAT_VALEK", "MAT_DRAGON_AWAY", "MAT_LEAVE"]),
 			PackedStringArray([tr("MINE_TITHE") % 45, tr("MINE_PAY") % 99, "MINE_LEAVE"]), PackedStringArray(["MAYOR_CHOICE_REPORT", tr("MAYOR_CHOICE_DEBT") % 99, "MAYOR_CHOICE_WORK", "MAYOR_CHOICE_PERMIT", "MAYOR_CHOICE_BYE"]), PackedStringArray(["CAMP_SLEEP", "CAMP_LEAVE"]),

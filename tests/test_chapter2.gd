@@ -539,6 +539,11 @@ func _initialize() -> void:
 	main.load_map(village.MINE, Vector2i(23, 22), false)
 	await frames()
 	check(main.map is MineArea and main.map.get_children().filter(func(n): return n is Vein).size() == 6 and day.zone_rate > 0.0, "civilní důl: 6 žil, napětí")
+	# Kolaps v dole: ráno se platí znovu (před těžbou se zeptá správce, odchod = netěží)
+	village.mine_day = day.day - 1
+	answer_later.call_deferred(2)
+	await main.start_mining(main.map.get_children().filter(func(n): return n is Vein)[0])
+	check(seen.size() == 3 and not main.mining_ui.visible and not main.player.busy, "po kolapsu v dole se před těžbou platí znovu")
 	# Drak v dole: svítí a ukáže bohaté žíly; u vstupu stojí správce
 	check(main.map.get_node_or_null("Steward") != null and main.torch.enabled, "v dole je správce a je tma (pochodeň)")
 	var veins_d: Array = main.map.get_children().filter(func(n): return n is Vein)
@@ -565,10 +570,13 @@ func _initialize() -> void:
 	var mole := Combatant.from_enemy("mole")
 	check(mole.resist_of("air") == 0.5 and Combatant.from_enemy("newt").elem == "water", "krtek odolá Blesku napůl, mlok je voda")
 
-	# Nová hra kapitolu 2 vypne
+	# Nová hra kapitolu 2 vypne (a vynuluje napětí z minulé hry)
+	day.danger = 300
+	day.out_steps = 50
 	main.new_game()
 	await frames()
 	check(village.chapter == 1 and village.chest.is_empty() and rep.mayor == 0, "nová hra začne ve vězení")
+	check(day.danger == 0 and day.out_steps == 0, "nová hra bez napětí z minulé hry")
 	print("hotovo")
 	quit(1 if failed else 0)
 

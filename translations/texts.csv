@@ -219,6 +219,7 @@ MINE_NEAR,Těsně vedle: odolnost -%d
 MINE_MISS,Vedle: odolnost -%d
 MINE_HINT,Enter: úder
 MINE_NO_ENERGY,Nemáš energii na těžbu.
+CRAFT_TOO_LATE,Je pozdě. Dnes už nic nevyrobíš.
 MINE_ORE,Ruda +%d
 MINE_LEVEL,Těžba: úroveň %d!
 MINE_RAT,Z díry vylezla krysa!
@@ -1354,6 +1355,7 @@ NPC_MAYOR,Starosta Ambrož Kalina
 NPC_STRNAD,Hostinský Matěj Strnad
 NPC_ELISKA,Eliška Strnadová
 NPC_SMITH,Kovář Bořek
+MAYOR_HELLO_AGAIN,"„Zase ty. Hlásit se máš do dne %d, dluh u radnice: %d zl. Co potřebuješ?“"
 MAYOR_HELLO,"„Á, náš nový obyvatel. Hlásit se máš do dne %d. Dluh u radnice: %d zl. Co potřebuješ?“"
 MAYOR_CHOICE_REPORT,Ohlásit se
 MAYOR_CHOICE_DEBT,Splatit dluh (%d zl)

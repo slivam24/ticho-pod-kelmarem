@@ -883,7 +883,6 @@ func camp() -> void:
 	Day.pass_time(CAMP_BUILD)
 	var events := Day.sleep(false, Village.tent_rest())
 	Day.pass_time(CAMP_PACK)
-	Day.danger = 0
 	load_map(map.scene_file_path, player.cell, false)
 	autosave_now()
 	notice(PackedStringArray([tr("CAMP_WOKE") % [Day.day, pct]]) + events + _morning_news())
@@ -1019,6 +1018,7 @@ func talk_to(npc: Npc) -> void:
 	player.busy = true
 	npc.face(-player.facing)
 	dialog.portrait = npc.faceset
+	dialog.portrait_speaker = npc.speaker
 	if npc.door_map and Quests.status(npc.door_quest) != "new":
 		player.busy = false
 		load_map.call_deferred(npc.door_map, npc.door_cell)
@@ -1099,6 +1099,7 @@ func talk_to(npc: Npc) -> void:
 		player.facing = Vector2i.LEFT
 		var dorgan = map.get_node_or_null("Dorgan")
 		dialog.portrait = dorgan.faceset if dorgan else null
+		dialog.portrait_speaker = "NPC_DORGAN"
 		dialog.start("NPC_DORGAN", PackedStringArray(["RELEASE_DORGAN"]))
 		await dialog.finished
 		await _settle()
@@ -1172,7 +1173,7 @@ func _mayor(npc: Npc) -> String:
 		acts.append("permit")
 	keys.append("MAYOR_CHOICE_BYE")
 	acts.append("bye")
-	dialog.start(npc.speaker, PackedStringArray([tr("MAYOR_HELLO") % [Village.report_by(), Village.debt]]), keys)
+	dialog.start(npc.speaker, PackedStringArray([tr("MAYOR_HELLO" if Quests.status("q_k2_roof") == "new" else "MAYOR_HELLO_AGAIN") % [Village.report_by(), Village.debt]]), keys)  # uvítání nového obyvatele jen poprvé
 	var i: int = await dialog.chosen
 	match acts[i]:
 		"report":
@@ -1208,6 +1209,8 @@ func _recap(npc: Npc) -> void:
 
 ## Těžba žíly: 1 energie, minihra, ruda do inventáře, případně krysa (docs: Těžba).
 func start_mining(vein: Vein) -> void:
+	if Village.chapter == 2 and Village.in_mine(map.scene_file_path) and Village.mine_day != Day.day and not await _mine_entry():
+		return  # po kolapsu v dole se ráno platí znovu
 	var extra := 1 if Day.pickaxe_hidden else 0  # rival schoval krumpáč: první úder navíc stojí energii
 	if Hero.c.energy < 1 + extra:
 		hud.show_message(tr("MINE_NO_ENERGY"))

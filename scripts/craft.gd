@@ -234,6 +234,8 @@ func reins(id: String) -> Array:
 
 func missing(id: String, count := 1, rein := "") -> String:
 	var r: Dictionary = RECIPES[id]
+	if Day.late():
+		return "CRAFT_TOO_LATE"  # ve 23:00 se čas zastaví, práce by nic nestála
 	if not listed(id):
 		return "CRAFT_NEED_LEVEL" if Hero.craft_sub.is_empty() else "CRAFT_TOO_HARD"
 	if rein != "" and not rein in reins(id):
