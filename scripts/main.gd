@@ -49,6 +49,8 @@ var field_events := false  ## náhodné události přes den (FieldEvents); testy
 ## Osvětlení (docs: mapa-tabora-a-dolu, Pravidla všech map): barva mapy podle scény, nádvoří večer modré, v tmavých oblastech světlo kolem hrdiny.
 const LIGHTS := {"mine2.tscn": Color(0.72, 0.7, 0.8), "mine3.tscn": Color(0.3, 0.28, 0.38), "dungeon.tscn": Color(0.26, 0.24, 0.32)}
 const EVENING := Color(0.62, 0.7, 1.0)  ## nádvoří po odevzdání normy
+const NIGHT_SHADE := Color(0.35, 0.38, 0.6)  ## venku ve 22:00 a později (kapitola 2)
+const OUTDOOR := ["vesnice"]  ## venkovní mapy kapitoly 2: chůze stojí čas
 const TORCH_RADIUS := 72  ## kruh světla kolem hrdiny v tmavé oblasti (px)
 ## Sběrné houby podle oblasti (docs: další plány 4.1).
 const MUSHROOMS := {1: {"cave_bolete": 4}, 2: {"cave_bolete": 3, "glowcap": 2}, 3: {"glowcap": 4}}
@@ -419,6 +421,8 @@ func apply_light() -> void:
 	var c: Color = LIGHTS.get(file, Color.WHITE)
 	if file == "prison.tscn" and Day.norm_done:
 		c = EVENING
+	if Village.chapter == 2 and file.get_basename() in OUTDOOR:  # stmívání od 18:00, plná tma ve 22:00
+		c = Color.WHITE.lerp(NIGHT_SHADE, clampf((Day.clock - 1080.0) / 240.0, 0.0, 1.0))
 	shade.color = c
 	torch.enabled = c.get_luminance() < 0.5
 	torch.texture_scale = (TORCH_RADIUS + (GLOW_LIGHT if Day.glow else 0)) / float(TORCH_RADIUS)  # svítivka
@@ -539,6 +543,12 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_player_moved(cell: Vector2i) -> void:
 	intro.on_moved(cell)
+	if Village.chapter == 2 and map.scene_file_path.get_file().get_basename() in OUTDOOR:
+		Day.pass_time(Day.STEP_MIN)  # interiéry čas nestojí (docs: dalsi-plany 9.15)
+		apply_light()
+		if Day.late():
+			collapse(false, true)
+			return
 	for node in map.get_children():
 		if node is Warp and node.cell() == cell and Hero.mining_level() < node.min_mining_level:
 			hud.show_message(tr("MINE_LOCKED") % node.min_mining_level)
@@ -582,6 +592,7 @@ func start_battle(enemy_id: String, node: Enemy = null, extra: Array = []) -> vo
 	Sound.music("boss" if enemy_id == "rat_mother" else "battle")
 	battle_ui.start(battle)
 	var outcome: String = await battle_ui.ended
+	Day.work(battle.spent)
 	Gear.wear_battle(Hero.c)
 	match outcome:
 		"won":
@@ -620,10 +631,10 @@ func start_battle(enemy_id: String, node: Enemy = null, extra: Array = []) -> vo
 ## Kolaps (energie 0) nebo prohra: hrdina usne, ráno má vše nejvýš do poloviny (docs: Energie, den a jídlo).
 ## robbed = prohra v boji, krysa ukradne polovinu nesené rudy. Z dolů a tunelu ho stráže odnesou do ubikace,
 ## takže stihne snídani (rozhodl uživatel 6. 12. 2026). Co se stalo, řekne dialog, ne jen krátká hláška.
-func collapse(robbed := false) -> void:
+func collapse(robbed := false, late := false) -> void:
 	var before := _active_quests()
 	Sound.sfx("collapse")
-	var lines := PackedStringArray([tr("DAY_COLLAPSE")])
+	var lines := PackedStringArray([tr("DAY_LATE" if late else "DAY_COLLAPSE")])
 	var stolen := Inventory.count("ore") / 2
 	if robbed and stolen > 0:
 		Inventory.remove("ore", stolen)
@@ -1060,6 +1071,7 @@ func start_mining(vein: Vein) -> void:
 	if game.broken():
 		Gear.wear_mine()
 		vein.queue_free()  # ložiska se obnoví při dalším vstupu do oblasti
+	Day.work(game.results.size())  # každý úder 1 energie (mining.gd na Day sahat nesmí, testy ho kompilují bez autoloadů)
 	var ore := game.ore()
 	var msg := tr("MINE_ORE") % ore
 	if ore > 0:
@@ -1171,6 +1183,7 @@ func chop_tree(spot: Spot) -> void:
 	if acc < 0.0:
 		return
 	Hero.c.energy -= 1
+	Day.work(1)
 	Village.chopped[key] = Day.day
 	var wood := 1 + roundi(acc * 2.0)
 	Inventory.add("wood", wood, true)

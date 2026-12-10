@@ -266,6 +266,7 @@ func finish(id: String, accuracy: float, count := 1, rein := "") -> Dictionary:
 		used[item] = ins[item] * made
 		Village.take(_any(item) if item == "rat_steak" else item, used[item])
 	Hero.c.energy -= ENERGY
+	Day.work(ENERGY)
 	var free := Hero.has_perk("quick_start") and Hero.perk_day != Day.day  # Rychlá práce: první krok dne bez energie
 	if free:
 		Hero.c.energy += ENERGY
@@ -466,6 +467,7 @@ func salvage(id: String, count := 1) -> Dictionary:
 	for item in got:
 		Inventory.add(item, got[item])
 	Hero.c.energy -= ENERGY
+	Day.work(ENERGY)
 	Inventory.changed.emit()
 	return {"pieces": ps.map(func(p): return p.duplicate()), "put": put, "got": got, "energy": ENERGY}
 
@@ -485,6 +487,7 @@ func repair(uid: int, accuracy: float) -> bool:
 	if not Inventory.remove(mat):
 		return false
 	Hero.c.energy -= ENERGY
+	Day.work(ENERGY)
 	Gear.repair(uid, Quests.status("q_v3") == "done", accuracy, Hero.has_perk("mender"))  # Opravář: maximum neklesne
 	if not Hero.craft_sub.is_empty():  # kapitola 2: oprava dá 1 zkušenost řemeslu kusu (kůže a látka Šití, měď Kování)
 		Hero.add_sub_xp(sub_of(p.id), 1)

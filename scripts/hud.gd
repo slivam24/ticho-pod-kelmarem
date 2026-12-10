@@ -26,6 +26,7 @@ func _ready() -> void:
 	Day.changed.connect(refresh)
 	Inventory.changed.connect(refresh)
 	Village.changed.connect(refresh)
+	Day.time_note.connect(func(key): show_message(tr(key)))
 	Reputation.tier_changed.connect(func(_w, _t): _flush_notes.call_deferred())
 	refresh()
 
@@ -62,7 +63,7 @@ func _draw_bars() -> void:
 func refresh() -> void:
 	var part := tr("DAY_" + Day.phase().to_upper())
 	if Village.chapter == 2:  # ve vesnici místo normy hlášení u starosty a dluh
-		day_label.text = tr("VILLAGE_HUD") % [Day.day, Village.report_by()] + (tr("VILLAGE_HUD_DEBT") % Village.debt if Village.debt > 0 else "")
+		day_label.text = tr("VILLAGE_HUD") % [Day.day, Day.time_text(), Village.report_by()] + (tr("VILLAGE_HUD_DEBT") % Village.debt if Village.debt > 0 else "")
 	else:
 		day_label.text = tr("NORM_HUD_DONE") % [Day.day, part] if Day.norm_done \
 				else tr("NORM_HUD") % [Day.day, part, Inventory.count("ore"), Day.norm]

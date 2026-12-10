@@ -13,6 +13,9 @@ var rng: RandomNumberGenerator
 signal damaged(target: Combatant, amount: int, crit: bool)  ## pro obrazovku boje (čísla, probliknutí, třesení)
 
 
+var spent := 0  ## energie, kterou hrdinové v boji utratili (čas kapitoly 2: 20 minut za energii)
+
+
 func _init(heroes: Array, enemies: Array, rng_: RandomNumberGenerator = null) -> void:
 	rng = rng_ if rng_ else RandomNumberGenerator.new()
 	fighters.assign(heroes + enemies)
@@ -63,6 +66,8 @@ func use(id: String, target: Combatant = null) -> PackedStringArray:
 		return out
 	var ab: Dictionary = CombatData.ABILITIES[id]
 	u.energy -= CombatData.energy_cost(id)
+	if u.side == 0:
+		spent += CombatData.energy_cost(id)
 	u.mana -= CombatData.mana_cost(id)
 	u.cooldowns[id] = CombatData.cooldown(id)
 	u.casts[id] = u.casts.get(id, 0) + 1

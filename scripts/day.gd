@@ -4,11 +4,22 @@ extends Node
 ## Norma se určí ráno podle úrovně těžby a odevzdává se celá najednou u vedoucího směny.
 
 signal changed
+signal time_note(key: String)  ## upozornění na čas (stmívá se, začíná noc)
 
 const NORM_PER_LEVEL := 2  ## norma = 2 × úroveň těžby (docs, 5. 12. 2026)
 const MEAL := {"energy": 2, "hp": 2}  ## snídaně v jídelně: jen ráno, zdarma, energie i nad maximum (do spánku)
 
 var day := 1
+## Čas kapitoly 2 v minutách od půlnoci (docs: dalsi-plany 9.15). Kapitola 1 hodiny nemá, pass_time tam nic nedělá.
+const DAY_START := 420  ## 7:00
+const DUSK := 1140  ## 19:00 stmívá se
+const NIGHT := 1200  ## 20:00 začíná noc
+const DAY_END := 1380  ## 23:00 hrdina odpadne
+const STEP_MIN := 0.6  ## 100 kroků venku = 1 hodina
+const WORK_MIN := 20  ## 1 energie práce (těžba, výroba, boj)
+const EAT_MIN := 10
+const MEDITATE_MIN := 30
+var clock := float(DAY_START)
 var norm := 2  ## první den: 2 × úroveň těžby 1
 var norm_done := false
 var ate := false
@@ -84,6 +95,7 @@ func eat() -> PackedStringArray:
 	if not can_eat():
 		return PackedStringArray()
 	ate = true
+	pass_time(EAT_MIN)
 	hungry = false
 	var ev: Array = Reputation.meal() if Village.chapter == 1 else [0, 0, PackedStringArray()]  # události u jídla jsou z vězení
 	var c := Hero.c
@@ -104,10 +116,37 @@ func eat() -> PackedStringArray:
 const WIS_MEDITATE := 2  ## první meditace dne dá +1 energii navíc za každé 2 body Moudrosti (docs: Vlastnosti, Moudrost)
 
 
+## Uplyne čas (jen v kapitole 2). Při překročení 19:00 a 20:00 pošle upozornění, ve 23:00 se zastaví (late()).
+func pass_time(minutes: float) -> void:
+	if Village.chapter != 2:
+		return
+	var before := clock
+	clock = minf(clock + minutes, DAY_END)
+	for mark in [[DUSK, "TIME_DUSK"], [NIGHT, "TIME_NIGHT"]]:
+		if before < mark[0] and clock >= mark[0]:
+			time_note.emit(mark[1])
+	if int(before) / 60 != int(clock) / 60 or minutes >= 1:
+		changed.emit()
+
+
+## Práce za energii stojí čas.
+func work(energy: int) -> void:
+	pass_time(energy * WORK_MIN)
+
+
+func late() -> bool:
+	return Village.chapter == 2 and clock >= DAY_END
+
+
+func time_text() -> String:
+	return "%d:%02d" % [int(clock) / 60, int(clock) % 60]
+
+
 func meditate() -> bool:
 	if meditated:
 		return false
 	meditated = true
+	pass_time(MEDITATE_MIN)
 	var c := Hero.c
 	c.mana = mini(c.max_mana, c.mana + 4)
 	if not c.meditated:
@@ -151,6 +190,7 @@ func sleep(in_bed: bool) -> PackedStringArray:
 func _morning() -> void:
 	norm = maxi(1, Hero.mining_level() * NORM_PER_LEVEL + Reputation.norm_adjust())
 	norm_done = false
+	clock = DAY_START
 	if Village.chapter == 2:
 		chapter_morning()
 	snacked = false
@@ -173,7 +213,7 @@ func chapter_morning() -> void:
 
 
 func to_save() -> Dictionary:
-	return {"day": day, "norm": norm, "norm_done": norm_done, "ate": ate, "hungry": hungry, "snacked": snacked, "stomach": stomach, "lesson_done": lesson_done, "meditated": meditated, "entered_mine": entered_mine, "mined": mined, "picked": picked, "pickaxe_hidden": pickaxe_hidden, "field_event": field_event, "intro": intro}
+	return {"day": day, "norm": norm, "norm_done": norm_done, "ate": ate, "hungry": hungry, "snacked": snacked, "stomach": stomach, "lesson_done": lesson_done, "meditated": meditated, "entered_mine": entered_mine, "mined": mined, "picked": picked, "pickaxe_hidden": pickaxe_hidden, "field_event": field_event, "intro": intro, "clock": clock}
 
 
 ## null = starší uložená hra bez dne. ate, entered_mine a mined chybí v uložených hrách před #37.
@@ -203,6 +243,8 @@ func load_state(d) -> void:
 		field_event = d.get("field_event", false) == true
 		intro = int(d.get("intro", Day.INTRO_DONE))  # starší uložená hra úvod nehraje
 		mined.assign(d.get("mined", []))
+		var t = d.get("clock", DAY_START)
+		clock = clampf(float(t), DAY_START, DAY_END) if (t is float or t is int) else float(DAY_START)
 		if d.get("picked") is Array:
 			picked.assign(d.picked.filter(func(k): return k is String))
 		changed.emit()
@@ -218,6 +260,7 @@ func eat_food(id: String) -> PackedStringArray:
 	var it: Dictionary = ItemData.ITEMS[id]
 	var c := Hero.c
 	var lines := PackedStringArray([tr("FOOD_ATE") % tr(it.name)])
+	pass_time(EAT_MIN)
 	ate = true
 	hungry = false
 	snacked = true

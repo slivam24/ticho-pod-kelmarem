@@ -1298,7 +1298,10 @@ FEE_LEAVE,Odejít
 FEE_NO_GOLD,Na vstup nemáš dost zlaťáků.
 FEE_CLOSED,"Výrobci ti nevěří, do dílny tě nepustí. Napřed si u nich polepši."
 DAY_VILLAGE,ve vesnici
-VILLAGE_HUD,"Den %d   Hlášení u starosty do dne %d"
+VILLAGE_HUD,"Den %d  %s   Hlášení do dne %d"
+TIME_DUSK,Stmívá se.
+TIME_NIGHT,Začíná noc.
+DAY_LATE,"Je jedenáct večer a usnul jsi tam, kde stojíš. Spíš až do sedmi, život, energie a mana budou nejvýš do poloviny."
 VILLAGE_HUD_DEBT,"   Dluh %d zl"
 VILLAGE_TAX_PAID,"Ráno jsi odvedl starostovi %d zlaťáků za včerejšek."
 VILLAGE_TAX_DEBT,"Na platbu starostovi (%d zl) jsi neměl. Dluh je teď %d zl, splatíš ho při hlášení."

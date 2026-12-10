@@ -12,6 +12,11 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech. (Prvních pár vět při propuštění 9. 12. 2026.)
 
+**Kapitola 2, čas podle kroků (K2-M5, první část, 10. 12. 2026)**
+- Podle 9.15 (uživatel): den 7:00 až 23:00, 100 kroků = hodina, práce 20 minut za energii, upozornění v 19:00 a 20:00, ve 23:00 odpadnutí.
+- Uživatel: otevírací doby z 9.15 odpadají, všichni obyvatelé jsou k zastižení 7:00 až 23:00 (jednodušší).
+- Rozhodl Claude, zatím: v 9.15 stojí „ve vesnici a v interiérech chůze energii nestojí, čas ano“ i „interiéry čas nestojí“, platí druhé (chůze v interiéru čas nestojí). Ve 23:00 hrdina odpadne až při dalším kroku, ne uprostřed boje nebo výroby. Za energii v boji se počítá jen to, co hrdina utratil za schopnosti. Kácení stojí 20 minut. Stmívání od 18:00 do plné tmy ve 22:00. Hláška ve 20:00 zatím bez brány a nebezpečí, ty přijdou s palisádou a přepadením.
+
 **Kapitola 2, role ve větvích a Bahno (K2-M4, druhá část, 10. 12. 2026)**
 - Rozhodl Claude, zatím: stupeň 2 větve přidá obranu, stupeň 3 hromadný útok, aby body nedávaly jen silnější střelu (4.2). Voda brání proti kouzlům (odolnost 50 % proti živlům), země proti ranám (Obrana +3), obojí na 3 tahy. Ochromení je zpomalení = ztráta dalšího tahu (Zemětřesení při neubránění, Bahno všem). Z kombinací jen Bahno, protože kapitola 2 má jen vodu a zemi. Léčení vody zůstává Léčení z kapitoly 1, léčení spojenců až s drakem v boji (kapitola 3).
 

@@ -52,7 +52,7 @@ func _initialize() -> void:
 	await frames()
 	check(main.map.scene_file_path == village.VILLAGE and village.chapter == 2 and not main.player.busy, "hrdina stojí ve vesnici, kapitola 2")
 	check(hero.level() == 10 and hero.known().size() == 5 and hero.pending_points() == 0, "připravený hrdina: úroveň 10, všech pět schopností, body rozdělené")
-	check(main.hud.day_label.text.contains("Hlášení u starosty do dne %d" % village.report_by()), "HUD: hlášení místo normy: " + main.hud.day_label.text)
+	check(main.hud.day_label.text.contains("Hlášení do dne %d" % village.report_by()), "HUD: hlášení místo normy: " + main.hud.day_label.text)
 	check(day.norm_done and day.phase() == "village", "ve vesnici není norma")
 	check(rep.mayor == 0 and rep.merchants == 0 and rep.staff == 60, "reputace vesnice od nuly, vězeňská zůstává")
 	check(inv.count("package") == 0 and inv.count("seal_fragment") == 0, "úkolové věci z vězení nejsou")
@@ -115,6 +115,7 @@ func _initialize() -> void:
 	check(craft.batch_max("comfy_bed") == 1, "nábytek po jednom")
 	res = craft.finish("comfy_bed", 1.0)
 	check(village.furniture.get("bed") == true and not craft.listed("comfy_bed"), "postel se postaví jednou: " + str(res))
+	inv.remove("wood", inv.count("wood"))  # zbytek dřeva po prknech závisí na minihře
 	inv.add("wood", 3, true)
 	check(village.pay_fee("hostinec", true) and village.fee_paid.has("hostinec") and inv.count("wood") == 0, "vstup za 3 dřeva")
 	village.fee_paid.erase("hostinec")
@@ -403,6 +404,30 @@ func _initialize() -> void:
 		main.ending.next()
 	check(main.ending.menu.get_child_count() == 3 and main.ending.menu.get_child(0).text == "Do kapitoly 2", "konec kapitoly: Do kapitoly 2 / Hrát dál / Ukončit")
 	main.ending.hide()
+
+	# Čas podle kroků (K2-M5, dalsi-plany 9.15)
+	main.load_map(village.VILLAGE, Vector2i(20, 12), false)
+	await frames()
+	day.clock = day.DAY_START
+	for i in 100:
+		main._on_player_moved(main.player.cell)
+	check(absf(day.clock - (day.DAY_START + 60)) < 0.01 and main.hud.day_label.text.contains("8:00"), "100 kroků venku = hodina: " + day.time_text())
+	day.work(3)
+	check(absf(day.clock - (day.DAY_START + 120)) < 0.01, "3 energie práce = hodina")
+	var notes := []
+	day.time_note.connect(func(k): notes.append(k))
+	day.clock = 1130
+	day.pass_time(80)
+	check(notes == ["TIME_DUSK", "TIME_NIGHT"], "upozornění v 19:00 a ve 20:00: " + str(notes))
+	check(day.to_save().clock == 1210.0, "čas se ukládá")
+	var d_before: int = day.day
+	day.clock = day.DAY_END - 0.3
+	main._on_player_moved(main.player.cell)
+	await frames(1)
+	var late := read_dialog()
+	await frames()
+	check(day.day == d_before + 1 and day.clock == day.DAY_START and late[0].contains("jedenáct"), "ve 23:00 hrdina odpadne a probudí se v 7:00: " + str(late.slice(0, 1)))
+	main.player.busy = false
 
 	# Nová hra kapitolu 2 vypne
 	main.new_game()
