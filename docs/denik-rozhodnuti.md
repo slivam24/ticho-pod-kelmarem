@@ -12,6 +12,10 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech. (Prvních pár vět při propuštění 9. 12. 2026.)
 
+**Robot s výrobními dny (11. 12. 2026)**
+- Uživatel: robot každý druhý den vyrábí a opravuje (5 prstenů Odolnosti, kožená přilba a boty), rudu prodává až po výrobním dni.
+- Výsledek (seed 0, 14 dní, odvod): 5 prstenů hotových za 6 dní (max. energie 14 → 19), přilba vyrobená, 10 oprav, prodáno 76 rudy, odvedeno 81, zlato 60 → 8, bez dluhu. Přilba a rukavice skončily rozbité: usně jsou jen z kůží z bojů (divočák, krysy), na opravy nestačí. Dílny stojí 4 zl za vstup, výrobní den tedy 8 zl.
+
 **Přechod bez energie (11. 12. 2026)**
 - Uživatel: přechod mezi částmi mapy (vesnice, les, důl) už nebere energii, jen hodinu.
 - Robot (seed 0, 12 dní, rezerva na cestu domů 4 místo 6): s odvodem zlato 60 → 71, prodáno 61 rudy, odvedeno 36, bez dluhu. S poplatkem zlato 60 → 0, poplatky 118 zl, dluh 21. O cenách rozhodne uživatel.
