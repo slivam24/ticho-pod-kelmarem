@@ -39,7 +39,7 @@ Podkategorie (Činění, Šití, Kování, Vaření, Alchymie, Truhlařství, Ka
 - **Hotovo (10. 12. 2026, dřevo):** sekyra, Kácení (2 stromy ve vesnici), Truhlařství u kováře s truhlářskou sadou, prkna a pohodlná postel, vstup za 3 dřeva.
 - **Hotovo (10. 12. 2026, strom voleb):** Výroba 3, 5, 7 a 9, dvě schopnosti na úroveň (inventar-a-vyroba).
 - **Hotovo (10. 12. 2026, výztuž):** druhý slot materiálu u kožených kusů (drát, plát, hadr), měděný plát.
-- **Zbývá:** ozdoba (třetí slot) s jádry, nové tiery (bronz, silná kůže, plátno), les a cesta k dolu (K2-M5, přestěhovat bylinkářku a kameníka), lepší sady, tvrdé dřevo a tvrdé kameny, vlastní obrázky nových miniher.
+- **Zbývá:** ozdoba (třetí slot) s jádry, nové tiery (bronz, silná kůže, plátno), lepší sady, tvrdé dřevo a tvrdé kameny, vlastní obrázky nových miniher.
 - **Rozhodnuto (uživatel 10. 12. 2026):** Zmetek a Špatná bez denního stropu zkušeností, hodnota kusu = 2 × cena všech surovin (třetí slot se přičte), pracovní stůl v hájovně bez poplatku.
 
 ## K2-M4 Šaman
@@ -60,7 +60,8 @@ Les, pole, potok, civilní důl s těžebním právem (9.14), čas podle kroků,
 - **Hotovo (10. 12. 2026, třetí část):** stan (rám z Truhlařství, plachta z Šití, kvalita určí doplnění spánku) a tábořiště v lese.
 - **Hotovo (10. 12. 2026, čtvrtá část):** civilní důl s těžebním právem (povolení u starosty, poplatek nebo odvod, vzácné nálezy granát a zemní krystal).
 - **Hotovo (10. 12. 2026, pátá část):** správce Kubát u vstupu do dolu, drak v dole svítí a ukáže bohaté žíly, civilní důl je tmavý (pochodeň).
-- **Zbývá:** další oblasti civilního dolu (úroveň 1 a 7), další tábořiště (u opálového dolu), pozastavení hlášení během výpravy, drak v dole, brána ve 20:00 (s palisádou), přestěhování bylinkářky a kameníka, sprity lesních nepřátel.
+- **Hotovo (10. 12. 2026, šestá část):** bylinkářka (domek na kraji lesa) a kameník (u cesty k dolu) přestěhovaní z vesnice, názvy lesa a dolu v nabídce uložení.
+- **Zbývá:** další oblasti civilního dolu (úroveň 1 a 7), další tábořiště (u opálového dolu), pozastavení hlášení během výpravy, drak v dole, brána ve 20:00 (s palisádou), sprity lesních nepřátel.
 
 ## K2-M6 Rozšíření
 

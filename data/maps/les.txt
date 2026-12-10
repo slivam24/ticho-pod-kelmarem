@@ -12,12 +12,15 @@ t deco tree
 g deco grass
 f deco flowers
 l deco logs
+Y building 3
 at:
 0,12 warp res://scenes/maps/vesnice.tscn 38,12
 39,12 warp res://scenes/maps/dul.tscn 23,22
 6,9 station tree 2,2
 33,15 station tree 2,2
 30,9 station camp 2,1
+11,16 warp res://scenes/maps/bylinkarka.tscn 4,6
+36,11 node Kamenik
 map:
 hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh
 h..tt.ttttg.h...g...g...~~.h.h.tt.ttgtth
@@ -32,12 +35,12 @@ htttt....f.tttttttttt.g..~~...ll.tth.tth
 hg.........tt....tt..gg..~~......tt.gtth
 h.f..............g...g...~~g...........h
 :::::::::::::::::::::::::++:::::::::::::
-h..g..g..................~~..g.....f...h
-h.....g.f.....h.h..h.....~~..g........fh
-h...tt.tt........tt.tt...~~.g...t..tttth
-h.tttt.tttt.tttt.tt.tt...~~...ttt..tttth
-h.tt.tttttt.ttttttgttg....~~f.tttt...tth
-hhhtttttt.....tttt.tt...f.~~..g.tt.tttth
+h..g..g.:................~~..g.....f...h
+h.....g.:YYYYY..h..h.....~~..g........fh
+h...tt..:YYYYY...tt.tt...~~.g...t..tttth
+h.tttt..:YY+YY.t.tt.tt...~~...ttt..tttth
+h.tt.tt.::::...tttgttg....~~f.tttt...tth
+hhhtttt........ttt.tt...f.~~..g.tt.tttth
 hh.tttttt.ttghtt.h..tt....~~.......tttth
 h.tt.tttt.ttf...tttttt..f.~~..gtt..tttth
 h.tt.tt..tttthg.tttt..f...~~...tttttt..h

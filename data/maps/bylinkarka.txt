@@ -1,4 +1,4 @@
-// Domek bylinkářky 10×8 (kapitola 2, K2-M3): Liduše Mátová, kotlík (Alchymie), prodej bylin. Vchod z jihu.
+// Domek bylinkářky 10×8 (kapitola 2, K2-M3): Liduše Mátová, kotlík (Alchymie), prodej bylin. Vchod z jihu, domek stojí na kraji lesa (K2-M5).
 scene: res://scenes/maps/bylinkarka.tscn
 tileset: res://assets/ninja/tiles/interior.tres
 legend:
@@ -10,7 +10,7 @@ k deco sack
 b deco barrel_small
 f deco firewood
 c deco clutter mix
-+ warp res://scenes/maps/vesnice.tscn 35,22
++ warp res://scenes/maps/les.tscn 11,17
 at:
 4,2 node Liduse
 1,1 station cauldron 1,1

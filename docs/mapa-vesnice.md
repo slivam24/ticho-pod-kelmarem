@@ -8,7 +8,7 @@ Stav: 10. 12. 2026, K2-M1 a K2-M2 (jádro vesnice). Mapy jsou text v `data/maps`
 - **Severní řada:** obchod (červená střecha, x 4 až 10), radnice (břidlice, x 16 až 23), hostinec (mech, x 28 až 35). Ke dveřím vedou cestičky z hlavní cesty.
 - **Náves** se studnou a lampami mezi radnicí a hostincem.
 - **Jižní řada:** hájovna hrdiny (došková střecha, jihozápadní kraj, x 3 až 8, rozhodnutí 9.9/2), koželužna a krejčovství (červená střecha, x 14 až 19, K2-M3) a kovárna (tmavá střecha, x 25 až 31). K jejich dveřím se jde cestičkou kolem.
-- **Domek bylinkářky** Liduše (došky, x 33 až 37, y 19 až 21, dveře 35,21) na jihovýchodním kraji a **kameník Hynek** venku u východní cesty (37,13). Podle plánů žijí mimo palisádu, ve vesnici jsou zatím, dokud není les a cesta k dolu (K2-M5), pak se přestěhují (rozhodl Claude).
+- **Bylinkářka a kameník** žijí za palisádou (9.3, přestěhovaní v K2-M5): domek Liduše stojí na kraji lesa, kameník Hynek u cesty k dolu (viz Les u potoka).
 - Dva stromy ke kácení: na návsi (13,8) a u kovárny (36,16).
 - Okraj tvoří keře, místo pro kostel a statky je volné (K2-M6).
 - Grafika: dlaždice nádvoří z kapitoly 1 (`prison.tres`), zelenější dvůr jako tráva a dlažba jako cesta (rozhodl Claude, zatím; vlastní venkovská sada až s okolím).
@@ -16,7 +16,7 @@ Stav: 10. 12. 2026, K2-M1 a K2-M2 (jádro vesnice). Mapy jsou text v `data/maps`
 ## Les u potoka (40 × 25, `les.txt`, scéna `les.tscn`, K2-M5)
 
 - Vstup ze západu z vesnice (0,12), cesta napříč v řádku 12, potok sever-jih (sloupce 24 až 27) s brodem na cestě. Na východě cesta vede do civilního dolu (39,12).
-- Hustý les ze stromů 2 × 2, keře, tráva a květiny, rozmístěné ze seedu. Dvě místa ke kácení (6,9 a 33,15) a **tábořiště** s ohništěm (30,9) u cesty za potokem.
+- Hustý les ze stromů 2 × 2, keře, tráva a květiny, rozmístěné ze seedu. **Domek bylinkářky** Liduše (došky, x 9 až 13, y 14 až 16, dveře 11,16, cestička k hlavní cestě), **kameník Hynek** u cesty k dolu (36,11). Dvě místa ke kácení (6,9 a 33,15) a **tábořiště** s ohništěm (30,9) u cesty za potokem.
 - **Nebezpečná zóna:** přepadení podle napětí (design-dokument, Venku). 
 
 ## Civilní důl (40 × 25, `dul.txt`, scéna `dul.tscn`, K2-M5)

@@ -13,7 +13,6 @@ J building 2
 U building 3
 D building 4
 Z building 0
-Y building 3
 W deco well
 h deco bush
 t deco tree
@@ -35,9 +34,7 @@ at:
 5,19 warp res://scenes/maps/hajovna.tscn 4,6
 28,18 warp res://scenes/maps/kovarna.tscn 5,7
 16,19 warp res://scenes/maps/kozeluzna.tscn 5,7
-35,21 warp res://scenes/maps/bylinkarka.tscn 4,6
 39,12 warp res://scenes/maps/les.tscn 1,12
-37,13 node Kamenik
 22,9 station well 2,2
 13,8 station tree 2,2
 36,16 station tree 2,2
@@ -61,9 +58,9 @@ h.f.......:..........:...DDDDDDD.:....:h
 h..UUUUUU.:...ZZZZZZ.:...DDDDDDD.:..tt:h
 h..UUUUUUf:...ZZZZZZ.:f..DDDDDDD.:..tt:h
 h..UUUUUU.:...ZZZZZZ.:...DDD+DDD.:....:h
-h..UU+UUU.:...ZZ+ZZZ.:....ll:::::YYYYY:h
-h....::::::....g::::::...........YYYYY:h
-hg...............................YY+YY:h
+h..UU+UUU.:...ZZ+ZZZ.:....ll:::::::::::h
+h....::::::....g::::::..............tt:h
+hg..................................tt:h
 h......................g...........::::h
 h......................................h
 hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh
