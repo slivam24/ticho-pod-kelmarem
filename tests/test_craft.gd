@@ -118,7 +118,11 @@ func _initialize() -> void:
 	cap.dur = 0
 	inv.add("rag", 2)
 	q.state.q_v3 = {"status": "active", "progress": 0}
-	check(craft.repair(cap.uid, 0.5) and cap.max == 18 and cap.dur == 9 and q.state.q_v3.progress == 0, "oprava 50 %: maximum 18, odolnost 9, pod 55 % V3 nesplní")
+	check(craft.repair(cap.uid, 0.5) and cap.max == 18 and cap.dur == 13 and q.state.q_v3.progress == 0, "oprava 50 % na Výrobě 5 (plná od 70 %): maximum 18, odolnost 13, pod 55 % V3 nesplní")
+	check(craft.repair_share("cloth_cap", 0.7) == 1.0 and is_equal_approx(craft.repair_share("cloth_cap", 0.35), 0.5), "Výroba 5: plná oprava od 70 %")
+	hero.craft_xp = 0
+	check(craft.repair_share("cloth_cap", 0.9) < 1.0 and craft.repair_share("cloth_cap", 0.94) == 1.0, "Výroba 1: plná oprava až od 94 %")
+	hero.craft_xp = 150
 	cap.dur = 0
 	craft.repair(cap.uid, 1.0)
 	check(cap.dur == cap.max and q.state.q_v3.progress == 1, "oprava 100 %: plná odolnost a V3")

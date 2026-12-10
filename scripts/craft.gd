@@ -486,6 +486,13 @@ func repair_info(piece_id: String) -> Array:
 	return [r.in.keys()[0], r.game] if r.get("piece") == piece_id else []
 
 
+## Kolik chybějící odolnosti oprava vrátí: přesnost vůči hranici plné opravy, kterou snižuje úroveň řemesla kusu
+## (kapitola 2: Šití, Kování…; kapitola 1: Výroba). Úroveň 1 potřebuje 94 %, každá další o 6 bodů méně, úroveň 10 jen 40 % (uživatel 11. 12. 2026).
+func repair_share(piece_id: String, accuracy: float) -> float:
+	var lvl: int = Hero.craft_level() if Hero.craft_sub.is_empty() else Hero.sub_level(sub_of(piece_id))
+	return minf(1.0, accuracy / (1.0 - 0.06 * clampi(lvl, 1, 10)))
+
+
 ## Oprava u stolu: 1 materiál a 1 energie, obnoví odolnost podle přesnosti. Maximum klesne o 10 % (po V3 o 5 %).
 func repair(uid: int, accuracy: float) -> bool:
 	var p := Gear.piece(uid)
@@ -496,7 +503,7 @@ func repair(uid: int, accuracy: float) -> bool:
 		return false
 	Hero.c.energy -= ENERGY
 	Day.work(ENERGY)
-	Gear.repair(uid, Quests.status("q_v3") == "done", accuracy, Hero.has_perk("mender"))  # Opravář: maximum neklesne
+	Gear.repair(uid, Quests.status("q_v3") == "done", repair_share(p.id, accuracy), Hero.has_perk("mender"))  # Opravář: maximum neklesne
 	if not Hero.craft_sub.is_empty():  # kapitola 2: oprava dá 1 zkušenost řemeslu kusu (kůže a látka Šití, měď Kování)
 		Hero.add_sub_xp(sub_of(p.id), 1)
 	if p.id == "cloth_cap" and accuracy * 100.0 >= 55.0:

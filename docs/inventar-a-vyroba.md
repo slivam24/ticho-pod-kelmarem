@@ -69,8 +69,8 @@ Deset stupňů, aby bylo kam růst v dalších kapitolách (uživatel). V kapito
 
 ## Odolnost a oprava
 
-- **Opotřebení:** oděv −1 za přijatý zásah, rukavice −1 za ložisko, prsteny −1 za noc. Krumpáče jsou nezničitelné (uživatel 10. 12. 2026), neopotřebí se ani neopravují. Rozbitý kus nemizí, jde opravit.
-- **Vlastní oprava** u pracovního stolu: jedno kolo minihry materiálu, 1 materiál a 1 energie, odolnost podle přesnosti, maximum −10 % (po V3 −5 %). Proč: kus nemá žít věčně a hráč má důvod vyrábět nové.
+- **Opotřebení:** každý přijatý zásah ubere 1 jednomu náhodnému kusu oděvu, který ještě drží (dřív všem čtyřem; odolnost všech kusů je od 11. 12. 2026 dvojnásobná, uživatel), rukavice −1 za ložisko, prsteny −1 za noc. Krumpáče jsou nezničitelné (uživatel 10. 12. 2026), neopotřebí se ani neopravují. Rozbitý kus nemizí, jde opravit.
+- **Vlastní oprava** u pracovního stolu: jedno kolo minihry materiálu, 1 materiál a 1 energie, odolnost podle přesnosti vůči hranici plné opravy: úroveň řemesla kusu (kapitola 2 Šití, Kování; kapitola 1 Výroba) 1 potřebuje 94 %, každá další o 6 bodů méně, úroveň 10 jen 40 % (uživatel 11. 12. 2026), maximum −10 % (po V3 −5 %). Proč: kus nemá žít věčně a hráč má důvod vyrábět nové.
 - **Oprava u Lubora:** úplná, 1 zl za bod (po V5 za 2 body), maximum také −10 %. Proč: zlaťáky nahrazují energii pro toho, kdo nechce minihru.
 
 ## Rozebírání

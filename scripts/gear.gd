@@ -18,6 +18,7 @@ const QUALITY := [
 var owned: Array[Dictionary] = []  ## {uid, id, q, dur, max}; dur -1 = nezničitelný
 var equipped := {}  ## slot -> uid
 var _next := 1
+var rng := RandomNumberGenerator.new()  ## který kus zbroje zásah opotřebí
 
 
 func _init() -> void:
@@ -222,10 +223,12 @@ func _wear(slots: Array, amount := 1) -> void:
 	changed.emit()
 
 
-## Po boji: za každý přijatý zásah −1 oblečení a zbroji (krumpáč je nezničitelný, Údery ho neopotřebí).
+## Po boji: každý přijatý zásah ubere 1 jednomu náhodnému kusu oblečení a zbroje, který ještě drží (uživatel 11. 12. 2026; dřív všem čtyřem).
 func wear_battle(c: Combatant) -> void:
 	for i in c.hits_taken:
-		_wear(["head", "body", "legs", "hands"])
+		var hit := ["head", "body", "legs", "hands"].filter(func(sl): return equipped.has(sl) and piece(equipped[sl]).dur > 0)
+		if not hit.is_empty():
+			_wear([hit[rng.randi() % hit.size()]])
 	c.hits_taken = 0
 
 

@@ -12,6 +12,11 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech. (Prvních pár vět při propuštění 9. 12. 2026.)
 
+**Opotřebení a opravy (11. 12. 2026)**
+- Uživatel: kožená zbroj se kazí moc rychle. Odolnost všech kusů dvojnásobná, zásah opotřebí jen jeden kus (náhodný z těch, které drží, dřív všechny čtyři), oprava podle úrovně řemesla: menší přesnost stačí na plnou opravu.
+- Rozhodl Claude: hranice plné opravy 94 % na úrovni 1, o 6 bodů méně za úroveň, 40 % na úrovni 10; pod hranicí se vrátí poměrná část. Kapitola 1 bere celkovou Výrobu. Uložené kusy si nechají staré maximum.
+- Robot (seed 0, 15 dní, odvod, výroba každý třetí den): 5 prstenů Odolnosti, přilba i boty, celá výbava drží (přilba 34/48, vesta 72/80), stačila 1 oprava (dřív 10 za 14 dní a rozbitá přilba). Prodáno 64 rudy, 40 neprodaných na konci, zlato 60 → 4, bez dluhu.
+
 **Robot s výrobními dny (11. 12. 2026)**
 - Uživatel: robot každý druhý den vyrábí a opravuje (5 prstenů Odolnosti, kožená přilba a boty), rudu prodává až po výrobním dni.
 - Výsledek (seed 0, 14 dní, odvod): 5 prstenů hotových za 6 dní (max. energie 14 → 19), přilba vyrobená, 10 oprav, prodáno 76 rudy, odvedeno 81, zlato 60 → 8, bez dluhu. Přilba a rukavice skončily rozbité: usně jsou jen z kůží z bojů (divočák, krysy), na opravy nestačí. Dílny stojí 4 zl za vstup, výrobní den tedy 8 zl.

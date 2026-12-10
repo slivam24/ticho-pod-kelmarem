@@ -143,9 +143,9 @@ func workshop(ui) -> void:
 	ui.closed.emit()
 
 
-## Každý druhý den je výrobní (uživatel 11. 12. 2026): těží se v liché, vyrábí v sudé dny.
+## Každý třetí den je výrobní (uživatel 11. 12. 2026, dřív každý druhý), ostatní dny se těží.
 func craft_today() -> bool:
-	return day().day % 2 == 0
+	return day().day % 3 == 0
 
 
 func owns(id: String) -> int:
@@ -347,7 +347,7 @@ func _initialize() -> void:
 	await process_frame
 	main.battle_ui.delay = 0.0
 	main.mining_ui.delay = 0.0
-	for a in ["Quests", "Reputation", "Day", "Craft"]:
+	for a in ["Quests", "Reputation", "Day", "Craft", "Gear"]:
 		var n = root.get_node(a)
 		if "rng" in n:
 			n.rng.seed = 2 + bot_seed

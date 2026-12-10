@@ -25,7 +25,7 @@ func _initialize() -> void:
 	gear.add_piece("leather_helmet", 1)
 	gear.add_piece("leather_helmet", 4)
 	var worst: Dictionary = gear.bag()[0]
-	check(worst.max == 12 and gear.bag()[1].max == 30, "odolnost přilby 30 × kvalita: Zmetek 12, Normální 30")
+	check(worst.max == 24 and gear.bag()[1].max == 60, "odolnost přilby 60 × kvalita: Zmetek 24, Normální 60")
 	check(inv.used_slots() == 2 and inv.count("leather_helmet") == 2, "dva kusy v inventáři")
 
 	# Nasazení
@@ -49,12 +49,20 @@ func _initialize() -> void:
 	var c: Combatant = hero.c
 	c.hits_taken = 3
 	gear.wear_battle(c)
-	check(helmet.dur == 27 and c.hits_taken == 0, "3 zásahy: přilba −3")
+	check(helmet.dur == 57 and c.hits_taken == 0, "3 zásahy: přilba −3 (odolnost 60)")
 	check(gear.piece(gear.equipped.tool).dur == -1, "Věznický krumpáč se neopotřebuje")
 	helmet.dur = 1
 	c.hits_taken = 1
 	gear.wear_battle(c)
 	check(helmet.dur == 0 and hero.c.defense == 0, "rozbitá přilba nedá Obranu")
+	gear.add_piece("leather_boots")
+	var boots: Dictionary = gear.bag()[-1]
+	gear.equip(boots.uid)
+	helmet.dur = helmet.max
+	c.hits_taken = 4
+	gear.wear_battle(c)
+	check((helmet.max - helmet.dur) + (boots.max - boots.dur) == 4, "4 zásahy opotřebí dohromady 4 body, každý jen jeden kus")
+	gear.unequip("legs")
 
 	# Krumpáč a zóna
 	gear.add_piece("sturdy_pickaxe")
@@ -113,6 +121,6 @@ func _initialize() -> void:
 	check(gear.can_load(saved), "uložení je platné")
 	hero.reset()
 	gear.load_state(saved)
-	check(gear.piece(gear.equipped.head).q == 5 and gear.piece(gear.equipped.head).max == 63 and hero.c.defense == 2, "uložená kvalita Dobrá, odolnost 63, Obrana 2")
+	check(gear.piece(gear.equipped.head).q == 5 and gear.piece(gear.equipped.head).max == 125 and hero.c.defense == 2, "uložená kvalita Dobrá, odolnost 125, Obrana 2")
 	check(gear.equipped.has("tool") and gear.equipped.has("body"), "uložené nasazení")
 	quit(1 if failed else 0)
