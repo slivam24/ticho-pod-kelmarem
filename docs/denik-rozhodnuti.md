@@ -12,8 +12,16 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech. (Prvních pár vět při propuštění 9. 12. 2026.)
 
+**Kapitola 2, odpovědi ke zbylým milníkům (uživatel 10. 12. 2026)**
+- **Valek** do vesnice nepřijde, hrdina ho vyvolá přes meditační podložku. Maximum many roste jako dnes (lze změnit). Živly kapitoly 2: země a voda.
+- **Civilní důl:** čas běží jako všude jinde a platí napětí, útočí krysy. Okolí je několik menších map jako doly.
+- **Batohy** (sekce 8) i se zaklínáním lehkosti až v kapitole 3, postih bude pevný. Proč: kapitola 2 je asi trojnásobek kapitoly 1. Kostel zůstává, kněžka nese prokleté kameny.
+- **Bylinkářka Liduše Mátová** (jméno vymyslel Claude) učí Alchymii.
+- **Finále:** odhalení a útěk starosty, boj s jeho strážci. 100 u starosty je podmínka finále, propuštění až po něm. Strnad je nevinný obětní viník.
+- Ostatní doporučení přijata: bez denního stropu zkušeností za Zmetek, hodnota kusu 2 × suroviny, stůl v hájovně zdarma, drak svítí a hledá žíly, krmení v kapitole 3, spojování jader od Kamenictví 6, náboženství podle doporučení (jeden bůh a duchové přírody, přízeň od požehnání a léčení), kletba −1 k vlastnosti.
+
 **Kapitola 2, stavba přes noc (uživatel 10. 12. 2026: postavit K2-M1 a K2-M2, nerozhodnuté rozhodnout a označit)**
-Rozhodl Claude, zatím, schválí uživatel:
+Rozhodl Claude, uživatel vše schválil (10. 12. 2026). Vzhled nových postav se překreslí najednou v K2-M8.
 - **Volba kapitoly** je pod „Nová hra“ (Kapitola 1 / Kapitola 2), ne šesté tlačítko úvodního menu. Proč: šest tlačítek se na obrazovku nevešlo.
 - **Připravený hrdina kapitoly 2:** úroveň 10, body Moudrost +3, Odolnost +2, Obratnost +2, Síla +1, Inteligence +1, těžba 6, výroba 5, kožená vesta, boty, rukavice a pevný krumpáč, 60 zl, den 24, kapitola 1 vedená jako dohraná. Proč: odpovídá tomu, s čím robot kapitolu 1 dohraje.
 - **Konec kapitoly 1** nabízí „Do kapitoly 2“, „Hrát dál“ (zůstat ve vězení) a „Ukončit“.

@@ -1,7 +1,5 @@
 # Ticho pod Kelmarem: roadmapa kapitoly 2 (vesnice Dolní Brod)
 
-Otázky ke zbylým milníkům jsou v `otazky-kapitola-2.md`.
-
 Stav: 10. 12. 2026. Ve hře je K2-M1 a základ K2-M2 (popis v `pribeh-kapitola-2.md` a `mapa-vesnice.md`), ostatní je plán. Podrobné návrhy jsou v `dalsi-plany.md` (čísla v závorkách), sem se přepisuje, co je rozhodnuté a v jakém pořadí se to postaví. Každý milník jde zahrát a vyladit sám, jako v kapitole 1.
 
 Cíle kapitoly (9.7): reputace 100 u starosty (konec zkušební doby), šamanská zkouška a drak, zlepšení ve výrobě, osvobození Dorgana. Pod tím skrytý příběh se starostou (9.11), kapitola končí jeho odhalením.
@@ -36,28 +34,28 @@ Podkategorie (Činění, Šití, Kování, Vaření, Alchymie, Truhlařství, Ka
   - Recepty mají tři sloty materiálu (hlavní, výztuž, ozdoba). Strop kvality jen podle úrovně a pracoviště. Názvy tierů zůstávají.
   - Recept nad úrovní: prahy +5 % za bod rozdílu, Slabá od 4 nad úrovní zničí suroviny.
   - Denní vstup do dílny 4 zl nebo 3 dřeva, zdarma od 40 u výrobců. Krumpáče a sekery nezničitelné. Truhlařství učí kovář. Šamanská hůl až v kapitole 3.
-- **Zbývá rozhodnout:** denní strop zkušeností za Zmetek a Špatnou (6.10/8, lze po hraní). Hodnota kusu se třemi sloty (vzorec 2 × suroviny z kapitoly 1 se rozšíří, navrhnu při stavbě).
+- **Rozhodnuto (uživatel 10. 12. 2026):** Zmetek a Špatná bez denního stropu zkušeností, hodnota kusu = 2 × cena všech surovin (třetí slot se přičte), pracovní stůl v hájovně bez poplatku.
 
 ## K2-M4 Šaman
 
 Valek ve vesnici, strom elementů (4.1 až 4.4), šamanská zkouška, drak mimo boj a 6 slotů (4.5), nepřátelé s živlem a odolní proti blesku (4.8).
-- **Zbývá rozhodnout:** otevřené body v sekci 4 (maximum many, Bouře a zastínění 4.6, který živel má v kapitole 2 nepřítele nebo místo).
+- **Rozhodnuto (uživatel 10. 12. 2026):** Valka hrdina vyvolá přes meditační podložku (nebydlí ve vesnici), maximum many roste jako dnes (strom přidá jen schopnosti, lze změnit), živly kapitoly 2 jsou země (kamenní tvorové v dole, odolní proti blesku) a voda (potok), drak mimo boj svítí v dole a ukáže bohatou žílu, krmení až v kapitole 3.
 
 ## K2-M5 Okolí
 
 Les, pole, potok, civilní důl s těžebním právem (9.14), čas podle kroků, nebezpečné lokality a tábořiště (9.15).
-- **Zbývá rozhodnout:** otázky k 9.15.
+- **Rozhodnuto (uživatel 10. 12. 2026):** v civilním dole běží čas jako všude jinde a platí napětí (útoky krys), okolí je několik menších map (40 × 25) jako doly, nejdřív les a potok, pole se statky v K2-M6. Délku dne a energii ověří robot.
 
 ## K2-M6 Rozšíření
 
-Bylinkářka a Alchymie (7.4), kameník a jádra (7.8), krejčí a koželuh a batohy (8), kostel, hřbitov a přízeň Svitu (10), statky a zemědělci. Zapnou se skupiny kněžka a zemědělci.
-- **Zbývá rozhodnout:** 8.5, 10.9, bod 11 otázky 7, 9, 13, 14.
-- **Zvážit:** co z rozšíření přesunout do kapitoly 3, kapitola 2 je teď asi trojnásobek kapitoly 1.
+Bylinkářka a Alchymie (7.4), kameník a jádra (7.8), krejčí a koželuh, kostel, hřbitov a přízeň Svitu (10), statky a zemědělci. Zapnou se skupiny kněžka a zemědělci.
+- **Rozhodnuto (uživatel 10. 12. 2026):** batohy (sekce 8) se přesouvají do kapitoly 3 včetně zaklínání lehkosti, postih batohu bude pevný. Kostel zůstává. Alchymii učí bylinkářka **Liduše Mátová** (jméno vymyslel Claude). Spojování jader naučí kameník při Kamenictví 6, kombinace po vyzkoušení. Náboženství: jeden bůh a duchové přírody, přízeň začne požehnáním a léčením, temný šaman zatím bez jména.
+- **Zvážit dál:** co dalšího přesunout do kapitoly 3, kapitola 2 je velká.
 
 ## K2-M7 Příběh
 
 Dorganův případ (9.8, začíná při 30 u starosty, dává starostovi +20 až +30), prokleté kameny a kletba (9.12), palisáda a Temný lovec (9.13), goblini a Mor-Gazh (9.14), odhalení starosty (9.11).
-- **Zbývá rozhodnout:** forma finále se starostou, velikost kletby, Dorganův případ po zvratu (9.9/0, 4).
+- **Rozhodnuto (uživatel 10. 12. 2026):** finále je odhalení a útěk starosty, bojuje se s jeho strážci. Kletba: −1 k vlastnosti, dokud hráč prokletý kámen nese nebo nosí, sejme ji kněžka. Strnad je v Dorganově případu nevinný obětní viník, hráč to zjistí po finále. 100 u starosty je podmínka finále, propuštění až po něm.
 
 ## K2-M8 Ladění a vydání
 
