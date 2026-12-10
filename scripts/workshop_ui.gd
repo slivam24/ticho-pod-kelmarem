@@ -318,6 +318,20 @@ func _recipes() -> void:
 " + (tr(Craft.missing(id)) if Craft.missing(id) != "" else _batch_text(id, n)) + gap_text(id)
 			var b := _add(nm + (" ×%d" % n if n > 1 else ""), craft.bind(id), info, _output(id), Craft.missing(id) != "")
 			b.set_meta("recipe", id)
+			for rein in Craft.reins(id):  # druhý slot materiálu: varianta s výztuží (kapitola 2)
+				var fx := PackedStringArray()
+				for key in Gear.REIN[rein]:
+					if key == "points":
+						for s in Gear.REIN[rein].points:
+							fx.append(tr("GEAR_POINT") % [tr("STAT_" + s.to_upper()), Gear.REIN[rein].points[s]])
+					else:
+						fx.append(tr("GEAR_" + key.to_upper()) % Gear.REIN[rein][key])
+				var why := Craft.missing(id, 1, rein)
+				var rinfo: String = tr("CRAFT_NEEDS") % (", ".join(ins) + ", 1× %s (%d)" % [tr(ItemData.ITEMS[rein].name), Craft.have(rein)]) + "
+" + tr("CRAFT_REIN_FX") % ", ".join(fx) + "
+" + (tr(why) if why != "" else _batch_text(id, n)) + gap_text(id)
+				var rb := _add(tr("CRAFT_REIN") % [nm, tr(ItemData.ITEMS[rein].name)] + (" ×%d" % n if n > 1 else ""), craft.bind(id, rein), rinfo, _output(id), why != "")
+				rb.set_meta("recipe", id)
 
 
 func _lesson() -> void:
@@ -377,26 +391,26 @@ func _say(text: String, color: Color) -> void:
 
 
 ## Krok výroby: minihra, pak výsledek. Esc v minihře krok zruší bez ztráty.
-func craft(id: String) -> void:
+func craft(id: String, rein := "") -> void:
 	var n := batch(id)
-	var why := Craft.missing(id, n)
+	var why := Craft.missing(id, n, rein)
 	if why != "":
 		_say(tr(why), Color(1, 0.45, 0.4))
 		return
 	var r: Dictionary = Craft.RECIPES[id]
 	var out: String = _output(id)
-	var ins := Craft.inputs(id)
+	var ins := Craft.inputs(id, rein)
 	for item in ins:
 		ins[item] *= n
 	var acc: float = await get_node("../CraftGame").play(r.game, Hero.craft_level(), Craft.narrow_for(id, n), ins, out, r.get("out", {}).get(out, 1) * n)
 	if acc < 0.0:
 		return
-	finish_craft(id, acc, n)
+	finish_craft(id, acc, n, rein)
 
 
-func finish_craft(id: String, acc: float, n := 1) -> void:
+func finish_craft(id: String, acc: float, n := 1, rein := "") -> void:
 	_keep_focus()
-	var res := Craft.finish(id, acc, n)
+	var res := Craft.finish(id, acc, n, rein)
 	counts.erase(id)  # další dávka zase podle surovin
 	_refresh()
 	if res.is_empty():

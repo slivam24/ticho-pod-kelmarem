@@ -87,8 +87,19 @@ func _initialize() -> void:
 	var sew1: int = hero.craft_sub.sewing
 	check(craft.repair(bad.uid, 0.9) and hero.craft_sub.sewing == sew1 + 1, "oprava kožené vesty: Šití +1")
 	gear.owned.erase(bad)
+	# Výztuž (druhý slot materiálu): měděný drát do kožené vesty, plát se kove jen v kapitole 2
+	check(craft.listed("plate") and craft.reins("leather_vest").size() == 3 and craft.reins("ring_sil").is_empty(), "plát a výztuže v kapitole 2")
+	inv.add("tanned_leather", 5, true)
+	inv.add("copper_wire", 1, true)
+	hero.craft_sub["sewing"] = hero.CRAFT_XP[4]
+	res = craft.finish("leather_vest", 0.9, 1, "copper_wire")
+	var vest: Dictionary = gear.piece(res.pieces[0])
+	check(vest.get("rein") == "copper_wire" and gear.stat(vest, "def") == 3 and gear.points_of(vest).get("obr") == -1 and vest.src.get("copper_wire") == 1, "vesta s drátem: Obrana 3, Obratnost −1: " + str(vest))
+	check("výztuž: Měděný drát" in load("res://scripts/help.gd").effects("leather_vest", vest), "popis ukáže výztuž")
 	gear.owned.erase(scrap)
-	gear.owned.pop_back()
+	for x in gear.owned.duplicate():  # kus Výborné kvality z kontroly výše
+		if x.q == 6:
+			gear.owned.erase(x)
 
 	# Denní vstup do kovárny: 4 zl jednou za den, podruhé zdarma
 	main.load_map("res://scenes/maps/kovarna.tscn", Vector2i(2, 2))
@@ -206,7 +217,8 @@ func _initialize() -> void:
 	check(main.save_game(path), "uložení")
 	village.reset()
 	hero.craft_sub = {}
-	check(main.load_game(path) and village.chapter == 2 and village.chest.get("rag", 0) == rag - 3 and village.debt == 3 and hero.sub_level("smithing") == 5 and village.fee_paid.has("kovarna"), "načtení kapitoly 2 s truhlou, dluhem, řemesly a vstupem")
+	var vest_uid: int = vest.uid
+	check(main.load_game(path) and village.chapter == 2 and village.chest.get("rag", 0) == rag - 3 and village.debt == 3 and hero.sub_level("smithing") == 5 and village.fee_paid.has("kovarna") and gear.piece(vest_uid).get("rein") == "copper_wire", "načtení kapitoly 2 s truhlou, dluhem, řemesly, vstupem a výztuží")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 
 	# Obchod a zakázky ve vesnici

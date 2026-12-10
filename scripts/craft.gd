@@ -30,7 +30,10 @@ const RECIPES := {
 	"ring_guard": {"game": "ring", "level": 6, "in": {"copper_wire": 4}, "piece": "ring_guard"},
 	"ring_mana": {"game": "ring", "level": 7, "in": {"copper_wire": 4}, "piece": "ring_mana"},
 	"ring_cha": {"game": "ring", "level": 8, "in": {"copper_wire": 4}, "piece": "ring_cha"},
+	"plate": {"game": "tension", "level": 3, "in": {"copper_brick": 2}, "out": {"copper_plate": 1}, "ch2": true},  ## výztuž (kapitola 2)
 }
+## Kusy s výztuží (druhý slot materiálu, kapitola 2): 1 kus výztuže na kus, účinky v Gear.REIN.
+const REIN_PIECES := ["leather_helmet", "leather_vest", "sturdy_vest", "leather_boots", "leather_gloves"]
 ## Událost stopy V: recept -> [událost, nejmenší kvalita]. Zpracování (cihla) se počítá podle přesnosti stejně.
 const EVENTS := {"cloth_cap": "craft_cap", "smelt": "craft_brick", "leather_gloves": "craft_gloves", "ring_endurance": "craft_ring"}
 const MIN_QUALITY_EVENT := 3  ## Slabá
@@ -89,6 +92,8 @@ func made_at(id: String, st: String) -> bool:
 
 ## Recept je v seznamu: v kapitole 1 od své úrovně, v kapitole 2 nejvýš 6 nad podkategorií.
 func listed(id: String) -> bool:
+	if RECIPES[id].get("ch2") and Hero.craft_sub.is_empty():
+		return false
 	return Hero.craft_level() >= RECIPES[id].level if Hero.craft_sub.is_empty() else gap(id) <= GAP_MAX
 
 
@@ -171,12 +176,20 @@ static func batch_success(count: int, accuracy: float) -> int:
 
 
 ## "" = jde začít, jinak klíč textu s důvodem.
-func missing(id: String, count := 1) -> String:
+## Výztuže, které recept bere (jen kapitola 2).
+func reins(id: String) -> Array:
+	return Gear.REIN.keys() if not Hero.craft_sub.is_empty() and RECIPES[id].get("piece", "") in REIN_PIECES else []
+
+
+func missing(id: String, count := 1, rein := "") -> String:
 	var r: Dictionary = RECIPES[id]
 	if not listed(id):
 		return "CRAFT_NEED_LEVEL" if Hero.craft_sub.is_empty() else "CRAFT_TOO_HARD"
-	for item in r["in"]:
-		if have(item) < r["in"][item] * count:
+	if rein != "" and not rein in reins(id):
+		return "CRAFT_NEED_ITEMS"
+	var need := inputs(id, rein)
+	for item in need:
+		if have("rat_steak" if item.begins_with("rat_steak") and r["in"].has("rat_steak") else item) < need[item] * count:
 			return "CRAFT_NEED_ITEMS"
 	if Hero.c.energy < ENERGY + 1:
 		return "CRAFT_NEED_ENERGY"
@@ -192,12 +205,12 @@ func missing(id: String, count := 1) -> String:
 ## Provede krok po minihře: odebere suroviny a energii, dá výsledek, zkušenosti a bonusy.
 ## Vrátí souhrn pro okno výsledku (docs: inventar-a-vyroba, Okno výsledku): {quality, item, count, wanted, accuracy, bonus: [texty],
 ## used: {surovina: počet} skutečně spotřebované, energy, xp, level (nová úroveň Výroby, 0 = beze změny), pieces: [uid]}; prázdný, když nejde.
-func finish(id: String, accuracy: float, count := 1) -> Dictionary:
-	if missing(id, count) != "":
+func finish(id: String, accuracy: float, count := 1, rein := "") -> Dictionary:
+	if missing(id, count, rein) != "":
 		return {}
 	var r: Dictionary = RECIPES[id]
 	var made := batch_success(count, accuracy) if is_process(id) else count  # nepovedené vstupy zůstanou hráči
-	var ins := inputs(id)
+	var ins := inputs(id, rein)
 	var used := {}
 	for item in ins:
 		used[item] = ins[item] * made
@@ -235,10 +248,12 @@ func finish(id: String, accuracy: float, count := 1) -> Dictionary:
 			out.quality = q
 			out.bonus.append(tr("CRAFT_BONUS_MASTER_DONE"))
 		for i in made:  # kus si pamatuje, co do něj šlo (rozebírání vrací polovinu)
-			var src: Dictionary = r["in"].duplicate()
+			var src: Dictionary = ins.duplicate()
 			if i == 0 and back != "":
 				src[back] -= 1
 			if Gear.add_piece(r.piece, q, src):
+				if rein != "":
+					Gear.owned[-1].rein = rein
 				out.pieces.append(Gear.owned[-1].uid)
 		_xp(id, 1 if q <= 2 and not Hero.craft_sub.is_empty() else (3 + r.level + (1 if q > Gear.NORMAL else 0)) * made)  # Dobrá: +1 zk. navíc (stopa V), od kapitoly 2 Zmetek a Špatná 1
 		out.item = r.piece
@@ -266,10 +281,12 @@ func _xp(id: String, n: int) -> void:
 
 
 ## Suroviny receptu se skutečnými předměty: „jakýkoli steak“ je ten nejhorší, který hráč má.
-func inputs(id: String) -> Dictionary:
+func inputs(id: String, rein := "") -> Dictionary:
 	var out := {}
 	for item in RECIPES[id]["in"]:
 		out[_any(item)] = RECIPES[id]["in"][item]
+	if rein != "":
+		out[rein] = out.get(rein, 0) + 1
 	return out
 
 

@@ -127,11 +127,16 @@ static func effects(id: String, p := {}) -> PackedStringArray:
 	var it: Dictionary = ItemData.ITEMS[id]
 	var fx := PackedStringArray()
 	if it.kind == "gear":
-		for key in ["def", "zone", "mining", "strike", "energy", "mana"]:  # číslo po kvalitě (Gear.value), záporné jen od kapitoly 2
-			if it.get(key, 0) > 0:
-				fx.append(_t("GEAR_" + key.to_upper()) % Gear.value(p, it[key], key in ["def", "zone"]))
-		for stat in it.get("points", {}):
-			fx.append(_t("GEAR_POINT") % [_t("STAT_" + stat.to_upper()), Gear.value(p, it.points[stat])])
+		var piece := p if not p.is_empty() else {"id": id, "q": Gear.NORMAL}
+		for key in ["def", "zone", "mining", "strike", "energy", "mana"]:  # číslo s výztuží a po kvalitě, záporné jen od kapitoly 2
+			if Gear.stat(piece, key) != 0:
+				fx.append(_t("GEAR_" + key.to_upper()) % Gear.value(p, Gear.stat(piece, key), key in ["def", "zone"]))
+		var pts := Gear.points_of(piece)
+		for stat in pts:
+			if pts[stat] != 0:
+				fx.append(_t("GEAR_POINT") % [_t("STAT_" + stat.to_upper()), Gear.value(p, pts[stat])])
+		if piece.has("rein"):
+			fx.append(_t("GEAR_REIN") % _t(ItemData.ITEMS[piece.rein].name))
 		if fx.is_empty():
 			fx.append(_t("ITEM_NO_EFFECT"))
 	elif it.kind == "consumable":

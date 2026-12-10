@@ -35,7 +35,8 @@ Podkategorie (Činění, Šití, Kování, Vaření, Alchymie, Truhlařství, Ka
   - Recept nad úrovní: prahy +5 % za bod rozdílu, Slabá od 4 nad úrovní zničí suroviny.
   - Denní vstup do dílny 4 zl nebo 3 dřeva, zdarma od 40 u výrobců. Krumpáče a sekery nezničitelné. Truhlařství učí kovář. Šamanská hůl až v kapitole 3.
 - **Hotovo (10. 12. 2026):** řemesla Činění, Šití, Kování a Vaření s převodem z kapitoly 1, zkušenosti řemeslu a polovina celkové Výrobě, obtížnost receptů nad úrovní a zkažené suroviny, Dobrá od úrovně řemesla 6, záporné efekty kvality, koželužna a krejčovství, pec v hostinci, denní vstup za zlaťáky, řemesla na obrazovce Staty, krb v hájovně (jednoduché Vaření zdarma), oprava dá 1 zkušenost řemeslu kusu. Pravidla v inventar-a-vyroba (Výroba v kapitole 2).
-- **Zbývá:** tři sloty materiálu v receptech a nové tiery (bronz, silná kůže, plátno), Alchymie, Truhlařství a Kamenictví u učitelů, nářadí, sekyra a Kácení (s lesem v K2-M5), placení dřevem, strom voleb Výroby.
+- **Hotovo (10. 12. 2026, výztuž):** druhý slot materiálu u kožených kusů (drát, plát, hadr), měděný plát.
+- **Zbývá:** ozdoba (třetí slot) s jádry, nové tiery (bronz, silná kůže, plátno), Alchymie, Truhlařství a Kamenictví u učitelů, nářadí, sekyra a Kácení (s lesem v K2-M5), placení dřevem, strom voleb Výroby.
 - **Rozhodnuto (uživatel 10. 12. 2026):** Zmetek a Špatná bez denního stropu zkušeností, hodnota kusu = 2 × cena všech surovin (třetí slot se přičte), pracovní stůl v hájovně bez poplatku.
 
 ## K2-M4 Šaman
@@ -57,7 +58,7 @@ Bylinkářka a Alchymie (7.4), kameník a jádra (7.8), krejčí a koželuh, kos
 ## K2-M7 Příběh
 
 Dorganův případ (9.8, začíná při 30 u starosty, dává starostovi +20 až +30), prokleté kameny a kletba (9.12), palisáda a Temný lovec (9.13), goblini a Mor-Gazh (9.14), odhalení starosty (9.11).
-- **Rozhodnuto (uživatel 10. 12. 2026):** finále je odhalení a útěk starosty, bojuje se s jeho strážci. Kletba: −1 k vlastnosti, dokud hráč prokletý kámen nese nebo nosí, sejme ji kněžka. Strnad je v Dorganově případu nevinný obětní viník, hráč to zjistí po finále. 100 u starosty je podmínka finále, propuštění až po něm.
+- **Rozhodnuto (uživatel 10. 12. 2026):** finále je odhalení a útěk starosty, bojuje se s jeho strážci. Kletba podle 9.12 (−2 max energie, Moudrost −1, ráno −1 energie), sejme ji kněžka. Strnad je v Dorganově případu nevinný obětní viník, hráč to zjistí po finále. 100 u starosty je podmínka finále, propuštění až po něm.
 
 ## K2-M8 Ladění a vydání
 

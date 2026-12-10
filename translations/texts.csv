@@ -565,6 +565,12 @@ GEAR_STRIKE,Síla při Úderu %+d
 GEAR_ENERGY,Energie max %+d
 GEAR_MANA,Mana max %+d
 GEAR_POINT,%s %+d
+GEAR_REIN,výztuž: %s
+IT_COPPER_PLATE,Měděný plát
+IT_COPPER_PLATE_DESC,"Plát vykovaný ze dvou cihel. Výztuž kožené zbroje: víc Obrany, ale těžší."
+PLATE_NAME,Vykovat plát
+CRAFT_REIN,"%s + %s"
+CRAFT_REIN_FX,"Výztuž: %s."
 GEAR_SUMMARY,"Obrana %d, zelená zóna +%d %%, maximum energie %d"
 GEAR_CANT,"Nejde nasadit nebo sundat (není místo, plné prsteny, nejvýš 2 prsteny vytrvalosti)."
 IT_PRISON_SHIRT,Vězeňská košile

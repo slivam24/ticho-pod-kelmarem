@@ -142,8 +142,26 @@ func working() -> Array[Dictionary]:
 func _sum(key: String) -> int:
 	var n := 0
 	for p in working():
-		n += value(p, ItemData.ITEMS[p.id].get(key, 0), key in ["def", "zone"])
+		n += value(p, stat(p, key), key in ["def", "zone"])
 	return n
+
+
+## Výztuž kožených kusů (kapitola 2, docs: inventar-a-vyroba): druhý slot materiálu v receptu přidá i ubere statistiky.
+const REIN := {"copper_wire": {"def": 1, "points": {"obr": -1}}, "copper_plate": {"def": 2, "points": {"obr": -2}}, "rag": {"mana": 1, "def": -1}}
+
+
+## Číslo statistiky kusu před kvalitou: katalog + výztuž.
+static func stat(p: Dictionary, key: String) -> int:
+	return ItemData.ITEMS[p.id].get(key, 0) + REIN.get(p.get("rein", ""), {}).get(key, 0)
+
+
+## Body vlastností kusu před kvalitou: katalog + výztuž.
+static func points_of(p: Dictionary) -> Dictionary:
+	var out: Dictionary = ItemData.ITEMS[p.id].get("points", {}).duplicate()
+	var r: Dictionary = REIN.get(p.get("rein", ""), {}).get("points", {})
+	for s in r:
+		out[s] = out.get(s, 0) + r[s]
+	return out
 
 
 ## Číslo statistiky kusu po kvalitě: od Výborné +1 až +3 k Obraně a zóně, od kapitoly 2 Špatná −1 a Zmetek −2 ke všem číselným
@@ -191,7 +209,7 @@ func give_worn(id: String) -> void:
 func stat_points(stat: String) -> int:
 	var n := 0
 	for p in working():
-		n += value(p, ItemData.ITEMS[p.id].get("points", {}).get(stat, 0))
+		n += value(p, points_of(p).get(stat, 0))
 	return n
 
 
@@ -238,6 +256,8 @@ func load_state(d) -> void:
 			var q := clampi(int(p.get("q", NORMAL)), 1, 10)
 			var m := int(p.get("max", -1)) if ItemData.ITEMS[p.id].has("dur") else -1  # kus bez odolnosti (krumpáč ze starší hry) je nezničitelný
 			var piece := {"uid": int(p.uid), "id": p.id, "q": q, "dur": clampi(int(p.get("dur", m)), -1, maxi(m, -1)), "max": m}
+			if REIN.has(p.get("rein", "")):
+				piece.rein = p.rein
 			if p.get("src") is Dictionary:
 				piece.src = {}
 				for item in p.src:
