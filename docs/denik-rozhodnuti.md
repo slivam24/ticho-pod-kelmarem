@@ -12,6 +12,15 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech. (Prvních pár vět při propuštění 9. 12. 2026.)
 
+**Kapitola 2, výroba (uživatel 10. 12. 2026)**
+- Celková Výroba má vlastní zkušenosti: každá výroba dá plné zkušenosti podkategorii a polovinu celkové Výrobě. Proč: celková pak neklesne, když hráč odemkne nový obor (místo průměru z návrhu).
+- Nová podkategorie (Alchymie, Kamenictví, Truhlařství) začíná od úrovně 1. Jde to díky vlastním zkušenostem celkové Výroby.
+- Recepty mají tři sloty materiálu (hlavní, výztuž, ozdoba).
+- Strop kvality jen podle úrovně podkategorie a pracoviště, materiál mění statistiky, ne strop.
+- Vaření a Alchymie jsou dvě podkategorie vedle sebe.
+- Obtížnost receptu nad úrovní posouvá prahy o 5 % za bod (místo 8 %). Výsledek Slabá u receptu od 4 nad úrovní zničí suroviny.
+- Šamanská hůl až v kapitole 3. Štěpení (Kamenictví) na Moudrost. Činidla jen rozšiřují okno minihry. Názvy tierů (bronz, silná kůže, plátno, vlna, hedvábí) zůstávají.
+
 **Kapitola 2, přechod (uživatel 10. 12. 2026)**
 - Kapitola 2 jde hrát po kapitole 1 se stejným hrdinou i samostatně z menu („Začít kapitolou 2“ s připraveným hrdinou, pro testery a robota).
 - Hrdina si odnese vše kromě úkolových věcí: úroveň, vlastnosti, výrobu (převedenou na podkategorie, 7.3 v plánech), vybavení, batoh a zlaťáky.

@@ -24,8 +24,15 @@ Cíle kapitoly (9.7): reputace 100 u starosty (konec zkušební doby), šamansk�
 
 ## K2-M3 Výroba
 
-Podkategorie (Činění, Šití, Kování, Vaření, později Alchymie a Kamenictví, 7.1 až 7.3), pracoviště po vesnici a nářadí (7.9), sekyra a kácení (7.12), kategorie a statistiky předmětů (6).
-- **Zbývá rozhodnout:** otázky 1 až 4 a 6 v bodu 11 (podkategorie a celková Výroba), 6.10, 7.13.
+Podkategorie (Činění, Šití, Kování, Vaření, Alchymie, Truhlařství, Kamenictví, 7.1 až 7.3), pracoviště po vesnici a nářadí (7.9), sekyra a kácení jako samostatná úroveň (7.12), kategorie a statistiky předmětů (6).
+- **Rozhodnuto:**
+  - Každá výroba dá plné zkušenosti podkategorii a polovinu celkové Výrobě (vlastní zkušenosti, ne průměr). Celková řídí okno miniher, dávky a strom voleb, podkategorie recepty, obtížnost a strop kvality.
+  - Převod z kapitoly 1: Činění, Šití, Kování a Vaření dostanou dosavadní úroveň Výroby. Nová podkategorie začíná od 1.
+  - Vaření a Alchymie vedle sebe. Štěpení na Moudrost. Činidla jen rozšiřují okno minihry.
+  - Recepty mají tři sloty materiálu (hlavní, výztuž, ozdoba). Strop kvality jen podle úrovně a pracoviště. Názvy tierů zůstávají.
+  - Recept nad úrovní: prahy +5 % za bod rozdílu, Slabá od 4 nad úrovní zničí suroviny.
+  - Denní vstup do dílny 4 zl nebo 3 dřeva, zdarma od 40 u výrobců. Krumpáče a sekery nezničitelné. Truhlařství učí kovář. Šamanská hůl až v kapitole 3.
+- **Zbývá rozhodnout:** denní strop zkušeností za Zmetek a Špatnou (6.10/8, lze po hraní). Hodnota kusu se třemi sloty (vzorec 2 × suroviny z kapitoly 1 se rozšíří, navrhnu při stavbě).
 
 ## K2-M4 Šaman
 
