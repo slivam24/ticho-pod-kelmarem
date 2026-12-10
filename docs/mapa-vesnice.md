@@ -15,7 +15,7 @@ Stav: 10. 12. 2026, K2-M1 a K2-M2 (jádro vesnice). Mapy jsou text v `data/maps`
 
 | Mapa | Velikost | Co je uvnitř |
 |---|---|---|
-| Hájovna | 10 × 8 | postel (spánek, ukládání hry), truhla (40 míst), meditační podložka, ohniště, pracovní stůl (pracoviště „bench“) |
+| Hájovna | 10 × 8 | postel (spánek, ukládání hry), truhla (40 míst), meditační podložka, krb (jednoduché Vaření zdarma), pracovní stůl (opravy, zakázky) |
 | Radnice | 12 × 9 | starosta Ambrož Kalina u stolu: hlášení, splacení dluhu, úkoly radnice |
 | Hostinec | 14 × 9 | hostinský Matěj Strnad, jídlo u pultu za 3 zlaťáky (jednou denně, jako snídaně ve vězení), pec (Vaření, denní vstup), zakázky |
 | Obchod | 10 × 8 | Eliška Strnadová prodává a vykupuje |

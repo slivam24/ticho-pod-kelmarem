@@ -679,6 +679,9 @@ STATION_ANVIL_NOTHING,"Tahat drát se naučíš na Výrobě 2."
 STATION_OVEN,Pec
 STATION_OVEN_WELCOME,"Tady se vaří: steak z krysího masa a jídla a odvary z hub."
 STATION_OVEN_NOTHING,"Vařit se naučíš na Výrobě 2."
+STATION_HEARTH,Krb
+STATION_HEARTH_WELCOME,"Vlastní ohniště: jednoduché jídlo a odvary, bez vstupného."
+STATION_HEARTH_NOTHING,"Na krbu zatím nic neuvaříš."
 STATION_BENCH,Pracovní stůl
 STATION_BENCH_WELCOME,"Tvůj stůl. Tady si opravíš vybavení sám a na tabuli vidíš zakázky."
 STATION_BENCH_NOTHING,"Nic k opravě a žádná zakázka."

@@ -60,7 +60,8 @@ const MASTER_ACC := 0.95
 var rng := RandomNumberGenerator.new()
 
 ## Kapitola 2 (docs: inventar-a-vyroba, Výroba v kapitole 2): recept patří podkategorii podle pracoviště a jde zkusit až 6 úrovní nad ní.
-const SUB := {"tanning": "tanning", "sewing": "sewing", "forge": "smithing", "anvil": "smithing", "oven": "cooking"}
+const SUB := {"tanning": "tanning", "sewing": "sewing", "forge": "smithing", "anvil": "smithing", "oven": "cooking", "hearth": "cooking"}
+const HEARTH_LEVEL := 2  ## krb v hájovně: jen jednoduché Vaření (recepty pece do úrovně 2), bez vstupu (docs: další plány 7.9)
 const GAP_STEP := 5.0  ## procent za úroveň nad podkategorií
 const GAP_MAX := 6
 const GAP_RUIN := 4  ## od tolika nad úrovní výsledek Slabá a horší zničí suroviny
@@ -79,6 +80,11 @@ func level_for(id: String) -> int:
 ## O kolik je recept nad úrovní (0 v kapitole 1, tam je úroveň tvrdá podmínka).
 func gap(id: String) -> int:
 	return 0 if Hero.craft_sub.is_empty() else maxi(0, RECIPES[id].level - level_for(id))
+
+
+## Recept se dělá u tohoto pracoviště: krb umí jednoduché recepty pece.
+func made_at(id: String, st: String) -> bool:
+	return station(id) == st or (st == "hearth" and station(id) == "oven" and RECIPES[id].level <= HEARTH_LEVEL)
 
 
 ## Recept je v seznamu: v kapitole 1 od své úrovně, v kapitole 2 nejvýš 6 nad podkategorií.
@@ -400,6 +406,8 @@ func repair(uid: int, accuracy: float) -> bool:
 		return false
 	Hero.c.energy -= ENERGY
 	Gear.repair(uid, Quests.status("q_v3") == "done", accuracy)
+	if not Hero.craft_sub.is_empty():  # kapitola 2: oprava dá 1 zkušenost řemeslu kusu (kůže a látka Šití, měď Kování)
+		Hero.add_sub_xp(sub_of(p.id), 1)
 	if p.id == "cloth_cap" and accuracy * 100.0 >= 55.0:
 		Quests.report("repair_cap")
 	return true

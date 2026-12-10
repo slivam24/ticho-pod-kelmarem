@@ -16,7 +16,7 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Řemesla Činění, Šití, Kování a Vaření podle pracoviště, převod z Výroby kapitoly 1, plné zkušenosti řemeslu a polovina (nahoru) celkové Výrobě, Zmetek a Špatná 1 zkušenost. Celková Výroba řídí okno miniher a dávky, řemeslo seznam receptů, obtížnost a strop kvality.
 - Obtížnost: recept až 6 nad řemeslem, prahy +5 % za úroveň. **Výklad Claude:** „Slabá od 4 nad úrovní zničí suroviny“ platí pro Slabou i horší, jinak by Zmetek dopadl lépe než Slabá.
 - Dobrá (Mistrovské dílo) až od úrovně řemesla 6 (6.6). Záporné efekty kvality (Špatná −1, Zmetek −2) platí od kapitoly 2 i pro starší kusy.
-- **Rozhodl Claude, zatím:** koželužna a krejčovství jako jedna budova bez postavy na jižní straně vesnice, pec v hostinci, denní vstup jen za zlaťáky (dřevo ve hře ještě není), vstup zdarma za zakázku zatím ne, krb v hájovně zatím bez vaření, Odvar z hřibů a Svítivkový nálev zatím ve Vaření.
+- **Rozhodl Claude, zatím:** koželužna a krejčovství jako jedna budova bez postavy na jižní straně vesnice, pec v hostinci, denní vstup jen za zlaťáky (dřevo ve hře ještě není), vstup zdarma za zakázku zatím ne, krb v hájovně umí recepty pece do úrovně 2 (steak, polévka, odvary) zdarma, oprava dá 1 zkušenost řemeslu kusu, Odvar z hřibů a Svítivkový nálev zatím ve Vaření.
 - **Velikost kletby** −1 k vlastnosti, schválil uživatel s doporučením. Nahrazuje dřívější návrh v plánech 9.12 (−2 max energie, Moudrost −1, ráno −1 energie).
 
 **Kapitola 2, odpovědi ke zbylým milníkům (uživatel 10. 12. 2026)**

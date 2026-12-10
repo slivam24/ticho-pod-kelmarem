@@ -26,17 +26,25 @@ action = "chest"
 position = Vector2(112, 48)
 action = "meditate"
 
-[node name="Warp" type="Node2D" parent="." unique_id=1413646947]
+[node name="Warp" type="Node2D" parent="." unique_id=1592098374]
 position = Vector2(64, 112)
 script = ExtResource("3_1kljd")
 target_map = "res://scenes/maps/vesnice.tscn"
 target_cell = Vector2i(5, 20)
 metadata/generated = true
 
-[node name="Station1" type="Node2D" parent="." unique_id=1925915633 instance=ExtResource("spot")]
+[node name="Station1" type="Node2D" parent="." unique_id=1433771068 instance=ExtResource("spot")]
 position = Vector2(16, 80)
 script = ExtResource("4_e1fhi")
 action = "station"
 station = "bench"
+width = 2
+metadata/generated = true
+
+[node name="Station2" type="Node2D" parent="." unique_id=1250572546 instance=ExtResource("spot")]
+position = Vector2(96, 16)
+script = ExtResource("4_e1fhi")
+action = "station"
+station = "hearth"
 width = 2
 metadata/generated = true

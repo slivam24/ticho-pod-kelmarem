@@ -81,6 +81,11 @@ func _initialize() -> void:
 	var scrap: Dictionary = gear._make("ring_sil", 1)
 	check(gear.value(bad, 2, true) == 1 and gear.value(scrap, 1) == -1 and gear.value(gear._make("leather_vest", 6), 2, true) == 3, "Špatná −1, Zmetek −2 ke statistikám, Výborná +1")
 	check(load("res://scripts/help.gd").effects("ring_sil", scrap)[0].ends_with("-1"), "popis ukáže záporné číslo: " + str(load("res://scripts/help.gd").effects("ring_sil", scrap)))
+	check(craft.made_at("steak", "hearth") and craft.made_at("glow_tonic", "hearth") and not craft.made_at("mushroom_steak", "hearth") and not craft.made_at("smelt", "hearth"), "krb: jen jednoduché Vaření")
+	bad.dur = 5
+	inv.add("tanned_leather", 1, true)
+	var sew1: int = hero.craft_sub.sewing
+	check(craft.repair(bad.uid, 0.9) and hero.craft_sub.sewing == sew1 + 1, "oprava kožené vesty: Šití +1")
 	gear.owned.erase(bad)
 	gear.owned.erase(scrap)
 	gear.owned.pop_back()

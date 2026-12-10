@@ -280,7 +280,7 @@ func _initialize() -> void:
 	root.get_node("Hero").split_crafts()  # řemesla: Kování 1 a Šití 1 ukážou obtížnost receptů nad úrovní
 	root.get_node("Hero").craft_sub["smithing"] = 0
 	root.get_node("Hero").craft_sub["sewing"] = 0
-	for st in ["anvil", "sewing", "oven"]:
+	for st in ["anvil", "sewing", "oven", "hearth"]:
 		main.workshop_ui.open(st)
 		await sweep(main.workshop_ui, "dílna kapitoly 2 " + st)
 		main.workshop_ui.hide()

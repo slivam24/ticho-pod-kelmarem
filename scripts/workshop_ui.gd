@@ -300,7 +300,7 @@ func deliver_order(id: String) -> bool:
 
 ## Recepty tohoto pracoviště, seskupené podle toho, co vyrobí.
 func _recipes() -> void:
-	var recipes := Craft.RECIPES.keys().filter(func(id): return Craft.listed(id) and Craft.station(id) == station)
+	var recipes := Craft.RECIPES.keys().filter(func(id): return Craft.listed(id) and Craft.made_at(id, station))
 	var last := ""
 	for g in ItemData.GROUPS:
 		for id in recipes.filter(func(r): return ItemData.group(_output(r)) == g):
