@@ -257,7 +257,7 @@ func _walk(target: Vector2i, adjacent: bool, through_enemies: bool) -> bool:
 
 
 func interact(n: Node) -> void:
-	if is_instance_valid(n) and await go(n.cell()):
+	if is_instance_valid(n) and await go(n.cell()) and is_instance_valid(n):  # cestou může přijít přepadení nebo kolaps a mapa se načte znovu
 		main._on_player_interact(n.cell())
 		await settle()
 

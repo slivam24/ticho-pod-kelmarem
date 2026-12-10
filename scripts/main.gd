@@ -697,8 +697,7 @@ func _region_change(target: String) -> void:
 	var from := _region(map.scene_file_path)
 	var to := _region(target)
 	if Village.chapter == 2 and from != to and from in OUTDOOR and to in OUTDOOR:
-		Day.pass_time(REGION_HOURS)
-		Hero.c.energy -= 1  # jedna strana přechodu je vždy mimo vesnici
+		Day.pass_time(REGION_HOURS)  # energii přechod nebere (uživatel 11. 12. 2026)
 
 
 func start_battle(enemy_id: String, node: Enemy = null, extra: Array = []) -> void:

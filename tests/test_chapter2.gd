@@ -443,7 +443,7 @@ func _initialize() -> void:
 	# Les u potoka: přechod, energie za kroky, napětí a přepadení (K2-M5)
 	var en0: int = hero.c.energy
 	main._region_change("res://scenes/maps/les.tscn")
-	check(day.clock == day.DAY_START + 60 and hero.c.energy == en0 - 1, "přechod do lesa: hodina a energie")
+	check(day.clock == day.DAY_START + 60 and hero.c.energy == en0, "přechod do lesa: hodina, energie ne")
 	main.load_map("res://scenes/maps/les.tscn", Vector2i(1, 12), false)
 	await frames()
 	check(day.zone_rate > 0.0 and main.hud.status.text.contains("Klidno"), "les je nebezpečná zóna, HUD: " + main.hud.status.text)
@@ -451,13 +451,13 @@ func _initialize() -> void:
 	day.out_steps = 99
 	main.group_rng.seed = 1
 	await main._outdoor_step()
-	check(hero.c.energy == en0 - 2 and day.out_steps == 0, "100 kroků mimo vesnici = 1 energie")
+	check(hero.c.energy == en0 - 1 and day.out_steps == 0, "100 kroků mimo vesnici = 1 energie")
 	var map_path: String = main.map.scene_file_path
 	main.map.scene_file_path = "res://scenes/maps/dul_2.tscn"
 	day.zone_rate = 0.0
 	day.out_steps = 99
 	await main._outdoor_step()
-	check(hero.c.energy == en0 - 2 and day.out_steps == 99, "v dole se energie za kroky nebere")
+	check(hero.c.energy == en0 - 1 and day.out_steps == 99, "v dole se energie za kroky nebere")
 	main.map.scene_file_path = map_path
 	day.zone_rate = main.ZONES.les
 	day.danger = 400
