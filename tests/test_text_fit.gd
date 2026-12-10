@@ -304,8 +304,8 @@ func _initialize() -> void:
 	main.character.hide()
 	var hero2 = root.get_node("Hero")  # šaman po zkoušce: 6 schopností v boji i na záložce
 	hero2.dragon = true
-	hero2.unlocked.append_array(["water_jet_3", "stone_shot_3"])
-	hero2.c.abilities.assign(["strike", "cure", "lightning_bolt", "thunderstorm", "water_jet_3", "stone_shot_3"])
+	hero2.unlocked.append_array(["water_jet_3", "stone_shot_3", "water_ward", "tidal_wave", "stone_skin", "quake", "mud"])
+	hero2.c.abilities.assign(["water_jet_3", "stone_shot_3", "water_ward", "tidal_wave", "quake", "mud"])
 	main.character.open("abilities")
 	await sweep(main.character, "schopnosti šamana")
 	main.character.hide()

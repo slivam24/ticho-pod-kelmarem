@@ -47,6 +47,8 @@ Suroviny prodává Eliška. Předměty k odevzdání se berou nejdřív z batohu
 - Prohra ve vizi nebere rudu ani den, stojí 2 energie a zkouška jde znovu. Odměna: 10 zk., 2 body do stromu, drak a 6 schopností do boje.
 - **Drak** se volá na podložce, chodí za hrdinou a občas něco řekne. Svícení v dole a ukazování bohaté žíly přijde s dolem (K2-M5), do boje až v kapitole 3.
 - **Strom:** 1 bod za každou úroveň od 2 (zpětně, hrdina z kapitoly 1 jich má hned několik) a body z úkolů. Větev se otevře setkáním, první stupeň stojí 2 body, druhý a třetí po 1. Vyšší stupeň nahradí schopnost nižšího (Vodní proud I až III, Kamenná střela I až III).
+- **Role ve větvích:** stupeň 2 přidá obranu (voda **Vodní štít**: 3 tahy odolnost 50 % proti všem živlům, země **Kamenná kůže**: 3 tahy Obrana +3), stupeň 3 hromadný útok (voda **Příval** 2d6, země **Zemětřesení** 2d8, kdo se neubrání, ztratí další tah).
+- **Kombinace Bahno:** otevře se, když jsou obě větve na stupni 2. Nepřátelé, kteří se neubrání (d20 + Obratnost), ztratí další tah. V boji jde použít, jen když je nasazená i schopnost vody a země, takže zabere tři sloty. Léčení vody je dál Léčení z kapitoly 1.
 
 ## Zakázky
 

@@ -242,6 +242,32 @@ func _initialize() -> void:
 	hero.c.abilities.assign(["strike", "water_jet_2"])
 	check(is_equal_approx(hero.c.resist_of("water"), 0.2) and hero.c.resist_of("earth") == 0.0, "nasazený proud: odolnost proti vodě 20 %")
 	q.state["q_e_earth"] = {"status": "done", "progress": 1, "since": 0}
+	# Role ve větvích a kombinace Bahno
+	check("water_ward" in hero.unlocked and not "mud" in hero.unlocked, "voda 2: Vodní štít")
+	hero.branches["earth"] = 0
+	hero.tree_bonus += 10
+	hero.raise("earth")
+	hero.raise("earth")
+	check("stone_skin" in hero.unlocked and "mud" in hero.unlocked, "země 2: Kamenná kůže a kombinace Bahno")
+	hero.raise("earth")
+	check("quake" in hero.unlocked and "stone_shot_3" in hero.unlocked, "země 3: Zemětřesení")
+	var fb := Battle.new([hero.c], [Combatant.from_enemy("stone_shadow")])
+	hero.c.abilities.assign(["strike", "mud"])
+	check(not fb.has_needs(hero.c, "mud"), "Bahno bez vody a země nejde")
+	hero.c.abilities.assign(["strike", "mud", "water_jet_2", "stone_skin"])
+	check(fb.has_needs(hero.c, "mud"), "Bahno s vodou i zemí jde")
+	var foe: Combatant = fb.fighters[1]
+	foe.statuses["slow"] = 1
+	fb.turn = fb.order.find(foe)
+	var skip: PackedStringArray = fb.enemy_turn()
+	check(skip[0].contains("ztratí tah") and not foe.statuses.has("slow"), "zpomalený nepřítel ztratí tah: " + str(skip))
+	hero.c.ward = 2
+	hero.c.guard = 2
+	hero.c.guard_def = 3
+	check(hero.c.resist_of("earth") == 0.5 and hero.c.armor() == hero.c.defense + 3, "štít 50 % proti živlům, kůže +3 Obrana")
+	hero.c.ward = 0
+	hero.c.guard = 0
+	hero.c.abilities.assign(["strike", "water_jet_2"])
 	q.state["q_e_trial"] = {"status": "active", "progress": 0, "since": 0}
 	check(q.report("shadow_won") and q.is_complete("q_e_trial"), "zkouška: vítězství ve vizi splní úkol")
 	q._give_reward(q.QUESTS.q_e_trial.reward)
@@ -253,7 +279,7 @@ func _initialize() -> void:
 	hero.branches = {}
 	hero.dragon = false
 	hero.load_state(hs)
-	check(hero.branches.get("water") == 2 and hero.dragon and hero.c.abilities.size() == 6, "strom a drak se uloží")
+	check(hero.branches.get("water") == 2 and hero.branches.get("earth") == 3 and hero.dragon and hero.c.abilities.size() == 6, "strom a drak se uloží")
 	main.toggle_dragon()
 	await frames(1)
 	read_dialog()

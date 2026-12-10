@@ -20,6 +20,12 @@ const ABILITIES := {
 	"stone_shot_1": {"name": "AB_STONE_SHOT_1", "mana": 3, "kind": "attack", "stat": "mdr", "acc": "int", "dice": [1, 8], "add_mod": 1, "target": "enemy", "elem": "earth", "resist": 0.1},
 	"stone_shot_2": {"name": "AB_STONE_SHOT_2", "mana": 3, "kind": "attack", "stat": "mdr", "acc": "int", "dice": [2, 8], "add_mod": 1, "target": "enemy", "elem": "earth", "resist": 0.2},
 	"stone_shot_3": {"name": "AB_STONE_SHOT_3", "mana": 4, "kind": "attack", "stat": "mdr", "acc": "int", "dice": [3, 8], "add_mod": 1, "target": "enemy", "elem": "earth", "resist": 0.3},
+	## Role ve větvích (docs: dalsi-plany 4.2): stupeň 2 obrana, stupeň 3 hromadný útok, Bahno je kombinace vody a země.
+	"water_ward": {"name": "AB_WATER_WARD", "mana": 2, "cd": 3, "kind": "ward", "turns": 3, "target": "self", "elem": "water"},
+	"stone_skin": {"name": "AB_STONE_SKIN", "mana": 2, "cd": 3, "kind": "guard", "def": 3, "turns": 3, "target": "self", "elem": "earth"},
+	"tidal_wave": {"name": "AB_TIDAL_WAVE", "mana": 4, "cd": 2, "kind": "save", "stat": "mdr", "save": "obr", "dice": [2, 6], "add_mod": 1, "target": "all_enemies", "elem": "water"},
+	"quake": {"name": "AB_QUAKE", "mana": 5, "cd": 3, "kind": "save", "stat": "mdr", "save": "obr", "dice": [2, 8], "add_mod": 1, "target": "all_enemies", "elem": "earth", "slow": 1},
+	"mud": {"name": "AB_MUD", "mana": 4, "cd": 4, "kind": "slow", "stat": "mdr", "save": "obr", "turns": 1, "target": "all_enemies", "needs": ["water", "earth"]},
 	"shadow_fist": {"name": "AB_SHADOW_FIST", "kind": "attack", "stat": "sil", "dice": [1, 8], "add_mod": 1, "target": "enemy", "elem": "earth"},
 	"bite": {"name": "AB_BITE", "kind": "attack", "stat": "obr", "dice": [1, 3], "target": "enemy"},
 	"big_bite": {"name": "AB_BITE", "kind": "attack", "stat": "obr", "dice": [1, 4], "add_mod": 1, "target": "enemy"},

@@ -74,6 +74,26 @@ AB_STONE_SHOT_1,Kamenná střela I
 AB_STONE_SHOT_2,Kamenná střela II
 AB_STONE_SHOT_3,Kamenná střela III
 AB_SHADOW_FIST,Kamenná pěst
+AB_WATER_WARD,Vodní štít
+AB_STONE_SKIN,Kamenná kůže
+AB_TIDAL_WAVE,Příval
+AB_QUAKE,Zemětřesení
+AB_MUD,Bahno
+HELP_SRC_WATER_WARD,vodní elementál
+HELP_SRC_STONE_SKIN,zemní elementál
+HELP_SRC_TIDAL_WAVE,vodní elementál a Moudrost
+HELP_SRC_QUAKE,zemní elementál a Moudrost
+HELP_SRC_MUD,voda a země spolu
+HELP_AB_WATER_WARD,"Vodní štít na 3 tahy: odolnost 50 % proti všem živlům. Proti kouzlům, ne proti zubům."
+HELP_AB_STONE_SKIN,"Kamenná kůže na 3 tahy: Obrana +3. Proti ranám a kousnutí."
+HELP_AB_TIDAL_WAVE,"Příval zasáhne všechny nepřátele vodou. Kdo se ubrání (d20 + Obratnost), dostane polovinu."
+HELP_AB_QUAKE,"Zemětřesení zasáhne všechny nepřátele. Kdo se neubrání (d20 + Obratnost), ztratí i další tah."
+HELP_AB_MUD,"Bahno: nepřátelé, kteří se neubrání (d20 + Obratnost), ztratí další tah. V boji musí být nasazená schopnost vody i země."
+LOG_WARD,"%s se zahalí vodním štítem."
+LOG_GUARD,"%s ztvrdne jako kámen (Obrana +%d)."
+LOG_SLOWED,"%s uvízne a ztratí další tah."
+LOG_SLOW_RESIST,"%s se vyprostí."
+LOG_SLOW_SKIP,"%s je zpomalený a ztratí tah."
 HELP_SRC_WATER_JET_1,vodní elementál a Moudrost
 HELP_SRC_WATER_JET_2,vodní elementál a Moudrost
 HELP_SRC_WATER_JET_3,vodní elementál a Moudrost

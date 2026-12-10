@@ -47,7 +47,8 @@ Podkategorie (Činění, Šití, Kování, Vaření, Alchymie, Truhlařství, Ka
 Valek ve vesnici, strom elementů (4.1 až 4.4), šamanská zkouška, drak mimo boj a 6 slotů (4.5), nepřátelé s živlem a odolní proti blesku (4.8).
 - **Hotovo (10. 12. 2026, první část):** Valek u podložky, úkoly Hlas vody a Hlas země s vizí elementála, strom (voda a země, 3 stupně), živly a odolnosti v boji, šamanská zkouška s Kamenným stínem, drak (vyvolání, chodí za hrdinou, mluví) a 6 schopností do boje. Podrobnosti v pribeh-kapitola-2 (Šamanská cesta).
 - **Rozhodnuto (uživatel 10. 12. 2026):** setkání s elementálem je vize při meditaci (potok a důl až v K2-M5), zkouška je boj ve vizi propletený příběhem, drak se zatím jen vyvolá a mluví.
-- **Zbývá:** další role ve větvích (štít, léčení, ochromení), kombinace živlů, nepřátelé se živlem v okolí a v dole (K2-M5), užitek draka v dole.
+- **Hotovo (10. 12. 2026, druhá část):** role ve větvích (Vodní štít, Kamenná kůže, Příval, Zemětřesení se zpomalením) a kombinace Bahno.
+- **Zbývá (K2-M5):** nepřátelé se živlem v okolí a v dole, užitek draka v dole. Oheň, vzduch jako větev a další kombinace až s jejich živly.
 - **Rozhodnuto (uživatel 10. 12. 2026):** Valka hrdina vyvolá přes meditační podložku (nebydlí ve vesnici), maximum many roste jako dnes (strom přidá jen schopnosti, lze změnit), živly kapitoly 2 jsou země (kamenní tvorové v dole, odolní proti blesku) a voda (potok), drak mimo boj svítí v dole a ukáže bohatou žílu, krmení až v kapitole 3.
 
 ## K2-M5 Okolí

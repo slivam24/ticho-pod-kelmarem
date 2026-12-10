@@ -19,6 +19,8 @@ func _init(heroes: Array, enemies: Array, rng_: RandomNumberGenerator = null) ->
 	for f in fighters:
 		f.cooldowns = {}
 		f.bless = 0
+		f.ward = 0  # štít a kůže platí jen v boji, kde je hrdina seslal
+		f.guard = 0
 		f.initiative = roll(20) + f.mod("obr")
 	order = fighters.duplicate()
 	order.sort_custom(func(a, b): return a.initiative > b.initiative \
@@ -42,7 +44,15 @@ func foes(f: Combatant) -> Array:
 
 func can_use(f: Combatant, id: String) -> bool:
 	return f.energy >= CombatData.energy_cost(id) and f.mana >= CombatData.mana_cost(id) \
-			and f.cooldowns.get(id, 0) == 0
+			and f.cooldowns.get(id, 0) == 0 and has_needs(f, id)
+
+
+## Kombinace živlů jde použít, jen když jsou v boji nasazené i schopnosti obou živlů (docs: dalsi-plany 4.2).
+func has_needs(f: Combatant, id: String) -> bool:
+	for e in CombatData.ABILITIES[id].get("needs", []):
+		if not f.abilities.any(func(a): return a != id and CombatData.ABILITIES[a].get("elem", "") == e):
+			return false
+	return true
 
 
 ## Bojovník na tahu použije schopnost. Vrátí řádky do záznamu boje.
@@ -81,14 +91,18 @@ func use(id: String, target: Combatant = null) -> PackedStringArray:
 					var dice_count: int = dice[0] * (2 if r == 20 else 1)
 					var dmg: int = maxi(0, roll(dice[1], dice_count) + m * int(ab.get("add_mod", 0)))
 					dmg = _elem(ab, t, dmg, out)
-					_damage(t, CombatData.armored(dmg, t.defense), out, r == 20)
+					_damage(t, CombatData.armored(dmg, t.armor()), out, r == 20)
 			"save":
 				var dmg := roll(ab.dice[1], ab.dice[0]) + u.mod(ab.stat) * int(ab.get("add_mod", 0))
 				var bonus := roll(4) if t.bless > 0 else 0
-				if roll(20) + t.mod(ab.save) + bonus >= 8 + u.mod(ab.stat) + u.prof:
+				var saved: bool = roll(20) + t.mod(ab.save) + bonus >= 8 + u.mod(ab.stat) + u.prof
+				if saved:
 					dmg /= 2
 				dmg = _elem(ab, t, dmg, out)
-				_damage(t, CombatData.armored(dmg, t.defense), out, false)
+				_damage(t, CombatData.armored(dmg, t.armor()), out, false)
+				if ab.has("slow") and not saved and t.alive():  # Zemětřesení: kdo se neubrání, ztratí tah
+					t.statuses["slow"] = ab.slow
+					out.append(tr("LOG_SLOWED") % tr(t.name_key))
 			"heal":
 				var amount: int = roll(ab.dice[1], ab.dice[0]) + u.mod(ab.stat)
 				t.hp = mini(t.max_hp, t.hp + amount)
@@ -103,6 +117,19 @@ func use(id: String, target: Combatant = null) -> PackedStringArray:
 					gain = ab.energy_gain
 					t.energy += gain  # i nad maximum do spánku, jako snídaně a jídlo
 				out.append(tr("LOG_MEDITATE") % [tr(t.name_key), ab.mana_gain, gain])
+			"ward":
+				t.ward = ab.turns
+				out.append(tr("LOG_WARD") % tr(t.name_key))
+			"guard":
+				t.guard = ab.turns
+				t.guard_def = ab.def
+				out.append(tr("LOG_GUARD") % [tr(t.name_key), ab.def])
+			"slow":
+				if roll(20) + t.mod(ab.save) >= 8 + u.mod(ab.stat) + u.prof:
+					out.append(tr("LOG_SLOW_RESIST") % tr(t.name_key))
+				else:
+					t.statuses["slow"] = ab.turns
+					out.append(tr("LOG_SLOWED") % tr(t.name_key))
 			"cleanse":
 				t.statuses.clear()
 				out.append(tr("LOG_CLEANSE") % tr(t.name_key))
@@ -139,6 +166,13 @@ func flee() -> PackedStringArray:
 ## Tah nepřítele: první použitelná schopnost na náhodný cíl.
 func enemy_turn() -> PackedStringArray:
 	var u := current()
+	if u.statuses.get("slow", 0) > 0:  # zpomalený (Bahno, Zemětřesení) ztratí tah
+		u.statuses.slow -= 1
+		if u.statuses.slow <= 0:
+			u.statuses.erase("slow")
+		var skip := PackedStringArray([tr("LOG_SLOW_SKIP") % tr(u.name_key)])
+		_end_turn(u, "", skip)
+		return skip
 	for id in u.abilities:
 		if can_use(u, id):
 			var targets := foes(u)
@@ -173,6 +207,11 @@ func _end_turn(u: Combatant, used: String, out: PackedStringArray) -> void:
 			u.cooldowns[id] -= 1
 	if u.bless > 0 and used != "bless":
 		u.bless -= 1
+	var kind: String = CombatData.ABILITIES.get(used, {}).get("kind", "")
+	if u.ward > 0 and kind != "ward":
+		u.ward -= 1
+	if u.guard > 0 and kind != "guard":
+		u.guard -= 1
 	var heroes := fighters.filter(func(f): return f.side == 0)
 	if fighters.all(func(f): return f.side == 0 or not f.alive()):
 		outcome = "won"

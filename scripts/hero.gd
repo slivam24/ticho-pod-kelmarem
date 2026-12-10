@@ -6,12 +6,14 @@ extends Node
 const XP_TABLE := [0, 5, 15, 30, 50, 75, 105, 140, 180, 225]
 const BASE_MODS := {"sil": 1, "obr": 2, "odl": 2, "int": 0, "mdr": 3, "cha": 0}
 ## Schopnosti hrdiny v pořadí nabídky. Hrdina začíná jen s Úderem, ostatní se odemykají (docs: Schopnosti hrdiny).
-const ABILITY_ORDER := ["strike", "cure", "meditate", "lightning_bolt", "thunderstorm", "water_jet_1", "water_jet_2", "water_jet_3", "stone_shot_1", "stone_shot_2", "stone_shot_3"]
+const ABILITY_ORDER := ["strike", "cure", "meditate", "lightning_bolt", "thunderstorm", "water_jet_1", "water_jet_2", "water_jet_3", "water_ward", "tidal_wave", "stone_shot_1", "stone_shot_2", "stone_shot_3", "stone_skin", "quake", "mud"]
 const LOADOUT_SIZE := 4  ## do boje se berou nejvýš 4 schopnosti, po šamanské zkoušce 6 (loadout_size)
 
 ## Šamanský strom (kapitola 2, docs: dalsi-plany 4): větev se otevře setkáním s elementálem u Valka, stupně 1 až 3.
 ## Body: 1 za každou úroveň od 2 a body z úkolů (tree_bonus). První stupeň stojí 2, další 1.
 const BRANCH_SKILL := {"water": "water_jet_", "earth": "stone_shot_"}
+## Stupeň 2 přidá obranu, stupeň 3 hromadný útok. Obě větve na stupni 2 otevřou kombinaci Bahno.
+const TIER_EXTRA := {"water": {2: "water_ward", 3: "tidal_wave"}, "earth": {2: "stone_skin", 3: "quake"}}
 var branches := {}  ## živel -> stupeň (0 = otevřená, bez bodu)
 var tree_bonus := 0
 var dragon := false  ## po šamanské zkoušce: drak a 6 slotů
@@ -53,6 +55,10 @@ func raise(e: String) -> bool:
 			c.abilities[c.abilities.find(old)] = id
 	else:
 		unlock(id)
+	if TIER_EXTRA[e].has(branches[e]):
+		unlock(TIER_EXTRA[e][branches[e]])
+	if branches.get("water", 0) >= 2 and branches.get("earth", 0) >= 2:
+		unlock("mud")
 	return true
 
 var c: Combatant

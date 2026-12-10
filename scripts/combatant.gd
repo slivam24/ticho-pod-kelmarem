@@ -26,7 +26,16 @@ var casts := {}  ## kolikrát použil schopnost (odemykání Bouře)
 var hits_taken := 0  ## zásahy, které dostal od posledního opotřebení vybavení
 var strike_sil := 0
 var elem := ""  ## živel nepřítele (slabina proti protilehlému)
-var resist := {}  ## odolnost nepřítele: živel -> podíl (0.5 = polovina)  ## Síla navíc při Úderu z krumpáče (zásah i poškození)
+var resist := {}  ## odolnost nepřítele: živel -> podíl (0.5 = polovina)
+var ward := 0  ## zbývající tahy Vodního štítu (odolnost WARD proti všem živlům)
+var guard := 0  ## zbývající tahy Kamenné kůže
+var guard_def := 0  ## Obrana navíc z Kamenné kůže
+const WARD := 0.5
+
+
+## Obrana i s Kamennou kůží.
+func armor() -> int:
+	return defense + (guard_def if guard > 0 else 0)  ## Síla navíc při Úderu z krumpáče (zásah i poškození)
 
 
 func mod(stat: String) -> int:
@@ -35,7 +44,7 @@ func mod(stat: String) -> int:
 
 ## Odolnost proti živlu: vlastní (nepřítel) nebo nasazená schopnost toho živlu, platí nejvyšší.
 func resist_of(e: String) -> float:
-	var r: float = resist.get(e, 0.0)
+	var r: float = maxf(resist.get(e, 0.0), WARD if ward > 0 else 0.0)
 	for id in abilities:
 		var ab: Dictionary = CombatData.ABILITIES.get(id, {})
 		if ab.get("elem", "") == e:
