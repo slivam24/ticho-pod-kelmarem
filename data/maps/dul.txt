@@ -1,4 +1,4 @@
-// Civilní důl Dolního Brodu 40×25 (K2-M5, docs: dalsi-plany 9.14). Patří vesnici, vstup s těžebním povolením od starosty.
+// Civilní důl Dolního Brodu, oblast 1 (vstup od úrovně těžby 1), 40×25 (K2-M5, docs: dalsi-plany 9.14). Patří vesnici, vstup s těžebním povolením od starosty.
 // Vstup z lesa na jihu (@). Na severozápadě zavalená stará štola (X, otevře se ve finále, 9.8, zatím jen skála). 6 žil.
 scene: res://scenes/maps/dul.tscn
 tileset: res://assets/ninja/tiles/mine.tres
@@ -9,6 +9,7 @@ X tile 4 look=wall
 . tile 3 look=floor detail=3
 v vein
 @ warp res://scenes/maps/les.tscn 38,12
+G warp res://scenes/maps/dul_2.tscn 10,17 level=4
 = deco rail
 m deco minecart
 at:
@@ -19,7 +20,7 @@ at:
 map:
 ########################################
 ########################################
-##XXXXXXX###########............########
+##XXXXXXX###########...........G########
 ##XXXXXXX###########............########
 ##XXXXXXX###########..m.........########
 ##XXXXXXX###########=====..###..########

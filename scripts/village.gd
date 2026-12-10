@@ -18,6 +18,8 @@ const VILLAGE := "res://scenes/maps/vesnice.tscn"
 ## Civilní důl (docs: dalsi-plany 9.14): povolení od starosty při reputaci 10, při záporné ho hrdina ztratí.
 ## Při vstupu: zaplatit asi 40 % očekávaného denního výnosu a nechat si vše, nebo odvést polovinu rudy. Sleva 5 % za 10 bodů u starosty, nejvýš 25 %.
 const MINE := "res://scenes/maps/dul.tscn"
+## Oblasti civilního dolu -> úroveň těžby, od které hrdinu pustí dál (musí sedět s přechody v mapách, hlídá test).
+const MINE_LEVELS := {MINE: 1, "res://scenes/maps/dul_2.tscn": 4, "res://scenes/maps/dul_3.tscn": 7}
 const PERMIT_REP := 10
 const FEE_SHARE := 0.4
 const TITHE_SHARE := 0.5
@@ -251,6 +253,10 @@ var tent_q := 0  ## nejlepší vyrobený stan (kvalita), 0 = žádný
 ## Kolik spánek ve stanu doplní: Normální 70 %, každá kvalita ±10 %, nejvýš 90 % (rozhodl uživatel 10. 12. 2026, plných 100 % jen postel).
 func has_permit() -> bool:
 	return permit and Reputation.mayor >= 0
+
+
+func in_mine(path: String) -> bool:
+	return MINE_LEVELS.has(path)
 
 
 func mine_discount() -> float:

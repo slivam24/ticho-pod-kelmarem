@@ -47,7 +47,7 @@ var autosave := false  ## ranní automatické uložení; v testech vypnuté, ať
 var field_events := false  ## náhodné události přes den (FieldEvents); testy bez okna je mají vypnuté, robot zapnuté
 
 ## Osvětlení (docs: mapa-tabora-a-dolu, Pravidla všech map): barva mapy podle scény, nádvoří večer modré, v tmavých oblastech světlo kolem hrdiny.
-const LIGHTS := {"dul.tscn": Color(0.42, 0.4, 0.5), "mine2.tscn": Color(0.72, 0.7, 0.8), "mine3.tscn": Color(0.3, 0.28, 0.38), "dungeon.tscn": Color(0.26, 0.24, 0.32)}
+const LIGHTS := {"dul.tscn": Color(0.42, 0.4, 0.5), "dul_2.tscn": Color(0.36, 0.34, 0.44), "dul_3.tscn": Color(0.3, 0.28, 0.38), "mine2.tscn": Color(0.72, 0.7, 0.8), "mine3.tscn": Color(0.3, 0.28, 0.38), "dungeon.tscn": Color(0.26, 0.24, 0.32)}
 const EVENING := Color(0.62, 0.7, 1.0)  ## nádvoří po odevzdání normy
 const NIGHT_SHADE := Color(0.35, 0.38, 0.6)  ## venku ve 22:00 a později (kapitola 2)
 const OUTDOOR := ["vesnice", "les", "dul"]  ## venkovní mapy kapitoly 2: chůze stojí čas, přechod mezi nimi hodinu a energii
@@ -309,7 +309,7 @@ func load_map(path: String, cell: Vector2i, report := true) -> void:
 	camera.limit_right = int(r.end.x * TILE + pad.x)
 	camera.limit_bottom = int(r.end.y * TILE + pad.y)
 	camera.reset_smoothing()
-	Day.zone_rate = ZONES.get(map.scene_file_path.get_file().get_basename(), 0.0) if Village.chapter == 2 else 0.0
+	Day.zone_rate = ZONES.get(_region(map.scene_file_path), 0.0) if Village.chapter == 2 else 0.0
 	Day.changed.emit()  # HUD: napětí podle zóny
 	apply_light()
 	map_music()
@@ -428,7 +428,7 @@ func apply_light() -> void:
 	var c: Color = LIGHTS.get(file, Color.WHITE)
 	if file == "prison.tscn" and Day.norm_done:
 		c = EVENING
-	if Village.chapter == 2 and file.get_basename() in OUTDOOR and not map is MineArea:  # stmívání od 18:00, plná tma ve 22:00
+	if Village.chapter == 2 and _region(file) in OUTDOOR and not map is MineArea:  # stmívání od 18:00, plná tma ve 22:00
 		c = Color.WHITE.lerp(NIGHT_SHADE, clampf((Day.clock - 1080.0) / 240.0, 0.0, 1.0))
 	shade.color = c
 	torch.enabled = c.get_luminance() < 0.5
@@ -564,9 +564,9 @@ func _on_player_moved(cell: Vector2i) -> void:
 			Sound.sfx("locked")
 			return
 		if node is Warp and node.cell() == cell:
-			if Village.chapter == 2 and node.target_map == Village.MINE and not await _mine_entry():
+			if Village.chapter == 2 and Village.in_mine(node.target_map) and not Village.in_mine(map.scene_file_path) and not await _mine_entry():
 				return
-			if Village.chapter == 2 and map.scene_file_path == Village.MINE:
+			if Village.chapter == 2 and Village.in_mine(map.scene_file_path) and not Village.in_mine(node.target_map):
 				_mine_exit()
 			_region_change(node.target_map)
 			if Reputation.inmates >= Reputation.FRIEND_HUNGER and Day.can_eat() and not map is MineArea and node.target_map.ends_with("mine.tscn") and hunger_warned != Day.day:
@@ -590,7 +590,7 @@ func _on_player_moved(cell: Vector2i) -> void:
 ## node = nepřítel na mapě, po výhře zmizí; null = nepřítel bez uzlu (krysa ze žíly).
 ## Krok venku v kapitole 2: čas, energie za kroky mimo vesnici, odpadnutí ve 23:00 a přepadení. Vrátí true, když krok skončil jinak než chůzí.
 func _outdoor_step() -> bool:
-	var place := map.scene_file_path.get_file().get_basename()
+	var place := _region(map.scene_file_path)
 	if not place in OUTDOOR:
 		return false  # interiéry čas nestojí (docs: dalsi-plany 9.15)
 	Day.pass_time(Day.STEP_MIN)
@@ -636,7 +636,11 @@ func _mine_entry() -> bool:
 		return false
 	if Village.mine_day == Day.day:
 		return true
-	var scene: Node = load(Village.MINE).instantiate()
+	var best := Village.MINE  # poplatek podle nejhlubší oblasti, kam hrdinu pustí
+	for p in Village.MINE_LEVELS:
+		if Hero.mining_level() >= Village.MINE_LEVELS[p]:
+			best = p
+	var scene: Node = load(best).instantiate()
 	var veins := scene.get_children().filter(func(n): return n is Vein).size()
 	var fee := Village.mine_fee(veins, scene.ore_yield)
 	scene.free()
@@ -684,9 +688,14 @@ func _mine_finds() -> String:
 	return out
 
 
+## Kraj mapy: oblasti dolu (dul_2, dul_3) patří k dolu.
+func _region(path: String) -> String:
+	return path.get_file().get_basename().get_slice("_", 0)
+
+
 func _region_change(target: String) -> void:
-	var from := map.scene_file_path.get_file().get_basename()
-	var to := target.get_file().get_basename()
+	var from := _region(map.scene_file_path)
+	var to := _region(target)
 	if Village.chapter == 2 and from != to and from in OUTDOOR and to in OUTDOOR:
 		Day.pass_time(REGION_HOURS)
 		Hero.c.energy -= 1  # jedna strana přechodu je vždy mimo vesnici
@@ -1227,11 +1236,11 @@ func start_mining(vein: Vein) -> void:
 	if ore > 0:
 		Inventory.add("ore", ore, true)
 		Quests.report("mine_ore", ore)
-		if map.scene_file_path == Village.MINE and Village.mine_mode == "tithe":
+		if Village.in_mine(map.scene_file_path) and Village.mine_mode == "tithe":
 			Village.tithe_ore += ore
 		if Hero.add_mining_xp(ore) > 0:
 			msg += "  " + tr("MINE_LEVEL") % Hero.mining_level()
-	if game.broken() and map.scene_file_path == Village.MINE:
+	if game.broken() and Village.in_mine(map.scene_file_path):
 		msg += _mine_finds()
 	if (Day.day > 1 or Day.intro == 0) and game.rat_appears():
 		hud.show_message(tr("MINE_RAT"))

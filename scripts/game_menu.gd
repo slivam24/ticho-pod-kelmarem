@@ -8,7 +8,7 @@ signal picked(result: Array)
 const SLOTS := 3
 const PLACES := {"kancelar": "PLACE_OFFICE", "prison": "PLACE_YARD", "ubikace": "PLACE_QUARTERS", "jidelna": "PLACE_CANTEEN",
 	"dilna": "PLACE_WORKSHOP", "kout_goblina": "PLACE_CORNER", "mine": "PLACE_MINE1", "mine2": "PLACE_MINE2", "mine3": "PLACE_MINE3", "dungeon": "PLACE_TUNNEL",
-	"vesnice": "PLACE_VILLAGE", "hajovna": "PLACE_HOME", "radnice": "PLACE_HALL", "hostinec": "PLACE_INN", "obchod": "PLACE_SHOP", "kovarna": "PLACE_SMITHY", "kozeluzna": "PLACE_TANNERY", "bylinkarka": "PLACE_HERBALIST", "les": "PLACE_FOREST", "dul": "PLACE_CIVIL_MINE"}
+	"vesnice": "PLACE_VILLAGE", "hajovna": "PLACE_HOME", "radnice": "PLACE_HALL", "hostinec": "PLACE_INN", "obchod": "PLACE_SHOP", "kovarna": "PLACE_SMITHY", "kozeluzna": "PLACE_TANNERY", "bylinkarka": "PLACE_HERBALIST", "les": "PLACE_FOREST", "dul": "PLACE_CIVIL_MINE", "dul_2": "PLACE_CIVIL_MINE2", "dul_3": "PLACE_CIVIL_MINE3"}
 
 var dir := "user://"  ## testy si dají vlastní předponu, aby nepřepsaly hráčovy pozice
 var mode := "title"  ## "title" nebo "pause"

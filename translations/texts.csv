@@ -1294,6 +1294,8 @@ PLACE_TANNERY,koželužna
 PLACE_HERBALIST,bylinkářka
 PLACE_FOREST,les u potoka
 PLACE_CIVIL_MINE,civilní důl
+PLACE_CIVIL_MINE2,civilní důl 2
+PLACE_CIVIL_MINE3,civilní důl 3
 FEE_ASK,"Cizí dílna: za den práce se platí %d zl (o 1 zl míň za každých 10 u výrobců, od 40 zdarma)."
 FEE_PAY,Zaplatit %d zl
 FEE_LEAVE,Odejít

@@ -514,6 +514,22 @@ func _initialize() -> void:
 	check(seen[0].begins_with("Odvést"), "poslední volba je první: " + str(seen))
 	var fee: int = 100 - inv.gold
 	check(village.mine_mode == "pay" and fee > 0, "zaplaceno %d zl" % fee)
+	# Hlubší oblasti: přechody pustí od úrovně podle MINE_LEVELS, poplatek podle nejhlubší dostupné oblasti
+	for p in village.MINE_LEVELS:
+		var sc: Node = load(p).instantiate()
+		for w in sc.get_children().filter(func(n): return n is Warp and village.in_mine(n.target_map) and village.MINE_LEVELS[n.target_map] > village.MINE_LEVELS[p]):
+			check(w.min_mining_level == village.MINE_LEVELS[w.target_map], "%s -> %s: úroveň %d" % [p.get_file(), w.target_map.get_file(), w.min_mining_level])
+		check(sc is MineArea, p.get_file() + ": oblast dolu")
+		sc.free()
+	var xp0: int = hero.mining_xp
+	hero.mining_xp = 210
+	village.mine_day = 0
+	inv.gold = 100
+	answer_later.call_deferred(0)
+	await main._mine_entry()
+	check(100 - inv.gold > fee, "na úrovni 7 je poplatek vyšší: %d > %d" % [100 - inv.gold, fee])
+	hero.mining_xp = xp0
+	check(main._region("res://scenes/maps/dul_3.tscn") == "dul" and not village.in_mine("res://scenes/maps/les.tscn"), "oblasti dolu jsou jeden kraj")
 	village.mine_mode = "tithe"
 	village.tithe_ore = 9
 	inv.remove("ore", inv.count("ore"))

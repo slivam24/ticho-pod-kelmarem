@@ -61,7 +61,8 @@ Les, pole, potok, civilní důl s těžebním právem (9.14), čas podle kroků,
 - **Hotovo (10. 12. 2026, čtvrtá část):** civilní důl s těžebním právem (povolení u starosty, poplatek nebo odvod, vzácné nálezy granát a zemní krystal).
 - **Hotovo (10. 12. 2026, pátá část):** správce Kubát u vstupu do dolu, drak v dole svítí a ukáže bohaté žíly, civilní důl je tmavý (pochodeň).
 - **Hotovo (10. 12. 2026, šestá část):** bylinkářka (domek na kraji lesa) a kameník (u cesty k dolu) přestěhovaní z vesnice, názvy lesa a dolu v nabídce uložení.
-- **Zbývá:** další oblasti civilního dolu (úroveň 1 a 7), další tábořiště (u opálového dolu), pozastavení hlášení během výpravy, drak v dole, brána ve 20:00 (s palisádou), sprity lesních nepřátel.
+- **Hotovo (10. 12. 2026, sedmá část):** tři oblasti civilního dolu (od úrovně těžby 1, 4 a 7), poplatek podle nejhlubší dostupné oblasti. K2-M5 je tím uzavřená.
+- **Přesunuto:** další tábořiště (u opálového dolu) a pozastavení hlášení během výpravy do K2-M7 (úkoly goblinů), brána ve 20:00 k palisádě (K2-M7), sprity lesních nepřátel do K2-M8 (vzhled).
 
 ## K2-M6 Rozšíření
 

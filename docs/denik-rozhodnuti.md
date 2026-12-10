@@ -12,6 +12,10 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech. (Prvních pár vět při propuštění 9. 12. 2026.)
 
+**Kapitola 2, oblasti civilního dolu (K2-M5, sedmá část, 10. 12. 2026)**
+- Podle 9.14 (uživatel): důl má oblasti od úrovně těžby 1 a 7.
+- Rozhodl Claude, zatím: tři oblasti jako v kapitole 1 (od úrovně 1, 4 a 7, stejné odolnosti a výnosy). Dosavadní důl je teď oblast 1 (dřív měl hodnoty oblasti 2). Poplatek se platí jednou za den podle nejhlubší oblasti, kam hrdinu pustí, aby se nevyplatilo platit málo a jít hlouběji. Mezi oblastmi se chodí bez hodiny a energie navíc, odvod se počítá z rudy ze všech oblastí při odchodu z dolu.
+
 **Kapitola 2, bylinkářka a kameník za palisádou (K2-M5, šestá část, 10. 12. 2026)**
 - Podle 9.3 a 9.13 (uživatel): bylinkářka na kraji lesa, kameník na cestě k dolu, mimo vesnici.
 - Rozhodl Claude, zatím: domek bylinkářky stojí v lese u západního okraje (blízko vesnice, ale cesta už stojí čas a energii), kameník u východní cesty k civilnímu dolu. Kotlík a obchod zůstávají stejné. Ve vesnici po domku zbyly dva stromy.
