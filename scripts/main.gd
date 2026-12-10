@@ -47,17 +47,18 @@ var autosave := false  ## ranní automatické uložení; v testech vypnuté, ať
 var field_events := false  ## náhodné události přes den (FieldEvents); testy bez okna je mají vypnuté, robot zapnuté
 
 ## Osvětlení (docs: mapa-tabora-a-dolu, Pravidla všech map): barva mapy podle scény, nádvoří večer modré, v tmavých oblastech světlo kolem hrdiny.
-const LIGHTS := {"mine2.tscn": Color(0.72, 0.7, 0.8), "mine3.tscn": Color(0.3, 0.28, 0.38), "dungeon.tscn": Color(0.26, 0.24, 0.32)}
+const LIGHTS := {"dul.tscn": Color(0.42, 0.4, 0.5), "mine2.tscn": Color(0.72, 0.7, 0.8), "mine3.tscn": Color(0.3, 0.28, 0.38), "dungeon.tscn": Color(0.26, 0.24, 0.32)}
 const EVENING := Color(0.62, 0.7, 1.0)  ## nádvoří po odevzdání normy
 const NIGHT_SHADE := Color(0.35, 0.38, 0.6)  ## venku ve 22:00 a později (kapitola 2)
-const OUTDOOR := ["vesnice", "les"]  ## venkovní mapy kapitoly 2: chůze stojí čas, přechod mezi nimi hodinu a energii
-const ZONES := {"les": 0.0005}  ## nebezpečné zóny: přírůstek šance přepadení za krok (docs: dalsi-plany 9.15)
+const OUTDOOR := ["vesnice", "les", "dul"]  ## venkovní mapy kapitoly 2: chůze stojí čas, přechod mezi nimi hodinu a energii
+const ZONES := {"les": 0.0005, "dul": 0.0003}  ## nebezpečné zóny: přírůstek šance přepadení za krok (docs: dalsi-plany 9.15)
 const REGION_HOURS := 60
 var last_outcome := ""  ## výsledek posledního boje (přepadení: po útěku napětí klesne na polovinu)
 const TORCH_RADIUS := 72  ## kruh světla kolem hrdiny v tmavé oblasti (px)
 ## Sběrné houby podle oblasti (docs: další plány 4.1).
 const MUSHROOMS := {1: {"cave_bolete": 4}, 2: {"cave_bolete": 3, "glowcap": 2}, 3: {"glowcap": 4}}
 const PICKUP := preload("res://scenes/pickup.tscn")
+const DRAGON_LIGHT := 30  ## drak v dole zvětší kruh světla jako svítivka (K2-M4/M5, rozhodl uživatel: drak svítí v dole)
 const GLOW_LIGHT := 30  ## o kolik px svítivka zvětší kruh světla (docs: další plány 4.3)
 const TRAP_DAMAGE := 15  ## o kolik životů méně má Krysí matka po pasti (alternativa úkolu 5)
 var shade := CanvasModulate.new()
@@ -298,6 +299,7 @@ func load_map(path: String, cell: Vector2i, report := true) -> void:
 	player.place(cell)
 	if map is MineArea:
 		scatter_rats(cell)
+	_dragon_sees()
 	var r := ground.get_used_rect()
 	# Mapa menší než obrazovka (interiér) je vystředěná: meze kamery se rozšíří na velikost obrazovky.
 	var view := get_viewport().get_visible_rect().size
@@ -426,11 +428,11 @@ func apply_light() -> void:
 	var c: Color = LIGHTS.get(file, Color.WHITE)
 	if file == "prison.tscn" and Day.norm_done:
 		c = EVENING
-	if Village.chapter == 2 and file.get_basename() in OUTDOOR:  # stmívání od 18:00, plná tma ve 22:00
+	if Village.chapter == 2 and file.get_basename() in OUTDOOR and not map is MineArea:  # stmívání od 18:00, plná tma ve 22:00
 		c = Color.WHITE.lerp(NIGHT_SHADE, clampf((Day.clock - 1080.0) / 240.0, 0.0, 1.0))
 	shade.color = c
 	torch.enabled = c.get_luminance() < 0.5
-	torch.texture_scale = (TORCH_RADIUS + (GLOW_LIGHT if Day.glow else 0)) / float(TORCH_RADIUS)  # svítivka
+	torch.texture_scale = (TORCH_RADIUS + (GLOW_LIGHT if Day.glow else 0) + (DRAGON_LIGHT if dragon_pet else 0)) / float(TORCH_RADIUS)  # svítivka
 
 
 func map_music() -> void:
@@ -562,6 +564,10 @@ func _on_player_moved(cell: Vector2i) -> void:
 			Sound.sfx("locked")
 			return
 		if node is Warp and node.cell() == cell:
+			if Village.chapter == 2 and node.target_map == Village.MINE and not await _mine_entry():
+				return
+			if Village.chapter == 2 and map.scene_file_path == Village.MINE:
+				_mine_exit()
 			_region_change(node.target_map)
 			if Reputation.inmates >= Reputation.FRIEND_HUNGER and Day.can_eat() and not map is MineArea and node.target_map.ends_with("mine.tscn") and hunger_warned != Day.day:
 				hunger_warned = Day.day  # Jirka upozorní jednou za den, hráč se může vrátit do jídelny
@@ -612,7 +618,7 @@ func _outdoor_step() -> bool:
 ## Přepadení v nebezpečné zóně. V noci je skupina o jednoho silnější.
 func ambush(place: String) -> void:
 	hud.show_message(tr("AMBUSH"))
-	var group := CombatData.roll_group(place, false, group_rng)
+	var group := CombatData.roll_group(map.area if map is MineArea else place, false, group_rng)
 	if Day.clock >= Day.NIGHT:
 		group.append(group[0])
 	var before := Day.danger
@@ -622,6 +628,62 @@ func ambush(place: String) -> void:
 
 
 ## Přechod mezi částmi mapy (vesnice, les) stojí hodinu a mimo vesnici i energii (rozhodl uživatel 10. 12. 2026).
+## Vstup do civilního dolu: povolení, pak volba zaplatit nebo odvést (jednou za den, poslední volba je první).
+func _mine_entry() -> bool:
+	if not Village.has_permit():
+		hud.show_message(tr("MINE_NO_PERMIT"))
+		Sound.sfx("locked")
+		return false
+	if Village.mine_day == Day.day:
+		return true
+	var scene: Node = load(Village.MINE).instantiate()
+	var veins := scene.get_children().filter(func(n): return n is Vein).size()
+	var fee := Village.mine_fee(veins, scene.ore_yield)
+	scene.free()
+	var opts := [["pay", tr("MINE_PAY") % fee], ["tithe", tr("MINE_TITHE") % roundi(Village.TITHE_SHARE * Village.mine_discount() * 100)]]
+	if Village.mine_mode == "tithe":
+		opts.reverse()
+	var labels := PackedStringArray(opts.map(func(o): return o[1]))
+	labels.append("MINE_LEAVE")
+	player.busy = true
+	dialog.portrait = null
+	dialog.start("NPC_STEWARD", PackedStringArray([tr("MINE_ASK") % fee]), labels)
+	var i: int = await dialog.chosen
+	player.busy = false  # volba bez dalšího dialogu hráče sama neuvolní
+	if i < 0 or i >= opts.size():
+		return false
+	if opts[i][0] == "pay":
+		if Inventory.gold < fee:
+			hud.show_message(tr("INN_NO_GOLD") % fee)
+			return false
+		Inventory.gold -= fee
+		Inventory.changed.emit()
+		Sound.sfx("coin")
+	Village.mine_mode = opts[i][0]
+	Village.mine_day = Day.day
+	Village.tithe_ore = 0
+	return true
+
+
+## Odchod z civilního dolu: v režimu odvodu se odevzdá polovina vytěžené rudy.
+func _mine_exit() -> void:
+	var due := mini(Village.tithe_due(), Inventory.count("ore"))
+	Village.tithe_ore = 0
+	if due > 0:
+		Inventory.remove("ore", due)
+		hud.show_message(tr("MINE_TITHE_TAKEN") % due)
+
+
+## Vzácné nálezy v civilním dole (bez odvodu): úlomky kamene, drahý kámen, krystal.
+func _mine_finds() -> String:
+	var out := ""
+	for id in Village.FINDS:
+		if group_rng.randf() < Village.FINDS[id]:
+			Inventory.add(id, 1, true)
+			out += "  " + tr("PICKUP_FOUND") % tr(ItemData.ITEMS[id].name)
+	return out
+
+
 func _region_change(target: String) -> void:
 	var from := map.scene_file_path.get_file().get_basename()
 	var to := target.get_file().get_basename()
@@ -690,7 +752,7 @@ func collapse(robbed := false, late := false) -> void:
 	if robbed and stolen > 0:
 		Inventory.remove("ore", stolen)
 		lines.append(tr("DAY_ROBBED") % stolen)
-	var carried := map.has_meta("return_map") or map is MineArea
+	var carried := map.has_meta("return_map") or (map is MineArea and Village.chapter == 1)  # z civilního dolu nikdo nenese
 	if carried:
 		lines.append(tr("DUNGEON_CARRIED" if map.has_meta("return_map") else "MINE_CARRIED"))
 	var events := Day.sleep(false)
@@ -805,6 +867,7 @@ func camp() -> void:
 	dialog.portrait = null
 	dialog.start("", PackedStringArray([tr("CAMP_ASK") % pct]), PackedStringArray(["CAMP_SLEEP", "CAMP_LEAVE"]))
 	if await dialog.chosen != 0:
+		player.busy = false  # volba bez dalšího dialogu hráče sama neuvolní
 		return
 	var before := _active_quests()
 	Hero.c.energy = maxi(0, Hero.c.energy - 1)
@@ -1095,6 +1158,9 @@ func _mayor(npc: Npc) -> String:
 		acts.append("debt")
 	keys.append("MAYOR_CHOICE_WORK")
 	acts.append("work")
+	if not Village.has_permit() and Reputation.mayor >= Village.PERMIT_REP:  # nabídne se až při reputaci 10
+		keys.append("MAYOR_CHOICE_PERMIT")
+		acts.append("permit")
 	keys.append("MAYOR_CHOICE_BYE")
 	acts.append("bye")
 	dialog.start(npc.speaker, PackedStringArray([tr("MAYOR_HELLO") % [Village.report_by(), Village.debt]]), keys)
@@ -1104,6 +1170,10 @@ func _mayor(npc: Npc) -> String:
 			dialog.start(npc.speaker, Village.report())
 		"debt":
 			dialog.start(npc.speaker, Village.pay_debt())
+		"permit":
+			Village.permit = true
+			dialog.start(npc.speaker, PackedStringArray(["MAYOR_PERMIT_GIVEN"]))
+			return "bye"
 		"bye":
 			dialog.start(npc.speaker, PackedStringArray(["MAYOR_BYE"]))
 		"work":
@@ -1157,8 +1227,12 @@ func start_mining(vein: Vein) -> void:
 	if ore > 0:
 		Inventory.add("ore", ore, true)
 		Quests.report("mine_ore", ore)
+		if map.scene_file_path == Village.MINE and Village.mine_mode == "tithe":
+			Village.tithe_ore += ore
 		if Hero.add_mining_xp(ore) > 0:
 			msg += "  " + tr("MINE_LEVEL") % Hero.mining_level()
+	if game.broken() and map.scene_file_path == Village.MINE:
+		msg += _mine_finds()
 	if (Day.day > 1 or Day.intro == 0) and game.rat_appears():
 		hud.show_message(tr("MINE_RAT"))
 		var group := _roll_group()
@@ -1167,7 +1241,7 @@ func start_mining(vein: Vein) -> void:
 		collapse()
 	else:
 		hud.show_message(msg)
-		if map is MineArea:
+		if map is MineArea and Village.chapter == 1:  # události z dolů jsou z vězení
 			await field_event("mine")
 	player.busy = false
 
@@ -1424,7 +1498,22 @@ func toggle_dragon() -> void:
 		dragon_pet.position = player.position
 		add_child(dragon_pet)
 		dialog.start("DRAGON_NAME", PackedStringArray(["DRAGON_HELLO", "DRAGON_TALK_%d" % (1 + Day.day % 3)]))
+	apply_light()
+	_dragon_sees()
 	await dialog.finished
+
+
+## Drak v dole ukáže bohaté žíly (jinak je pozná zdálky až Inteligence +1).
+func _dragon_sees() -> void:
+	if not dragon_pet or not map is MineArea:
+		return
+	var seen := 0
+	for node in map.get_children():
+		if node is Vein and node.rich and node.disguised:
+			node.disguised = false
+			seen += 1
+	if seen > 0:
+		hud.show_message(tr("DRAGON_RICH") % seen)
 
 
 ## Studna na návsi: voda pro úkol Hlas vody.

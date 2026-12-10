@@ -12,6 +12,15 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech. (Prvních pár vět při propuštění 9. 12. 2026.)
 
+**Kapitola 2, drak a správce v dole (K2-M5, pátá část, 10. 12. 2026)**
+- Podle rozhodnutí uživatele (K2-M4): drak mimo boj svítí v dole a ukáže bohatou žílu.
+- Rozhodl Claude, zatím: drak zvětší kruh světla o 30 px (jako svítivka) a odkryje všechny bohaté žíly oblasti, i když hrdina nemá Inteligenci +1. Civilní důl je tmavý jako oblast 2 kapitoly 1. Správce Kubát (Villager3) má zatím tři věty, jedna zmíní zával za Dorgana.
+
+**Kapitola 2, civilní důl (K2-M5, čtvrtá část, 10. 12. 2026)**
+- Podle 9.14 (uživatel): povolení od starosty, zaplatit nebo odvést polovinu, poplatek z výnosu (40 %), sleva podle reputace, kameny bez odvodu, velmi vzácné nálezy, poslední volba výchozí.
+- Rozhodl Claude, zatím: zatím jedna oblast civilního dolu (jako oblast 2 kapitoly 1, výnos 3, 6 žil), vstup přímo z lesa. Volba se dělá jednou za den při vstupu, platí do konce dne. Odvod se bere při odchodu z rudy vytěžené dnes v dole. Drahý kámen je granát, krystal zemní (země je živel dolu). Nálezy se losují na vytěženou žílu (granát 2 %, krystal 1 %, kámen 30 %). Správce dolu Kubát je zatím jen jméno v dialogu u vstupu. Kolaps v civilním dole: probudí se na místě (ve vězení ho nesli strážci). Povolení se ve starostově nabídce objeví až od reputace 10.
+- Opraveno: zkušenosti z těžby se při úpravě omylem počítaly jen v civilním dole, test těžby to chytil.
+
 **Kapitola 2, stan a tábořiště (K2-M5, třetí část, 10. 12. 2026)**
 - Podle 9.15 (uživatel): stan z Šití a Truhlařství, doplnění 70 až 90 %, stavba 1 energie a 20 minut, sbalení 10 minut, na tábořišti bez přepadení.
 - Rozhodl Claude, zatím: rám stanu (4 prkna, Truhlařství 2) a stan (rám, 4 kůže, 4 hadry, Šití 3). Hra si pamatuje nejlepší stan místo kvality každého kusu (stačí jeden). Doplnění 70 % při Normální, ±10 % za stupeň, rozsah 50 až 90 %. Spánek ve stanu vynuluje napětí a nebere bonus postele z prken. Zatím jedno tábořiště v lese, další přijdou s cestou k dolům.

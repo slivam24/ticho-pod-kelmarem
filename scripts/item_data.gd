@@ -70,6 +70,8 @@ const ITEMS := {
 	"rough_stone": {"name": "IT_ROUGH_STONE", "desc": "IT_ROUGH_STONE_DESC", "kind": "material", "sell": 1, "buy": 3, "icon": "res://assets/ninja/objects/Rock.png"},  ## Kamenictví, prodává kameník
 	"cut_stone": {"name": "IT_CUT_STONE", "desc": "IT_CUT_STONE_DESC", "kind": "material", "sell": 8, "buy": 16, "icon": "res://assets/own/cut_stone.png"},
 	"wood": {"name": "IT_WOOD", "desc": "IT_WOOD_DESC", "kind": "material", "sell": 1, "buy": 4, "icon": "res://assets/own/wood.png"},  ## kácení v lese (kapitola 2)
+	"garnet": {"name": "IT_GARNET", "desc": "IT_GARNET_DESC", "kind": "material", "sell": 40, "buy": 120, "icon": "res://assets/own/items/garnet.png"},
+	"earth_crystal": {"name": "IT_EARTH_CRYSTAL", "desc": "IT_EARTH_CRYSTAL_DESC", "kind": "material", "sell": 50, "buy": 150, "icon": "res://assets/own/items/earth_crystal.png"},
 	"tent_frame": {"name": "IT_TENT_FRAME", "desc": "IT_TENT_FRAME_DESC", "kind": "material", "sell": 10, "buy": 30, "icon": "res://assets/own/tent_frame.png"},
 	"tent": {"name": "IT_TENT", "desc": "IT_TENT_DESC", "kind": "material", "sell": 25, "buy": 80, "icon": "res://assets/own/tent.png"},
 	"plank": {"name": "IT_PLANK", "desc": "IT_PLANK_DESC", "kind": "material", "sell": 3, "buy": 10, "icon": "res://assets/own/plank.png"},

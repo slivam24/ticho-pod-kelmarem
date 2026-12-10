@@ -27,6 +27,17 @@ func choices() -> PackedStringArray:
 	return out
 
 
+var seen := PackedStringArray()  ## volby, které viděla answer_later
+
+
+## Odpoví na volbu dialogu, který otevře právě volaná korutina (main ji čeká).
+func answer_later(i: int) -> void:
+	await frames(1)
+	read_dialog()
+	seen = choices()
+	main.dialog.choose(i)
+
+
 func frames(n := 3) -> void:
 	for i in n:
 		await process_frame
@@ -479,6 +490,62 @@ func _initialize() -> void:
 	await frames()
 	check(day.day == d_camp + 1 and hero.c.energy == int(hero.c.max_energy * 0.7) and day.clock == day.DAY_START + 10, "ve stanu: nový den, 70 %% energie, sbaleno v 7:10 (%d/%d, %s)" % [hero.c.energy, hero.c.max_energy, day.time_text()])
 	main.player.busy = false
+	# Civilní důl s těžebním právem (K2-M5, dalsi-plany 9.14)
+	rep.mayor = 0
+	village.permit = false
+	check(not await main._mine_entry(), "bez povolení do dolu nesmí")
+	village.permit = true
+	rep.mayor = -1
+	check(not village.has_permit(), "se zápornou reputací povolení neplatí")
+	rep.mayor = 20
+	check(is_equal_approx(village.mine_discount(), 0.9), "sleva 10 % při 20 u starosty")
+	check(village.mine_fee(6, 3) == roundi(6 * 3 * 1 * 0.4 * 0.9), "poplatek 40 %% výnosu se slevou: %d" % village.mine_fee(6, 3))
+	village.mine_day = 0
+	inv.gold = 100
+	main.player.busy = false
+	answer_later.call_deferred(1)
+	var entered: bool = await main._mine_entry()
+	check(seen.size() == 3 and seen[0].begins_with("Zaplatit"), "volby u vstupu: " + str(seen))
+	check(entered and village.mine_mode == "tithe" and village.mine_day == day.day and inv.gold == 100, "odvod: vstup bez peněz")
+	check(not main.player.busy, "po volbě se hráč může hýbat")
+	village.mine_day = 0
+	answer_later.call_deferred(1)
+	await main._mine_entry()
+	check(seen[0].begins_with("Odvést"), "poslední volba je první: " + str(seen))
+	var fee: int = 100 - inv.gold
+	check(village.mine_mode == "pay" and fee > 0, "zaplaceno %d zl" % fee)
+	village.mine_mode = "tithe"
+	village.tithe_ore = 9
+	inv.remove("ore", inv.count("ore"))
+	inv.add("ore", 9, true)
+	main._mine_exit()
+	check(inv.count("ore") == 9 - floori(9 * 0.5 * 0.9), "při odchodu odvod: zbylo %d rudy" % inv.count("ore"))
+	main.load_map(village.MINE, Vector2i(23, 22), false)
+	await frames()
+	check(main.map is MineArea and main.map.get_children().filter(func(n): return n is Vein).size() == 6 and day.zone_rate > 0.0, "civilní důl: 6 žil, napětí")
+	# Drak v dole: svítí a ukáže bohaté žíly; u vstupu stojí správce
+	check(main.map.get_node_or_null("Steward") != null and main.torch.enabled, "v dole je správce a je tma (pochodeň)")
+	var veins_d: Array = main.map.get_children().filter(func(n): return n is Vein)
+	for v in veins_d:
+		v.rich = true
+		v.disguised = true
+	var scale0: float = main.torch.texture_scale
+	main.dragon_pet = DragonPet.new()
+	main.add_child(main.dragon_pet)
+	main._dragon_sees()
+	main.apply_light()
+	check(veins_d.all(func(v): return not v.disguised) and main.torch.texture_scale > scale0, "drak ukáže bohaté žíly a posvítí")
+	main.dragon_pet.queue_free()
+	main.dragon_pet = null
+	var finds := 0
+	main.group_rng.seed = 3
+	for i in 400:
+		inv.remove("garnet", inv.count("garnet"))
+		if main._mine_finds().contains("Granát"):
+			finds += 1
+	check(finds > 0 and finds < 30, "granát je vzácný: %d ze 400" % finds)
+	main.load_map("res://scenes/maps/les.tscn", Vector2i(38, 12), false)
+	await frames()
 	var mole := Combatant.from_enemy("mole")
 	check(mole.resist_of("air") == 0.5 and Combatant.from_enemy("newt").elem == "water", "krtek odolá Blesku napůl, mlok je voda")
 

@@ -159,6 +159,7 @@ func _initialize() -> void:
 	d.portrait = load("res://assets/own/lubor/Faceset.png")
 	for set in [quests_choices(quests, "q_sick", false), quests_choices(quests, "q_dispute"), quests_choices(quests, "q_package"), quests_choices(quests, "q_dungeon"), quests_choices(quests, "q_trace"), quests_choices(quests, "q_s1"), quests_choices(quests, "q_s4"), quests_choices(quests, "q_s5"), quests_choices(quests, "q_pests"),
 			PackedStringArray([tr("E1_TITLE"), tr("E2_TITLE"), "VALEK_TREE", "VALEK_BYE"]), PackedStringArray([tr("VALEK_RAISE") % [tr("ELEM_WATER"), 3, 1], tr("VALEK_RAISE") % [tr("ELEM_EARTH"), 3, 1], "VALEK_BYE"]), PackedStringArray(["MAT_MEDITATE", "MAT_VALEK", "MAT_DRAGON_AWAY", "MAT_LEAVE"]),
+			PackedStringArray([tr("MINE_TITHE") % 45, tr("MINE_PAY") % 99, "MINE_LEAVE"]), PackedStringArray(["MAYOR_CHOICE_REPORT", tr("MAYOR_CHOICE_DEBT") % 99, "MAYOR_CHOICE_WORK", "MAYOR_CHOICE_PERMIT", "MAYOR_CHOICE_BYE"]), PackedStringArray(["CAMP_SLEEP", "CAMP_LEAVE"]),
 			load("res://scripts/field_events.gd").choices("fe_beg"), load("res://scripts/field_events.gd").choices("fe_lost"), root.get_node("Reputation").event_choices("ev_injured")]:
 		if set.is_empty():
 			failed = true

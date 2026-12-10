@@ -48,7 +48,7 @@ Valek ve vesnici, strom elementů (4.1 až 4.4), šamanská zkouška, drak mimo 
 - **Hotovo (10. 12. 2026, první část):** Valek u podložky, úkoly Hlas vody a Hlas země s vizí elementála, strom (voda a země, 3 stupně), živly a odolnosti v boji, šamanská zkouška s Kamenným stínem, drak (vyvolání, chodí za hrdinou, mluví) a 6 schopností do boje. Podrobnosti v pribeh-kapitola-2 (Šamanská cesta).
 - **Rozhodnuto (uživatel 10. 12. 2026):** setkání s elementálem je vize při meditaci (potok a důl až v K2-M5), zkouška je boj ve vizi propletený příběhem, drak se zatím jen vyvolá a mluví.
 - **Hotovo (10. 12. 2026, druhá část):** role ve větvích (Vodní štít, Kamenná kůže, Příval, Zemětřesení se zpomalením) a kombinace Bahno.
-- **Zbývá (K2-M5):** nepřátelé se živlem v okolí a v dole, užitek draka v dole. Oheň, vzduch jako větev a další kombinace až s jejich živly.
+- **Zbývá (K2-M5):** nepřátelé se živlem v okolí a v dole, užitek draka v dole (hotovo v K2-M5). Oheň, vzduch jako větev a další kombinace až s jejich živly.
 - **Rozhodnuto (uživatel 10. 12. 2026):** Valka hrdina vyvolá přes meditační podložku (nebydlí ve vesnici), maximum many roste jako dnes (strom přidá jen schopnosti, lze změnit), živly kapitoly 2 jsou země (kamenní tvorové v dole, odolní proti blesku) a voda (potok), drak mimo boj svítí v dole a ukáže bohatou žílu, krmení až v kapitole 3.
 
 ## K2-M5 Okolí
@@ -58,7 +58,9 @@ Les, pole, potok, civilní důl s těžebním právem (9.14), čas podle kroků,
 - **Hotovo (10. 12. 2026, první část):** čas podle kroků (hodiny v HUD, práce, jídlo a meditace stojí čas, stmívání, upozornění v 19:00 a 20:00, odpadnutí ve 23:00, uložení času). Otevírací doby nejsou, všichni jsou k zastižení 7:00 až 23:00 (uživatel)..
 - **Hotovo (10. 12. 2026, druhá část):** les u potoka (jedna mapa, potok v ní), přechod (hodina a energie), energie za kroky mimo vesnici a varování při 3, napětí a přepadení, lesní nepřátelé se živly (divočák, mlok, krtek).
 - **Hotovo (10. 12. 2026, třetí část):** stan (rám z Truhlařství, plachta z Šití, kvalita určí doplnění spánku) a tábořiště v lese.
-- **Zbývá:** další tábořiště (u cesty k dolům a u opálového dolu), pozastavení hlášení během výpravy, civilní důl s těžebním právem a cesta k němu, drak v dole, brána ve 20:00 (s palisádou), přestěhování bylinkářky a kameníka, sprity lesních nepřátel.
+- **Hotovo (10. 12. 2026, čtvrtá část):** civilní důl s těžebním právem (povolení u starosty, poplatek nebo odvod, vzácné nálezy granát a zemní krystal).
+- **Hotovo (10. 12. 2026, pátá část):** správce Kubát u vstupu do dolu, drak v dole svítí a ukáže bohaté žíly, civilní důl je tmavý (pochodeň).
+- **Zbývá:** další oblasti civilního dolu (úroveň 1 a 7), další tábořiště (u opálového dolu), pozastavení hlášení během výpravy, drak v dole, brána ve 20:00 (s palisádou), přestěhování bylinkářky a kameníka, sprity lesních nepřátel.
 
 ## K2-M6 Rozšíření
 

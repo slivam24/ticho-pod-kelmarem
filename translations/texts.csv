@@ -1302,6 +1302,23 @@ VILLAGE_HUD,"Den %d  %s   Hlášení do dne %d"
 TIME_DUSK,Stmívá se.
 LOW_ENERGY,"Dochází ti síly (3 energie). Při nule se zhroutíš."
 AMBUSH,Přepadení!
+NPC_STEWARD,Správce dolu Kubát
+STEWARD_1,"Kubát, správce. Důl patří vesnici a já hlídám, kdo co odnáší. Kdo má povolení, platí, nebo odvádí."
+STEWARD_2,"Ta zavalená štola na severu? Tam to spadlo, když tu byl štajgrem ještě Dorgan. Od té doby tam nikdo nechodí."
+STEWARD_3,"Měď je levná, ale kameny, co najdeš, jsou tvoje. Občas se tu blýskne i něco vzácnějšího."
+DRAGON_RICH,"Drak zavrní a posvítí: bohatých žil tu vidí %d."
+MINE_NO_PERMIT,"Správce dolu tě nepustí: bez těžebního povolení od starosty se v dole netěží."
+MINE_ASK,"Dnes chceš těžit? Buď zaplatíš %d zl a necháš si všechno, nebo při odchodu odevzdáš část rudy. Kameny, co najdeš, jsou tvoje."
+MINE_PAY,Zaplatit %d zl a nechat si vše
+MINE_TITHE,Odvést %d %% rudy
+MINE_LEAVE,Odejít
+MINE_TITHE_TAKEN,"Správce si vzal odvod: %d rudy."
+MAYOR_CHOICE_PERMIT,Těžební povolení
+MAYOR_PERMIT_GIVEN,"Dobře. Zapíšu tě. Správce Kubát tě pustí do dolu, ale platí se, nebo se odvádí. Žádné krádeže, jinak povolení ztratíš."
+IT_GARNET,Granát
+IT_GARNET_DESC,"Tmavě rudý drahý kámen z civilního dolu. Velmi vzácný, hodí se ke Kamenictví a jádrům."
+IT_EARTH_CRYSTAL,Zemní krystal
+IT_EARTH_CRYSTAL_DESC,"Krystal, ve kterém dřímá síla země. Najde se jen výjimečně."
 IT_TENT_FRAME,Rám stanu
 IT_TENT_FRAME_DESC,"Tyče a kolíky z prken. Na plachtu ho dá švec nebo kdokoli, kdo umí šít."
 IT_TENT,Stan

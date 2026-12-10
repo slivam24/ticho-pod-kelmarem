@@ -1,5 +1,5 @@
 // Les u potoka 40×25 (K2-M5, docs: dalsi-plany 9.15). Nebezpečná zóna: přepadení podle napětí. Generuje skript Claude ze seedu.
-// Vstup ze západu od vesnice, cesta na východ (k dolu, zatím zavřená), potok sever-jih s brodem.
+// Vstup ze západu od vesnice, cesta na východ k civilnímu dolu (přechod 39,12), potok sever-jih s brodem.
 scene: res://scenes/maps/les.tscn
 tileset: res://assets/ninja/tiles/prison.tres
 legend:
@@ -14,6 +14,7 @@ f deco flowers
 l deco logs
 at:
 0,12 warp res://scenes/maps/vesnice.tscn 38,12
+39,12 warp res://scenes/maps/dul.tscn 23,22
 6,9 station tree 2,2
 33,15 station tree 2,2
 30,9 station camp 2,1
@@ -30,7 +31,7 @@ htttttthhtt..tttttttt....~~......t..tt.h
 htttt....f.tttttttttt.g..~~...ll.tth.tth
 hg.........tt....tt..gg..~~......tt.gtth
 h.f..............g...g...~~g...........h
-:::::::::::::::::::::::::++::::::::::::h
+:::::::::::::::::::::::::++:::::::::::::
 h..g..g..................~~..g.....f...h
 h.....g.f.....h.h..h.....~~..g........fh
 h...tt.tt........tt.tt...~~.g...t..tttth

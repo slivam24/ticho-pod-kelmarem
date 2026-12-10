@@ -413,6 +413,42 @@ const ART := {
 
 ## Šablony ikon předmětů: velká písmena a "i", "t", "T" jsou barvy, které dává varianta (jinak TEMPLATE_COLORS).
 const TEMPLATES := {
+	"gem": [
+		"................",
+		"................",
+		"................",
+		".....oooooo.....",
+		"....osssgggo....",
+		"...osssggggho...",
+		"..ossssgggghho..",
+		"..oggggggggggo..",
+		"...oggggggggo...",
+		"....ogggghho....",
+		".....oggggo.....",
+		"......ohho......",
+		".......oo.......",
+		"................",
+		"................",
+		"................",
+	],
+	"crystal": [
+		"................",
+		".......o........",
+		"......oso.......",
+		"......osgo......",
+		".....osggo...o..",
+		".....osggho.oso.",
+		"....osgggho.osgo",
+		"....osgggho.ogho",
+		"....osgggho.ogho",
+		"....osgggho.ogho",
+		"....ohggggho.oo.",
+		"...ohhhhhhhho...",
+		"...oooooooooo...",
+		"................",
+		"................",
+		"................",
+	],
 	"ring": [
 		"................",
 		"................",
@@ -638,6 +674,8 @@ const TEMPLATES := {
 const TEMPLATE_COLORS := {"i": "fff8e0", "t": "f2c25a", "T": "b07a2a", "S": "8d977f", "M": "b6beb0", "N": "5f7160"}
 ## Ikony předmětů do assets/own/items/: název -> [šablona (TEMPLATES nebo ART), barvy podle písmen].
 const VARIANTS := {
+	"garnet": ["gem", {"s": "ff9a8a", "g": "c8303c", "h": "7a1424"}],  # drahý kámen z civilního dolu (K2-M5)
+	"earth_crystal": ["crystal", {"s": "e8d8a0", "g": "b08a3a", "h": "6e5420"}],  # zemní krystal
 	"ring_sil": ["ring", {"G": "e0504a", "H": "8e2a2a"}],
 	"ring_obr": ["ring", {"G": "5fd06a", "H": "2d7a3a"}],
 	"ring_odl": ["ring", {"G": "d98a3a", "H": "84501e"}],

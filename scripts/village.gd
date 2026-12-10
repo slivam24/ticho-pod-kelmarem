@@ -15,6 +15,13 @@ const CHEST_SLOTS := 40  ## truhla v hájovně (stack do 99 je jedno místo, jak
 const HOME := "res://scenes/maps/hajovna.tscn"
 const HOME_CELL := Vector2i(4, 4)  ## vedle postele
 const VILLAGE := "res://scenes/maps/vesnice.tscn"
+## Civilní důl (docs: dalsi-plany 9.14): povolení od starosty při reputaci 10, při záporné ho hrdina ztratí.
+## Při vstupu: zaplatit asi 40 % očekávaného denního výnosu a nechat si vše, nebo odvést polovinu rudy. Sleva 5 % za 10 bodů u starosty, nejvýš 25 %.
+const MINE := "res://scenes/maps/dul.tscn"
+const PERMIT_REP := 10
+const FEE_SHARE := 0.4
+const TITHE_SHARE := 0.5
+const FINDS := {"rough_stone": 0.3, "garnet": 0.02, "earth_crystal": 0.01}  ## na žílu, bez odvodu (vzácné, rozhodl uživatel)
 const ARRIVAL := Vector2i(2, 12)  ## u západní cesty, odkud hrdina přichází od Kamenné brány
 ## Prvních pět dní hrdina neplatí, pak 5 denně. Hlášení: okno 3 dnů od window_start, v něm jednou.
 
@@ -45,6 +52,10 @@ func reset() -> void:
 	kits = []
 	furniture = {}
 	tent_q = 0
+	permit = false
+	mine_day = 0
+	mine_mode = ""
+	tithe_ore = 0
 	changed.emit()
 
 
@@ -230,10 +241,32 @@ var chopped := {}
 var kits := []
 ## Nábytek hájovny: "bed" = pohodlná postel (+1 energie ráno).
 var furniture := {}
+var permit := false
+var mine_day := 0  ## den, kdy hrdina naposledy vstoupil do dolu (platí celý den)
+var mine_mode := ""  ## "pay" nebo "tithe" v den mine_day, zároveň poslední volba (nabídne se první)
+var tithe_ore := 0  ## ruda vytěžená dnes v režimu odvodu, polovina se odvede při odchodu
 var tent_q := 0  ## nejlepší vyrobený stan (kvalita), 0 = žádný
 
 
 ## Kolik spánek ve stanu doplní: Normální 70 %, každá kvalita ±10 %, nejvýš 90 % (rozhodl uživatel 10. 12. 2026, plných 100 % jen postel).
+func has_permit() -> bool:
+	return permit and Reputation.mayor >= 0
+
+
+func mine_discount() -> float:
+	return 1.0 - 0.05 * clampi(Reputation.mayor / 10, 0, 5)
+
+
+## Denní poplatek: 40 % očekávaného výnosu (žíly × výnos žíly × cena rudy), se slevou, aspoň 1 zl.
+func mine_fee(veins: int, ore_yield: int) -> int:
+	return maxi(1, roundi(veins * ore_yield * ItemData.ITEMS.ore.sell * FEE_SHARE * mine_discount()))
+
+
+## Kolik rudy se při odchodu odvede.
+func tithe_due() -> int:
+	return floori(tithe_ore * TITHE_SHARE * mine_discount()) if mine_mode == "tithe" and mine_day == Day.day else 0
+
+
 func tent_rest() -> float:
 	return clampf(0.7 + 0.1 * (tent_q - Gear.NORMAL), 0.5, 0.9)
 const KIT_PRICE := 30
@@ -265,7 +298,7 @@ func pay_fee(place: String, wood := false) -> bool:
 
 
 func to_save() -> Dictionary:
-	return {"chapter": chapter, "chest": chest, "debt": debt, "tax_from": tax_from, "window_start": window_start, "reported": reported, "start_day": start_day, "fee_paid": fee_paid, "chopped": chopped, "kits": kits, "furniture": furniture, "tent_q": tent_q}
+	return {"chapter": chapter, "chest": chest, "debt": debt, "tax_from": tax_from, "window_start": window_start, "reported": reported, "start_day": start_day, "fee_paid": fee_paid, "chopped": chopped, "kits": kits, "furniture": furniture, "tent_q": tent_q, "permit": permit, "mine_day": mine_day, "mine_mode": mine_mode, "tithe_ore": tithe_ore}
 
 
 ## null = uložená hra z doby před kapitolou 2.
@@ -293,6 +326,10 @@ func load_state(d) -> void:
 		for k in d.kits:
 			if k in ["carpentry", "stone"] and not k in kits:
 				kits.append(k)
+	permit = d.get("permit", false) == true
+	mine_day = int(d.get("mine_day", 0)) if (d.get("mine_day", 0) is int or d.get("mine_day", 0) is float) else 0
+	mine_mode = d.get("mine_mode", "") if d.get("mine_mode", "") in ["", "pay", "tithe"] else ""
+	tithe_ore = maxi(0, int(d.get("tithe_ore", 0))) if (d.get("tithe_ore", 0) is int or d.get("tithe_ore", 0) is float) else 0
 	if d.get("tent_q") is int or d.get("tent_q") is float:
 		tent_q = clampi(int(d.tent_q), 0, 6)
 	if d.get("furniture") is Dictionary:

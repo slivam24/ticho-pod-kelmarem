@@ -26,6 +26,10 @@ Stav: zkráceno 7. 12. 2026. Nestvůry kapitoly 1, vzhled postav a zásoba ras a
 - Kořist viz design-dokument (Oblasti dolů a nepřátelé).
 - Nápady na později: hmyz a pavouci z hlubin, netopýři, kamenní tvorové, duchové zemřelých vězňů.
 
+## Postavy kapitoly 2 přidané v K2-M5
+
+- **Správce dolu Kubát** (Villager3 z Ninja Adventure): hlídá vstup do civilního dolu, bere poplatek nebo odvod. Zmíní zával z Dorganovy doby (háček k 9.8). Jméno vymyslel Claude.
+
 ## Nestvůry kapitoly 2 (les u potoka, K2-M5)
 
 Čísla rozhodl Claude, zatím (hrdina kapitoly 2 má úroveň 10). Na mapě je nevidět, přepadají (napětí), takže zatím nemají sprite.

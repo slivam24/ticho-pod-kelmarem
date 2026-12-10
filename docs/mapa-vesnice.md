@@ -15,9 +15,14 @@ Stav: 10. 12. 2026, K2-M1 a K2-M2 (jádro vesnice). Mapy jsou text v `data/maps`
 
 ## Les u potoka (40 × 25, `les.txt`, scéna `les.tscn`, K2-M5)
 
-- Vstup ze západu z vesnice (0,12), cesta napříč v řádku 12, potok sever-jih (sloupce 24 až 27) s brodem na cestě. Na východě cesta končí keři (pokračování k dolu přijde s civilním dolem).
+- Vstup ze západu z vesnice (0,12), cesta napříč v řádku 12, potok sever-jih (sloupce 24 až 27) s brodem na cestě. Na východě cesta vede do civilního dolu (39,12).
 - Hustý les ze stromů 2 × 2, keře, tráva a květiny, rozmístěné ze seedu. Dvě místa ke kácení (6,9 a 33,15) a **tábořiště** s ohništěm (30,9) u cesty za potokem.
 - **Nebezpečná zóna:** přepadení podle napětí (design-dokument, Venku). 
+
+## Civilní důl (40 × 25, `dul.txt`, scéna `dul.tscn`, K2-M5)
+
+- Vstup z lesa na jihu (23,23), koleje se dvěma odbočkami, 6 žil. Na severozápadě zavalená stará štola (zatím skála, otevře se ve finále, 9.8).
+- Oblast jako druhá oblast dolů kapitoly 1 (odolnost 7 až 13, výnos 3 na žílu). Přepadení krys podle napětí (slabší než les). V dole je tma, svítí pochodeň (a drak). U vstupu stojí **správce Kubát** (21,22): řekne, jak důl funguje, a zmíní zavalenou štolu z doby, kdy byl štajgrem Dorgan.
 
 ## Interiéry
 

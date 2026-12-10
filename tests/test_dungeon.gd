@@ -176,8 +176,8 @@ func _initialize() -> void:
 	var b: Battle = main.battle_ui.battle
 	check(main.battle_ui.visible and b.fighters.size() == 4, "boss bojuje s dvěma velkými krysami")
 	check(b.fighters[1].name_key == "EN_RAT_MOTHER" and b.fighters[1].max_hp == 40, "Krysí matka 40 životů")
-	b.fighters[0].hp = 100
-	b.fighters[0].max_hp = 100
+	b.fighters[0].hp = 999
+	b.fighters[0].max_hp = 999  # Úder často mine, se 100 životy hrdina občas prohrál
 	b.fighters[0].max_energy = 100  # Úder od 9. 12. 2026 často mine, bez energie by hrdina usnul
 	b.fighters[0].energy = 100
 	for f in b.foes(b.fighters[0]):
