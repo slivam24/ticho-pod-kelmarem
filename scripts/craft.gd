@@ -386,6 +386,8 @@ func salvage_stations(id: String) -> Array:
 
 
 func can_salvage(id: String) -> bool:
+	if ItemData.ITEMS.get(id, {}).get("slot") == "talisman":
+		return false  # kamenný amulet z Kamenictví: rozebírání kamene zatím není
 	return SALVAGE.has(id) or RECIPES.get(id, {}).get("piece", "") == id
 
 
