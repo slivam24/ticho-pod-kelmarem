@@ -97,6 +97,8 @@ func quests_choices(quests, id: String, done := true) -> PackedStringArray:
 	for it in ["rag", "ore", "rat_tail"]:  # místo v plném batohu
 		root.get_node("Inventory").remove(it, root.get_node("Inventory").count(it))
 	root.get_node("Inventory").add("package")
+	root.get_node("Inventory").add("whisper_shard")
+	root.get_node("Inventory").add("silent_stone")
 	root.get_node("Inventory").add("mushroom_brew")  # alternativa s lektvarem u nemocného
 	var out: PackedStringArray = quests.choices(id)
 	quests.state.erase(id)
@@ -153,9 +155,9 @@ func _initialize() -> void:
 					fail("dialog", d.text_label, "%s: %d řádků" % [q, d.text_label.get_line_count()], page)
 		quests.state.erase(q)
 	# Volby v dialogu: nejdelší s kontrolou vlastnosti a šancí, s portrétem mluvčího (volby ho nesmí překrýt)
-	hero.points = {"cha": 10}  # šance 100 %
+	hero.points = {"cha": 10, "int": 10, "mdr": 10}  # šance 100 %, volby pro vysokou Inteligenci a Moudrost vidět
 	d.portrait = load("res://assets/own/lubor/Faceset.png")
-	for set in [quests_choices(quests, "q_sick", false), quests_choices(quests, "q_dispute"), quests_choices(quests, "q_package"), quests_choices(quests, "q_dungeon"), quests_choices(quests, "q_trace"),
+	for set in [quests_choices(quests, "q_sick", false), quests_choices(quests, "q_dispute"), quests_choices(quests, "q_package"), quests_choices(quests, "q_dungeon"), quests_choices(quests, "q_trace"), quests_choices(quests, "q_s1"), quests_choices(quests, "q_s4"), quests_choices(quests, "q_s5"), quests_choices(quests, "q_pests"),
 			load("res://scripts/field_events.gd").choices("fe_beg"), load("res://scripts/field_events.gd").choices("fe_lost"), root.get_node("Reputation").event_choices("ev_injured")]:
 		if set.is_empty():
 			failed = true

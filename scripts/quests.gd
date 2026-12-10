@@ -95,8 +95,9 @@ const QUESTS := {
 		"done": ["Q4_DONE"],
 		"consume": {"package": 1},
 		"ask": ["Q4_ASK"],
-		"choices": ["Q4_CHOICE_GIVE", "Q4_CHOICE_SNEAK", "Q4_CHOICE_GUARDS"],
+		"choices": ["Q4_LOOK", "Q4_CHOICE_GIVE", "Q4_CHOICE_SNEAK", "Q4_CHOICE_GUARDS"],
 		"outcomes": [
+			{"min": {"stat": "int", "value": 2}, "once": true, "again": true, "bonus_xp": 1, "lines": ["Q4_LOOK_1", "Q4_LOOK_2"]},
 			{"lines": ["Q4_TURN_IN"]},
 			{"check": {"stat": "obr", "dc": 12}, "success": {"lines": ["Q4_SNEAK_OK", "Q4_TURN_IN"], "risk": 0.05}, "fail": {"lines": ["Q4_SNEAK_FAIL", "Q4_TURN_IN"]}},
 			{"lines": ["Q4_GUARDS"], "risk": 0.0, "reward": {"xp": 2, "gold": 8}, "rep": {"staff": 2, "inmates": -3}, "shut_market": true},
@@ -109,6 +110,7 @@ const QUESTS := {
 		"title": "S1_TITLE", "track": "s", "auto": true,
 		"gate": {"day": 3}, "event": "find_shard", "count": 1,
 		"offer": ["S1_DREAM"], "goal": ["S1_GOAL"], "turn_in": ["S1_TURN_1", "S1_TURN_2", "S1_TURN_3", "S1_TURN_4", "S1_TURN_5"], "done": ["S_DONE"],
+		"choices": ["S1_HEAR", "CHOICE_GO_ON"], "outcomes": [{"min": {"stat": "mdr", "value": 4}, "once": true, "again": true, "bonus_xp": 1, "lines": ["S1_HEAR_1", "S1_HEAR_2"]}, {"lines": []}],
 		"consume": {"whisper_shard": 1},
 		"reward": {"xp": 3, "unlock": ["cure", "meditate"]},
 	},
@@ -128,6 +130,7 @@ const QUESTS := {
 		"title": "S4_TITLE", "track": "s",
 		"gate": {"day": 11, "mining": 4, "after": ["q_s3"], "evening": true}, "event": "find_silent_stone", "count": 1,
 		"offer": ["S4_OFFER_1", "S4_OFFER_2"], "goal": ["S4_GOAL"], "turn_in": ["S4_TURN"], "done": ["S_DONE"],
+		"choices": ["S4_HEAR", "CHOICE_GO_ON"], "outcomes": [{"min": {"stat": "mdr", "value": 5}, "once": true, "again": true, "bonus_xp": 1, "lines": ["S4_HEAR_1", "S4_HEAR_2"]}, {"lines": []}],
 		"reward": {"xp": 6},
 	},
 	"q_s5": {
@@ -136,6 +139,7 @@ const QUESTS := {
 			"alt": {"key": "S5_ALT_SHORT", "ask": "S5_ALT_ASK", "check": {"stat": "mdr", "dc": 13}, "less": 2, "ok": "S5_ALT_OK", "fail": "S5_ALT_FAIL", "cost": {"energy": 1}}}},
 		"event": "storm_trial", "count": 1,
 		"offer": ["S5_OFFER_1", "S5_OFFER_2"], "goal": ["S5_GOAL"], "turn_in": ["S5_TURN_1", "S5_TURN_2"], "done": ["S_DONE"],
+		"choices": ["S5_HEAR", "CHOICE_GO_ON"], "outcomes": [{"min": {"stat": "mdr", "value": 6}, "once": true, "again": true, "bonus_xp": 1, "lines": ["S5_HEAR_1", "S5_HEAR_2"]}, {"lines": []}],
 		"consume": {"silent_stone": 1},
 		"reward": {"xp": 8, "unlock": ["thunderstorm"]},
 	},
@@ -167,6 +171,7 @@ const QUESTS := {
 		"progress": ["Q7_PROGRESS"],
 		"turn_in": ["Q7_TURN_IN"],
 		"done": ["Q7_DONE"],
+		"choices": ["Q7_READ", "CHOICE_GO_ON"], "outcomes": [{"min": {"stat": "int", "value": 3}, "once": true, "again": true, "bonus_xp": 1, "lines": ["Q7_READ_1", "Q7_READ_2"]}, {"lines": []}],
 		"reward": {"xp": 6, "gold": 15, "rep": {"staff": 3}},
 	},
 	"q_trace": {
@@ -477,6 +482,8 @@ func talk(id: String, speaker := "") -> PackedStringArray:
 			if not _needs_met(q, id):
 				return _lines(q, "blocked", speaker) if q.has("blocked") else _lines(q, "progress", speaker)
 			var turn := PackedStringArray(_flags(id).get("turn_in", _lines(q, "turn_in", speaker)))  # alternativa může mít vlastní řádky
+			if q.has("choices") and _entries(id).size() == 1:  # skrytá volba (nízká vlastnost): bez nabídky
+				return turn + _finish(id, {}, _entries(id)[0][1])
 			if q.has("choices"):
 				return _lines(q, "ask", speaker) if q.has("ask") else turn
 			return turn + _finish(id, {})
@@ -497,7 +504,10 @@ func choices(id: String) -> PackedStringArray:
 	var out := PackedStringArray()
 	for e in _entries(id):
 		var o: Dictionary = e[1]
-		out.append(Hero.check_label(tr(e[0]), o.check.stat, o.check.dc) if o.has("check") else tr(e[0]))
+		if o.has("min"):  # volba jen pro vysokou vlastnost: hráč vidí, proč ji má
+			out.append("%s [%s %+d]" % [tr(e[0]), tr("STAT_" + o.min.stat.to_upper()), o.min.value])
+		else:
+			out.append(Hero.check_label(tr(e[0]), o.check.stat, o.check.dc) if o.has("check") else tr(e[0]))
 	return out
 
 
@@ -513,8 +523,11 @@ func _entries(id: String) -> Array:
 	var f := _flags(id)
 	if can_turn_in(id):
 		for i in q.get("choices", []).size():
-			if not (q.outcomes[i].get("once", false) and f.has(q.choices[i])):
-				out.append([q.choices[i], q.outcomes[i]])
+			var o: Dictionary = q.outcomes[i]
+			if o.has("min") and Hero.mod(o.min.stat) < o.min.value:
+				continue  # rozhovor, který slyší jen vysoká Moudrost nebo Inteligence
+			if not (o.get("once", false) and f.has(q.choices[i])):
+				out.append([q.choices[i], o])
 		return out
 	for a in q.get("alts", []):
 		if a.has("needs_item") and Inventory.count(a.needs_item) == 0:
@@ -599,6 +612,10 @@ func choose(id: String, index: int) -> PackedStringArray:
 		for who in o.get("bonus", {}):
 			bonus[who] = bonus.get(who, 0) + o.bonus[who]
 		f.bonus = bonus
+		f.xp_bonus = f.get("xp_bonus", 0) + o.get("bonus_xp", 0)  # rozhovor navíc: zkušenost se přičte k odměně
+		var rest := _entries(id)
+		if rest.size() == 1:  # zbývá jen „Pokračovat“: rovnou dokončit
+			return lines + _finish(id, f.get("bonus", {}), rest[0][1])
 		again = true
 		return lines
 	var rep: Dictionary = o.get("rep", {}).duplicate()
@@ -724,7 +741,7 @@ func _finish(id: String, extra_rep: Dictionary, choice := {}) -> PackedStringArr
 		reward.xp = q.gate.gold_alt.xp  # alternativa za zlaťáky dává méně zkušeností
 	if state[id].get("flags", {}).has("xp"):
 		reward.xp = int(state[id].flags.xp)  # alternativa s kontrolou může dát jiné zkušenosti
-	reward.xp = reward.get("xp", 0) + choice.get("bonus_xp", 0)
+	reward.xp = reward.get("xp", 0) + choice.get("bonus_xp", 0) + int(state[id].get("flags", {}).get("xp_bonus", 0))
 	for k in choice.get("set", {}):
 		_flags(id)[k] = choice.set[k]  # zapamatuje se pro další kapitolu (například přečtená pečeť)
 	var rep: Dictionary = reward.get("rep", {}).duplicate()

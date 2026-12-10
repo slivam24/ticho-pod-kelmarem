@@ -513,6 +513,22 @@ Q8_CHOICE_KEEP,Schovat ho a nezkoumat
 Q8_CHOICE_READ,Poskládat písmena
 Q8_READ_OK,"Písmena do sebe zapadnou: Orlan Vesk, správce Horní celnice. To jméno tu nikdo nezná."
 Q8_READ_FAIL,"Písmena se ti rozpadají pod prsty. Úlomek si schováš, třeba ho přečteš jindy."
+CHOICE_GO_ON,Pokračovat
+S1_HEAR,"Zeptat se, čí dech byl v kameni"
+S1_HEAR_1,"„Ty jsi slyšel dech? Většina lidí slyší jen studený kámen.“ Valek se na tebe zadívá jinak než dřív."
+S1_HEAR_2,"„Duchové nejsou mrtví lidé, hochu. Jsou to staré hlasy země. Tenhle léčil horníky dávno předtím, než tu kdo postavil zeď.“"
+S4_HEAR,Poslouchat Tichý kámen
+S4_HEAR_1,"Přiložíš kámen k uchu. Uprostřed ticha zazní jediné slovo, jméno: Orin."
+S4_HEAR_2,"Valek ztuhne. „Kámen si ho pamatuje. Orin byl můj učeň. Tu větu nedočetl. Ty ji dočteš.“"
+S5_HEAR,"Říct, co bouře šeptala"
+S5_HEAR_1,"„Ona k tobě mluvila? Mně za celý život promluvila dvakrát.“ Valek se tiše zasměje."
+S5_HEAR_2,"„Bouře se nikoho neptá, jestli je připravený. Ale kdo ji vyslechne až do konce, toho si pamatuje.“"
+Q7_READ,"Přečíst hlášení, než odejde"
+Q7_READ_1,"Hlášení leží na stole. Velkých krys je v něm dvakrát víc, než jsi jich viděl, a Grimův podpis je obtažený cizí rukou."
+Q7_READ_2,"Valek list obrátí. „Grim psát neumí, podepisuje za něj písař vedení. Tady se podpisy dělají, jak se komu hodí. Pamatuj si to.“"
+Q4_LOOK,Prohlédnout cedulku na balíku
+Q4_LOOK_1,"Na provázku visí cedulka: „Léky pro ošetřovnu“. Uvnitř ale cinká kov a ošetřovna tu žádná není."
+Q4_LOOK_2,"Pištík zbledne. „Co je na cedulce, to tam má být. Nečti, co se tě netýká.“"
 JIRKA_HUNGRY,"Jirka na tebe zavolá: „Zapomněl ses najíst?“"
 JIRKA_STEAK,"„Zapomněl ses najíst. Můžu ti prodat steak z krysy za 4 zlaťáky, ať nejdeš spát hladový.“"
 JIRKA_STEAK_FREE,"„Zapomněl ses najíst, co? Na, steak z krysy. Dneska zadarmo, kamarádi se nenechávají hladovět.“"

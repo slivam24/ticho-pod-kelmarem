@@ -105,6 +105,20 @@ Alternativy za zlaťáky (uživatel): zlato nahrazuje energii a čas, odměna je
 - **Lepší polévka** (Jirka, vedlejší): 6 Jeskynních hřibů, 3 zk., vězni +3, snídaně pak +3 energie.
 - **Zakázky** u Grima, Valka, Dorgana a Jirky jsou vedlejší práce s limitem (viz inventar-a-vyroba).
 
+## Rozhovory pro Moudrost a Inteligenci
+
+Zadal uživatel 10. 12. 2026, obsah a hranice Claude. Při odevzdání úkolu se objeví volba navíc, jen když má hrdina vlastnost aspoň na hranici (u volby je vidět, např. „[Moudrost +5]“). Dá kus příběhu a +1 zkušenost k odměně. Bez ní se úkol odevzdá jako dřív.
+
+| Úkol | Vlastnost | Volba | Co se hrdina dozví |
+|---|---|---|---|
+| Š1 Šeptající střep | Moudrost +4 | Zeptat se, čí dech byl v kameni | duchové jsou staré hlasy země, tenhle léčil horníky dřív, než tu byla zeď |
+| Š4 Kámen pro ducha | Moudrost +5 | Poslouchat Tichý kámen | kámen řekne jméno Orin, Valkův učeň, který zkoušku nedokončil |
+| Š5 Zkouška bouře | Moudrost +6 | Říct, co bouře šeptala | bouře si pamatuje, kdo ji vyslechne do konce |
+| 4 Balík | Inteligence +2 | Prohlédnout cedulku na balíku | „Léky pro ošetřovnu“, uvnitř kov, ošetřovna tu není |
+| 7 Hlášení o škůdcích | Inteligence +3 | Přečíst hlášení, než odejde | čísla zdvojená a Grimův podpis obtažený cizí rukou: falešná zpráva, předzvěst cizího podpisu ve složce |
+
+K tomu dál: čtení pečeti při odevzdání úkolu 8 (Inteligence 13) a věty navíc při propuštění (Inteligence +2, Moudrost +5). Proč hranice a ne hod: rozhovor je odměna za specializaci, hráč ji má pocítit jistě. Hranice odpovídají tomu, kdy úkol přichází (Moudrost začíná na +3, Inteligence na 0).
+
 ## Dungeon a konec
 
 - **Dungeon:** vedení posílá nejlepší vězně vyčistit tunel zamořený krysami za slib propuštění. Mříž na východě nádvoří se otevře, jakmile úkol 5 běží. Místnosti s velkými krysami, dva průchody se dvěma strážci a hnízdo Krysí matky (40 životů, doprovod 2 velké krysy). Za ní je zával: krysy přišly puklinou ve zdi, ven tudy cesta nevede (uživatel 9. 12. 2026, dřív průvan a stará chodba ven). Doporučená úroveň 5. Kolaps nebo prohra: stráže hrdinu vynesou do ubikace.

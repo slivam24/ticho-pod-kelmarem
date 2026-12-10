@@ -249,5 +249,26 @@ func _initialize() -> void:
 	e = hero.c.energy
 	day.eat()
 	check(hero.c.energy - e == 3, "snídaně po úkolu +3 energie (%d)" % (hero.c.energy - e))
+
+	# Rozhovory pro vysokou Moudrost a Inteligenci: volba je vidět jen od hranice
+	hero.points = {}
+	q.state = {"q_s4": {"status": "active", "progress": 1}}
+	var lines: PackedStringArray = q.talk("q_s4", "NPC_VALEK")
+	check(q.status("q_s4") == "done" and q.choices("q_s4").is_empty(), "Moudrost +3: Tichý kámen se odevzdá bez volby")
+	hero.points = {"mdr": 2}
+	q.state = {"q_s4": {"status": "active", "progress": 1}}
+	lines = q.talk("q_s4", "NPC_VALEK")
+	var labels: PackedStringArray = q.choices("q_s4")
+	check(q.status("q_s4") == "active" and labels.size() == 2 and labels[0].ends_with("[Moudrost +5]"), "Moudrost +5: volba Poslouchat kámen " + str(labels))
+	var xp0: int = hero.xp
+	lines = q.choose("q_s4", 0)
+	check(lines[0] == "S4_HEAR_1" and lines[-1].ends_with("+7") and q.status("q_s4") == "done" and not q.again and hero.xp > xp0, "kámen řekne jméno, úkol se rovnou dokončí, odměna 6 + 1 zkušenost " + str(lines))
+	hero.points = {"int": 2}
+	q.state = {"q_package": {"status": "active", "progress": 1}}
+	inv.add("package")
+	q.talk("q_package", "NPC_PISTIK")
+	lines = q.choose("q_package", 0)
+	check(lines[0] == "Q4_LOOK_1" and q.again and q.choices("q_package").size() == 3, "Inteligence +2: cedulka na balíku, pak zbylé tři volby")
+	hero.points = {}
 	print("hotovo")
 	quit(1 if failed else 0)

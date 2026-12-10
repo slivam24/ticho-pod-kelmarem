@@ -12,6 +12,10 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech. (Prvních pár vět při propuštění 9. 12. 2026.)
 
+**Rozhovory pro Moudrost a Inteligenci 10. 12. 2026** (uživatel zadal, obsah a hranice Claude)
+- Pět voleb při odevzdání úkolů, které vidí jen hrdina s vlastností na hranici (Š1, Š4, Š5 Moudrost +4/+5/+6, balík Inteligence +2, Hlášení o škůdcích Inteligence +3). Dají kus příběhu a +1 zkušenost. Proč hranice místo hodu: specializaci má hráč pocítit jistě (zásada z 7. 12.). Proč volba a ne věta navíc: hráč ví, že ji má díky vlastnosti.
+- Podkategorie výroby až od kapitoly 2, kapitola 1 se nemění (uživatel).
+
 **Audit 10. 12. 2026** (uživatel: „oprav vše“)
 - Valek propustí jen jednou (značka u úkolu Krysí hnízdo, ukládá se). Dřív se po „Hrát dál“ konec přehrával při každém rozhovoru a Valek nedával vedlejší úkoly ani odpovědi z úvodu.
 - Když k propuštění něco chybí: rozpracovaný úkol u Valka má přednost, nový Valek nabídne po výčtu, co chybí. Proč: výčet dřív blokoval Podpěry a Hlášení o škůdcích, které zvedají důvěru stráží potřebnou k propuštění.
