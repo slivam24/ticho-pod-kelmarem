@@ -44,6 +44,7 @@ Základ jsou postavy z balíčku Ninja Adventure (CC0, název v závorce), přek
 - **Hruboš Rank** (Caveman): skřet, žlutozelená kůže, špičaté uši.
 - **Pištík** (NinjaDark): goblin v hnědé kukle s rouškou, šedozelená kůže (tmavší než Hruboš, aby se nepletli).
 - **Jirka Smola** (Boy): člověk, zrzavé vlasy, bez úprav.
+- **Kapitola 2** (rozhodl Claude 10. 12. 2026, zatím, bez překreslení): starosta **Ambrož Kalina** (Noble), hostinský **Matěj Strnad** (Villager4), **Eliška Strnadová** (Woman), kovář **Bořek** (Hunter).
 - **Hanuš Brt** (Villager2): půlčík, bledá nazelenalá kůže (otrava), fialovošedý oděv.
 - **Stráže** (Knight): přebarvená ocelově modrá zbroj.
 - **Krysa** (Mouse), **velká krysa** (MouseBlack), **Krysí strážce** (MouseBlack v tmavě rezavé), **Krysí matka** (GiantRacoon odbarvený do šedohnědé).

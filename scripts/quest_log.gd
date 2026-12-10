@@ -8,11 +8,13 @@ signal closed
 const GIVERS := {"q_pickaxe": "NPC_DORGAN", "q_dispute": "NPC_JIRKA", "q_sick": "NPC_HANUS", "q_package": "NPC_PISTIK",
 	"q_dungeon": "NPC_VALEK", "q_supports": "NPC_VALEK", "q_pests": "NPC_VALEK", "q_trace": "NPC_DORGAN", "q_soup": "NPC_JIRKA",
 	"q_s1": "NPC_VALEK", "q_s2": "NPC_VALEK", "q_s3": "NPC_VALEK", "q_s4": "NPC_VALEK", "q_s5": "NPC_VALEK",
-	"q_v1": "NPC_LUBOR", "q_v2": "NPC_LUBOR", "q_v3": "NPC_LUBOR", "q_v4": "NPC_LUBOR", "q_v5": "NPC_LUBOR"}
+	"q_v1": "NPC_LUBOR", "q_v2": "NPC_LUBOR", "q_v3": "NPC_LUBOR", "q_v4": "NPC_LUBOR", "q_v5": "NPC_LUBOR",
+	"q_k2_roof": "NPC_MAYOR", "q_k2_well": "NPC_MAYOR"}
 ## Portrét postavy, za kterou se s úkolem vrátit.
 const FACES := {"NPC_DORGAN": "res://assets/own/dorgan/Faceset.png", "NPC_HANUS": "res://assets/own/hanus/Faceset.png",
 	"NPC_JIRKA": "res://assets/ninja/actors/Boy/Faceset.png", "NPC_LUBOR": "res://assets/own/lubor/Faceset.png",
-	"NPC_PISTIK": "res://assets/own/pistik/Faceset.png", "NPC_VALEK": "res://assets/own/valek/Faceset.png"}
+	"NPC_PISTIK": "res://assets/own/pistik/Faceset.png", "NPC_VALEK": "res://assets/own/valek/Faceset.png",
+	"NPC_MAYOR": "res://assets/ninja/actors/Noble/Faceset.png"}
 
 var switch := 0  ## po zavření: 0 = menu zavřít, ±1 = přepnout záložku
 var list: VBoxContainer

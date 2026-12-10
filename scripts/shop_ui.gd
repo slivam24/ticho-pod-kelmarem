@@ -47,10 +47,11 @@ func deliver() -> void:
 
 
 func buy(id: String) -> void:
-	var price := Shop.buy_price(id, Reputation.staff)
+	var price := Shop.buy_price(id, Reputation.shop_rep())
 	var name := tr(ItemData.ITEMS[id].name)
-	if Shop.buy(Inventory, id, Reputation.staff):
+	if Shop.buy(Inventory, id, Reputation.shop_rep()):
 		Sound.sfx("coin")
+		Village.trade(price)
 		_refresh()  # před hláškou: fokus tlačítka přepisuje popis
 		_say(tr("SHOP_BOUGHT") % [name, Inventory.count(id), Inventory.gold], GOOD)
 	elif Inventory.gold < price:
@@ -61,21 +62,22 @@ func buy(id: String) -> void:
 
 func sell(id: String, amount: int) -> void:
 	var price := _total(id, amount)
-	var ok := Shop.sell(Inventory, id, amount, Reputation.staff, Day.reserved(), _price(id) if black else 0, Hero.mod("cha"))
+	var ok := Shop.sell(Inventory, id, amount, Reputation.shop_rep(), Day.reserved(), _price(id) if black else 0, Hero.mod("cha"))
 	_refresh()
 	if ok:
 		Sound.sfx("coin")
+		Village.trade(price)
 		_say(tr("SHOP_SOLD") % [tr(ItemData.ITEMS[id].name), amount, price], GOOD)
 
 
 func _price(id: String) -> int:
 	if black:
 		return Shop.BLACK_ORE if id == "ore" else Shop.BLACK_BUY[id]
-	return Shop.sell_price(id, Reputation.staff)
+	return Shop.sell_price(id, Reputation.shop_rep())
 
 
 func _total(id: String, amount: int) -> int:
-	return Shop.sell_total(id, amount, Reputation.staff, Hero.mod("cha"), _price(id) if black else 0)
+	return Shop.sell_total(id, amount, Reputation.shop_rep(), Hero.mod("cha"), _price(id) if black else 0)
 
 
 ## Kolik ocasů velkých krys ještě chybí do Hlášení o škůdcích (Pištík prodá jen tolik, docs: alternativa úkolu 7).
@@ -142,11 +144,11 @@ func _refresh() -> void:
 			_add(tr("NORM_DELIVER") % [Day.norm, Inventory.count("ore")], deliver, "ore")
 	if not black and tab == 0:
 		var last := ""
-		for id in ItemData.by_group(Shop.GOODS):
+		for id in ItemData.by_group(Shop.goods()):
 			if ItemData.group(id) != last:
 				last = ItemData.group(id)
 				UiList.header(list, tr("SHOP_H_BUY") % tr("GROUP_" + last.to_upper()))
-			_add(tr("SHOP_BUY") % [tr(ItemData.ITEMS[id].name), Shop.buy_price(id, Reputation.staff)], buy.bind(id), id)
+			_add(tr("SHOP_BUY") % [tr(ItemData.ITEMS[id].name), Shop.buy_price(id, Reputation.shop_rep())], buy.bind(id), id)
 	if tab == 0:
 		UiList.keep($Scroll, list, index, scroll_value)
 		return
@@ -161,7 +163,7 @@ func _refresh() -> void:
 			offers.append({"id": id, "n": n})
 	if not black:
 		for p in Gear.bag():
-			if Shop.piece_price(p, Reputation.staff, Hero.mod("cha")) > 0:
+			if Shop.piece_price(p, Reputation.shop_rep(), Hero.mod("cha")) > 0:
 				offers.append({"id": p.id, "piece": p})
 	var last_sell := ""
 	for g in ItemData.GROUPS:
@@ -172,7 +174,7 @@ func _refresh() -> void:
 			var nm := tr(ItemData.ITEMS[o.id].name)
 			if o.has("piece"):
 				var p: Dictionary = o.piece
-				_add(tr("SHOP_SELL_PIECE") % [nm, tr(Gear.QUALITY[p.q - 1].name), p.dur, p.max, Shop.piece_price(p, Reputation.staff, Hero.mod("cha"))], sell_piece.bind(p.uid), p.id)
+				_add(tr("SHOP_SELL_PIECE") % [nm, tr(Gear.QUALITY[p.q - 1].name), p.dur, p.max, Shop.piece_price(p, Reputation.shop_rep(), Hero.mod("cha"))], sell_piece.bind(p.uid), p.id)
 			else:
 				_add(tr("SHOP_SELL") % [nm, o.n, _price(o.id)], sell.bind(o.id, 1), o.id)
 				if o.n > 1:
@@ -190,8 +192,9 @@ func _add(text: String, callback: Callable, id: String) -> void:
 
 func sell_piece(uid: int) -> void:
 	var p: Dictionary = Gear.piece(uid)
-	var price := Shop.piece_price(p, Reputation.staff, Hero.mod("cha"))
-	if Shop.sell_piece(Inventory, Gear, uid, Reputation.staff, Hero.mod("cha")):
+	var price := Shop.piece_price(p, Reputation.shop_rep(), Hero.mod("cha"))
+	if Shop.sell_piece(Inventory, Gear, uid, Reputation.shop_rep(), Hero.mod("cha")):
 		Sound.sfx("coin")
+		Village.trade(price)
 		_refresh()
 		_say(tr("SHOP_SOLD") % [tr(ItemData.ITEMS[p.id].name), 1, price], GOOD)

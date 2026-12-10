@@ -29,6 +29,7 @@ const FACING_COL := {Vector2i.DOWN: 0, Vector2i.UP: 1, Vector2i.LEFT: 2, Vector2
 @export var only_phase := ""  ## rozvrh: "" vždy, "morning" jen do odevzdání normy, "evening" jen po něm (a při úvodní prohlídce dne 1)
 @export var while_quest := ""  ## je tu, jen dokud tento úkol běží (stráž u mříže při úkolu 5)
 @export var recap := false  ## předák: když nemá nic jiného, zopakuje odpovědi z úvodu (kdo je přeskočil)
+@export var mayor := false  ## starosta (kapitola 2): hlášení, dluh, pak úkoly radnice
 @export var hide_on_tour := false  ## Jirka na svém místě: během úvodní prohlídky ho nahrazuje průvodce (Guide)
 
 var _mark: Label  ## vykřičník nad hlavou: postava má nový úkol, zakázku nebo čeká na odevzdání

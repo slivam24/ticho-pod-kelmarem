@@ -169,7 +169,7 @@ func finish(id: String, accuracy: float, count := 1) -> Dictionary:
 	var used := {}
 	for item in ins:
 		used[item] = ins[item] * made
-		Inventory.remove(item, used[item])
+		Village.take(_any(item) if item == "rat_steak" else item, used[item])
 	Hero.c.energy -= ENERGY
 	var q := quality_of(accuracy)
 	var xp0 := Hero.craft_xp
@@ -228,7 +228,7 @@ func inputs(id: String) -> Dictionary:
 ## Kolik má hráč suroviny („rat_steak“ = steaky všech kvalit).
 func have(item: String) -> int:
 	if item != "rat_steak":
-		return Inventory.count(item)
+		return Village.total(item)  # v kapitole 2 i z truhly (docs: další plány 9.16)
 	var n := 0
 	for q in range(1, 5):
 		n += Inventory.count("rat_steak_%d" % q)

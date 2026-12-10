@@ -33,7 +33,7 @@ const ITEMS := {
 	"whisper_shard": {"name": "IT_WHISPER_SHARD", "desc": "IT_WHISPER_SHARD_DESC", "kind": "quest", "icon": "res://assets/own/whisper_shard.png"},
 	"silent_stone": {"name": "IT_SILENT_STONE", "desc": "IT_SILENT_STONE_DESC", "kind": "quest", "icon": "res://assets/own/silent_stone.png"},
 	"big_rat_tail": {"name": "IT_BIG_RAT_TAIL", "desc": "IT_BIG_RAT_TAIL_DESC", "kind": "material", "icon": "res://assets/own/items/big_rat_tail.png"},
-	"copper_brick": {"name": "IT_COPPER_BRICK", "desc": "IT_COPPER_BRICK_DESC", "kind": "material", "icon": "res://assets/own/copper_brick.png"},
+	"copper_brick": {"name": "IT_COPPER_BRICK", "desc": "IT_COPPER_BRICK_DESC", "kind": "material", "buy": 6, "icon": "res://assets/own/copper_brick.png"},
 	"seal_fragment": {"name": "IT_SEAL_FRAGMENT", "desc": "IT_SEAL_FRAGMENT_DESC", "kind": "quest", "icon": "res://assets/own/seal_fragment.png"},
 	# Vybavení kapitoly 1 (docs: inventar-a-vyroba). slot, def (Obrana), zone (zelená zóna těžby v % bodech), mining (+ úroveň těžby při těžbě), points (+N k vlastnosti), energy (max energie), dur (základní odolnost, bez dur = nezničitelné; krumpáče nezničitelné, uživatel 10. 12. 2026).
 	"prison_shirt": {"name": "IT_PRISON_SHIRT", "desc": "IT_PRISON_SHIRT_DESC", "kind": "gear", "slot": "body", "icon": "res://assets/own/items/prison_shirt.png"},
@@ -64,8 +64,8 @@ const ITEMS := {
 	"ring_guard": {"name": "IT_RING_GUARD", "desc": "IT_RING_GUARD_DESC", "kind": "gear", "slot": "ring", "def": 1, "dur": 30, "icon": "res://assets/own/items/ring_guard.png"},
 	"ring_miner": {"name": "IT_RING_MINER", "desc": "IT_RING_MINER_DESC", "kind": "gear", "slot": "ring", "zone": 3, "dur": 30, "icon": "res://assets/own/items/ring_miner.png"},
 	"rag": {"name": "IT_RAG", "desc": "IT_RAG_DESC", "kind": "material", "buy": 2, "icon": "res://assets/own/rag.png"},
-	"tanned_leather": {"name": "IT_TANNED_LEATHER", "desc": "IT_TANNED_LEATHER_DESC", "kind": "material", "icon": "res://assets/own/tanned_leather.png"},
-	"copper_wire": {"name": "IT_COPPER_WIRE", "desc": "IT_COPPER_WIRE_DESC", "kind": "material", "icon": "res://assets/own/copper_wire.png"},
+	"tanned_leather": {"name": "IT_TANNED_LEATHER", "desc": "IT_TANNED_LEATHER_DESC", "kind": "material", "buy": 8, "icon": "res://assets/own/tanned_leather.png"},
+	"copper_wire": {"name": "IT_COPPER_WIRE", "desc": "IT_COPPER_WIRE_DESC", "kind": "material", "buy": 3, "icon": "res://assets/own/copper_wire.png"},
 	"herb": {"name": "IT_HERB", "desc": "IT_HERB_DESC", "kind": "quest", "icon": "res://assets/ninja/objects/Plant.png"},
 	"package": {"name": "IT_PACKAGE", "desc": "IT_PACKAGE_DESC", "kind": "quest", "icon": "res://assets/ninja/objects/Bag.png"},
 }

@@ -13,7 +13,8 @@ func _initialize() -> void:
 	# Rozměry a závazné počty z docs/mapa-tabora-a-dolu.md
 	var sizes := {"nadvori": Vector2i(40, 25), "kancelar": Vector2i(12, 9), "ubikace": Vector2i(22, 12), "jidelna": Vector2i(18, 10),
 			"dilna": Vector2i(16, 10), "kout_goblina": Vector2i(10, 8), "doly_1": Vector2i(48, 28), "doly_2": Vector2i(56, 32),
-			"doly_3": Vector2i(60, 34), "dungeon": Vector2i(72, 28)}
+			"doly_3": Vector2i(60, 34), "dungeon": Vector2i(72, 28),
+			"vesnice": Vector2i(40, 25), "hajovna": Vector2i(10, 8), "radnice": Vector2i(12, 9), "hostinec": Vector2i(14, 9), "obchod": Vector2i(10, 8), "kovarna": Vector2i(12, 9)}  # vesnice: docs/mapa-vesnice.md
 	var groups := {"doly_1": 3, "doly_2": 5, "doly_3": 6}  # o 50 % víc než docs (uživatel 6. 12. 2026)
 	for nm in sizes:
 		var d := MapData.load_file("res://data/maps/%s.txt" % nm)

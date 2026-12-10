@@ -31,6 +31,9 @@ func _initialize() -> void:
 	var labels: Array = menu.list.get_children().map(func(b): return b.text)
 	check(labels == ["Nová hra", "Načíst hru", "Nastavení", "Konec"], "úvod bez uložené hry: " + str(labels))
 	check(main.player.blocked(), "hrdina se za menu nehýbe")
+	menu.list.get_child(0).pressed.emit()
+	labels = menu.list.get_children().filter(func(n): return not n.is_queued_for_deletion()).map(func(n): return n.text)
+	check(labels == ["Kapitola 1: Kamenná brána", "Kapitola 2: Dolní Brod", "Zpět"], "nová hra: volba kapitoly " + str(labels))
 
 	# Ranní automatické uložení a pozice v seznamu
 	main.autosave = true

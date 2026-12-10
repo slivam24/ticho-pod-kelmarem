@@ -7,7 +7,8 @@ signal picked(result: Array)
 
 const SLOTS := 3
 const PLACES := {"kancelar": "PLACE_OFFICE", "prison": "PLACE_YARD", "ubikace": "PLACE_QUARTERS", "jidelna": "PLACE_CANTEEN",
-	"dilna": "PLACE_WORKSHOP", "kout_goblina": "PLACE_CORNER", "mine": "PLACE_MINE1", "mine2": "PLACE_MINE2", "mine3": "PLACE_MINE3", "dungeon": "PLACE_TUNNEL"}
+	"dilna": "PLACE_WORKSHOP", "kout_goblina": "PLACE_CORNER", "mine": "PLACE_MINE1", "mine2": "PLACE_MINE2", "mine3": "PLACE_MINE3", "dungeon": "PLACE_TUNNEL",
+	"vesnice": "PLACE_VILLAGE", "hajovna": "PLACE_HOME", "radnice": "PLACE_HALL", "hostinec": "PLACE_INN", "obchod": "PLACE_SHOP", "kovarna": "PLACE_SMITHY"}
 
 var dir := "user://"  ## testy si dají vlastní předponu, aby nepřepsaly hráčovy pozice
 var mode := "title"  ## "title" nebo "pause"
@@ -92,12 +93,12 @@ func _main_page() -> void:
 	_on_slots = false
 	title.text = tr("GAME_TITLE") if mode == "title" else tr("PAUSE_TITLE")
 	subtitle.text = tr("GAME_SUBTITLE") if mode == "title" else ""
-	note.text = tr("PAUSE_SAVE_WHERE") if mode == "pause" and not can_save else ""
+	note.text = tr("PAUSE_SAVE_WHERE_K2" if Village.chapter == 2 else "PAUSE_SAVE_WHERE") if mode == "pause" and not can_save else ""
 	_clear()
 	if mode == "title":
 		if latest_slot() >= 0:
 			_button(tr("MENU_CONTINUE"), func(): picked.emit(["continue", latest_slot()]))
-		_button(tr("MENU_NEW"), func(): picked.emit(["new", -1]))
+		_button(tr("MENU_NEW"), _new_page)
 		_button(tr("MENU_LOAD"), _slots_page.bind("load"))
 		_button(tr("MENU_VOLUME"), _volume_page)
 		if not OS.has_feature("web"):
@@ -109,6 +110,19 @@ func _main_page() -> void:
 		_button(tr("MENU_LOAD"), _slots_page.bind("load"))
 		_button(tr("MENU_VOLUME"), _volume_page)
 		_button(tr("MENU_TO_TITLE"), func(): picked.emit(["title", -1]))
+	_focus_first()
+
+
+## Nová hra: od začátku, nebo rovnou kapitolou 2 s připraveným hrdinou (uživatel 10. 12. 2026).
+func _new_page() -> void:
+	_on_slots = true  # Esc vrátí na hlavní stránku
+	title.text = tr("MENU_NEW")
+	subtitle.text = ""
+	note.text = tr("MENU_CHAPTER2_NOTE")
+	_clear()
+	_button(tr("MENU_CHAPTER1"), func(): picked.emit(["new", -1]))
+	_button(tr("MENU_CHAPTER2"), func(): picked.emit(["chapter2", -1]))
+	_button(tr("MENU_BACK"), _main_page)
 	_focus_first()
 
 

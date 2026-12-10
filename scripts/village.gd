@@ -1,0 +1,218 @@
+extends Node
+## Kapitola 2, vesnice Dolní Brod (autoload "Village", docs: roadmapa-kapitola-2, K2-M1 a K2-M2).
+## Kapitola, truhla v hájovně, denní platba starostovi s dluhem a hlášení u starosty každé 3 dny.
+## Reputaci pěti skupin vesnice drží Reputation (mayor, crafters, merchants, priest, farmers).
+
+signal changed
+
+const TAX := 5  ## zlaťáků denně starostovi (uživatel 10. 12. 2026)
+const TAX_FREE_DAYS := 5  ## prvních 5 dní zdarma
+const DEBT_REP := -1  ## za každý den s dluhem u starosty
+const REPORT_EVERY := 3  ## hlášení jednou za 3 dny
+const REPORT_REP := 2  ## hlášení včas
+const REPORT_MISSED := -2  ## zameškané hlášení
+const CHEST_SLOTS := 40  ## truhla v hájovně (stack do 99 je jedno místo, jako batoh)
+const HOME := "res://scenes/maps/hajovna.tscn"
+const HOME_CELL := Vector2i(4, 4)  ## vedle postele
+const VILLAGE := "res://scenes/maps/vesnice.tscn"
+const ARRIVAL := Vector2i(2, 12)  ## u západní cesty, odkud hrdina přichází od Kamenné brány
+## Prvních pět dní hrdina neplatí, pak 5 denně. Hlášení: okno 3 dnů od window_start, v něm jednou.
+
+var chapter := 1
+var chest := {}  ## id -> počet (jen předměty, ne kusy vybavení)
+var debt := 0
+var tax_from := 0  ## první den, za který se platí (večer)
+var window_start := 0
+var reported := false  ## v aktuálním okně už se hlásil
+var start_day := 0  ## den příchodu do vesnice
+const TRADE_STEP := 20  ## obchodníci: +1 za každých 20 zlaťáků obratu (nákup i prodej, návrh 9.10)
+const TRADE_CAP := 2  ## nejvýš +2 za den
+var trade_day := 0
+var turnover := 0
+var trade_rep := 0
+
+
+func reset() -> void:
+	chapter = 1
+	chest = {}
+	debt = 0
+	tax_from = 0
+	window_start = 0
+	reported = false
+	start_day = 0
+	changed.emit()
+
+
+## Přechod do kapitoly 2: úkolové věci z vězení zmizí, reputace vesnice od nuly, zakázky z vězení skončí.
+func start_chapter2() -> void:
+	chapter = 2
+	for id in Inventory.items.keys():
+		if ItemData.ITEMS[id].kind == "quest":
+			Inventory.items.erase(id)
+	Inventory.changed.emit()
+	for who in Reputation.VILLAGE:
+		Reputation.set(who, 0)
+	for id in Orders.active.keys():
+		Orders.ended[id] = Day.day
+	Orders.active.clear()
+	start_day = Day.day
+	tax_from = Day.day + TAX_FREE_DAYS
+	window_start = Day.day
+	reported = false
+	debt = 0
+	Day.chapter_morning()
+	changed.emit()
+
+
+## Do kdy se má hrdina nejpozději ohlásit (poslední den okna).
+func report_by() -> int:
+	return window_start + REPORT_EVERY - 1
+
+
+func can_report() -> bool:
+	return chapter == 2 and not reported
+
+
+## Hlášení u starosty: reputace a splacení dluhu, co hrdina unese. Vrátí řádky do dialogu.
+func report() -> PackedStringArray:
+	if not can_report():
+		return PackedStringArray(["MAYOR_REPORTED_ALREADY"])
+	reported = true
+	var lines := PackedStringArray(["MAYOR_REPORT_OK", tr("REWARD_REP_MAYOR") % Reputation.add("mayor", REPORT_REP)])
+	lines.append_array(pay_debt())
+	changed.emit()
+	return lines
+
+
+## Splatí dluh ze zlaťáků v batohu, kolik jde. Vrátí řádek o splátce (nebo nic, když dluh není).
+func pay_debt() -> PackedStringArray:
+	if debt <= 0:
+		return PackedStringArray()
+	var paid := mini(debt, Inventory.gold)
+	debt -= paid
+	Inventory.gold -= paid
+	Inventory.changed.emit()
+	changed.emit()
+	return PackedStringArray([tr("MAYOR_DEBT_PAID") % [paid, debt]])
+
+
+## Noc v kapitole 2 (Day.sleep): platba za uplynulý den, postih za dluh, konec okna hlášení. Vrátí hlášky rána.
+## day = den, který právě skončil.
+func night(day: int) -> PackedStringArray:
+	var out := PackedStringArray()
+	if chapter != 2:
+		return out
+	if day >= tax_from:
+		if debt == 0 and Inventory.gold >= TAX:
+			Inventory.gold -= TAX
+			Inventory.changed.emit()
+			out.append(tr("VILLAGE_TAX_PAID") % TAX)
+		else:
+			debt += TAX
+			out.append(tr("VILLAGE_TAX_DEBT") % [TAX, debt])
+	if debt > 0:
+		out.append(tr("VILLAGE_DEBT_REP") % Reputation.add("mayor", DEBT_REP))
+	if day >= report_by():
+		if not reported:
+			out.append(tr("VILLAGE_REPORT_MISSED") % Reputation.add("mayor", REPORT_MISSED))
+		window_start = day + 1
+		reported = false
+	changed.emit()
+	return out
+
+
+## Obrat v obchodě ve vesnici: reputace u obchodníků. Vrátí získanou reputaci.
+## shortcut: obrat dne se neukládá (uložení a načtení ho vynuluje), stačí, dokud je strop +2 za den.
+func trade(gold: int) -> int:
+	if chapter != 2 or gold <= 0:
+		return 0
+	if trade_day != Day.day:
+		trade_day = Day.day
+		turnover = 0
+		trade_rep = 0
+	turnover += gold
+	var gained := 0
+	while turnover >= TRADE_STEP and trade_rep < TRADE_CAP:
+		turnover -= TRADE_STEP
+		trade_rep += 1
+		gained += Reputation.add("merchants", 1)
+	return gained
+
+
+## Kolik má hrdina předmětu v batohu a v truhle dohromady (výroba, úkoly; truhla platí jen v kapitole 2).
+func total(id: String) -> int:
+	return Inventory.count(id) + (chest.get(id, 0) if chapter == 2 else 0)
+
+
+## Odebere předmět nejdřív z batohu, pak z truhly. Vrátí false a nic nezmění, když ho tolik není.
+func take(id: String, amount: int) -> bool:
+	if amount <= 0 or total(id) < amount:
+		return false
+	var from_bag := mini(amount, Inventory.count(id))
+	if from_bag > 0:
+		Inventory.remove(id, from_bag)
+	if amount > from_bag:
+		chest[id] -= amount - from_bag
+		if chest[id] <= 0:
+			chest.erase(id)
+		changed.emit()
+	return true
+
+
+func chest_used() -> int:
+	var n := 0
+	for id in chest:
+		n += ceili(chest[id] / float(Inventory.STACK))
+	return n
+
+
+## Uloží předmět z batohu do truhly (kusy vybavení zatím ne). Vrátí false, když není místo.
+func store(id: String, amount: int) -> bool:
+	if ItemData.is_gear(id) or amount <= 0 or Inventory.count(id) < amount:
+		return false
+	var before := chest_used()
+	chest[id] = chest.get(id, 0) + amount
+	if chest_used() > CHEST_SLOTS and chest_used() > before:
+		chest[id] -= amount
+		if chest[id] <= 0:
+			chest.erase(id)
+		return false
+	Inventory.remove(id, amount)
+	changed.emit()
+	return true
+
+
+## Vezme předmět z truhly do batohu. Vrátí false, když se do batohu nevejde.
+func fetch(id: String, amount: int) -> bool:
+	if amount <= 0 or chest.get(id, 0) < amount or not Inventory.add(id, amount):
+		return false
+	chest[id] -= amount
+	if chest[id] <= 0:
+		chest.erase(id)
+	changed.emit()
+	return true
+
+
+func to_save() -> Dictionary:
+	return {"chapter": chapter, "chest": chest, "debt": debt, "tax_from": tax_from, "window_start": window_start, "reported": reported, "start_day": start_day}
+
+
+## null = uložená hra z doby před kapitolou 2.
+func can_load(d) -> bool:
+	return d == null or (d is Dictionary and (d.get("chapter", 1) is int or d.get("chapter", 1) is float) and d.get("chest", {}) is Dictionary)
+
+
+func load_state(d) -> void:
+	reset()
+	if d == null:
+		return
+	chapter = clampi(int(d.get("chapter", 1)), 1, 2)
+	for id in d.get("chest", {}):
+		if ItemData.ITEMS.has(id) and not ItemData.is_gear(id) and int(d.chest[id]) > 0:
+			chest[id] = int(d.chest[id])
+	debt = maxi(0, int(d.get("debt", 0)))
+	tax_from = int(d.get("tax_from", 0))
+	window_start = int(d.get("window_start", 0))
+	reported = d.get("reported", false) == true
+	start_day = int(d.get("start_day", 0))
+	changed.emit()

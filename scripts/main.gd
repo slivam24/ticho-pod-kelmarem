@@ -42,6 +42,7 @@ var stats_ui: Node  ## záložka Staty (scripts/stats_ui.gd)
 var tracker: Node2D  ## šipka k cíli sledovaného úkolu (scripts/tracker.gd)
 var craft_next := ""  ## pracoviště, kde řetězec výroby pokračuje (šipka po hotovém kroku), "" = žádné
 var map_view: CanvasLayer  ## mapa na M (scripts/map_view.gd)
+var chest_ui: CanvasLayer  ## truhla v hájovně (scripts/chest_ui.gd)
 var autosave := false  ## ranní automatické uložení; v testech vypnuté, ať nepřepíšou hráčovu hru
 var field_events := false  ## náhodné události přes den (FieldEvents); testy bez okna je mají vypnuté, robot zapnuté
 
@@ -93,6 +94,8 @@ func _ready() -> void:
 	add_child(stats_ui)
 	game_menu = preload("res://scripts/game_menu.gd").new()
 	add_child(game_menu)
+	chest_ui = preload("res://scripts/chest_ui.gd").new()
+	add_child(chest_ui)
 	load_map(start_map, start_cell)
 	if DisplayServer.get_name() != "headless":  # testy menu i úvod přeskočí, hraje je test_menu a test_intro
 		autosave = true
@@ -109,6 +112,9 @@ func title_screen() -> void:
 			"new":
 				new_game()
 				return
+			"chapter2":
+				new_chapter2()
+				return
 			"continue", "load":
 				if load_game(game_menu.slot_path(r[1])):
 					player.busy = false
@@ -122,7 +128,7 @@ func title_screen() -> void:
 ## Nová hra: vše od začátku a úvod v kanceláři.
 func new_game() -> void:
 	Quests.load_state({})
-	for n in [Gear, Hero, Inventory, Reputation, Day, Orders]:  # Gear před Hero: maxima z vybavení
+	for n in [Gear, Hero, Inventory, Reputation, Village, Day, Orders]:  # Gear před Hero: maxima z vybavení; Village před Day (norma)
 		n.reset()
 	load_map(start_map, start_cell, false)
 	player.busy = false
@@ -130,10 +136,59 @@ func new_game() -> void:
 		intro.start()
 
 
+## Nová hra rovnou od kapitoly 2 s připraveným hrdinou (testeři, robot; uživatel 10. 12. 2026).
+## Hrdina odpovídá tomu, s čím robot kapitolu 1 obvykle dohraje (rozhodl Claude, zatím, lze změnit).
+const PREPARED := {"day": 24, "level": 10, "points": {"mdr": 3, "odl": 2, "obr": 2, "sil": 1, "int": 1}, "mining": 6, "craft": 5, "gold": 60, "staff": 60, "inmates": 40,
+	"items": {"potion_healing": 3, "potion_energy": 2, "rag": 6, "tanned_leather": 2, "copper_wire": 2},
+	"gear": ["leather_vest", "leather_boots", "leather_gloves", "sturdy_pickaxe"]}
+
+
+func new_chapter2() -> void:
+	Quests.load_state({})
+	for n in [Gear, Hero, Inventory, Reputation, Village, Day, Orders]:
+		n.reset()
+	Day.intro = Day.INTRO_DONE
+	Day.day = PREPARED.day
+	for id in Quests.RELEASE_QUESTS:  # kapitola 1 dohraná (bez odměn, ty dává hrdina níž)
+		Quests.state[id] = {"status": "done", "progress": Quests.QUESTS[id].count, "since": 0, "flags": {}}
+	Quests._flags("q_dungeon").released = true
+	for id in Hero.ABILITY_ORDER:
+		Hero.unlock(id)
+	Hero.xp = Hero.XP_TABLE[PREPARED.level - 1]
+	Hero.points = PREPARED.points.duplicate()
+	Hero.mining_xp = Hero.MINING_XP[PREPARED.mining - 1]
+	Hero.craft_xp = Hero.CRAFT_XP[PREPARED.craft - 1]
+	for id in PREPARED.gear:
+		Gear.add_piece(id, Gear.NORMAL, {}, true)
+		Gear.equip(Gear.owned[-1].uid)
+	Hero._recompute()
+	Hero.c.hp = Hero.c.max_hp
+	Hero.c.energy = Hero.c.max_energy
+	Hero.c.mana = Hero.c.max_mana
+	for id in PREPARED.items:
+		Inventory.add(id, PREPARED.items[id], true)
+	Inventory.gold = PREPARED.gold
+	Reputation.staff = PREPARED.staff
+	Reputation.inmates = PREPARED.inmates
+	player.busy = false
+	await to_village()
+
+
+## Přechod do kapitoly 2: hrdina přijde po cestě od Kamenné brány do Dolního Brodu.
+func to_village() -> void:
+	Village.start_chapter2()
+	load_map(Village.VILLAGE, Village.ARRIVAL, false)
+	player.facing = Vector2i.RIGHT
+	autosave_now()
+	notice(PackedStringArray(["K2_ARRIVE_1", "K2_ARRIVE_2", "K2_ARRIVE_3"]))
+	await dialog.finished
+	await _settle()
+
+
 ## Pauza na Esc: uložit jde jen v ubikaci (docs: design-dokument, Ovládání, menu a ukládání).
 func pause_menu() -> void:
 	player.busy = true
-	var r: Array = await game_menu.run("pause", map.scene_file_path == QUARTERS)
+	var r: Array = await game_menu.run("pause", map.scene_file_path in [QUARTERS, Village.HOME])
 	player.busy = false
 	match r[0]:
 		"save":
@@ -391,6 +446,7 @@ func save_game(path := SAVE_PATH) -> bool:
 		"reputation": Reputation.to_save(),
 		"gear": Gear.to_save(),
 		"orders": Orders.to_save(),
+		"village": Village.to_save(),
 		"tracked": Quests.tracked,
 		"meta": {"day": Day.day, "level": Hero.level(),"place": map.scene_file_path.get_file().get_basename(),
 			"time": Time.get_datetime_string_from_system(false, true).left(16), "unix": Time.get_unix_time_from_system()},  # jen pro seznam pozic
@@ -419,7 +475,7 @@ func load_game(path := SAVE_PATH) -> bool:
 	var facing = _to_vec(data.get("facing"))
 	if cell == null or facing == null or not data.get("quests") is Dictionary or not Hero.can_load(data.get("hero")) \
 			or not Inventory.can_load(data.get("inventory")) or not (data.get("gold", 0) is int or data.get("gold", 0) is float) \
-			or not Day.can_load(data.get("day")) or not Reputation.can_load(data.get("reputation")) or not Gear.can_load(data.get("gear")) or not Orders.can_load(data.get("orders")):
+			or not Day.can_load(data.get("day")) or not Reputation.can_load(data.get("reputation")) or not Gear.can_load(data.get("gear")) or not Orders.can_load(data.get("orders")) or not Village.can_load(data.get("village")):
 		return false
 	Quests.load_state(data.quests)
 	Gear.load_state(data.get("gear"))  # před hrdinou: maxima many a energie z vybavení platí už při jeho načtení
@@ -428,6 +484,7 @@ func load_game(path := SAVE_PATH) -> bool:
 	Quests.drop_leftovers()  # starší hra: úkolový předmět, který po alternativě zůstal v batohu
 	Inventory.gold = maxi(int(data.get("gold", 0)), 0)  # chybí ve starších uložených hrách
 	Reputation.load_state(data.get("reputation"))
+	Village.load_state(data.get("village"))  # před dnem: v kapitole 2 se nepočítá norma
 	Day.load_state(data.get("day"))  # po hrdinovi: bez uloženého dne se norma spočítá z jeho úrovně těžby
 	Orders.load_state(data.get("orders"))
 	var tr_id = data.get("tracked", "")
@@ -649,7 +706,8 @@ func offer_steak() -> void:
 
 
 func sleep_in_bed() -> void:
-	await offer_steak()
+	if Village.chapter == 1:
+		await offer_steak()
 	var before := _active_quests()
 	var events := Day.sleep(true)
 	load_map(map.scene_file_path, player.cell, false)
@@ -662,7 +720,7 @@ func sleep_in_bed() -> void:
 		await dialog.finished
 		await _settle()
 	await announce_quests(before)
-	var ev := Reputation.roll_event()
+	var ev := Reputation.roll_event() if Village.chapter == 1 else ""  # ranní události ze spoluvězni
 	if ev:
 		player.busy = true  # uvolní _after_dialog
 		dialog.portrait = null
@@ -684,7 +742,16 @@ func meditate() -> void:
 		player.busy = false
 
 
+const MEAL_PRICE := 3  ## jídlo v hostinci (rozhodl Claude, zatím)
+
+
 func eat() -> void:
+	if Village.chapter == 2 and Day.can_eat():  # jídlo v hostinci se platí
+		if Inventory.gold < MEAL_PRICE:
+			hud.show_message(tr("INN_NO_GOLD") % MEAL_PRICE)
+			return
+		Inventory.gold -= MEAL_PRICE
+		Inventory.changed.emit()
 	var lines := Day.eat()
 	hud.show_message("\n".join(lines) if lines else tr("DAY_NO_FOOD"))
 	if lines:
@@ -748,6 +815,7 @@ func _interact_at(cell: Vector2i) -> bool:
 				"food": eat()
 				"meditate": meditate()
 				"station": open_station(node)
+				"chest": open_chest()
 			return true
 	return false
 
@@ -867,8 +935,13 @@ func talk_to(npc: Npc) -> void:
 		player.busy = true
 		ending.open()
 		await ending.closed
+		if ending.choice == "chapter2":
+			await to_village()
+			return
 		map_music()
 		player.busy = false
+		return
+	if npc.mayor and await _mayor(npc) != "work":
 		return
 	if npc.report_event and Quests.report(npc.report_event):
 		dialog.start(npc.speaker, npc.event_lines)
@@ -910,6 +983,42 @@ func talk_to(npc: Npc) -> void:
 		await dialog.finished
 		await _settle()
 		await announce_quests(before)
+
+
+## Starosta (kapitola 2): hlášení, splacení dluhu, práce pro radnici (úkoly). Vrátí "work", když má rozhovor pokračovat úkolem.
+func _mayor(npc: Npc) -> String:
+	var keys := PackedStringArray()
+	var acts := []
+	if Village.can_report():
+		keys.append("MAYOR_CHOICE_REPORT")
+		acts.append("report")
+	if Village.debt > 0 and Inventory.gold > 0:
+		keys.append(tr("MAYOR_CHOICE_DEBT") % Village.debt)
+		acts.append("debt")
+	keys.append("MAYOR_CHOICE_WORK")
+	acts.append("work")
+	keys.append("MAYOR_CHOICE_BYE")
+	acts.append("bye")
+	dialog.start(npc.speaker, PackedStringArray([tr("MAYOR_HELLO") % [Village.report_by(), Village.debt]]), keys)
+	var i: int = await dialog.chosen
+	match acts[i]:
+		"report":
+			dialog.start(npc.speaker, Village.report())
+		"debt":
+			dialog.start(npc.speaker, Village.pay_debt())
+		"bye":
+			dialog.start(npc.speaker, PackedStringArray(["MAYOR_BYE"]))
+		"work":
+			return "work"
+	return acts[i]
+
+
+## Truhla v hájovně (kapitola 2): přesun předmětů mezi batohem a truhlou.
+func open_chest() -> void:
+	player.busy = true
+	chest_ui.open()
+	await chest_ui.closed
+	player.busy = false
 
 
 ## Předák zopakuje odpovědi z úvodu (třetí odpověď jiná: Jirka už hrdinu provedl).

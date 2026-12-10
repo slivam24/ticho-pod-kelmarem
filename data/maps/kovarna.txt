@@ -1,0 +1,32 @@
+// Kovárna 12×9 (kapitola 2): kovář Bořek, výheň, kovadlina, pracovní stůl. Vchod z jihu.
+scene: res://scenes/maps/kovarna.tscn
+tileset: res://assets/ninja/tiles/interior.tres
+legend:
+# tile 4 look=swall
+. tile 3 look=flag detail=60
+F deco forge
+K deco anvil
+W deco workbench
+e deco water
+g deco grindstone
+x deco ore_crate
+l deco firewood
+c deco clutter mix
++ warp res://scenes/maps/vesnice.tscn 28,19
+at:
+5,3 node Kovar
+1,1 station forge 2,1
+8,1 station anvil 2,1
+1,5 station bench 2,1
+4,0 deco tools
+6,0 deco sconce
+map:
+############
+#FF..e..KK.#
+#..........#
+#..........#
+#x........l#
+#WW.......g#
+#..........#
+#c........c#
+#####+######

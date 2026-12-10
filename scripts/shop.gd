@@ -40,8 +40,17 @@ static func can_sell(id: String) -> bool:
 	return ItemData.ITEMS.has(id) and ItemData.ITEMS[id].has("sell")
 
 
+## Kapitola 2: obchod Elišky Strnadové (zatím, rozhodl Claude): k jídlu a lektvarům i suroviny pro úkoly radnice.
+const GOODS_VILLAGE: Array[String] = ["potion_healing", "potion_energy", "potion_mana", "rag", "tanned_leather", "copper_wire", "copper_brick", "bread_cheese", "stew"]
+
+
+static func goods() -> Array[String]:
+	var v := (Engine.get_main_loop() as SceneTree).root.get_node_or_null("Village")  # Shop se načítá i bez autoloadů (testy)
+	return GOODS_VILLAGE if v and v.chapter == 2 else GOODS
+
+
 static func buy(inv: Node, id: String, rep := 0) -> bool:
-	if not id in GOODS:
+	if not id in goods():
 		return false
 	var price := buy_price(id, rep)
 	if inv.gold < price:

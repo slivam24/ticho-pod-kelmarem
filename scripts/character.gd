@@ -88,7 +88,7 @@ func _refresh() -> void:
 	info.text = "\n".join([tr("CHAR_LEVEL") % lvl, xp_text, tr("CHAR_HP") % [c.hp, c.max_hp],
 			tr("CHAR_ENERGY") % [c.energy, c.max_energy], tr("CHAR_MANA") % [c.mana, c.max_mana],
 			tr("CHAR_DEFENSE") % c.defense, tr("CHAR_PROF") % c.prof])
-	$Rep.text = tr("CHAR_REP") % [Reputation.staff, Reputation.inmates]
+	$Rep.text = tr("CHAR_REP_VILLAGE") % [Reputation.average(), Reputation.mayor] if Village.chapter == 2 else tr("CHAR_REP") % [Reputation.staff, Reputation.inmates]
 	points_button.visible = Hero.pending_points() > 0 and page == "stats"
 	points_button.text = tr("CHAR_POINTS") % Hero.pending_points()
 	header.text = tr("CHAR_ABILITIES") % [c.abilities.size(), Hero.LOADOUT_SIZE]

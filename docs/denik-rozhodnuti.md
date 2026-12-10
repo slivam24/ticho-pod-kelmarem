@@ -12,6 +12,21 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech. (Prvních pár vět při propuštění 9. 12. 2026.)
 
+**Kapitola 2, stavba přes noc (uživatel 10. 12. 2026: postavit K2-M1 a K2-M2, nerozhodnuté rozhodnout a označit)**
+Rozhodl Claude, zatím, schválí uživatel:
+- **Volba kapitoly** je pod „Nová hra“ (Kapitola 1 / Kapitola 2), ne šesté tlačítko úvodního menu. Proč: šest tlačítek se na obrazovku nevešlo.
+- **Připravený hrdina kapitoly 2:** úroveň 10, body Moudrost +3, Odolnost +2, Obratnost +2, Síla +1, Inteligence +1, těžba 6, výroba 5, kožená vesta, boty, rukavice a pevný krumpáč, 60 zl, den 24, kapitola 1 vedená jako dohraná. Proč: odpovídá tomu, s čím robot kapitolu 1 dohraje.
+- **Konec kapitoly 1** nabízí „Do kapitoly 2“, „Hrát dál“ (zůstat ve vězení) a „Ukončit“.
+- **Jména:** starosta Ambrož Kalina, Eliška Strnadová (Strnadova dcera, obchod), kovář Bořek. Vzhled z Ninja Adventure: Noble, Woman, Hunter, Strnad Villager4 (dřív vybrané Master, OldMan2 a Villager jsou základem Valka, Dorgana a hrdiny).
+- **Rozvržení vesnice** (docs/mapa-vesnice.md): obchod, radnice a hostinec na severu, náves se studnou, hájovna a kovárna na jihu, cesta západ–východ. Venkovní grafika zatím z nádvoří.
+- **Jídlo v hostinci 3 zl,** jednou denně jako snídaně ve vězení. Události u jídla a ranní události vězňů ve vesnici nejsou.
+- **Hlášení:** okna po 3 dnech od příchodu, hlásit jde kdykoli v okně, jednou. Platba se strhne sama ráno za včerejšek, s dluhem se nové platby přidávají k dluhu.
+- **Úkoly radnice:** Střecha hájovny (4 hadry, 1 vyčiněná kůže) a Rumpál na návsi (2 měděné dráty, 1 měděná cihla). Eliška proto prodává vyčiněnou kůži (8), měděný drát (3) a měděnou cihlu (6).
+- **Obchodníci:** +1 za každých 20 zl obratu u Elišky, nejvýš +2 za den. Ceny v obchodě se ve vesnici řídí reputací u obchodníků.
+- **Zakázky:** kovář (2 hadrové rukavice, pak prsten Síly) pro výrobce, Strnad (kožené boty, pak 2 čepice) pro obchodníky. Vězeňské zakázky ve vesnici nejsou a rozpracované při přechodu skončí.
+- **Truhla** zatím jen pro předměty (ne kusy vybavení a úkolové věci), prodej z truhly až s dalším milníkem. Kovárna zatím bez poplatku.
+- **Odměny reputace ve vesnici** jsou skupiny v Reputation (mayor, crafters, merchants, priest, farmers), Charisma je zesiluje jako ve vězení.
+
 **Kapitola 2, výroba (uživatel 10. 12. 2026)**
 - Celková Výroba má vlastní zkušenosti: každá výroba dá plné zkušenosti podkategorii a polovinu celkové Výrobě. Proč: celková pak neklesne, když hráč odemkne nový obor (místo průměru z návrhu).
 - Nová podkategorie (Alchymie, Kamenictví, Truhlařství) začíná od úrovně 1. Jde to díky vlastním zkušenostem celkové Výroby.

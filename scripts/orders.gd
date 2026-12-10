@@ -21,6 +21,11 @@ const ORDERS := {
 	"o5": {"giver": "NPC_DORGAN", "group": "inmates", "items": {"leather_gloves": 1}, "min": 3, "days": 6, "craft": 4, "after": "o3"},
 	"o6": {"giver": "NPC_VALEK", "group": "staff", "items": {"leather_vest": 1}, "min": 3, "days": 8, "craft": 4, "rep": 10},
 	"o7": {"giver": "NPC_VALEK", "group": "staff", "items": {"sturdy_vest": 1}, "min": 4, "days": 9, "craft": 7, "after": "o6"},
+	# kapitola 2 (zatím, rozhodl Claude): kovář za výrobce, hostinský za obchodníky
+	"o8": {"giver": "NPC_SMITH", "group": "crafters", "items": {"rag_gloves": 2}, "min": 3, "days": 4, "craft": 1, "chapter": 2},
+	"o9": {"giver": "NPC_SMITH", "group": "crafters", "items": {"ring_sil": 1}, "min": 4, "days": 5, "craft": 3, "chapter": 2, "after": "o8"},
+	"o10": {"giver": "NPC_STRNAD", "group": "merchants", "items": {"leather_boots": 1}, "min": 3, "days": 6, "craft": 2, "chapter": 2},
+	"o11": {"giver": "NPC_STRNAD", "group": "merchants", "items": {"cloth_cap": 2}, "min": 4, "days": 5, "craft": 1, "chapter": 2, "after": "o10"},
 }
 
 var active := {}  ## id -> zbývající dny
@@ -55,7 +60,7 @@ func offered(giver: String) -> String:
 		return ""
 	for id in ORDERS:
 		var o: Dictionary = ORDERS[id]
-		if o.giver != giver or active.has(id) or ended.has(id):
+		if o.giver != giver or active.has(id) or ended.has(id) or o.get("chapter", 1) != Village.chapter:
 			continue
 		if Hero.craft_level() < o.craft or Day.day < o.get("day", 0) or Reputation.staff < o.get("rep", -100):
 			continue

@@ -25,15 +25,23 @@ const CHA_GAIN := 0.1  ## kladné zisky reputace +10 % za bod Charismy (rozhodl 
 
 var staff := 0
 var inmates := 0
+## Kapitola 2: pět skupin vesnice (docs: roadmapa-kapitola-2, K2-M2), prostý průměr. Zatím zapnuté tři (uživatel 10. 12. 2026).
+const VILLAGE := ["mayor", "crafters", "merchants", "priest", "farmers"]
+const VILLAGE_ACTIVE := ["mayor", "crafters", "merchants"]
+var mayor := 0
+var crafters := 0
+var merchants := 0
+var priest := 0
+var farmers := 0
 var notes := PackedStringArray()  ## hlášky o změně stupně, které ještě nikdo neukázal
 var rng := RandomNumberGenerator.new()
-var _carry := {"staff": 0.0, "inmates": 0.0}  ## nevyplacené zlomky bonusu z Charismy
+var _carry := {}  ## nevyplacené zlomky bonusu z Charismy
 
 
 ## Změní reputaci a vrátí skutečnou změnu (kladný zisk zvětší Charisma).
 func add(who: String, amount: int) -> int:
 	if amount > 0 and Hero.mod("cha") > 0:
-		var extra: float = amount * CHA_GAIN * Hero.mod("cha") + _carry[who]
+		var extra: float = amount * CHA_GAIN * Hero.mod("cha") + _carry.get(who, 0.0)
 		var whole := floori(extra + 0.000001)  # 0,1 × 10 nesmí vyjít 0,999…
 		_carry[who] = maxf(0.0, extra - whole)
 		amount += whole
@@ -58,6 +66,8 @@ func tier(who: String) -> int:
 
 
 func tier_text(who: String, t: int) -> String:
+	if who in VILLAGE:
+		return tr("REP_" + who.to_upper()) % [t * 10] + ": " + tr("REP_VILLAGE_%d" % (clampi(t, -1, 10) * 10))
 	var top := 5 if who == "staff" else 4
 	var key := "REP_%s_%d" % [who.to_upper(), clampi(t, -4, top) * 10]
 	return tr("REP_" + who.to_upper()) % [t * 10] + ": " + tr(key)
@@ -123,13 +133,18 @@ func meal() -> Array:
 func reset() -> void:
 	staff = 0
 	inmates = 0
-	_carry = {"staff": 0.0, "inmates": 0.0}
+	for who in VILLAGE:
+		set(who, 0)
+	_carry = {}
 	notes = PackedStringArray()
 	changed.emit()
 
 
 func to_save() -> Dictionary:
-	return {"staff": staff, "inmates": inmates}
+	var d := {"staff": staff, "inmates": inmates}
+	for who in VILLAGE:
+		d[who] = get(who)
+	return d
 
 
 ## null = starší uložená hra bez reputace.
@@ -142,6 +157,21 @@ func load_state(d) -> void:
 	if d != null:
 		staff = clampi(int(d.staff), MIN, MAX)
 		inmates = clampi(int(d.inmates), MIN, MAX)
+		for who in VILLAGE:
+			set(who, clampi(int(d.get(who, 0)), MIN, MAX))
+
+
+## Reputace vesnice jako celek: prostý průměr pěti skupin (uživatel 10. 12. 2026).
+func average() -> int:
+	var sum := 0
+	for who in VILLAGE:
+		sum += get(who)
+	return roundi(sum / float(VILLAGE.size()))
+
+
+## Reputace, podle které obchod počítá ceny: ve vězení stráže, ve vesnici obchodníci.
+func shop_rep() -> int:
+	return merchants if Village.chapter == 2 else staff
 
 
 ## Ranní události ve věznici s volbou (rozhodnuto 4. 12. 2026, rozhodl Claude na pokyn uživatele, lze změnit).

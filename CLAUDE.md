@@ -11,7 +11,7 @@ Složka `docs/` je zdroj pravdy o hře. Udržuje ji Claude Code aktuální podle
 - `docs/roadmapa-kapitola-2.md` milníky K2-M1 až K2-M8 kapitoly 2 (vesnice), rozhodnuté body a co zbývá rozhodnout
 - `docs/denik-rozhodnuti.md` učiněná rozhodnutí a proč
 - `docs/dalsi-plany.md` nápady uživatele; co se zapracuje, z něj Claude odebere a přepíše do ostatních dokumentů
-- další: inventar-a-vyroba, mapa-tabora-a-dolu, pribeh-kapitola-1, postavy-a-nestvury, rozpis-dnu
+- další: inventar-a-vyroba, mapa-tabora-a-dolu, pribeh-kapitola-1, postavy-a-nestvury, rozpis-dnu, mapa-vesnice a pribeh-kapitola-2 (kapitola 2)
 
 Před prací na kódu si přečti relevantní dokument. Položky označené [OTEVŘENÉ] nejsou rozhodnuté, nerozhoduj je sám, zeptej se.
 

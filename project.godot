@@ -25,6 +25,7 @@ Day="*res://scripts/day.gd"
 Craft="*res://scripts/craft.gd"
 Orders="*res://scripts/orders.gd"
 Sound="*res://scripts/sound.gd"
+Village="*res://scripts/village.gd"
 
 [display]
 

@@ -80,7 +80,7 @@ func _initialize() -> void:
 	check(main.ending.text.text.ends_with("KONEC KAPITOLY 1"), "konec kapitoly")
 	main.ending.next()
 	check(main.ending.text.text.contains("SRD 5.2.1") and main.ending.text.text.contains("creativecommons.org"), "titulky s uvedením SRD")
-	check(main.ending.menu.get_child_count() == 2, "volba hrát dál / ukončit")
+	check(main.ending.menu.get_child_count() == 3, "volba do kapitoly 2 / hrát dál / ukončit")
 	main.ending.keep_playing()
 	await process_frame
 

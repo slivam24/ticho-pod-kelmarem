@@ -1074,3 +1074,93 @@ HELP_RICH,Bohaté žíly zdálky
 HELP_YES,ano
 HELP_NO,ne (až při těžbě)
 HELP_ORE_PRICE,Cena rudy
+MENU_CHAPTER1,Kapitola 1: Kamenná brána
+MENU_CHAPTER2,Kapitola 2: Dolní Brod
+MENU_CHAPTER2_NOTE,"Kapitola 2 začne s připraveným hrdinou."
+END_CHAPTER2,Do kapitoly 2
+PLACE_VILLAGE,vesnice
+PLACE_HOME,hájovna
+PLACE_HALL,radnice
+PLACE_INN,hostinec
+PLACE_SHOP,obchod
+PLACE_SMITHY,kovárna
+DAY_VILLAGE,ve vesnici
+VILLAGE_HUD,"Den %d   Hlášení u starosty do dne %d"
+VILLAGE_HUD_DEBT,"   Dluh %d zl"
+VILLAGE_TAX_PAID,"Ráno jsi odvedl starostovi %d zlaťáků za včerejšek."
+VILLAGE_TAX_DEBT,"Na platbu starostovi (%d zl) jsi neměl. Dluh je teď %d zl, splatíš ho při hlášení."
+VILLAGE_DEBT_REP,"Dluh u radnice: reputace u starosty %+d."
+VILLAGE_REPORT_MISSED,"Zameškal jsi hlášení u starosty: reputace u starosty %+d."
+K2_ARRIVE_1,"Cesta od Kamenné brány se svažuje do údolí. Pod horou leží Dolní Brod: pár střech, náves se studnou, kouř z kovárny."
+K2_ARRIVE_2,"V propouštěcím listu stojí: zkušební doba v Dolním Brodě, hlásit se u starosty na radnici. Bydlet budeš v opuštěné hájovně na jižním kraji vesnice."
+K2_ARRIVE_3,"Prvních pět dní se starostovi nic neplatí, pak pět zlaťáků denně. Hlásit se máš každé tři dny. Radnice je na návsi, uprostřed severní řady domů."
+NPC_MAYOR,Starosta Ambrož Kalina
+NPC_STRNAD,Hostinský Matěj Strnad
+NPC_ELISKA,Eliška Strnadová
+NPC_SMITH,Kovář Bořek
+MAYOR_HELLO,"„Á, náš nový obyvatel. Hlásit se máš do dne %d. Dluh u radnice: %d zl. Co potřebuješ?“"
+MAYOR_CHOICE_REPORT,Ohlásit se
+MAYOR_CHOICE_DEBT,Splatit dluh (%d zl)
+MAYOR_CHOICE_WORK,Práce pro radnici
+MAYOR_CHOICE_BYE,Nic. Na shledanou.
+MAYOR_REPORT_OK,"Starosta si tě zapíše do knihy. „Dobře. Vesnice ráda vidí, že držíš slovo.“"
+MAYOR_REPORTED_ALREADY,"„Hlásil ses už. Další hlášení až po třech dnech.“"
+MAYOR_DEBT_PAID,"Splatil jsi %d zl. Zbývá dluh %d zl."
+MAYOR_BYE,"„Ať se ti tu daří.“"
+MAYOR_IDLE,"„Práce teď nemám. Zeptej se v kovárně nebo v hostinci, tam se vždycky něco najde.“"
+REP_MAYOR,Reputace u starosty %+d
+REP_CRAFTERS,Reputace u výrobců %+d
+REP_MERCHANTS,Reputace u obchodníků %+d
+REP_PRIEST,Reputace u kněžky %+d
+REP_FARMERS,Reputace u zemědělců %+d
+REWARD_REP_MAYOR,reputace u starosty %+d
+REWARD_REP_CRAFTERS,reputace u výrobců %+d
+REWARD_REP_MERCHANTS,reputace u obchodníků %+d
+REWARD_REP_PRIEST,reputace u kněžky %+d
+REWARD_REP_FARMERS,reputace u zemědělců %+d
+REP_VILLAGE_-10,"nedůvěřují ti"
+REP_VILLAGE_0,"jsi tu cizí"
+REP_VILLAGE_10,"znají tě od vidění"
+REP_VILLAGE_20,"zdraví tě"
+REP_VILLAGE_30,"berou tě vážně"
+REP_VILLAGE_40,"věří ti"
+REP_VILLAGE_50,"spoléhají na tebe"
+REP_VILLAGE_60,"jsi tu oblíbený"
+REP_VILLAGE_70,"jsi tu doma"
+REP_VILLAGE_80,"váží si tě"
+REP_VILLAGE_90,"jsi jeden z nich"
+REP_VILLAGE_100,"plná důvěra"
+STATS_REP_VILLAGE,Vesnice (průměr) %+d
+STATS_REP_MAYOR,Starosta %+d
+STATS_REP_CRAFTERS,Výrobci %+d
+STATS_REP_MERCHANTS,Obchodníci %+d
+CHAR_REP_VILLAGE,Reputace: vesnice %+d   starosta %+d
+K2Q1_TITLE,Střecha hájovny
+K2Q1_OFFER_1,"„Hájovna je tvoje, zadarmo. Jenže střecha teče a radnice nemá na tesaře.“"
+K2Q1_OFFER_2,"„Přines čtyři hadry na ucpání a jednu vyčiněnou kůži na krytí komína. Zbytek zařídím.“"
+K2Q1_PROGRESS,"Čtyři hadry a jedna vyčiněná kůže pro starostu. Kůži i hadry prodává Eliška v obchodě."
+K2Q1_TURN_IN,"Starosta materiál převezme. „Zítra tam pošlu kluka s žebříkem. Aspoň nebudeš spát v louži.“"
+K2Q1_DONE,"„Střecha drží? Výborně.“"
+K2Q2_TITLE,Rumpál na návsi
+K2Q2_OFFER_1,"„Studně na návsi se utrhl rumpál. Kovář by ho spravil, ale chce materiál.“"
+K2Q2_OFFER_2,"„Přines dva měděné dráty a jednu měděnou cihlu. Bořek se o zbytek postará.“"
+K2Q2_PROGRESS,"Dva měděné dráty a jedna měděná cihla pro starostu."
+K2Q2_TURN_IN,"„Výborně. Bořek ti vzkazuje, že kdo nosí dobrou měď, je u něj vítán.“"
+K2Q2_DONE,"„Rumpál skřípe, ale točí se. Lidi si toho všimli.“"
+STRNAD_1,"„Vítej v Brodě. Jídlo je u pultu, tři zlaťáky. Ubytování nemám, ale ty máš prý hájovnu.“"
+STRNAD_2,"„Z Kamenné brány, co? Tam sedí i jeden náš, starý štajgr. Prý zavinil zával. Já bych o tom moc nemluvil.“"
+STRNAD_3,"„Zakázky? Hostům se hodí boty a čepice. Až budeš umět šít, zeptej se.“"
+SMITH_1,"„Bořek. Kovám, co je potřeba. Výheň a kovadlina jsou ti k službám, zatím zadarmo.“"
+SMITH_2,"„Kdo umí s mědí, toho si vesnice váží. Když budu něco potřebovat, řeknu ti.“"
+INN_NO_GOLD,"Jídlo stojí %d zlaťáky, tolik nemáš."
+CHEST_TITLE,Truhla (%d/%d míst)
+CHEST_BAG,Batoh
+CHEST_CHEST,Truhla
+CHEST_HINT,"Enter přesune celý stoh, šipky přepínají, Esc zavře."
+CHEST_FULL,Truhla je plná.
+CHEST_BAG_FULL,Do batohu se to nevejde.
+STATS_DO_VILLAGE,"Průměr pěti skupin vesnice (starosta, výrobci, obchodníci, kněžka, zemědělci). Ukazuje, jak tě vesnice bere jako celek."
+STATS_DO_MAYOR,"Hlášení včas +2, zameškané −2, každý den dluhu −1, úkoly radnice +10. Reputace 100 u starosty ukončí zkušební dobu."
+STATS_DO_CRAFTERS,"Zakázky kováře a úkoly pro dílny. Výrobci jsou učitelé a dávají lepší pracoviště."
+STATS_DO_MERCHANTS,"Obchod u Elišky (každých 20 zlaťáků obratu +1, nejvýš +2 za den) a zakázky z hostince. Zlevňuje obchod."
+PAUSE_SAVE_WHERE_K2,Uložit jde jen v hájovně. Hra se sama ukládá každé ráno.

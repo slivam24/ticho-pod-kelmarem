@@ -43,6 +43,8 @@ func tour() -> bool:
 
 
 func phase() -> String:
+	if Village.chapter == 2:
+		return "village"  # ve vesnici norma ani části dne nejsou
 	if norm_done:
 		return "evening"
 	return "mining" if entered_mine else "morning"
@@ -74,7 +76,7 @@ func enter_mine() -> void:
 
 
 func can_eat() -> bool:
-	return not ate and phase() == "morning"
+	return not ate and phase() in ["morning", "village"]  # ve vesnici jídlo v hostinci kdykoli, jednou denně
 
 
 ## Vrátí hlášky (prázdné = najíst se nejde). Reputace přidá bonus, otravu nebo dočasnou vlastnost.
@@ -83,7 +85,7 @@ func eat() -> PackedStringArray:
 		return PackedStringArray()
 	ate = true
 	hungry = false
-	var ev: Array = Reputation.meal()
+	var ev: Array = Reputation.meal() if Village.chapter == 1 else [0, 0, PackedStringArray()]  # události u jídla jsou z vězení
 	var c := Hero.c
 	var lines := PackedStringArray()
 	if ev[1] < 0:  # otrava: jídlo nic nedá a stojí 3 životy
@@ -141,7 +143,7 @@ func sleep(in_bed: bool) -> PackedStringArray:
 	var orders := Orders.night() if in_bed else PackedStringArray()
 	day += 1
 	_morning()
-	var events := orders + Reputation.morning()
+	var events := orders + (Reputation.morning() if Village.chapter == 1 else Village.night(day - 1))
 	changed.emit()
 	return events
 
@@ -149,6 +151,8 @@ func sleep(in_bed: bool) -> PackedStringArray:
 func _morning() -> void:
 	norm = maxi(1, Hero.mining_level() * NORM_PER_LEVEL + Reputation.norm_adjust())
 	norm_done = false
+	if Village.chapter == 2:
+		chapter_morning()
 	snacked = false
 	ate = false
 	lesson_done = false
@@ -158,6 +162,13 @@ func _morning() -> void:
 	picked = []
 	pickaxe_hidden = false
 	field_event = false
+	changed.emit()
+
+
+## Kapitola 2: žádná norma (zkušební doba se odpracuje jinak, docs: roadmapa-kapitola-2).
+func chapter_morning() -> void:
+	norm = 0
+	norm_done = true
 	changed.emit()
 
 

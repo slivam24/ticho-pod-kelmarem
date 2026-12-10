@@ -1,7 +1,7 @@
 class_name Spot
 extends Node2D
 ## Místo na mapě, které po Enteru něco udělá: "bed" (spánek, nový den), "food" (jídlo v jídelně), "meditate" (podložka),
-## "station" (pracoviště v dílně, viz Craft.STATIONS).
+## "station" (pracoviště v dílně, viz Craft.STATIONS), "chest" (truhla v hájovně, kapitola 2).
 ## Postel a podložku kreslí mapa (dlaždice bed_a a mat), místo samo je neviditelné; jídlo má vlastní obrázek.
 
 const LOOKS := {
@@ -10,7 +10,7 @@ const LOOKS := {
 ## Postel i podložka jsou na mapě dvě dlaždice: místo stojí na levé, platí i pravá.
 const WIDTH := {"bed": 2, "meditate": 2, "food": 1}
 
-@export_enum("bed", "food", "meditate", "station") var action := "bed"
+@export_enum("bed", "food", "meditate", "station", "chest") var action := "bed"
 @export var station := ""  ## pracoviště (action "station")
 @export var width := 0  ## kolik dlaždic doprava místo zabírá (0 = podle WIDTH)
 @export var height := 1  ## kolik dlaždic dolů

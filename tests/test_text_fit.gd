@@ -265,6 +265,36 @@ func _initialize() -> void:
 	main.game_menu.run("pause")
 	await sweep(main.game_menu, "pauza")
 	main.game_menu.hide()
+	main.game_menu.run("title")
+	await sweep(main.game_menu, "úvodní menu")
+	main.game_menu.hide()
+
+	# kapitola 2: HUD s dluhem, reputace vesnice, truhla s nejdelšími jmény, konec kapitoly se třemi volbami
+	var village = root.get_node("Village")
+	village.chapter = 2
+	village.debt = 155
+	root.get_node("Day").day = 128
+	main.hud.refresh()
+	await process_frame
+	check_fit(main.hud, "HUD kapitoly 2")
+	main.stats_ui.open()
+	await sweep(main.stats_ui, "staty kapitoly 2")
+	main.stats_ui.hide()
+	main.character.open("stats")
+	await sweep(main.character, "postava kapitoly 2")
+	main.character.hide()
+	for id in ["potion_healing", "potion_energy", "glow_tonic", "mushroom_brew", "tanned_leather", "copper_wire"]:
+		village.chest[id] = 99
+		root.get_node("Inventory").add(id, 99, true)
+	main.chest_ui.open()
+	await sweep(main.chest_ui, "truhla")
+	main.chest_ui.hide()
+	village.reset()
+	main.ending.open()
+	for _p in main.ending.PAGES.size():
+		main.ending.next()
+	await sweep(main.ending, "konec kapitoly")
+	main.ending.hide()
 
 	print("hotovo, %s" % ("texty se nevejdou" if failed else "vše se vejde"))
 	quit(1 if failed else 0)

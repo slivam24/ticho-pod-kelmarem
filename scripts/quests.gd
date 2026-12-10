@@ -194,6 +194,30 @@ const QUESTS := {
 		"reward": {"xp": 8, "rep": {"inmates": 4}, "items": {"past_pickaxe": 1}},
 	},
 	## Vedlejší úkol z hub (docs: další plány 4.4): Jirka po rozepři, 6 hřibů, snídaně pak dává +1 energii navíc.
+	## Kapitola 2, radnice (docs: roadmapa-kapitola-2, K2-M2): úkoly starosty, každý +10 u starosty (návrh 9.10).
+	"q_k2_roof": {
+		"title": "K2Q1_TITLE",
+		"event": "none",
+		"count": 0,
+		"offer": ["K2Q1_OFFER_1", "K2Q1_OFFER_2"],
+		"progress": ["K2Q1_PROGRESS"],
+		"turn_in": ["K2Q1_TURN_IN"],
+		"done": ["K2Q1_DONE"],
+		"consume": {"rag": 4, "tanned_leather": 1},
+		"reward": {"xp": 4, "rep": {"mayor": 10}},
+	},
+	"q_k2_well": {
+		"title": "K2Q2_TITLE",
+		"gate": {"after": ["q_k2_roof"]},
+		"event": "none",
+		"count": 0,
+		"offer": ["K2Q2_OFFER_1", "K2Q2_OFFER_2"],
+		"progress": ["K2Q2_PROGRESS"],
+		"turn_in": ["K2Q2_TURN_IN"],
+		"done": ["K2Q2_DONE"],
+		"consume": {"copper_wire": 2, "copper_brick": 1},
+		"reward": {"xp": 4, "gold": 10, "rep": {"mayor": 10, "crafters": 2}},
+	},
 	"q_soup": {
 		"title": "Q9_TITLE",
 		"gate": {"day": 5, "inmates": 10, "after": ["q_dispute"]},
@@ -688,7 +712,7 @@ func load_state(data) -> bool:
 func _needs_met(q: Dictionary, id: String) -> bool:
 	var items := _consume(q, id)
 	for item in items:
-		if Inventory.count(item) < items[item]:
+		if Village.total(item) < items[item]:  # v kapitole 2 i z truhly
 			return false
 	if flag(id, "no_needs"):
 		return true
@@ -726,7 +750,7 @@ func _finish(id: String, extra_rep: Dictionary, choice := {}) -> PackedStringArr
 	var q: Dictionary = QUESTS[id]
 	var items := _consume(q, id)
 	for item in items:
-		Inventory.remove(item, items[item])
+		Village.take(item, items[item])
 	if q.has("needs") and not flag(id, "no_needs"):
 		Hero.c.mana -= q.needs.mana
 	state[id].status = "done"

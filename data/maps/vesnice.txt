@@ -1,0 +1,60 @@
+// Vesnice Dolní Brod 40×25 (docs: mapa-vesnice). Formát a generátor: tools/build_maps.gd.
+// Do budov se vchází z jihu (docs: další plány 9.5). Západní cesta vede od Kamenné brány, východní k dolu (zatím zavřená, K2-M5).
+scene: res://scenes/maps/vesnice.tscn
+tileset: res://assets/ninja/tiles/prison.tres
+legend:
+. tile 1 look=yard detail=10
+: tile 3 look=floor
++ tile 3 look=floor
+// budovy (styl střechy): obchod červená, radnice břidlice, hostinec mech, hájovna došky, kovárna tmavá
+O building 0
+K building 1
+J building 2
+U building 3
+D building 4
+W deco well
+h deco bush
+t deco tree
+L deco lamp
+e deco bench
+a deco apples
+n deco crate_bread
+s deco sack
+b deco barrel
+l deco logs
+x deco hay
+f deco flowers
+g deco grass
+i deco sign
+at:
+7,6 warp res://scenes/maps/obchod.tscn 4,6
+19,6 warp res://scenes/maps/radnice.tscn 5,7
+31,6 warp res://scenes/maps/hostinec.tscn 6,7
+5,19 warp res://scenes/maps/hajovna.tscn 4,6
+28,18 warp res://scenes/maps/kovarna.tscn 5,7
+map:
+hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh
+h......................................h
+h...OOOOOOO.....KKKKKKKK....JJJJJJJJ...h
+h.x.OOOOOOO.....KKKKKKKK....JJJJJJJJ...h
+h...OOOOOOO.....KKKKKKKK....JJJJJJJJ...h
+h...OOOOOOO.....KKKKKKKK....JJJJJJJJ...h
+h...OOO+OOO.....KKK+KKKK....JJJ+JJJJ...h
+h......:...ans.....:.......b...:....b..h
+h......:.....tt....:...........:.......h
+h......:.....tt....:..WWL......:.......h
+h......:...........:.LWW.......:.......h
+hi.....:...........:...........:......ih
+:::::::::::::::::::::::::::::::::::::::h
+h.........:......................:.....h
+h.........:.eee..................:.....h
+h.f.......:..............DDDDDDD.:.....h
+h..UUUUUU.:..............DDDDDDD.:..tt.h
+h..UUUUUUf:...........f..DDDDDDD.:..tt.h
+h..UUUUUU.:..............DDD+DDD.:.....h
+h..UU+UUU.:...............ll::::::.....h
+h....::::::....g.......................h
+hg...................................f.h
+h......................g...............h
+h......................................h
+hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh

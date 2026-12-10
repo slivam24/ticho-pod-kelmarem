@@ -62,8 +62,13 @@ func open() -> void:
 	_row(tr("STATS_ZONE") % roundi(Help.mining_zone() * 100), "zone")
 	_row(tr("STATS_CRAFT") % Hero.craft_level(), "craft")
 	UiList.header(list, tr("STATS_H_REP"))
-	_row(tr("STATS_REP_STAFF") % Reputation.staff, "staff")
-	_row(tr("STATS_REP_INMATES") % Reputation.inmates, "inmates")
+	if Village.chapter == 2:  # vesnice: průměr nahoře, pod ním zapnuté skupiny (docs: další plány 9.2)
+		_row(tr("STATS_REP_VILLAGE") % Reputation.average(), "village")
+		for who in Reputation.VILLAGE_ACTIVE:
+			_row(tr("STATS_REP_" + who.to_upper()) % Reputation.get(who), who)
+	else:
+		_row(tr("STATS_REP_STAFF") % Reputation.staff, "staff")
+		_row(tr("STATS_REP_INMATES") % Reputation.inmates, "inmates")
 	UiList.buttons(list)[0].grab_focus()
 
 
@@ -108,7 +113,7 @@ func describe(key: String) -> String:
 			var need: int = Hero.CRAFT_XP[Hero.craft_level()] if Hero.craft_level() < Hero.CRAFT_XP.size() else -1
 			from = [tr("SRC_CRAFT") % [Hero.craft_xp, need] if need > 0 else tr("SRC_CRAFT_MAX")]
 			does = tr("STATS_DO_CRAFT")
-		"staff", "inmates":
+		"staff", "inmates", "village", "mayor", "crafters", "merchants":
 			from = [tr("SRC_REP")]
 			does = tr("STATS_DO_" + key.to_upper())
 		_:  # vlastnost

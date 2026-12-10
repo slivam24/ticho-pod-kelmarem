@@ -22,6 +22,14 @@ Příběhové RPG v pixel artu, pohled shora, vizuálně blízké původním Pok
 - **Svět:** země Kelmar, věznice a důlní tábor Kamenná brána, Doly Zlomené žíly, vesnice Dolní Brod.
 - **Hrdina:** Tomáš Varn, šaman. Na začátku nemá duchy ani kouzla, jen Úder krumpáčem. Šamanem ho udělá předák Valek (úkoly Š1 až Š5). Proč: zvrat a postupné učení, hráč nedostane všechno první den. Později totem a elementálové.
 
+## Kapitola 2: vesnice (rozestavěná)
+
+- **Stav:** přechod a jádro vesnice (roadmapa-kapitola-2, K2-M1 a K2-M2). Mapa v mapa-vesnice, postavy a úkoly v pribeh-kapitola-2.
+- **Zkušební doba místo normy:** žádná norma ani části dne. Platba starostovi 5 zl denně (prvních 5 dní zdarma, jinak dluh a −1 denně), hlášení jednou za 3 dny (+2, zameškané −2). Konec zkušební doby: reputace 100 u starosty a hlavní úkoly.
+- **Reputace vesnice:** pět skupin (starosta, výrobci, obchodníci, kněžka, zemědělci), prostý průměr, zatím zapnuté tři. Charisma zesiluje zisky jako ve vězení. Ceny v obchodě podle obchodníků.
+- **Hájovna:** postel, truhla na 40 míst (materiály z ní platí na všech pracovištích a pro úkoly, nejdřív se bere z batohu), podložka, pracovní stůl. Ukládá se v ní.
+- **Jídlo:** v hostinci za 3 zl jednou denně (jako snídaně ve vězení), hlad a spánek platí dál.
+
 ## Ovládání, menu a ukládání
 
 - Pohyb po mřížce, klávesnice (šipky i WASD) a gamepad všude.
@@ -29,7 +37,7 @@ Příběhové RPG v pixel artu, pohled shora, vizuálně blízké původním Pok
 - **Popis předmětu má jednotnou šablonu:** Účinek, porovnání s nasazeným, kvalita a odolnost, krátký popis bez čísel. Čísla skládá hra z dat. Proč: čísla v textech by se rozcházela s daty.
 - **Texty se musí vejít:** test_text_fit měří v pixelech všechny obrazovky a texty. Proč: písmo je proporcionální, počet znaků nestačí.
 - **Interakce:** věci, se kterými jde něco dělat (pracoviště, postel, jídlo, podložka, ložiska, nálezy, šamanská místa), obkresluje slabý pulzující žlutý obrys přímo kolem jejich obrázku (uživatel: čtverce kazily dojem). Věc na zemi jde sebrat i z políčka, kde hrdina stojí, nebo ze sousedního. HUD ukazuje jen sledovaný úkol malým písmem a počet dalších, celý seznam na J (uživatel: úkoly překážely). Postavy mají vykřičník, když pro hráče něco mají. Když má předák Valek nový úkol, HUD to napíše prvním řádkem „Předák s tebou chce mluvit“ (uživatel 7. 12. 2026: nemuset ho chodit kontrolovat ráno i večer).
-- **Ukládání:** automaticky každé ráno, ručně jen v ubikaci (pauza). Jedna ranní a tři ruční pozice. Úvodní menu Pokračovat, Nová hra, Načíst, Konec. Ukládání kdykoli podle obtížnosti je [OTEVŘENÉ] (obtížnosti zatím nejsou).
+- **Ukládání:** automaticky každé ráno, ručně jen v ubikaci (pauza). Jedna ranní a tři ruční pozice. Úvodní menu Pokračovat, Nová hra (Kapitola 1, nebo Kapitola 2 s připraveným hrdinou), Načíst, Konec. V kapitole 2 se ručně ukládá v hájovně. Ukládání kdykoli podle obtížnosti je [OTEVŘENÉ] (obtížnosti zatím nejsou).
 
 ## Boj
 

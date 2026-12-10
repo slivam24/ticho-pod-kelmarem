@@ -6,6 +6,7 @@ signal closed
 const PAGES := ["END_1", "END_2", "END_3", "END_4", "END_CREDITS"]
 
 var page := 0
+var choice := ""  ## "chapter2" = pokračovat do kapitoly 2, "" = hrát dál ve vězení
 
 @onready var text: Label = $Text
 @onready var menu: HBoxContainer = $Menu
@@ -16,6 +17,7 @@ func _ready() -> void:
 
 
 func open() -> void:
+	choice = ""
 	Sound.music("ending")
 	page = 0
 	show()
@@ -28,6 +30,7 @@ func next() -> void:
 
 
 func keep_playing() -> void:
+	choice = ""
 	hide()
 	closed.emit()
 
@@ -41,6 +44,10 @@ func _show_page() -> void:
 	if page < PAGES.size() - 1:
 		_add(tr("END_NEXT"), next)
 	else:
+		_add(tr("END_CHAPTER2"), func():
+			choice = "chapter2"
+			hide()
+			closed.emit())
 		_add(tr("END_CONTINUE"), keep_playing)
 		_add(tr("END_QUIT"), func(): get_tree().quit())
 	menu.get_child(0).grab_focus()

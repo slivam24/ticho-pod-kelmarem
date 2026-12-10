@@ -1,0 +1,34 @@
+// Radnice 12×9 (kapitola 2): starosta u stolu, hlášení a úkoly. Vchod z jihu.
+scene: res://scenes/maps/radnice.tscn
+tileset: res://assets/ninja/tiles/interior.tres
+legend:
+# tile 4 look=pwall
+. tile 3 look=wood detail=70
+D deco bigdesk
+s deco bookshelf
+c deco cabinet
+k deco stove
+j deco firewood
+b deco seat
+R deco rug
+p deco plant
+w deco washstand
+l deco water
++ warp res://scenes/maps/vesnice.tscn 19,7
+at:
+5,2 node Starosta
+3,0 deco sconce
+4,0 deco window
+6,0 deco wallmap
+8,0 deco window
+9,0 deco keys
+map:
+############
+#ss...DDD.c#
+#.....DDD.p#
+#..RRR.....#
+#..RRR....k#
+#.........j#
+#bb.......w#
+#.........l#
+#####+######

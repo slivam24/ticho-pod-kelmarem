@@ -1,0 +1,26 @@
+// Obchod 10×8 (kapitola 2): Eliška Strnadová prodává a vykupuje. Vchod z jihu.
+scene: res://scenes/maps/obchod.tscn
+tileset: res://assets/ninja/tiles/interior.tres
+legend:
+# tile 4 look=pwall
+. tile 3 look=wood detail=70
+C deco counter mix
+s deco shelf
+a deco apples
+n deco crate_bread
+k deco sack
+b deco barrel
++ warp res://scenes/maps/vesnice.tscn 7,7
+at:
+4,2 node Eliska
+2,0 deco window
+6,0 deco window
+map:
+##########
+#sCCCC..s#
+#........#
+#........#
+#a......n#
+#b......k#
+#........#
+####+#####
