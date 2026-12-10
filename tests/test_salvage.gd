@@ -150,7 +150,7 @@ func _initialize() -> void:
 	root.get_node("Sound").result_full = true
 	ws.open("sewing")
 	ws.finish_craft("cloth_cap", 0.9)
-	check(ws.result.visible and ws.result_text.text.contains(tr("IT_CLOTH_CAP")) and ws.result_text.text.contains(tr("RES_XP") % 4), "plné okno po výrobě: " + ws.result_text.text)
+	check(ws.result.visible and ws.result_text.text.contains(tr("IT_CLOTH_CAP")) and ws.result_text.text.contains(tr("RES_XP") % [tr("SKILL_CRAFT"), 4]), "plné okno po výrobě: " + ws.result_text.text)
 	check(not ws.get_node("Scroll").visible, "okno stojí místo seznamu")
 	ws.close_result()
 	check(not ws.result.visible and ws.get_node("Scroll").visible, "Enter okno zavře")

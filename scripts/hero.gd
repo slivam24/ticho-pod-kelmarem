@@ -32,6 +32,7 @@ func reset(keep_gear := false) -> void:
 	xp = 0
 	mining_xp = 0
 	craft_xp = 0
+	craft_sub = {}
 	points = {}
 	temp = {}
 	_recompute()
@@ -123,7 +124,7 @@ func _recompute() -> void:
 
 
 func to_save() -> Dictionary:
-	return {"hp": c.hp, "energy": c.energy, "mana": c.mana, "xp": xp, "points": points, "loadout": c.abilities, "mining_xp": mining_xp, "craft_xp": craft_xp, "temp": temp, "unlocked": unlocked, "meditated": c.meditated, "casts": c.casts}
+	return {"hp": c.hp, "energy": c.energy, "mana": c.mana, "xp": xp, "points": points, "loadout": c.abilities, "mining_xp": mining_xp, "craft_xp": craft_xp, "craft_sub": craft_sub, "temp": temp, "unlocked": unlocked, "meditated": c.meditated, "casts": c.casts}
 
 
 ## null = starší uložená hra bez hrdiny (platí, hrdina začne s plnými zdroji).
@@ -149,6 +150,11 @@ func load_state(d) -> void:
 	xp = maxi(int(d.xp), 0)
 	mining_xp = maxi(int(d.get("mining_xp", 0)), 0)
 	craft_xp = maxi(int(d.get("craft_xp", 0)), 0)
+	var sub = d.get("craft_sub", {})
+	if sub is Dictionary:
+		for k in CRAFTS:
+			if sub.has(k):
+				craft_sub[k] = maxi(int(sub[k]), 0)
 	var p: Dictionary = d.get("points", {})
 	for stat in p:
 		points[stat] = maxi(int(p[stat]), 0)
@@ -243,11 +249,40 @@ var craft_xp := 0
 
 
 func craft_level() -> int:
+	return level_of(craft_xp)
+
+
+static func level_of(points_: int) -> int:
 	var lvl := 0
 	for need in CRAFT_XP:
-		if craft_xp >= need:
+		if points_ >= need:
 			lvl += 1
 	return lvl
+
+
+## Podkategorie Výroby od kapitoly 2 (docs: inventar-a-vyroba, Výroba v kapitole 2): podkategorie -> zkušenosti.
+## Prázdné = kapitola 1, jedna Výroba. Alchymie, Truhlařství a Kamenictví přibudou u učitelů (začnou od 1).
+const CRAFTS := ["tanning", "sewing", "smithing", "cooking"]
+var craft_sub := {}
+
+
+func sub_level(k: String) -> int:
+	return level_of(craft_sub.get(k, 0))
+
+
+## Plné zkušenosti podkategorii, polovina (nahoru) celkové Výrobě. Vrátí počet nových úrovní podkategorie.
+func add_sub_xp(k: String, amount: int) -> int:
+	var before := sub_level(k)
+	craft_sub[k] = craft_sub.get(k, 0) + maxi(amount, 0)
+	add_craft_xp(ceili(maxi(amount, 0) / 2.0))
+	return sub_level(k) - before
+
+
+## Přechod do kapitoly 2: každá podkategorie dostane dosavadní úroveň Výroby (od začátku úrovně), celková si nechá své zkušenosti.
+func split_crafts() -> void:
+	if craft_sub.is_empty():
+		for k in CRAFTS:
+			craft_sub[k] = CRAFT_XP[craft_level() - 1]
 
 
 ## Vrátí počet nových úrovní Výroby.

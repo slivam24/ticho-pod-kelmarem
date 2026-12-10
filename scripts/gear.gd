@@ -142,9 +142,19 @@ func working() -> Array[Dictionary]:
 func _sum(key: String) -> int:
 	var n := 0
 	for p in working():
-		var v: int = ItemData.ITEMS[p.id].get(key, 0)
-		n += v + (QUALITY[p.q - 1].bonus if v > 0 and key in ["def", "zone"] else 0)
+		n += value(p, ItemData.ITEMS[p.id].get(key, 0), key in ["def", "zone"])
 	return n
+
+
+## Číslo statistiky kusu po kvalitě: od Výborné +1 až +3 k Obraně a zóně, od kapitoly 2 Špatná −1 a Zmetek −2 ke všem číselným
+## statistikám kusu (docs: inventar-a-vyroba, Záporné efekty kvality). Kapitola 1 se nemění.
+static func value(p: Dictionary, base: int, main := false) -> int:
+	if base == 0 or p.is_empty():
+		return base
+	var q: int = p.q
+	if q <= 2 and not Hero.craft_sub.is_empty():
+		return base - (3 - q)
+	return base + (QUALITY[q - 1].bonus if base > 0 and main else 0)
 
 
 func defense() -> int:
@@ -181,7 +191,7 @@ func give_worn(id: String) -> void:
 func stat_points(stat: String) -> int:
 	var n := 0
 	for p in working():
-		n += ItemData.ITEMS[p.id].get("points", {}).get(stat, 0)
+		n += value(p, ItemData.ITEMS[p.id].get("points", {}).get(stat, 0))
 	return n
 
 

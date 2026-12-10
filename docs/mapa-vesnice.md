@@ -7,7 +7,7 @@ Stav: 10. 12. 2026, K2-M1 a K2-M2 (jádro vesnice). Mapy jsou text v `data/maps`
 - **Cesta** vede napříč vesnicí v řádku 12. Na západ k Kamenné bráně (odtud hrdina přichází, buňka 2,12), na východ k dolu (zatím zavřená keři a ukazatelem, otevře se v K2-M5 Okolí).
 - **Severní řada:** obchod (červená střecha, x 4 až 10), radnice (břidlice, x 16 až 23), hostinec (mech, x 28 až 35). Ke dveřím vedou cestičky z hlavní cesty.
 - **Náves** se studnou a lampami mezi radnicí a hostincem.
-- **Jižní řada:** hájovna hrdiny (došková střecha, jihozápadní kraj, x 3 až 8, rozhodnutí 9.9/2) a kovárna (tmavá střecha, x 25 až 31). K jejich dveřím se jde cestičkou kolem.
+- **Jižní řada:** hájovna hrdiny (došková střecha, jihozápadní kraj, x 3 až 8, rozhodnutí 9.9/2), koželužna a krejčovství (červená střecha, x 14 až 19, K2-M3) a kovárna (tmavá střecha, x 25 až 31). K jejich dveřím se jde cestičkou kolem.
 - Okraj tvoří keře, místo pro kostel, statky a bylinkářku je volné (K2-M6).
 - Grafika: dlaždice nádvoří z kapitoly 1 (`prison.tres`), zelenější dvůr jako tráva a dlažba jako cesta (rozhodl Claude, zatím; vlastní venkovská sada až s okolím).
 
@@ -17,9 +17,10 @@ Stav: 10. 12. 2026, K2-M1 a K2-M2 (jádro vesnice). Mapy jsou text v `data/maps`
 |---|---|---|
 | Hájovna | 10 × 8 | postel (spánek, ukládání hry), truhla (40 míst), meditační podložka, ohniště, pracovní stůl (pracoviště „bench“) |
 | Radnice | 12 × 9 | starosta Ambrož Kalina u stolu: hlášení, splacení dluhu, úkoly radnice |
-| Hostinec | 14 × 9 | hostinský Matěj Strnad, jídlo u pultu za 3 zlaťáky (jednou denně, jako snídaně ve vězení), zakázky |
+| Hostinec | 14 × 9 | hostinský Matěj Strnad, jídlo u pultu za 3 zlaťáky (jednou denně, jako snídaně ve vězení), pec (Vaření, denní vstup), zakázky |
 | Obchod | 10 × 8 | Eliška Strnadová prodává a vykupuje |
-| Kovárna | 12 × 9 | kovář Bořek, výheň, kovadlina a pracovní stůl (zatím zdarma, poplatek za dílnu až v K2-M3), zakázky |
+| Kovárna | 12 × 9 | kovář Bořek, výheň, kovadlina a pracovní stůl (denní vstup), zakázky |
+| Koželužna a krejčovství | 12 × 9 | káď a rám (Činění), šicí stůl (Šití), denní vstup. Zatím bez postavy. |
 
 ## Kdo kde stojí
 

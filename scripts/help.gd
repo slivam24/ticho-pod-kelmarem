@@ -127,21 +127,11 @@ static func effects(id: String, p := {}) -> PackedStringArray:
 	var it: Dictionary = ItemData.ITEMS[id]
 	var fx := PackedStringArray()
 	if it.kind == "gear":
-		var bonus: int = Gear.QUALITY[p.q - 1].bonus if not p.is_empty() else 0
-		if it.get("def", 0) > 0:
-			fx.append(_t("GEAR_DEF") % (it.def + bonus))
-		if it.get("zone", 0) > 0:
-			fx.append(_t("GEAR_ZONE") % (it.zone + bonus))
-		if it.get("mining", 0) > 0:
-			fx.append(_t("GEAR_MINING") % it.mining)
-		if it.get("strike", 0) > 0:
-			fx.append(_t("GEAR_STRIKE") % it.strike)
-		if it.get("energy", 0) > 0:
-			fx.append(_t("GEAR_ENERGY") % it.energy)
-		if it.get("mana", 0) > 0:
-			fx.append(_t("GEAR_MANA") % it.mana)
+		for key in ["def", "zone", "mining", "strike", "energy", "mana"]:  # číslo po kvalitě (Gear.value), záporné jen od kapitoly 2
+			if it.get(key, 0) > 0:
+				fx.append(_t("GEAR_" + key.to_upper()) % Gear.value(p, it[key], key in ["def", "zone"]))
 		for stat in it.get("points", {}):
-			fx.append(_t("GEAR_POINT") % [_t("STAT_" + stat.to_upper()), it.points[stat]])
+			fx.append(_t("GEAR_POINT") % [_t("STAT_" + stat.to_upper()), Gear.value(p, it.points[stat])])
 		if fx.is_empty():
 			fx.append(_t("ITEM_NO_EFFECT"))
 	elif it.kind == "consumable":

@@ -25,7 +25,7 @@ Po propuštění z Kamenné brány má hrdina zkušební dobu v Dolním Brodě, 
 | Starosta Ambrož Kalina | radnice | hlášení, dluh, úkoly radnice. Skrytý protivník kapitoly (vyslanec Hlubinné říše), hráč to nesmí poznat před finále. |
 | Hostinský Matěj Strnad | hostinec | jídlo za 3 zlaťáky, zakázky (obchodníci), první zmínka o Dorganovi |
 | Eliška Strnadová | obchod | Strnadova dcera, prodej a výkup |
-| Kovář Bořek | kovárna | výheň a kovadlina zdarma, zakázky (výrobci) |
+| Kovář Bořek | kovárna | výheň a kovadlina (denní vstup 4 zl, od 40 u výrobců zdarma), zakázky (výrobci) |
 
 Jména starosty, Elišky a kováře vymyslel Claude (zatím, lze změnit). Matěj Strnad je pracovní jméno z plánů.
 

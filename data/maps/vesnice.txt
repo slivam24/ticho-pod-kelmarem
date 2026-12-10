@@ -6,12 +6,13 @@ legend:
 . tile 1 look=yard detail=10
 : tile 3 look=floor
 + tile 3 look=floor
-// budovy (styl střechy): obchod červená, radnice břidlice, hostinec mech, hájovna došky, kovárna tmavá
+// budovy (styl střechy): obchod a koželužna červená, radnice břidlice, hostinec mech, hájovna došky, kovárna tmavá
 O building 0
 K building 1
 J building 2
 U building 3
 D building 4
+Z building 0
 W deco well
 h deco bush
 t deco tree
@@ -32,6 +33,7 @@ at:
 31,6 warp res://scenes/maps/hostinec.tscn 6,7
 5,19 warp res://scenes/maps/hajovna.tscn 4,6
 28,18 warp res://scenes/maps/kovarna.tscn 5,7
+16,19 warp res://scenes/maps/kozeluzna.tscn 5,7
 map:
 hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh
 h......................................h
@@ -46,14 +48,14 @@ h......:.....tt....:..WWL......:.......h
 h......:...........:.LWW.......:.......h
 hi.....:...........:...........:......ih
 :::::::::::::::::::::::::::::::::::::::h
-h.........:......................:.....h
-h.........:.eee..................:.....h
-h.f.......:..............DDDDDDD.:.....h
-h..UUUUUU.:..............DDDDDDD.:..tt.h
-h..UUUUUUf:...........f..DDDDDDD.:..tt.h
-h..UUUUUU.:..............DDD+DDD.:.....h
-h..UU+UUU.:...............ll::::::.....h
-h....::::::....g.......................h
+h.........:..........:...........:.....h
+h.........:.eee......:...........:.....h
+h.f.......:..........:...DDDDDDD.:.....h
+h..UUUUUU.:...ZZZZZZ.:...DDDDDDD.:..tt.h
+h..UUUUUUf:...ZZZZZZ.:f..DDDDDDD.:..tt.h
+h..UUUUUU.:...ZZZZZZ.:...DDD+DDD.:.....h
+h..UU+UUU.:...ZZ+ZZZ.:....ll::::::.....h
+h....::::::....g::::::.................h
 hg...................................f.h
 h......................g...............h
 h......................................h

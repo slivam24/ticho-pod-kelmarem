@@ -120,6 +120,21 @@ Dílna na jižní zdi nádvoří, vede ji Lubor Šik (stráže). Příběh a sto
 - **Dávky** šipkami ←/→: zpracování (cihla, drát, kůže, houby) 1 / 2 / 3 / 5 kusů na Výrobě 1 / 2 / 4 / 7, hotové kusy 1 / 1 / 2 / 3. Zpracování pod 80 % přesnosti dá poměrnou část, hotové kusy: každý další zúží okno o 10 %. Steak po jednom. Proč bez denního stropu: užší okno stačí jako hlídač (uživatel).
 - **Bonusy po kroku**, 5 % za bod vlastnosti, strop 30 %: Hladký krok (bez energie, Inteligence), Bez odpadu (vrátí surovinu, Obratnost), Dar ducha (+1 kus u zpracování, Moudrost), Mistrovské dílo (Normální → Dobrá při přesnosti od 95 %, Inteligence, 10 % + 5 % za bod).
 
+## Výroba v kapitole 2 (K2-M3, rozestavěná)
+
+Kapitola 1 se nemění. Od přechodu do vesnice platí:
+
+- **Řemesla (podkategorie):** Činění (káď a rám), Šití (šicí stůl), Kování (výheň a kovadlina), Vaření (pec), každé s úrovní 1 až 10 a stejnou tabulkou zkušeností. Recept patří řemeslu podle pracoviště. Alchymie, Truhlařství a Kamenictví přibudou u učitelů a začnou od 1. Odvar z hřibů a Svítivkový nálev jsou zatím ve Vaření, do Alchymie se přesunou s bylinkářkou.
+- **Převod:** při přechodu dostanou všechna čtyři řemesla úroveň Výroby z kapitoly 1 (zkušenosti od začátku úrovně). Celková Výroba si nechá své zkušenosti.
+- **Zkušenosti:** krok dá plné zkušenosti řemeslu a polovinu (nahoru) celkové Výrobě. Proč vlastní zkušenosti, ne průměr: celková neklesne, když hráč odemkne nový obor (uživatel 10. 12. 2026). Zmetek a Špatná dají jen 1 zkušenost, bez denního stropu.
+- **Co řídí co:** celková Výroba okno miniher a dávky (později strom voleb), řemeslo seznam receptů, obtížnost a strop kvality.
+- **Obtížnost:** recept jde zkusit až 6 úrovní nad řemeslem (víc je „příliš náročné“). Za každou úroveň nad se prahy kvality posunou o 5 % nahoru (Normální od 85 % při 1 nad, od 100 % při 4 nad). Od 4 nad úrovní výsledek Slabá a horší zničí suroviny (okno „Zkaženo“, +1 zkušenost). Recept ukáže řádek Obtížnost: o kolik je nad, nejlepší dosažitelnou kvalitu a hranici Zmetku.
+- **Strop kvality:** Dobrá (Mistrovské dílo) až od úrovně řemesla 6. Vyšší stupně až s vylepšenými pracovišti.
+- **Záporné efekty kvality:** Špatná −1, Zmetek −2 ke všem číselným statistikám kusu (Obrana, zóna, energie, mana, vlastnosti). Popis a porovnání ukazují výsledné číslo. Platí i pro kusy vyrobené v kapitole 1.
+- **Pracoviště ve vesnici:** kovárna (výheň, kovadlina, stůl), koželužna a krejčovství (káď a rám, šicí stůl), pec v hostinci, pracovní stůl v hájovně (opravy, zakázky). **Denní vstup** do cizí dílny 4 zl jednou za den za místo, o 1 zl míň za každých 10 u výrobců, od 40 zdarma, při záporné reputaci zavřeno. Hájovna zdarma. Placení dřevem a vstup zdarma za zakázku přibudou s dřevem (K2-M5).
+- **Truhla v hájovně** (40 míst): materiály z ní platí na všech pracovištích a pro úkoly, nejdřív se bere z batohu. Zatím bez kusů vybavení a bez prodeje z truhly.
+- **Statistiky:** obrazovka Staty ukazuje celkovou Výrobu a pod ní řemesla, dílna v nadpisu úroveň řemesla pracoviště.
+
 ## Prodej a zakázky
 
 - **Prodej** (uživatel: ano, ale levně): Grim vykoupí hotové kusy za 50 % hodnoty × kvalita (Zmetek 25 %, Špatná 50 %, Slabá 75 %, Normální 100 %, Dobrá 125 %) × stav odolnosti, Charisma +3 % za bod. Polotovary a kořist ne. Hodnota kusu = 2 × hodnota surovin z receptu (uživatel 9. 12. 2026): hadr 1, vyčiněná kůže 4, drát 1,5 (cihla = 3 rudy po 1 zl, 2 dráty). Vychází: čapka 8, hadrové rukavice 6, boty 24, kožené rukavice 16, přilba 24, vesta 40, Pevná vesta 54, každý prsten 12. Proč kůže 4: tak už sedí přilba a Pevná vesta (Claude). Proč levně: prodej je nouzová cesta, vydělává se na zakázkách.

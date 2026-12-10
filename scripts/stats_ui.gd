@@ -61,6 +61,8 @@ func open() -> void:
 	_row(tr("STATS_MINING") % (Hero.mining_level() + Gear.mining_bonus()), "mining")
 	_row(tr("STATS_ZONE") % roundi(Help.mining_zone() * 100), "zone")
 	_row(tr("STATS_CRAFT") % Hero.craft_level(), "craft")
+	for k in Hero.craft_sub:  # kapitola 2: řemesla pod celkovou Výrobou
+		_row(tr("STATS_SUB") % [tr("CRAFT_SUB_" + k.to_upper()), Hero.sub_level(k)], "sub_" + k)
 	UiList.header(list, tr("STATS_H_REP"))
 	if Village.chapter == 2:  # vesnice: průměr nahoře, pod ním zapnuté skupiny (docs: další plány 9.2)
 		_row(tr("STATS_REP_VILLAGE") % Reputation.average(), "village")
@@ -112,7 +114,12 @@ func describe(key: String) -> String:
 		"craft":
 			var need: int = Hero.CRAFT_XP[Hero.craft_level()] if Hero.craft_level() < Hero.CRAFT_XP.size() else -1
 			from = [tr("SRC_CRAFT") % [Hero.craft_xp, need] if need > 0 else tr("SRC_CRAFT_MAX")]
-			does = tr("STATS_DO_CRAFT")
+			does = tr("STATS_DO_CRAFT" if Hero.craft_sub.is_empty() else "STATS_DO_CRAFT_K2")
+		"sub_tanning", "sub_sewing", "sub_smithing", "sub_cooking":
+			var k := key.trim_prefix("sub_")
+			var need: int = Hero.CRAFT_XP[Hero.sub_level(k)] if Hero.sub_level(k) < Hero.CRAFT_XP.size() else -1
+			from = [tr("SRC_CRAFT") % [Hero.craft_sub[k], need] if need > 0 else tr("SRC_CRAFT_MAX")]
+			does = tr("STATS_DO_SUB")
 		"staff", "inmates", "village", "mayor", "crafters", "merchants":
 			from = [tr("SRC_REP")]
 			does = tr("STATS_DO_" + key.to_upper())

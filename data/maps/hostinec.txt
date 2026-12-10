@@ -1,4 +1,4 @@
-// Hostinec 14×9 (kapitola 2): hostinský Strnad, jídlo za zlaťáky, stoly. Vchod z jihu.
+// Hostinec 14×9 (kapitola 2): hostinský Strnad, jídlo za zlaťáky, pec (Vaření, denní vstup), stoly. Vchod z jihu.
 scene: res://scenes/maps/hostinec.tscn
 tileset: res://assets/ninja/tiles/interior.tres
 legend:
@@ -13,17 +13,19 @@ B deco bench2
 b deco barrel
 n deco crate_bread
 a deco apples
+O deco oven
 + warp res://scenes/maps/vesnice.tscn 31,7
 at:
 3,2 node Strnad
 8,1 node Food
+10,1 station oven 2,1
 2,0 deco shelf
 5,0 deco window
 9,0 deco sconce
 11,0 deco window
 map:
 ##############
-#kwCCCCC....b#
+#kwCCCCC..OOb#
 #............#
 #............#
 #.BBBB..BBBB.#

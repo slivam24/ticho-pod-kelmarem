@@ -232,7 +232,7 @@ func _initialize() -> void:
 			tr("RES_STATS") % [", ".join(ws.Help.effects("sturdy_vest", vest)), 63, 63],
 			tr("RES_USED") % (ws.items_text({"tanned_leather": 17, "copper_wire": 6}) + ", " + tr("RES_ENERGY") % 1),
 			tr("CRAFT_BONUS_SMOOTH_DONE"), tr("CRAFT_BONUS_NO_WASTE_DONE") % tr("IT_TANNED_LEATHER"), tr("CRAFT_BONUS_MASTER_DONE"),
-			tr("RES_XP") % 36 + " " + tr("RES_LEVEL") % 10]), "")
+			tr("RES_XP") % [tr("CRAFT_SUB_SMITHING"), 36] + " " + tr("RES_LEVEL") % 10]), "")
 	await process_frame
 	check_fit(ws, "okno výsledku: výroba")
 	ws.close_result()
@@ -277,6 +277,13 @@ func _initialize() -> void:
 	main.hud.refresh()
 	await process_frame
 	check_fit(main.hud, "HUD kapitoly 2")
+	root.get_node("Hero").split_crafts()  # řemesla: Kování 1 a Šití 1 ukážou obtížnost receptů nad úrovní
+	root.get_node("Hero").craft_sub["smithing"] = 0
+	root.get_node("Hero").craft_sub["sewing"] = 0
+	for st in ["anvil", "sewing", "oven"]:
+		main.workshop_ui.open(st)
+		await sweep(main.workshop_ui, "dílna kapitoly 2 " + st)
+		main.workshop_ui.hide()
 	main.stats_ui.open()
 	await sweep(main.stats_ui, "staty kapitoly 2")
 	main.stats_ui.hide()
@@ -290,6 +297,7 @@ func _initialize() -> void:
 	await sweep(main.chest_ui, "truhla")
 	main.chest_ui.hide()
 	village.reset()
+	root.get_node("Hero").craft_sub = {}
 	main.ending.open()
 	for _p in main.ending.PAGES.size():
 		main.ending.next()

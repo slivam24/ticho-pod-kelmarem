@@ -36,9 +36,9 @@ const EVENTS := {"cloth_cap": "craft_cap", "smelt": "craft_brick", "leather_glov
 const MIN_QUALITY_EVENT := 3  ## Slabá
 
 
-## Kvalita 1 až 4 z přesnosti 0 až 1 (docs: Kvalita, výsledek minihry).
-func quality_of(accuracy: float) -> int:
-	var pct := accuracy * 100.0
+## Kvalita 1 až 4 z přesnosti 0 až 1 (docs: Kvalita, výsledek minihry). gap = o kolik je recept nad úrovní (kapitola 2): prahy o 5 % výš za bod.
+func quality_of(accuracy: float, gap_ := 0) -> int:
+	var pct := accuracy * 100.0 - GAP_STEP * gap_
 	if pct < 30.0:
 		return 1
 	if pct < 55.0:
@@ -58,6 +58,32 @@ const MASTER_BASE := 0.10  ## Mistrovské dílo: 10 % + 5 % za bod Inteligence, 
 const MASTER_ACC := 0.95
 
 var rng := RandomNumberGenerator.new()
+
+## Kapitola 2 (docs: inventar-a-vyroba, Výroba v kapitole 2): recept patří podkategorii podle pracoviště a jde zkusit až 6 úrovní nad ní.
+const SUB := {"tanning": "tanning", "sewing": "sewing", "forge": "smithing", "anvil": "smithing", "oven": "cooking"}
+const GAP_STEP := 5.0  ## procent za úroveň nad podkategorií
+const GAP_MAX := 6
+const GAP_RUIN := 4  ## od tolika nad úrovní výsledek Slabá a horší zničí suroviny
+const GOOD_LEVEL := 6  ## Dobrá (Mistrovské dílo) od úrovně podkategorie 6 (docs: další plány 6.6)
+
+
+func sub_of(id: String) -> String:
+	return SUB[station(id)]
+
+
+## Úroveň, podle které se recept posuzuje: podkategorie v kapitole 2, jinak celková Výroba.
+func level_for(id: String) -> int:
+	return Hero.craft_level() if Hero.craft_sub.is_empty() else Hero.sub_level(sub_of(id))
+
+
+## O kolik je recept nad úrovní (0 v kapitole 1, tam je úroveň tvrdá podmínka).
+func gap(id: String) -> int:
+	return 0 if Hero.craft_sub.is_empty() else maxi(0, RECIPES[id].level - level_for(id))
+
+
+## Recept je v seznamu: v kapitole 1 od své úrovně, v kapitole 2 nejvýš 6 nad podkategorií.
+func listed(id: String) -> bool:
+	return Hero.craft_level() >= RECIPES[id].level if Hero.craft_sub.is_empty() else gap(id) <= GAP_MAX
 
 
 ## Pracoviště v dílně (docs: inventar-a-vyroba, Dílna a pracoviště): káď a rám, šicí stůl, výheň, kovadlina, pec.
@@ -80,7 +106,7 @@ func station(id: String) -> String:
 ## Kde řetězec pokračuje po výrobě předmětu (vydělaná kůže → šicí stůl, cihla → kovadlina), "" když nikde.
 func next_station(item: String) -> String:
 	for id in RECIPES:
-		if RECIPES[id]["in"].has(item) and Hero.craft_level() >= RECIPES[id].level:
+		if RECIPES[id]["in"].has(item) and level_for(id) >= RECIPES[id].level:
 			return station(id)
 	return ""
 
@@ -141,8 +167,8 @@ static func batch_success(count: int, accuracy: float) -> int:
 ## "" = jde začít, jinak klíč textu s důvodem.
 func missing(id: String, count := 1) -> String:
 	var r: Dictionary = RECIPES[id]
-	if Hero.craft_level() < r.level:
-		return "CRAFT_NEED_LEVEL"
+	if not listed(id):
+		return "CRAFT_NEED_LEVEL" if Hero.craft_sub.is_empty() else "CRAFT_TOO_HARD"
 	for item in r["in"]:
 		if have(item) < r["in"][item] * count:
 			return "CRAFT_NEED_ITEMS"
@@ -171,10 +197,18 @@ func finish(id: String, accuracy: float, count := 1) -> Dictionary:
 		used[item] = ins[item] * made
 		Village.take(_any(item) if item == "rat_steak" else item, used[item])
 	Hero.c.energy -= ENERGY
-	var q := quality_of(accuracy)
-	var xp0 := Hero.craft_xp
-	var lvl0 := Hero.craft_level()
+	var q := quality_of(accuracy, gap(id))
+	var xp0: int = Hero.craft_sub.get(sub_of(id), Hero.craft_xp) if not Hero.craft_sub.is_empty() else Hero.craft_xp
+	var lvl0 := level_for(id)
 	var out := {"quality": q, "count": made, "wanted": count, "accuracy": accuracy, "bonus": [], "used": used, "energy": ENERGY, "pieces": []}
+	if gap(id) >= GAP_RUIN and q <= 3:  # příliš náročný recept: suroviny přijdou vniveč (rozhodl uživatel 10. 12. 2026)
+		_xp(id, 1)
+		out.ruined = true
+		out.item = r.piece if r.has("piece") else r.get("food_out", r.get("out", {"rat_steak_1": 1}).keys()[0])
+		out.count = 0
+		out.xp = 1
+		out.level = level_for(id) if level_for(id) > lvl0 else 0
+		return out
 	if rng.randf() < bonus_chance("int"):  # Hladký krok
 		Hero.c.energy += ENERGY
 		out.energy = 0
@@ -188,9 +222,9 @@ func finish(id: String, accuracy: float, count := 1) -> Dictionary:
 	if r.has("food"):
 		out.item = r.get("food_out", "rat_steak_%d" % q)
 		Inventory.add(out.item)
-		Hero.add_craft_xp(2)
+		_xp(id, 2)
 	elif r.has("piece"):
-		if q == Gear.NORMAL and accuracy >= MASTER_ACC and rng.randf() < master_chance():  # Mistrovské dílo
+		if q == Gear.NORMAL and accuracy >= MASTER_ACC and (Hero.craft_sub.is_empty() or level_for(id) >= GOOD_LEVEL) and rng.randf() < master_chance():  # Mistrovské dílo
 			q += 1
 			out.quality = q
 			out.bonus.append(tr("CRAFT_BONUS_MASTER_DONE"))
@@ -200,7 +234,7 @@ func finish(id: String, accuracy: float, count := 1) -> Dictionary:
 				src[back] -= 1
 			if Gear.add_piece(r.piece, q, src):
 				out.pieces.append(Gear.owned[-1].uid)
-		Hero.add_craft_xp((3 + r.level + (1 if q > Gear.NORMAL else 0)) * made)  # Dobrá: +1 zk. navíc (stopa V)
+		_xp(id, 1 if q <= 2 and not Hero.craft_sub.is_empty() else (3 + r.level + (1 if q > Gear.NORMAL else 0)) * made)  # Dobrá: +1 zk. navíc (stopa V), od kapitoly 2 Zmetek a Špatná 1
 		out.item = r.piece
 	else:
 		var extra := 1 if rng.randf() < bonus_chance("mdr") else 0  # Dar ducha
@@ -208,13 +242,21 @@ func finish(id: String, accuracy: float, count := 1) -> Dictionary:
 			Inventory.add(item, r.out[item] * made + extra)
 		if extra:
 			out.bonus.append(tr("CRAFT_BONUS_SPIRIT_DONE"))
-		Hero.add_craft_xp(made)
+		_xp(id, made)
 		out.item = r.out.keys()[0]
 	if EVENTS.has(id) and q >= MIN_QUALITY_EVENT:
 		Quests.report(EVENTS[id])
-	out.xp = Hero.craft_xp - xp0
-	out.level = Hero.craft_level() if Hero.craft_level() > lvl0 else 0
+	out.xp = (Hero.craft_sub.get(sub_of(id), 0) if not Hero.craft_sub.is_empty() else Hero.craft_xp) - xp0
+	out.level = level_for(id) if level_for(id) > lvl0 else 0
 	return out
+
+
+## Zkušenosti za krok: kapitola 1 celé Výrobě, kapitola 2 podkategorii (a polovinu celkové).
+func _xp(id: String, n: int) -> void:
+	if Hero.craft_sub.is_empty():
+		Hero.add_craft_xp(n)
+	else:
+		Hero.add_sub_xp(sub_of(id), n)
 
 
 ## Suroviny receptu se skutečnými předměty: „jakýkoli steak“ je ten nejhorší, který hráč má.

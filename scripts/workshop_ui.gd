@@ -105,6 +105,12 @@ func open(station_ := "lubor") -> void:
 	detail.text = tr("STATION_%s_WELCOME" % station.to_upper())
 
 
+## Jméno dovednosti pracoviště: Výroba v kapitole 1, podkategorie (Kování, Šití…) v kapitole 2.
+func skill_name(id := "") -> String:
+	var st: String = Craft.station(id) if id else station
+	return tr("CRAFT_SUB_" + Craft.SUB[st].to_upper()) if not Hero.craft_sub.is_empty() and Craft.SUB.has(st) else tr("SKILL_CRAFT")
+
+
 func _station_name() -> String:
 	return tr("NPC_LUBOR") if station == "lubor" else tr("STATION_" + station.to_upper())
 
@@ -226,7 +232,8 @@ func _unhandled_input(event: InputEvent) -> void:
 func _refresh() -> void:
 	var index := UiList.buttons(list).find(get_viewport().gui_get_focus_owner())
 	var scroll_value: int = $Scroll.scroll_vertical
-	title.text = tr("WORKSHOP_TITLE") % [_station_name(), Inventory.gold, Hero.craft_level(), Hero.craft_xp]
+	var sub: String = Craft.SUB.get(station, "") if not Hero.craft_sub.is_empty() else ""  # kapitola 2: úroveň podkategorie pracoviště
+	title.text = tr("WORKSHOP_TITLE") % [_station_name(), Inventory.gold, skill_name(), Hero.sub_level(sub) if sub else Hero.craft_level(), Hero.craft_sub.get(sub, 0) if sub else Hero.craft_xp]
 	UiList.clear(list)
 	match station:
 		"lubor":
@@ -293,7 +300,7 @@ func deliver_order(id: String) -> bool:
 
 ## Recepty tohoto pracoviště, seskupené podle toho, co vyrobí.
 func _recipes() -> void:
-	var recipes := Craft.RECIPES.keys().filter(func(id): return Hero.craft_level() >= Craft.RECIPES[id].level and Craft.station(id) == station)
+	var recipes := Craft.RECIPES.keys().filter(func(id): return Craft.listed(id) and Craft.station(id) == station)
 	var last := ""
 	for g in ItemData.GROUPS:
 		for id in recipes.filter(func(r): return ItemData.group(_output(r)) == g):
@@ -308,7 +315,7 @@ func _recipes() -> void:
 				ins.append("%d× %s (%d)" % [real[item] * n, tr("ANY_STEAK") if item.begins_with("rat_steak") and r["in"].has("rat_steak") else tr(ItemData.ITEMS[item].name), Craft.have("rat_steak" if item.begins_with("rat_steak") and r["in"].has("rat_steak") else item)])
 			var nm: String = tr(ItemData.ITEMS[r.piece].name) if r.has("piece") else tr(id.to_upper() + "_NAME")
 			var info: String = tr("CRAFT_NEEDS") % ", ".join(ins) + "
-" + (tr(Craft.missing(id)) if Craft.missing(id) != "" else _batch_text(id, n))
+" + (tr(Craft.missing(id)) if Craft.missing(id) != "" else _batch_text(id, n)) + gap_text(id)
 			var b := _add(nm + (" ×%d" % n if n > 1 else ""), craft.bind(id), info, _output(id), Craft.missing(id) != "")
 			b.set_meta("recipe", id)
 
@@ -317,6 +324,17 @@ func _lesson() -> void:
 	if lesson_cap() > 0:
 		UiList.header(list, tr("WORKSHOP_H_LESSON"))
 		_add(tr("WORKSHOP_LESSON") % [LESSON_PRICE, lesson_xp()], lesson, tr(lesson_missing()) if lesson_missing() != "" else tr("WORKSHOP_LESSON_DESC") % lesson_cap(), "")
+
+
+## Řádek obtížnosti u receptu nad úrovní (kapitola 2, docs: inventar-a-vyroba): nejlepší dosažitelná kvalita a hranice Zmetku.
+func gap_text(id: String) -> String:
+	var g := Craft.gap(id)
+	if g == 0:
+		return ""
+	var best := Gear.NORMAL if 80.0 + Craft.GAP_STEP * g <= 100.0 else 3
+	var line := "
+" + tr("CRAFT_GAP") % [g, tr(Gear.QUALITY[best - 1].name), roundi(29 + Craft.GAP_STEP * g)]
+	return line + (" " + tr("CRAFT_GAP_RUIN") if g >= Craft.GAP_RUIN else "")
 
 
 ## Náhled dávky a šance bonusů: "Dávka 2 z 3 (←/→): 2× Kůže, 1 energie".
@@ -383,11 +401,15 @@ func finish_craft(id: String, acc: float, n := 1) -> void:
 	_refresh()
 	if res.is_empty():
 		return
+	if res.get("ruined"):
+		var why := tr("CRAFT_RUINED") % skill_name(id)
+		show_result(tr("RES_TITLE_RUINED"), PackedStringArray([why, tr("RES_ACC") % roundi(acc * 100.0), tr("RES_USED") % (items_text(res.used) + ", " + tr("RES_ENERGY") % res.energy)]), why)
+		return
 	var r: Dictionary = Craft.RECIPES[id]
 	var amount: int = res.count * r.get("out", {}).get(res.item, 1)
 	var name: String = tr(ItemData.ITEMS[res.item].name)
 	var pct := roundi(acc * 100.0)
-	var short := PackedStringArray([tr("CRAFT_DONE") % [amount, name, tr(Gear.QUALITY[res.quality - 1].name), res.xp]])
+	var short := PackedStringArray([tr("CRAFT_DONE") % [amount, name, tr(Gear.QUALITY[res.quality - 1].name), skill_name(id), res.xp]])
 	if res.count < n:
 		short.append(tr("CRAFT_BATCH_PART") % [res.count, n])
 	short.append_array(res.bonus)
@@ -403,7 +425,7 @@ func finish_craft(id: String, acc: float, n := 1) -> void:
 		lines.append(", ".join(Help.effects(res.item)))
 	lines.append(tr("RES_USED") % (items_text(res.used) + ", " + tr("RES_ENERGY") % res.energy))
 	lines.append_array(res.bonus)
-	lines.append(tr("RES_XP") % res.xp + (" " + tr("RES_LEVEL") % res.level if res.level > 0 else ""))
+	lines.append(tr("RES_XP") % [skill_name(id), res.xp] + (" " + tr("RES_LEVEL") % res.level if res.level > 0 else ""))
 	crafted.emit(res.item)
 	show_result(tr("RES_TITLE_CRAFT"), lines, "\n".join(short))
 

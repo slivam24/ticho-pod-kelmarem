@@ -1137,9 +1137,32 @@ func open_station(spot: Spot) -> void:
 	if craft_next == spot.station:
 		craft_next = ""
 	player.busy = true
+	if not await _station_fee():
+		player.busy = false
+		return
 	workshop_ui.open(spot.station)
 	await workshop_ui.closed
 	player.busy = false
+
+
+## Denní vstup do cizí dílny v kapitole 2. True = smí pracovat.
+func _station_fee() -> bool:
+	var place := map.scene_file_path.get_file().get_basename()
+	match Village.fee_state(place):
+		"closed":
+			dialog.start("", PackedStringArray(["FEE_CLOSED"]))
+			await dialog.finished
+			return false
+		"pay":
+			dialog.start("", PackedStringArray([tr("FEE_ASK") % Village.fee()]), PackedStringArray([tr("FEE_PAY") % Village.fee(), "FEE_LEAVE"]))
+			if await dialog.chosen != 0:
+				return false
+			if not Village.pay_fee(place):
+				dialog.start("", PackedStringArray(["FEE_NO_GOLD"]))
+				await dialog.finished
+				return false
+			Sound.sfx("coin")
+	return true
 
 
 ## Rychlý lektvar mimo boj (1, 2, 3 nebo L3 / R3). V boji ho řeší obrazovka boje.

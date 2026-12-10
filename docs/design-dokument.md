@@ -29,6 +29,7 @@ Příběhové RPG v pixel artu, pohled shora, vizuálně blízké původním Pok
 - **Reputace vesnice:** pět skupin (starosta, výrobci, obchodníci, kněžka, zemědělci), prostý průměr, zatím zapnuté tři. Charisma zesiluje zisky jako ve vězení. Ceny v obchodě podle obchodníků.
 - **Hájovna:** postel, truhla na 40 míst (materiály z ní platí na všech pracovištích a pro úkoly, nejdřív se bere z batohu), podložka, pracovní stůl. Ukládá se v ní.
 - **Jídlo:** v hostinci za 3 zl jednou denně (jako snídaně ve vězení), hlad a spánek platí dál.
+- **Výroba po řemeslech:** Činění, Šití, Kování a Vaření s vlastní úrovní, celková Výroba z poloviny jejich zkušeností, recepty až 6 nad úrovní s přísnějšími prahy, záporné efekty Špatné a Zmetku, denní vstup do cizích dílen (inventar-a-vyroba, Výroba v kapitole 2).
 
 ## Ovládání, menu a ukládání
 

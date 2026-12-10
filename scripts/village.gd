@@ -40,12 +40,14 @@ func reset() -> void:
 	window_start = 0
 	reported = false
 	start_day = 0
+	fee_paid = {}
 	changed.emit()
 
 
 ## Přechod do kapitoly 2: úkolové věci z vězení zmizí, reputace vesnice od nuly, zakázky z vězení skončí.
 func start_chapter2() -> void:
 	chapter = 2
+	Hero.split_crafts()
 	for id in Inventory.items.keys():
 		if ItemData.ITEMS[id].kind == "quest":
 			Inventory.items.erase(id)
@@ -193,8 +195,38 @@ func fetch(id: String, amount: int) -> bool:
 	return true
 
 
+## Denní vstup do cizí dílny (docs: inventar-a-vyroba, Výroba v kapitole 2): jednou za den za místo, 4 zl, o 1 zl míň za každých
+## 10 u výrobců, zdarma od 40, při záporné reputaci zavřeno. Hájovna je zdarma.
+## shortcut: platí se jen zlaťáky, 3 dřeva a vstup zdarma za zakázku přibudou s dřevem (K2-M5).
+const FEE := 4
+const FEE_PLACES := ["kovarna", "kozeluzna", "hostinec"]
+var fee_paid := {}  ## místo -> den zaplacení
+
+
+func fee() -> int:
+	return maxi(0, FEE - Reputation.crafters / 10)
+
+
+## "" = smí dovnitř k pracovišti, "pay" = musí zaplatit, "closed" = zavřeno.
+func fee_state(place: String) -> String:
+	if chapter != 2 or not place in FEE_PLACES:
+		return ""
+	if Reputation.crafters < 0:
+		return "closed"
+	return "" if fee() == 0 or fee_paid.get(place, -1) == Day.day else "pay"
+
+
+func pay_fee(place: String) -> bool:
+	if Inventory.gold < fee():
+		return false
+	Inventory.gold -= fee()
+	fee_paid[place] = Day.day
+	Inventory.changed.emit()
+	return true
+
+
 func to_save() -> Dictionary:
-	return {"chapter": chapter, "chest": chest, "debt": debt, "tax_from": tax_from, "window_start": window_start, "reported": reported, "start_day": start_day}
+	return {"chapter": chapter, "chest": chest, "debt": debt, "tax_from": tax_from, "window_start": window_start, "reported": reported, "start_day": start_day, "fee_paid": fee_paid}
 
 
 ## null = uložená hra z doby před kapitolou 2.
@@ -215,4 +247,9 @@ func load_state(d) -> void:
 	window_start = int(d.get("window_start", 0))
 	reported = d.get("reported", false) == true
 	start_day = int(d.get("start_day", 0))
+	var fp = d.get("fee_paid", {})
+	if fp is Dictionary:
+		for place in fp:
+			if place in FEE_PLACES:
+				fee_paid[place] = int(fp[place])
 	changed.emit()

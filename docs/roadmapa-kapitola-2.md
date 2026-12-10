@@ -24,7 +24,7 @@ Cíle kapitoly (9.7): reputace 100 u starosty (konec zkušební doby), šamansk�
 - **Hotovo:** starosta (hlášení, splacení dluhu, úkoly Střecha hájovny a Rumpál na návsi, každý +10), denní platba a dluh, HUD s hlášením a dluhem, reputace pěti skupin v datech a tři na obrazovce Staty (průměr nahoře), obchod Elišky (suroviny, +1 u obchodníků za 20 zl obratu, nejvýš +2 denně, ceny podle obchodníků), hostinec (jídlo za 3 zl jednou denně), kovárna (výheň, kovadlina, pracovní stůl zdarma), zakázky kováře (výrobci) a Strnada (obchodníci).
 - **Zbývá:** víc úkolů radnice (cíl 4 až 5 po +10), hlavní úkoly výrobců a obchodníků, drby v hostinci, rozvrh postav. Zdroje reputace jsou podle návrhu 9.10, čísla doladit hraním.
 
-## K2-M3 Výroba
+## K2-M3 Výroba (první část ve hře)
 
 Podkategorie (Činění, Šití, Kování, Vaření, Alchymie, Truhlařství, Kamenictví, 7.1 až 7.3), pracoviště po vesnici a nářadí (7.9), sekyra a kácení jako samostatná úroveň (7.12), kategorie a statistiky předmětů (6).
 - **Rozhodnuto:**
@@ -34,6 +34,8 @@ Podkategorie (Činění, Šití, Kování, Vaření, Alchymie, Truhlařství, Ka
   - Recepty mají tři sloty materiálu (hlavní, výztuž, ozdoba). Strop kvality jen podle úrovně a pracoviště. Názvy tierů zůstávají.
   - Recept nad úrovní: prahy +5 % za bod rozdílu, Slabá od 4 nad úrovní zničí suroviny.
   - Denní vstup do dílny 4 zl nebo 3 dřeva, zdarma od 40 u výrobců. Krumpáče a sekery nezničitelné. Truhlařství učí kovář. Šamanská hůl až v kapitole 3.
+- **Hotovo (10. 12. 2026):** řemesla Činění, Šití, Kování a Vaření s převodem z kapitoly 1, zkušenosti řemeslu a polovina celkové Výrobě, obtížnost receptů nad úrovní a zkažené suroviny, Dobrá od úrovně řemesla 6, záporné efekty kvality, koželužna a krejčovství, pec v hostinci, denní vstup za zlaťáky, řemesla na obrazovce Staty. Pravidla v inventar-a-vyroba (Výroba v kapitole 2).
+- **Zbývá:** tři sloty materiálu v receptech a nové tiery (bronz, silná kůže, plátno), Alchymie, Truhlařství a Kamenictví u učitelů, nářadí, krb v hájovně, sekyra a Kácení (s lesem v K2-M5), placení dřevem, oprava se zkušenostmi řemesla, strom voleb Výroby.
 - **Rozhodnuto (uživatel 10. 12. 2026):** Zmetek a Špatná bez denního stropu zkušeností, hodnota kusu = 2 × cena všech surovin (třetí slot se přičte), pracovní stůl v hájovně bez poplatku.
 
 ## K2-M4 Šaman

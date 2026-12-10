@@ -57,8 +57,62 @@ func _initialize() -> void:
 	check(rep.mayor == 0 and rep.merchants == 0 and rep.staff == 60, "reputace vesnice od nuly, vězeňská zůstává")
 	check(inv.count("package") == 0 and inv.count("seal_fragment") == 0, "úkolové věci z vězení nejsou")
 
+	# Výroba po podkategoriích (K2-M3): převod z Výroby 5, obtížnost nad úrovní, zkažené suroviny, záporné efekty kvality
+	var craft = root.get_node("Craft")
+	var gear = root.get_node("Gear")
+	check(hero.craft_sub.size() == 4 and hero.sub_level("smithing") == 5 and hero.sub_level("cooking") == 5 and hero.craft_level() == 5, "řemesla převzala Výrobu 5: " + str(hero.craft_sub))
+	hero.craft_sub["smithing"] = hero.CRAFT_XP[1]  # Kování 2
+	check(craft.gap("ring_cha") == 6 and craft.listed("ring_cha") and craft.missing("ring_cha") != "CRAFT_TOO_HARD", "prsten Charismy 6 nad Kováním 2 jde zkusit")
+	hero.craft_sub["smithing"] = 0  # Kování 1
+	check(craft.missing("ring_cha") == "CRAFT_TOO_HARD" and not craft.listed("ring_cha"), "7 nad úrovní už ne")
+	check(craft.quality_of(0.9, 2) == 4 and craft.quality_of(0.84, 1) == 3 and craft.quality_of(0.84) == 4, "prahy o 5 % výš za úroveň")
+	hero.craft_sub["smithing"] = hero.CRAFT_XP[1]
+	inv.add("copper_wire", 4, true)
+	var wire: int = inv.count("copper_wire")
+	var overall: int = hero.craft_xp
+	var res: Dictionary = craft.finish("ring_int", 0.7)  # 5 nad úrovní, Slabá
+	check(res.get("ruined", false) and inv.count("copper_wire") == wire - 4 and hero.craft_sub.smithing == hero.CRAFT_XP[1] + 1, "od 4 nad úrovní Slabá zničí suroviny, +1 zk.: " + str(res))
+	check(hero.craft_xp == overall + 1, "celková Výroba dostane polovinu (nahoru)")
+	inv.add("copper_brick", 2, true)
+	var sew0: int = hero.craft_sub.sewing
+	res = craft.finish("draw", 1.0)
+	check(not res.get("ruined", false) and res.xp >= 1 and hero.craft_sub.sewing == sew0, "drát: zkušenosti jen Kování " + str(res.xp))
+	var bad: Dictionary = gear._make("leather_vest", 2)
+	var scrap: Dictionary = gear._make("ring_sil", 1)
+	check(gear.value(bad, 2, true) == 1 and gear.value(scrap, 1) == -1 and gear.value(gear._make("leather_vest", 6), 2, true) == 3, "Špatná −1, Zmetek −2 ke statistikám, Výborná +1")
+	check(load("res://scripts/help.gd").effects("ring_sil", scrap)[0].ends_with("-1"), "popis ukáže záporné číslo: " + str(load("res://scripts/help.gd").effects("ring_sil", scrap)))
+	gear.owned.erase(bad)
+	gear.owned.erase(scrap)
+	gear.owned.pop_back()
+
+	# Denní vstup do kovárny: 4 zl jednou za den, podruhé zdarma
+	main.load_map("res://scenes/maps/kovarna.tscn", Vector2i(2, 2))
+	inv.gold = 10
+	main._on_player_interact(Vector2i(1, 1))
+	await frames(1)
+	read_dialog()
+	check(choices().size() == 2 and choices()[0] == "Zaplatit 4 zl", "kovárna chce vstup " + str(choices()))
+	main.dialog.choose(0)
+	await frames()
+	check(inv.gold == 6 and main.workshop_ui.visible and main.workshop_ui.title.text.contains("Kování 2"), "zaplaceno, výheň otevřená: " + main.workshop_ui.title.text)
+	main.workshop_ui.hide()
+	main.workshop_ui.closed.emit()
+	await frames()
+	main._on_player_interact(Vector2i(8, 1))
+	await frames()
+	check(main.workshop_ui.visible and inv.gold == 6 and not main.dialog.visible, "týž den podruhé bez placení")
+	main.workshop_ui.hide()
+	main.workshop_ui.closed.emit()
+	await frames()
+	rep.crafters = 40
+	check(village.fee() == 0 and village.fee_state("kozeluzna") == "", "od 40 u výrobců zdarma")
+	rep.crafters = -1
+	check(village.fee_state("hostinec") == "closed" and village.fee_state("hajovna") == "", "při záporné reputaci zavřeno, hájovna vždy zdarma")
+	rep.crafters = 0
+	hero.craft_sub["smithing"] = hero.CRAFT_XP[4]
+
 	# Přechody vesnice: každé dveře vedou na průchozí políčko cílové mapy a odtud zpět dveřmi na jihu
-	for m in ["vesnice", "hajovna", "radnice", "hostinec", "obchod", "kovarna"]:
+	for m in ["vesnice", "hajovna", "radnice", "hostinec", "obchod", "kovarna", "kozeluzna"]:
 		var scene: Node = load("res://scenes/maps/%s.tscn" % m).instantiate()
 		var warps: Array = scene.get_children().filter(func(n): return n is Warp)
 		var targets := []
@@ -146,7 +200,8 @@ func _initialize() -> void:
 	var path := "user://test_chapter2.json"
 	check(main.save_game(path), "uložení")
 	village.reset()
-	check(main.load_game(path) and village.chapter == 2 and village.chest.get("rag", 0) == rag - 3 and village.debt == 3, "načtení kapitoly 2 s truhlou a dluhem")
+	hero.craft_sub = {}
+	check(main.load_game(path) and village.chapter == 2 and village.chest.get("rag", 0) == rag - 3 and village.debt == 3 and hero.sub_level("smithing") == 5 and village.fee_paid.has("kovarna"), "načtení kapitoly 2 s truhlou, dluhem, řemesly a vstupem")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 
 	# Obchod a zakázky ve vesnici

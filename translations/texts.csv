@@ -558,13 +558,13 @@ GEAR_QUALITY,Kvalita: %s
 GEAR_DURABILITY,Odolnost: %d / %d
 GEAR_DURABILITY_INF,Odolnost: nezničitelné
 GEAR_BROKEN,Rozbité: nedává žádný účinek. Dá se opravit.
-GEAR_DEF,Obrana +%d
-GEAR_ZONE,Zóna těžby +%d %%
-GEAR_MINING,Těžba +%d
-GEAR_STRIKE,Síla při Úderu +%d
-GEAR_ENERGY,Energie max +%d
-GEAR_MANA,Mana max +%d
-GEAR_POINT,%s +%d
+GEAR_DEF,Obrana %+d
+GEAR_ZONE,Zóna těžby %+d %%
+GEAR_MINING,Těžba %+d
+GEAR_STRIKE,Síla při Úderu %+d
+GEAR_ENERGY,Energie max %+d
+GEAR_MANA,Mana max %+d
+GEAR_POINT,%s %+d
 GEAR_SUMMARY,"Obrana %d, zelená zóna +%d %%, maximum energie %d"
 GEAR_CANT,"Nejde nasadit nebo sundat (není místo, plné prsteny, nejvýš 2 prsteny vytrvalosti)."
 IT_PRISON_SHIRT,Vězeňská košile
@@ -655,7 +655,7 @@ V5_OFFER_2,"Aspoň Slabá. Kdo tohle umí, může se mnou mluvit jako s kolegou.
 V5_PROGRESS,"Prsten vytrvalosti, aspoň Slabá."
 V5_TURN_IN,"Prsten drží. Od teď ti opravy zlevním na polovinu."
 V5_DONE,"Dobrá práce, kolego."
-WORKSHOP_TITLE,"%s · %d zl · Výroba %d (%d)"
+WORKSHOP_TITLE,"%s · %d zl · %s %d (%d)"
 WORKSHOP_HINT,"Enter: vyrobit / opravit / rozebrat   ←/→: dávka   Esc: zavřít"
 WORKSHOP_H_REPAIR,Oprava u Lubora:
 WORKSHOP_H_MAKE,%s:
@@ -705,13 +705,23 @@ IT_TANNED_LEATHER_DESC,"Kůže vydělaná z krysího kožichu. Z ní se šije zb
 IT_COPPER_WIRE,Měděný drát
 IT_COPPER_WIRE_DESC,"Tenký měděný drát natažený z cihly. Na prsteny a zpevnění."
 CRAFT_NEED_LEVEL,"Na tohle máš malou Výrobu."
+CRAFT_TOO_HARD,"Na tohle máš moc nízkou úroveň, víc než 6 pod receptem."
+CRAFT_GAP,"Obtížnost: o %d nad tvou úrovní, nejlepší %s, Zmetek do %d %%."
+CRAFT_GAP_RUIN,"Slabá a horší zničí suroviny."
+CRAFT_RUINED,"Nepovedlo se: na tohle ještě nemáš. Suroviny přišly vniveč, %s +1 zk."
+RES_TITLE_RUINED,Zkaženo
+SKILL_CRAFT,Výroba
+CRAFT_SUB_TANNING,Činění
+CRAFT_SUB_SEWING,Šití
+CRAFT_SUB_SMITHING,Kování
+CRAFT_SUB_COOKING,Vaření
 CRAFT_NEED_ITEMS,"Chybí suroviny."
 CRAFT_NEED_ENERGY,"Nemáš dost energie. Výroba nezačne, kdyby tě měla dorazit."
 CRAFT_NEED_SPACE,"V inventáři není místo."
 CRAFT_RECIPE,"Vyrobit: %s (%s)"
 CRAFT_REPAIR,"Opravit u stolu: %s (%d/%d)"
 CRAFT_REPAIR_DESC,"Spotřebuje 1 %s a 1 energii. Odolnost se obnoví podle přesnosti, maximum klesne."
-CRAFT_DONE,"Hotovo: %d× %s, kvalita %s. Výroba +%d zk."
+CRAFT_DONE,"Hotovo: %d× %s, kvalita %s. %s +%d zk."
 CRAFT_REPAIRED,"Opraveno: %s, odolnost %d/%d."
 CRAFT_GAME_drum,"Vydělávání: když se kruh stáhne, udeř paličkou (Enter)."
 CRAFT_GAME_heat,"Tavení: Enter fouká měchem. Udržuj žár v zeleném pásmu."
@@ -829,6 +839,9 @@ STATS_H_REP,Reputace
 STATS_MINING,Těžba %d
 STATS_ZONE,Zóna těžby %d %%
 STATS_CRAFT,Výroba %d
+STATS_SUB,"   %s %d"
+STATS_DO_CRAFT_K2,"Okno miniher a velikost dávek. Roste o polovinu zkušeností z každého řemesla."
+STATS_DO_SUB,"Recepty tohoto řemesla: jak těžké jsou a jakou nejlepší kvalitu dají (Dobrá od 6)."
 STATS_REP_STAFF,Stráže %+d
 STATS_REP_INMATES,Vězni %+d
 STATS_FROM,Skládá se z:
@@ -1030,8 +1043,8 @@ RES_ACC,"přesnost %d %%"
 RES_STATS,"%s, odolnost %d/%d"
 RES_USED,"Spotřebováno: %s"
 RES_ENERGY,"%d energie"
-RES_XP,"Výroba +%d zk."
-RES_LEVEL,"Výroba stoupla na %d!"
+RES_XP,"%s +%d zk."
+RES_LEVEL,"Úroveň %d!"
 RES_DUR,"Odolnost: %d → %d z %d (maximum %d → %d)"
 RES_GOLD,"%d zl"
 RES_PUT,"Vloženo při výrobě: %s"
@@ -1084,6 +1097,12 @@ PLACE_HALL,radnice
 PLACE_INN,hostinec
 PLACE_SHOP,obchod
 PLACE_SMITHY,kovárna
+PLACE_TANNERY,koželužna
+FEE_ASK,"Cizí dílna: za den práce se platí %d zl (o 1 zl míň za každých 10 u výrobců, od 40 zdarma)."
+FEE_PAY,Zaplatit %d zl
+FEE_LEAVE,Odejít
+FEE_NO_GOLD,Na vstup nemáš dost zlaťáků.
+FEE_CLOSED,"Výrobci ti nevěří, do dílny tě nepustí. Napřed si u nich polepši."
 DAY_VILLAGE,ve vesnici
 VILLAGE_HUD,"Den %d   Hlášení u starosty do dne %d"
 VILLAGE_HUD_DEBT,"   Dluh %d zl"
