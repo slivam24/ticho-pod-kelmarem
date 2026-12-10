@@ -1302,6 +1302,15 @@ VILLAGE_HUD,"Den %d  %s   Hlášení do dne %d"
 TIME_DUSK,Stmívá se.
 LOW_ENERGY,"Dochází ti síly (3 energie). Při nule se zhroutíš."
 AMBUSH,Přepadení!
+IT_TENT_FRAME,Rám stanu
+IT_TENT_FRAME_DESC,"Tyče a kolíky z prken. Na plachtu ho dá švec nebo kdokoli, kdo umí šít."
+IT_TENT,Stan
+IT_TENT_DESC,"Na tábořišti v něm přespíš. Doplní spánek podle kvality (Normální 70 %, nejvýš 90 %)."
+CAMP_NO_TENT,"Tábořiště. Bez stanu se tu spát nedá."
+CAMP_ASK,"Tábořiště. Postavit stan a přespat? Stavba stojí 1 energii, spánek doplní %d %%."
+CAMP_SLEEP,Postavit stan a spát
+CAMP_LEAVE,Jít dál
+CAMP_WOKE,"Den %d. Probudil ses ve stanu (doplněno %d %%) a sbalil ho."
 TENSION_CALM,Klidno
 TENSION_TENSE,Napjato
 TENSION_THREAT,Hrozba

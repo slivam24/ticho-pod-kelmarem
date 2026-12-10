@@ -16,8 +16,8 @@ Stav: 10. 12. 2026, K2-M1 a K2-M2 (jádro vesnice). Mapy jsou text v `data/maps`
 ## Les u potoka (40 × 25, `les.txt`, scéna `les.tscn`, K2-M5)
 
 - Vstup ze západu z vesnice (0,12), cesta napříč v řádku 12, potok sever-jih (sloupce 24 až 27) s brodem na cestě. Na východě cesta končí keři (pokračování k dolu přijde s civilním dolem).
-- Hustý les ze stromů 2 × 2, keře, tráva a květiny, rozmístěné ze seedu. Dvě místa ke kácení (6,9 a 33,15).
-- **Nebezpečná zóna:** přepadení podle napětí (design-dokument, Venku). Tábořiště zatím nejsou.
+- Hustý les ze stromů 2 × 2, keře, tráva a květiny, rozmístěné ze seedu. Dvě místa ke kácení (6,9 a 33,15) a **tábořiště** s ohništěm (30,9) u cesty za potokem.
+- **Nebezpečná zóna:** přepadení podle napětí (design-dokument, Venku). 
 
 ## Interiéry
 

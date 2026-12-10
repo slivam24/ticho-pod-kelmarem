@@ -44,6 +44,7 @@ func reset() -> void:
 	chopped = {}
 	kits = []
 	furniture = {}
+	tent_q = 0
 	changed.emit()
 
 
@@ -117,7 +118,7 @@ func night(day: int) -> PackedStringArray:
 			out.append(tr("VILLAGE_TAX_DEBT") % [TAX, debt])
 	if debt > 0:
 		out.append(tr("VILLAGE_DEBT_REP") % Reputation.add("mayor", DEBT_REP))
-	if furniture.get("bed"):  # pohodlná postel z prken
+	if furniture.get("bed") and not Day.camping:  # pohodlná postel z prken (ne ve stanu)
 		Hero.c.energy += 1
 		out.append(tr("VILLAGE_BED_BONUS"))
 	if day >= report_by():
@@ -229,6 +230,12 @@ var chopped := {}
 var kits := []
 ## Nábytek hájovny: "bed" = pohodlná postel (+1 energie ráno).
 var furniture := {}
+var tent_q := 0  ## nejlepší vyrobený stan (kvalita), 0 = žádný
+
+
+## Kolik spánek ve stanu doplní: Normální 70 %, každá kvalita ±10 %, nejvýš 90 % (rozhodl uživatel 10. 12. 2026, plných 100 % jen postel).
+func tent_rest() -> float:
+	return clampf(0.7 + 0.1 * (tent_q - Gear.NORMAL), 0.5, 0.9)
 const KIT_PRICE := 30
 ## Učitelé nových řemesel: postava -> [řemeslo, sada na stůl ("" = pracoviště má učitel)].
 const TEACH := {"NPC_SMITH": ["carpentry", "carpentry"], "NPC_HERBALIST": ["alchemy", ""], "NPC_STONEMASON": ["stonework", "stone"]}
@@ -258,7 +265,7 @@ func pay_fee(place: String, wood := false) -> bool:
 
 
 func to_save() -> Dictionary:
-	return {"chapter": chapter, "chest": chest, "debt": debt, "tax_from": tax_from, "window_start": window_start, "reported": reported, "start_day": start_day, "fee_paid": fee_paid, "chopped": chopped, "kits": kits, "furniture": furniture}
+	return {"chapter": chapter, "chest": chest, "debt": debt, "tax_from": tax_from, "window_start": window_start, "reported": reported, "start_day": start_day, "fee_paid": fee_paid, "chopped": chopped, "kits": kits, "furniture": furniture, "tent_q": tent_q}
 
 
 ## null = uložená hra z doby před kapitolou 2.
@@ -286,6 +293,8 @@ func load_state(d) -> void:
 		for k in d.kits:
 			if k in ["carpentry", "stone"] and not k in kits:
 				kits.append(k)
+	if d.get("tent_q") is int or d.get("tent_q") is float:
+		tent_q = clampi(int(d.tent_q), 0, 6)
 	if d.get("furniture") is Dictionary:
 		for k in d.furniture:
 			furniture[str(k)] = d.furniture[k] == true

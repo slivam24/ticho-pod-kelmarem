@@ -26,6 +26,7 @@ const LOW_ENERGY := 3  ## varování
 const GRACE := 10  ## ochranná lhůta po boji
 var out_steps := 0
 var danger := 0  ## kroky od posledního boje v nebezpečné zóně (ukládá se, jinak by načtení šanci vynulovalo)
+var camping := false  ## poslední spánek byl ve stanu (postel z prken nepřidá energii)
 var zone_rate := 0.0  ## přírůstek šance za krok na aktuální mapě, nastaví main při načtení mapy
 var norm := 2  ## první den: 2 × úroveň těžby 1
 var norm_done := false
@@ -187,7 +188,9 @@ func meditate() -> bool:
 
 ## Spánek: v posteli doplní vše, jinde (kolaps, prohra) nejvýš do poloviny. Začne nový den.
 ## Vrátí hlášky ranních událostí podle reputace.
-func sleep(in_bed: bool) -> PackedStringArray:
+## rest > 0: spánek ve stanu doplní tento podíl (místo poloviny).
+func sleep(in_bed: bool, rest := 0.0) -> PackedStringArray:
+	camping = rest > 0.0
 	Hero.clear_temp()  # dočasné vlastnosti z jídla platí do rána
 	Gear.wear_night()
 	var c := Hero.c
@@ -199,9 +202,10 @@ func sleep(in_bed: bool) -> PackedStringArray:
 		if not ate:
 			c.energy = c.max_energy / 2
 	else:
-		c.hp = maxi(c.hp, c.max_hp / 2)
-		c.energy = maxi(c.energy, c.max_energy / 2)
-		c.mana = maxi(c.mana, c.max_mana / 2)
+		var part := rest if rest > 0.0 else 0.5
+		c.hp = maxi(c.hp, int(c.max_hp * part))
+		c.energy = maxi(c.energy, int(c.max_energy * part))
+		c.mana = maxi(c.mana, int(c.max_mana * part))
 	if in_bed and stomach > 0:
 		c.energy = maxi(1, c.energy - stomach)
 	stomach = 0

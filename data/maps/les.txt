@@ -11,10 +11,12 @@ h deco bush
 t deco tree
 g deco grass
 f deco flowers
+l deco logs
 at:
 0,12 warp res://scenes/maps/vesnice.tscn 38,12
 6,9 station tree 2,2
 33,15 station tree 2,2
+30,9 station camp 2,1
 map:
 hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh
 h..tt.ttttg.h...g...g...~~.h.h.tt.ttgtth
@@ -24,9 +26,9 @@ h...tt.httftttttt......g~~...gtttt.tttth
 htt.tt.tth.tttttttt.tt.f~~....ttttgtttth
 htt.tt.ttfgtt.tt.tt.tt...~~.f.tttt...tth
 h....tt..tttt.tt.tt...h..~~.h.tttt..tt.h
-htttttthhtt..tttttttt....~~...tttt..tt.h
-htttt....f.tttttttttt.g..~~...tt.tth.tth
-hg.........tt....tt..gg..~~...g..tt.gtth
+htttttthhtt..tttttttt....~~......t..tt.h
+htttt....f.tttttttttt.g..~~...ll.tth.tth
+hg.........tt....tt..gg..~~......tt.gtth
 h.f..............g...g...~~g...........h
 :::::::::::::::::::::::::++::::::::::::h
 h..g..g..................~~..g.....f...h

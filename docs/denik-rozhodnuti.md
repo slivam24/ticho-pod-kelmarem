@@ -12,6 +12,10 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech. (Prvních pár vět při propuštění 9. 12. 2026.)
 
+**Kapitola 2, stan a tábořiště (K2-M5, třetí část, 10. 12. 2026)**
+- Podle 9.15 (uživatel): stan z Šití a Truhlařství, doplnění 70 až 90 %, stavba 1 energie a 20 minut, sbalení 10 minut, na tábořišti bez přepadení.
+- Rozhodl Claude, zatím: rám stanu (4 prkna, Truhlařství 2) a stan (rám, 4 kůže, 4 hadry, Šití 3). Hra si pamatuje nejlepší stan místo kvality každého kusu (stačí jeden). Doplnění 70 % při Normální, ±10 % za stupeň, rozsah 50 až 90 %. Spánek ve stanu vynuluje napětí a nebere bonus postele z prken. Zatím jedno tábořiště v lese, další přijdou s cestou k dolům.
+
 **Kapitola 2, les a přepadení (K2-M5, druhá část, 10. 12. 2026)**
 - Podle 9.15 (uživatel): přechod hodina a energie, 100 kroků mimo vesnici = 1 energie, varování při 3, napětí roste s kroky, noc dvakrát, po útěku polovina, HUD bez čísla.
 - Rozhodl Claude, zatím: les a potok jsou jedna mapa (potok teče lesem), aby cesta nebyla jen přecházení map. Přírůstek 0,05 % za krok pro celý les (cesta zvlášť zatím ne). Hranice indikátoru 1 % a 3 %. Lesní nepřátelé divočák, potoční mlok (voda) a kamenný krtek (země, Blesk napůl, 4.8), čísla v postavy-a-nestvury. Nepřátelé jen přepadají, na mapě nestojí, proto zatím bez spritů. Noc přidá jednoho nepřítele do skupiny. Dlaždice potoka z Ninja Adventure (TilesetWater, CC0), zatím bez okrajů.

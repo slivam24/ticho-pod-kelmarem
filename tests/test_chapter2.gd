@@ -453,6 +453,32 @@ func _initialize() -> void:
 	await frames()
 	check(day.danger == 100, "po útěku napětí na polovinu: %d" % day.danger)
 	main.player.busy = false
+	# Stan a tábořiště (K2-M5)
+	inv.add("plank", 4, true)
+	check(craft.station("tent_frame") == "bench" and craft.station("tent") == "sewing", "rám u stolu, stan u šicího stolu")
+	craft.finish("tent_frame", 1.0)
+	inv.add("tanned_leather", 4, true)
+	inv.add("rag", 4, true)
+	inv.add("tent_frame", 1, true)  # rám z minihry může být zmetek, stan potřebuje jeden
+	craft.finish("tent", 1.0)
+	check(inv.count("tent") >= 1 and village.tent_q >= 3, "stan ušitý, kvalita %d" % village.tent_q)
+	village.tent_q = 4
+	check(absf(village.tent_rest() - 0.7) < 0.001, "Normální stan doplní 70 %")
+	var d_camp: int = day.day
+	hero.c.energy = 0
+	hero.c.hp = 1
+	var camp_spot = main.map.get_children().filter(func(n): return n is Spot and n.station == "camp")
+	check(camp_spot.size() == 1, "v lese je tábořiště")
+	main.camp()
+	await frames(1)
+	read_dialog()
+	check(choices()[0] == "Postavit stan a spát", "tábořiště nabízí spánek: " + str(choices()))
+	main.dialog.choose(0)
+	await frames(2)
+	read_dialog()
+	await frames()
+	check(day.day == d_camp + 1 and hero.c.energy == int(hero.c.max_energy * 0.7) and day.clock == day.DAY_START + 10, "ve stanu: nový den, 70 %% energie, sbaleno v 7:10 (%d/%d, %s)" % [hero.c.energy, hero.c.max_energy, day.time_text()])
+	main.player.busy = false
 	var mole := Combatant.from_enemy("mole")
 	check(mole.resist_of("air") == 0.5 and Combatant.from_enemy("newt").elem == "water", "krtek odolá Blesku napůl, mlok je voda")
 

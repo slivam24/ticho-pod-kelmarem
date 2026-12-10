@@ -40,6 +40,9 @@ const RECIPES := {
 	## Kamenictví (kapitola 2): pracovní stůl s kamenickou sadou, minihra Štěpení.
 	"cut_stone": {"game": "split", "level": 1, "in": {"rough_stone": 2}, "out": {"cut_stone": 1}, "station": "bench", "sub": "stonework", "kit": "stone"},
 	"stone_amulet": {"game": "split", "level": 3, "in": {"rough_stone": 2, "cut_stone": 1}, "piece": "stone_amulet", "station": "bench", "sub": "stonework", "kit": "stone"},
+	## Stan (K2-M5, docs: dalsi-plany 9.15): rám z Truhlařství, plachta z Šití. Kvalita stanu určí, kolik spánek doplní.
+	"tent_frame": {"game": "carve", "level": 2, "in": {"plank": 4}, "out": {"tent_frame": 1}, "station": "bench", "sub": "carpentry", "kit": "carpentry"},
+	"tent": {"game": "stitch", "level": 3, "in": {"tent_frame": 1, "tanned_leather": 4, "rag": 4}, "out": {"tent": 1}, "ch2": true, "tent": true},
 	"comfy_bed": {"game": "carve", "level": 3, "in": {"plank": 6}, "furniture": "bed", "icon": "plank", "station": "bench", "sub": "carpentry", "kit": "carpentry"},
 }
 ## Kusy s výztuží (druhý slot materiálu, kapitola 2): 1 kus výztuže na kus, účinky v Gear.REIN.
@@ -325,6 +328,8 @@ func finish(id: String, accuracy: float, count := 1, rein := "") -> Dictionary:
 			Inventory.add(item, r.out[item] * made + extra)
 		if extra:
 			out.bonus.append(tr("CRAFT_BONUS_SPIRIT_DONE"))
+		if r.has("tent"):  # stan si pamatuje nejlepší kvalitu
+			Village.tent_q = maxi(Village.tent_q, q)
 		_xp(id, made)
 		out.item = r.out.keys()[0]
 	if EVENTS.has(id) and q >= MIN_QUALITY_EVENT:

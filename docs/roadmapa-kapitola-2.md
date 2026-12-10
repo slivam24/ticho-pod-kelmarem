@@ -57,7 +57,8 @@ Les, pole, potok, civilní důl s těžebním právem (9.14), čas podle kroků,
 - **Rozhodnuto (uživatel 10. 12. 2026):** v civilním dole běží čas jako všude jinde a platí napětí (útoky krys), okolí je několik menších map (40 × 25) jako doly, nejdřív les a potok, pole se statky v K2-M6. Délku dne a energii ověří robot.
 - **Hotovo (10. 12. 2026, první část):** čas podle kroků (hodiny v HUD, práce, jídlo a meditace stojí čas, stmívání, upozornění v 19:00 a 20:00, odpadnutí ve 23:00, uložení času). Otevírací doby nejsou, všichni jsou k zastižení 7:00 až 23:00 (uživatel)..
 - **Hotovo (10. 12. 2026, druhá část):** les u potoka (jedna mapa, potok v ní), přechod (hodina a energie), energie za kroky mimo vesnici a varování při 3, napětí a přepadení, lesní nepřátelé se živly (divočák, mlok, krtek).
-- **Zbývá:** tábořiště a stan, civilní důl s těžebním právem a cesta k němu, drak v dole, brána ve 20:00 (s palisádou), přestěhování bylinkářky a kameníka, sprity lesních nepřátel.
+- **Hotovo (10. 12. 2026, třetí část):** stan (rám z Truhlařství, plachta z Šití, kvalita určí doplnění spánku) a tábořiště v lese.
+- **Zbývá:** další tábořiště (u cesty k dolům a u opálového dolu), pozastavení hlášení během výpravy, civilní důl s těžebním právem a cesta k němu, drak v dole, brána ve 20:00 (s palisádou), přestěhování bylinkářky a kameníka, sprity lesních nepřátel.
 
 ## K2-M6 Rozšíření
 

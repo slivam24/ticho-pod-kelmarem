@@ -791,6 +791,35 @@ func sleep_in_bed() -> void:
 		dialog.start("EV_INMATE", Reputation.event_choose(ev, i))
 
 
+const CAMP_BUILD := 20  ## postavit stan: 20 minut a 1 energie, sbalit 10 minut (docs: dalsi-plany 9.15)
+const CAMP_PACK := 10
+
+
+## Tábořiště: se stanem se tu dá přespat, bez přepadení. Ráno se stan sbalí.
+func camp() -> void:
+	if Inventory.count("tent") == 0:
+		hud.show_message(tr("CAMP_NO_TENT"))
+		return
+	player.busy = true
+	var pct := roundi(Village.tent_rest() * 100)
+	dialog.portrait = null
+	dialog.start("", PackedStringArray([tr("CAMP_ASK") % pct]), PackedStringArray(["CAMP_SLEEP", "CAMP_LEAVE"]))
+	if await dialog.chosen != 0:
+		return
+	var before := _active_quests()
+	Hero.c.energy = maxi(0, Hero.c.energy - 1)
+	Day.pass_time(CAMP_BUILD)
+	var events := Day.sleep(false, Village.tent_rest())
+	Day.pass_time(CAMP_PACK)
+	Day.danger = 0
+	load_map(map.scene_file_path, player.cell, false)
+	autosave_now()
+	notice(PackedStringArray([tr("CAMP_WOKE") % [Day.day, pct]]) + events + _morning_news())
+	await dialog.finished
+	await _settle()
+	await announce_quests(before)
+
+
 func meditate() -> void:
 	if Village.chapter == 2:
 		await _mat()
@@ -1211,6 +1240,9 @@ func open_station(spot: Spot) -> void:
 		return
 	if spot.station == "well":
 		draw_water()
+		return
+	if spot.station == "camp":
+		await camp()
 		return
 	player.busy = true
 	if not await _station_fee():
