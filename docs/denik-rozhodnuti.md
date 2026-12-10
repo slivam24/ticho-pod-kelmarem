@@ -12,6 +12,10 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech. (Prvních pár vět při propuštění 9. 12. 2026.)
 
+**Vydání pro Windows, macOS a web (10. 12. 2026)**
+- Uživatel: hra má jít i na MacBooku a na webu. Release má exe pro Windows a univerzální aplikaci pro macOS (čip M i Intel, podepsaná jen lokálně, ne od Applu: první spuštění přes pravé tlačítko → Otevřít). Webová verze běží na GitHub Pages z větve gh-pages (slivam24.github.io/ticho-pod-kelmarem), uložené hry drží prohlížeč.
+- Export pro Mac vyžaduje v projektu kompresi textur ETC2/ASTC (pixel art je bezztrátový, vzhled se nemění). Šablona macos.zip se ručně přidala do šablon Godotu 4.7.2.
+
 **Revize map (10. 12. 2026)**
 - Uživatel: rozpůlené stromy, svítící prázdná místa, přechody v dolech poznat jen z mapy, koleje nekonzistentní. Mapu zkrášlit, chybějící grafiku nakreslit.
 - Rozpůlené stromy: strom 2 × 2 se skládá z dílů podle polohy v bloku, stromy dotčené s posunem o jedno políčko se rozpadly na půlky. Generátor lesa teď klade stromy v mřížce a předem vyhradí místa (domek, tábořiště, kameník, kácení), nic se po stromech nevyklízí.
