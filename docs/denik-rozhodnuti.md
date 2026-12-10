@@ -12,6 +12,15 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech. (Prvních pár vět při propuštění 9. 12. 2026.)
 
+**Kapitola 2, přechod (uživatel 10. 12. 2026)**
+- Kapitola 2 jde hrát po kapitole 1 se stejným hrdinou i samostatně z menu („Začít kapitolou 2“ s připraveným hrdinou, pro testery a robota).
+- Hrdina si odnese vše kromě úkolových věcí: úroveň, vlastnosti, výrobu (převedenou na podkategorie, 7.3 v plánech), vybavení, batoh a zlaťáky.
+- Příbytek je opuštěná hájovna zdarma, opravy jsou první drobné úkoly. Starostovi se ale odvádí 5 zlatých denně, prvních 5 dní zdarma.
+- Truhla v příbytku má 40 míst.
+- Platba starostovi: když hrdina nemá, částka jde do dluhu a za každý den dluhu −1 reputace u starosty, jiný trest není.
+- Hlášení u starosty každé 3 dny (platí se při něm i dluh), zameškané −2 reputace u starosty.
+- Reputace vesnice je prostý průměr pěti skupin. V jádru vesnice (K2-M2) se zapnou tři: starosta, výrobci, obchodníci.
+
 **Rozhovory pro Moudrost a Inteligenci 10. 12. 2026** (uživatel zadal, obsah a hranice Claude)
 - Pět voleb při odevzdání úkolů, které vidí jen hrdina s vlastností na hranici (Š1, Š4, Š5 Moudrost +4/+5/+6, balík Inteligence +2, Hlášení o škůdcích Inteligence +3). Dají kus příběhu a +1 zkušenost. Proč hranice místo hodu: specializaci má hráč pocítit jistě (zásada z 7. 12.). Proč volba a ne věta navíc: hráč ví, že ji má díky vlastnosti.
 - Podkategorie výroby až od kapitoly 2, kapitola 1 se nemění (uživatel).

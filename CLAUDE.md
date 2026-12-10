@@ -7,7 +7,8 @@ Příběhové RPG v pixel artu (pohled shora, styl původních Pokémonů a Star
 Složka `docs/` je zdroj pravdy o hře. Udržuje ji Claude Code aktuální podle stavu hry, kromě `docs/dalsi-plany.md`, který píše uživatel:
 
 - `docs/design-dokument.md` vize, mechaniky, otevřené otázky
-- `docs/roadmapa.md` milníky M0 až M7 kapitoly 1 (doly)
+- `docs/roadmapa-kapitola-1.md` milníky M0 až M7 kapitoly 1 (doly)
+- `docs/roadmapa-kapitola-2.md` milníky K2-M1 až K2-M8 kapitoly 2 (vesnice), rozhodnuté body a co zbývá rozhodnout
 - `docs/denik-rozhodnuti.md` učiněná rozhodnutí a proč
 - `docs/dalsi-plany.md` nápady uživatele; co se zapracuje, z něj Claude odebere a přepíše do ostatních dokumentů
 - další: inventar-a-vyroba, mapa-tabora-a-dolu, pribeh-kapitola-1, postavy-a-nestvury, rozpis-dnu
