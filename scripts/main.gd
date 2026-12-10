@@ -50,7 +50,10 @@ var field_events := false  ## náhodné události přes den (FieldEvents); testy
 const LIGHTS := {"mine2.tscn": Color(0.72, 0.7, 0.8), "mine3.tscn": Color(0.3, 0.28, 0.38), "dungeon.tscn": Color(0.26, 0.24, 0.32)}
 const EVENING := Color(0.62, 0.7, 1.0)  ## nádvoří po odevzdání normy
 const NIGHT_SHADE := Color(0.35, 0.38, 0.6)  ## venku ve 22:00 a později (kapitola 2)
-const OUTDOOR := ["vesnice"]  ## venkovní mapy kapitoly 2: chůze stojí čas
+const OUTDOOR := ["vesnice", "les"]  ## venkovní mapy kapitoly 2: chůze stojí čas, přechod mezi nimi hodinu a energii
+const ZONES := {"les": 0.0005}  ## nebezpečné zóny: přírůstek šance přepadení za krok (docs: dalsi-plany 9.15)
+const REGION_HOURS := 60
+var last_outcome := ""  ## výsledek posledního boje (přepadení: po útěku napětí klesne na polovinu)
 const TORCH_RADIUS := 72  ## kruh světla kolem hrdiny v tmavé oblasti (px)
 ## Sběrné houby podle oblasti (docs: další plány 4.1).
 const MUSHROOMS := {1: {"cave_bolete": 4}, 2: {"cave_bolete": 3, "glowcap": 2}, 3: {"glowcap": 4}}
@@ -304,6 +307,8 @@ func load_map(path: String, cell: Vector2i, report := true) -> void:
 	camera.limit_right = int(r.end.x * TILE + pad.x)
 	camera.limit_bottom = int(r.end.y * TILE + pad.y)
 	camera.reset_smoothing()
+	Day.zone_rate = ZONES.get(map.scene_file_path.get_file().get_basename(), 0.0) if Village.chapter == 2 else 0.0
+	Day.changed.emit()  # HUD: napětí podle zóny
 	apply_light()
 	map_music()
 	intro.on_map_loaded()
@@ -543,12 +548,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_player_moved(cell: Vector2i) -> void:
 	intro.on_moved(cell)
-	if Village.chapter == 2 and map.scene_file_path.get_file().get_basename() in OUTDOOR:
-		Day.pass_time(Day.STEP_MIN)  # interiéry čas nestojí (docs: dalsi-plany 9.15)
-		apply_light()
-		if Day.late():
-			collapse(false, true)
-			return
 	for node in map.get_children():
 		if node is Warp and node.cell() == cell and Hero.mining_level() < node.min_mining_level:
 			hud.show_message(tr("MINE_LOCKED") % node.min_mining_level)
@@ -563,6 +562,7 @@ func _on_player_moved(cell: Vector2i) -> void:
 			Sound.sfx("locked")
 			return
 		if node is Warp and node.cell() == cell:
+			_region_change(node.target_map)
 			if Reputation.inmates >= Reputation.FRIEND_HUNGER and Day.can_eat() and not map is MineArea and node.target_map.ends_with("mine.tscn") and hunger_warned != Day.day:
 				hunger_warned = Day.day  # Jirka upozorní jednou za den, hráč se může vrátit do jídelny
 				hud.show_message(tr("JIRKA_HUNGRY"))
@@ -570,6 +570,8 @@ func _on_player_moved(cell: Vector2i) -> void:
 			Sound.sfx("door")
 			load_map.call_deferred(node.target_map, node.target_cell)
 			return
+	if Village.chapter == 2 and await _outdoor_step():
+		return
 	for node in map.get_children():
 		if node is Enemy:
 			node.notice(cell, Hero.mod("obr"))
@@ -580,6 +582,54 @@ func _on_player_moved(cell: Vector2i) -> void:
 
 
 ## node = nepřítel na mapě, po výhře zmizí; null = nepřítel bez uzlu (krysa ze žíly).
+## Krok venku v kapitole 2: čas, energie za kroky mimo vesnici, odpadnutí ve 23:00 a přepadení. Vrátí true, když krok skončil jinak než chůzí.
+func _outdoor_step() -> bool:
+	var place := map.scene_file_path.get_file().get_basename()
+	if not place in OUTDOOR:
+		return false  # interiéry čas nestojí (docs: dalsi-plany 9.15)
+	Day.pass_time(Day.STEP_MIN)
+	apply_light()
+	if place != "vesnice":
+		Day.out_steps += 1
+		if Day.out_steps >= Day.OUT_STEPS:
+			Day.out_steps = 0
+			Hero.c.energy -= 1
+			if Hero.c.energy == Day.LOW_ENERGY:
+				hud.show_message(tr("LOW_ENERGY"))
+			Day.changed.emit()
+	if Day.late():
+		collapse(false, true)
+		return true
+	if Hero.c.energy <= 0:
+		collapse()
+		return true
+	if ZONES.has(place) and Day.danger_step(group_rng):
+		await ambush(place)
+		return true
+	return false
+
+
+## Přepadení v nebezpečné zóně. V noci je skupina o jednoho silnější.
+func ambush(place: String) -> void:
+	hud.show_message(tr("AMBUSH"))
+	var group := CombatData.roll_group(place, false, group_rng)
+	if Day.clock >= Day.NIGHT:
+		group.append(group[0])
+	var before := Day.danger
+	await start_battle(group[0], null, group.slice(1))
+	Day.danger = before / 2 if last_outcome == "fled" else 0
+	Day.changed.emit()
+
+
+## Přechod mezi částmi mapy (vesnice, les) stojí hodinu a mimo vesnici i energii (rozhodl uživatel 10. 12. 2026).
+func _region_change(target: String) -> void:
+	var from := map.scene_file_path.get_file().get_basename()
+	var to := target.get_file().get_basename()
+	if Village.chapter == 2 and from != to and from in OUTDOOR and to in OUTDOOR:
+		Day.pass_time(REGION_HOURS)
+		Hero.c.energy -= 1  # jedna strana přechodu je vždy mimo vesnici
+
+
 func start_battle(enemy_id: String, node: Enemy = null, extra: Array = []) -> void:
 	player.busy = true
 	var companions: Array = Array(node.companions) if node else extra
@@ -592,6 +642,7 @@ func start_battle(enemy_id: String, node: Enemy = null, extra: Array = []) -> vo
 	Sound.music("boss" if enemy_id == "rat_mother" else "battle")
 	battle_ui.start(battle)
 	var outcome: String = await battle_ui.ended
+	last_outcome = outcome
 	Day.work(battle.spent)
 	Gear.wear_battle(Hero.c)
 	match outcome:

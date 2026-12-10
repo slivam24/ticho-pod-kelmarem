@@ -70,6 +70,8 @@ func refresh() -> void:
 	var tags := PackedStringArray()
 	if Day.hungry:
 		tags.append(tr("HUD_HUNGRY"))
+	if Village.chapter == 2 and Day.tension() != "":
+		tags.append(tr("TENSION_" + Day.tension().to_upper()))
 	status.text = "\n".join(tags)
 	# Cíl úvodu, pak úkoly, pak zakázky. V HUD jen první řádek a počet dalších, celý seznam na J.
 	var lines := PackedStringArray()

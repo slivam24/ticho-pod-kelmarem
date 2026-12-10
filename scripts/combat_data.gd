@@ -27,6 +27,9 @@ const ABILITIES := {
 	"quake": {"name": "AB_QUAKE", "mana": 5, "cd": 3, "kind": "save", "stat": "mdr", "save": "obr", "dice": [2, 8], "add_mod": 1, "target": "all_enemies", "elem": "earth", "slow": 1},
 	"mud": {"name": "AB_MUD", "mana": 4, "cd": 4, "kind": "slow", "stat": "mdr", "save": "obr", "turns": 1, "target": "all_enemies", "needs": ["water", "earth"]},
 	"shadow_fist": {"name": "AB_SHADOW_FIST", "kind": "attack", "stat": "sil", "dice": [1, 8], "add_mod": 1, "target": "enemy", "elem": "earth"},
+	"tusk": {"name": "AB_TUSK", "kind": "attack", "stat": "sil", "dice": [1, 8], "add_mod": 1, "target": "enemy"},
+	"spit": {"name": "AB_SPIT", "kind": "attack", "stat": "obr", "dice": [1, 6], "add_mod": 1, "target": "enemy", "elem": "water"},
+	"mole_claw": {"name": "AB_CLAW", "kind": "attack", "stat": "sil", "dice": [1, 6], "add_mod": 1, "target": "enemy", "elem": "earth"},
 	"bite": {"name": "AB_BITE", "kind": "attack", "stat": "obr", "dice": [1, 3], "target": "enemy"},
 	"big_bite": {"name": "AB_BITE", "kind": "attack", "stat": "obr", "dice": [1, 4], "add_mod": 1, "target": "enemy"},
 	"guardian_bite": {"name": "AB_BITE", "kind": "attack", "stat": "obr", "dice": [1, 6], "add_mod": 1, "target": "enemy"},
@@ -62,6 +65,15 @@ const ENEMIES := {
 		"drops": {"big_rat_tail": 1.0, "rat_pelt": 1.0, "rat_meat": 0.8}},
 	## Boss: Krysí matka, síla podle Goblin Boss ze SRD (CR 1). Drtivé kousnutí stojí manu, pak drápy. Rozhodnuto 4. 12. 2026.
 	## Kamenný stín (šamanská zkouška, kapitola 2): stopa cizí vůle ve vizi, zemní, blesk ho skoro nebere.
+	## Les u potoka (K2-M5). Čísla rozhodl Claude, zatím, ladí se hraním (hrdina kapitoly 2 má úroveň 10).
+	"boar": {"name": "EN_BOAR", "hp": 18, "defense": 1, "energy": 20, "mana": 0, "prof": 3,
+		"mods": {"sil": 3, "obr": 1, "odl": 2}, "abilities": ["tusk"], "xp": 5, "flee_dc": 12, "drops": {"healing_herb": 0.3}},
+	"newt": {"name": "EN_NEWT", "hp": 10, "defense": 0, "energy": 16, "mana": 0, "prof": 2,
+		"mods": {"obr": 2, "odl": 0}, "abilities": ["spit"], "xp": 3, "flee_dc": 8,
+		"elem": "water", "resist": {"water": 0.5}, "drops": {"healing_herb": 0.2}},
+	"mole": {"name": "EN_MOLE", "hp": 14, "defense": 2, "energy": 18, "mana": 0, "prof": 2,
+		"mods": {"sil": 2, "obr": 0, "odl": 2}, "abilities": ["mole_claw"], "xp": 4, "flee_dc": 10,
+		"elem": "earth", "resist": {"air": 0.5}, "drops": {"rough_stone": 0.5}},
 	"stone_shadow": {"name": "EN_STONE_SHADOW", "hp": 30, "defense": 2, "energy": 30, "mana": 0, "prof": 3,
 		"mods": {"sil": 3, "obr": 0, "odl": 3}, "abilities": ["shadow_fist"], "xp": 12, "flee_dc": 30,
 		"elem": "earth", "resist": {"air": 0.5}, "sprite": "res://assets/ninja/actors/Spirit/SpriteSheet.png", "tint": Color(0.55, 0.5, 0.45)},
@@ -113,13 +125,15 @@ static func roll_drops(enemy_ids: Array, rng: RandomNumberGenerator) -> Dictiona
 const GROUPS := {
 	1: [[80, ["rat"]], [20, ["rat", "rat"]]],
 	2: [[30, ["big_rat"]], [25, ["rat", "rat", "rat"]], [25, ["big_rat", "rat", "rat"]], [20, ["big_rat", "big_rat"]]],
+	## Les u potoka (K2-M5, rozhodl Claude, zatím): divočák, mloci z potoka (voda), kamenný krtek (země, Blesk napůl).
+	"les": [[35, ["boar"]], [25, ["newt", "newt"]], [20, ["mole"]], [20, ["boar", "mole"]]],
 	3: [[30, ["big_rat", "big_rat", "big_rat"]], [30, ["rat_guardian", "big_rat", "big_rat"]],
 		[25, ["rat_guardian", "rat_guardian", "big_rat"]], [15, ["rat_guardian", "rat_guardian", "rat_guardian"]]],
 }
 
 
 ## Vylosuje skupinu pro oblast. single = hrdina ještě nemá Blesk: z víc nepřátel zbude jen první.
-static func roll_group(area: int, single: bool, rng: RandomNumberGenerator) -> Array:
+static func roll_group(area, single: bool, rng: RandomNumberGenerator) -> Array:
 	var table: Array = GROUPS[area]
 	var total := 0
 	for row in table:

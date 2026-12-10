@@ -20,6 +20,13 @@ const WORK_MIN := 20  ## 1 energie práce (těžba, výroba, boj)
 const EAT_MIN := 10
 const MEDITATE_MIN := 30
 var clock := float(DAY_START)
+## Venku mimo vesnici (docs: dalsi-plany 9.15): energie za kroky a napětí (šance přepadení roste s kroky od posledního boje).
+const OUT_STEPS := 100  ## každých 100 kroků mimo vesnici ubere 1 energii
+const LOW_ENERGY := 3  ## varování
+const GRACE := 10  ## ochranná lhůta po boji
+var out_steps := 0
+var danger := 0  ## kroky od posledního boje v nebezpečné zóně (ukládá se, jinak by načtení šanci vynulovalo)
+var zone_rate := 0.0  ## přírůstek šance za krok na aktuální mapě, nastaví main při načtení mapy
 var norm := 2  ## první den: 2 × úroveň těžby 1
 var norm_done := false
 var ate := false
@@ -134,6 +141,28 @@ func work(energy: int) -> void:
 	pass_time(energy * WORK_MIN)
 
 
+## Šance přepadení na dalším kroku: přírůstek zóny × kroky po ochranné lhůtě, v noci dvojnásobek.
+func ambush_chance() -> float:
+	return zone_rate * maxi(0, danger - GRACE) * (2.0 if clock >= NIGHT else 1.0)
+
+
+## Indikátor napětí na HUD (číslo ne, rozhodl uživatel): calm, tense, threat; "" mimo nebezpečnou zónu.
+func tension() -> String:
+	if zone_rate <= 0.0:
+		return ""
+	var c := ambush_chance()
+	return "calm" if c < 0.01 else ("tense" if c < 0.03 else "threat")
+
+
+## Krok v nebezpečné zóně. Vrátí true, když dojde k přepadení.
+func danger_step(rng: RandomNumberGenerator) -> bool:
+	var before := tension()
+	danger += 1
+	if tension() != before:
+		changed.emit()
+	return rng.randf() < ambush_chance()
+
+
 func late() -> bool:
 	return Village.chapter == 2 and clock >= DAY_END
 
@@ -213,7 +242,7 @@ func chapter_morning() -> void:
 
 
 func to_save() -> Dictionary:
-	return {"day": day, "norm": norm, "norm_done": norm_done, "ate": ate, "hungry": hungry, "snacked": snacked, "stomach": stomach, "lesson_done": lesson_done, "meditated": meditated, "entered_mine": entered_mine, "mined": mined, "picked": picked, "pickaxe_hidden": pickaxe_hidden, "field_event": field_event, "intro": intro, "clock": clock}
+	return {"day": day, "norm": norm, "norm_done": norm_done, "ate": ate, "hungry": hungry, "snacked": snacked, "stomach": stomach, "lesson_done": lesson_done, "meditated": meditated, "entered_mine": entered_mine, "mined": mined, "picked": picked, "pickaxe_hidden": pickaxe_hidden, "field_event": field_event, "intro": intro, "clock": clock, "out_steps": out_steps, "danger": danger}
 
 
 ## null = starší uložená hra bez dne. ate, entered_mine a mined chybí v uložených hrách před #37.
@@ -245,6 +274,8 @@ func load_state(d) -> void:
 		mined.assign(d.get("mined", []))
 		var t = d.get("clock", DAY_START)
 		clock = clampf(float(t), DAY_START, DAY_END) if (t is float or t is int) else float(DAY_START)
+		out_steps = clampi(int(d.get("out_steps", 0)) if d.get("out_steps", 0) is float or d.get("out_steps", 0) is int else 0, 0, OUT_STEPS)
+		danger = maxi(0, int(d.get("danger", 0)) if d.get("danger", 0) is float or d.get("danger", 0) is int else 0)
 		if d.get("picked") is Array:
 			picked.assign(d.picked.filter(func(k): return k is String))
 		changed.emit()

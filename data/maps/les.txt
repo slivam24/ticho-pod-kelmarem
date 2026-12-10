@@ -1,0 +1,43 @@
+// Les u potoka 40×25 (K2-M5, docs: dalsi-plany 9.15). Nebezpečná zóna: přepadení podle napětí. Generuje skript Claude ze seedu.
+// Vstup ze západu od vesnice, cesta na východ (k dolu, zatím zavřená), potok sever-jih s brodem.
+scene: res://scenes/maps/les.tscn
+tileset: res://assets/ninja/tiles/prison.tres
+legend:
+. tile 1 look=yard detail=10
+: tile 3 look=floor
++ tile 3 look=floor
+~ tile 1 look=creek
+h deco bush
+t deco tree
+g deco grass
+f deco flowers
+at:
+0,12 warp res://scenes/maps/vesnice.tscn 38,12
+6,9 station tree 2,2
+33,15 station tree 2,2
+map:
+hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh
+h..tt.ttttg.h...g...g...~~.h.h.tt.ttgtth
+htttt.tttt.tttttttttt...~~g....tt.tthtth
+htt.ttg.ttgtttttttttth..~~......ttg.gtth
+h...tt.httftttttt......g~~...gtttt.tttth
+htt.tt.tth.tttttttt.tt.f~~....ttttgtttth
+htt.tt.ttfgtt.tt.tt.tt...~~.f.tttt...tth
+h....tt..tttt.tt.tt...h..~~.h.tttt..tt.h
+htttttthhtt..tttttttt....~~...tttt..tt.h
+htttt....f.tttttttttt.g..~~...tt.tth.tth
+hg.........tt....tt..gg..~~...g..tt.gtth
+h.f..............g...g...~~g...........h
+:::::::::::::::::::::::::++::::::::::::h
+h..g..g..................~~..g.....f...h
+h.....g.f.....h.h..h.....~~..g........fh
+h...tt.tt........tt.tt...~~.g...t..tttth
+h.tttt.tttt.tttt.tt.tt...~~...ttt..tttth
+h.tt.tttttt.ttttttgttg....~~f.tttt...tth
+hhhtttttt.....tttt.tt...f.~~..g.tt.tttth
+hh.tttttt.ttghtt.h..tt....~~.......tttth
+h.tt.tttt.ttf...tttttt..f.~~..gtt..tttth
+h.tt.tt..tttthg.tttt..f...~~...tttttt..h
+htttttttttttttttttttt....f~~..ftttt..tth
+htttt..tt....tttttttt.....~~...tt.g..tth
+hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh

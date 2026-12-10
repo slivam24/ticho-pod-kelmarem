@@ -12,6 +12,10 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech. (Prvních pár vět při propuštění 9. 12. 2026.)
 
+**Kapitola 2, les a přepadení (K2-M5, druhá část, 10. 12. 2026)**
+- Podle 9.15 (uživatel): přechod hodina a energie, 100 kroků mimo vesnici = 1 energie, varování při 3, napětí roste s kroky, noc dvakrát, po útěku polovina, HUD bez čísla.
+- Rozhodl Claude, zatím: les a potok jsou jedna mapa (potok teče lesem), aby cesta nebyla jen přecházení map. Přírůstek 0,05 % za krok pro celý les (cesta zvlášť zatím ne). Hranice indikátoru 1 % a 3 %. Lesní nepřátelé divočák, potoční mlok (voda) a kamenný krtek (země, Blesk napůl, 4.8), čísla v postavy-a-nestvury. Nepřátelé jen přepadají, na mapě nestojí, proto zatím bez spritů. Noc přidá jednoho nepřítele do skupiny. Dlaždice potoka z Ninja Adventure (TilesetWater, CC0), zatím bez okrajů.
+
 **Kapitola 2, čas podle kroků (K2-M5, první část, 10. 12. 2026)**
 - Podle 9.15 (uživatel): den 7:00 až 23:00, 100 kroků = hodina, práce 20 minut za energii, upozornění v 19:00 a 20:00, ve 23:00 odpadnutí.
 - Uživatel: otevírací doby z 9.15 odpadají, všichni obyvatelé jsou k zastižení 7:00 až 23:00 (jednodušší).

@@ -429,6 +429,33 @@ func _initialize() -> void:
 	check(day.day == d_before + 1 and day.clock == day.DAY_START and late[0].contains("jedenáct"), "ve 23:00 hrdina odpadne a probudí se v 7:00: " + str(late.slice(0, 1)))
 	main.player.busy = false
 
+	# Les u potoka: přechod, energie za kroky, napětí a přepadení (K2-M5)
+	var en0: int = hero.c.energy
+	main._region_change("res://scenes/maps/les.tscn")
+	check(day.clock == day.DAY_START + 60 and hero.c.energy == en0 - 1, "přechod do lesa: hodina a energie")
+	main.load_map("res://scenes/maps/les.tscn", Vector2i(1, 12), false)
+	await frames()
+	check(day.zone_rate > 0.0 and main.hud.status.text.contains("Klidno"), "les je nebezpečná zóna, HUD: " + main.hud.status.text)
+	day.danger = 0
+	day.out_steps = 99
+	main.group_rng.seed = 1
+	await main._outdoor_step()
+	check(hero.c.energy == en0 - 2 and day.out_steps == 0, "100 kroků mimo vesnici = 1 energie")
+	day.danger = 200
+	check(day.tension() == "threat", "po mnoha krocích hrozba")
+	check(day.to_save().danger == 200, "napětí se ukládá")
+	day.zone_rate = 1.0  # jisté přepadení
+	main._outdoor_step()
+	await frames(2)
+	check(main.battle_ui.visible and main.battle_ui.battle.fighters.any(func(f): return f.side == 1 and f.name_key in ["EN_BOAR", "EN_NEWT", "EN_MOLE"]), "přepadení v lese: lesní nepřátelé")
+	main.battle_ui.battle.outcome = "fled"
+	main.battle_ui.ended.emit("fled")
+	await frames()
+	check(day.danger == 100, "po útěku napětí na polovinu: %d" % day.danger)
+	main.player.busy = false
+	var mole := Combatant.from_enemy("mole")
+	check(mole.resist_of("air") == 0.5 and Combatant.from_enemy("newt").elem == "water", "krtek odolá Blesku napůl, mlok je voda")
+
 	# Nová hra kapitolu 2 vypne
 	main.new_game()
 	await frames()

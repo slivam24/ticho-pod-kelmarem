@@ -315,6 +315,14 @@ func _initialize() -> void:
 	await process_frame
 	check_fit(main.battle_ui, "boj se 6 schopnostmi")
 	main.battle_ui.hide()
+	main.battle_ui.start(Battle.new([hero2.c], [Combatant.from_enemy("newt"), Combatant.from_enemy("newt"), Combatant.from_enemy("newt")]))
+	await process_frame
+	check_fit(main.battle_ui, "boj s lesní skupinou")
+	main.battle_ui.hide()
+	for key in ["TENSION_THREAT", "LOW_ENERGY", "AMBUSH"]:
+		main.hud.show_message(tr(key))
+		await process_frame
+		check_fit(main.hud, "HUD: " + key)
 	for id in ["potion_healing", "potion_energy", "glow_tonic", "mushroom_brew", "tanned_leather", "copper_wire"]:
 		village.chest[id] = 99
 		root.get_node("Inventory").add(id, 99, true)

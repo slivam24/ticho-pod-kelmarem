@@ -1300,6 +1300,16 @@ FEE_CLOSED,"Výrobci ti nevěří, do dílny tě nepustí. Napřed si u nich pol
 DAY_VILLAGE,ve vesnici
 VILLAGE_HUD,"Den %d  %s   Hlášení do dne %d"
 TIME_DUSK,Stmívá se.
+LOW_ENERGY,"Dochází ti síly (3 energie). Při nule se zhroutíš."
+AMBUSH,Přepadení!
+TENSION_CALM,Klidno
+TENSION_TENSE,Napjato
+TENSION_THREAT,Hrozba
+EN_BOAR,Divočák
+EN_NEWT,Potoční mlok
+EN_MOLE,Kamenný krtek
+AB_TUSK,Kly
+AB_SPIT,Vodní plivanec
 TIME_NIGHT,Začíná noc.
 DAY_LATE,"Je jedenáct večer a usnul jsi tam, kde stojíš. Spíš až do sedmi, život, energie a mana budou nejvýš do poloviny."
 VILLAGE_HUD_DEBT,"   Dluh %d zl"

@@ -593,7 +593,9 @@ func prison() -> void:
 	var win := blank()
 	window_(win, 4, 4)
 	add("window", win, true)
+	add("creek", cut("TilesetWater", 1, 7), true)  # potok v lese (K2-M5), na konci, aby se starým dlaždicím nezměnila pozice v atlasu
 	save("prison")
+
 
 
 func mine() -> void:

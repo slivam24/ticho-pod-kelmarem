@@ -142,6 +142,7 @@ func _initialize() -> void:
 	h = hero()
 	h.defense = -100
 	h.hp = 1
+	h.energy = 999  # jinak hrdina při sérii minutí usne dřív, než prohraje
 	big = rat()
 	big.hp = 100
 	b = Battle.new([h], [big])
@@ -152,7 +153,7 @@ func _initialize() -> void:
 			b.use("strike")
 		else:
 			b.enemy_turn()
-	check(b.outcome == "lost" and h.hp == 0, "0 životů -> prohra")
+	check(b.outcome == "lost" and h.hp == 0, "0 životů -> prohra: %s %d tahů, hp %d, energie %d" % [b.outcome, guard, h.hp, h.energy])
 
 	# Celý boj přes obrazovku na mapě
 	h = hero()

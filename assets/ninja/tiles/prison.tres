@@ -541,6 +541,9 @@ texture = ExtResource("1_fojkk")
 8:11/0 = 0
 8:11/0/custom_data_0 = true
 8:11/0/custom_data_1 = "window"
+9:11/0 = 0
+9:11/0/custom_data_0 = true
+9:11/0/custom_data_1 = "creek"
 
 [resource]
 custom_data_layer_0/name = "solid"

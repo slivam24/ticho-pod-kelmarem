@@ -4,7 +4,7 @@ Stav: 10. 12. 2026, K2-M1 a K2-M2 (jádro vesnice). Mapy jsou text v `data/maps`
 
 ## Vesnice (40 × 25, `vesnice.txt`, scéna `vesnice.tscn`)
 
-- **Cesta** vede napříč vesnicí v řádku 12. Na západ k Kamenné bráně (odtud hrdina přichází, buňka 2,12), na východ k dolu (zatím zavřená keři a ukazatelem, otevře se v K2-M5 Okolí).
+- **Cesta** vede napříč vesnicí v řádku 12. Na západ k Kamenné bráně (odtud hrdina přichází, buňka 2,12), na východ do **lesa u potoka** (přechod 39,12, K2-M5).
 - **Severní řada:** obchod (červená střecha, x 4 až 10), radnice (břidlice, x 16 až 23), hostinec (mech, x 28 až 35). Ke dveřím vedou cestičky z hlavní cesty.
 - **Náves** se studnou a lampami mezi radnicí a hostincem.
 - **Jižní řada:** hájovna hrdiny (došková střecha, jihozápadní kraj, x 3 až 8, rozhodnutí 9.9/2), koželužna a krejčovství (červená střecha, x 14 až 19, K2-M3) a kovárna (tmavá střecha, x 25 až 31). K jejich dveřím se jde cestičkou kolem.
@@ -12,6 +12,12 @@ Stav: 10. 12. 2026, K2-M1 a K2-M2 (jádro vesnice). Mapy jsou text v `data/maps`
 - Dva stromy ke kácení: na návsi (13,8) a u kovárny (36,16).
 - Okraj tvoří keře, místo pro kostel a statky je volné (K2-M6).
 - Grafika: dlaždice nádvoří z kapitoly 1 (`prison.tres`), zelenější dvůr jako tráva a dlažba jako cesta (rozhodl Claude, zatím; vlastní venkovská sada až s okolím).
+
+## Les u potoka (40 × 25, `les.txt`, scéna `les.tscn`, K2-M5)
+
+- Vstup ze západu z vesnice (0,12), cesta napříč v řádku 12, potok sever-jih (sloupce 24 až 27) s brodem na cestě. Na východě cesta končí keři (pokračování k dolu přijde s civilním dolem).
+- Hustý les ze stromů 2 × 2, keře, tráva a květiny, rozmístěné ze seedu. Dvě místa ke kácení (6,9 a 33,15).
+- **Nebezpečná zóna:** přepadení podle napětí (design-dokument, Venku). Tábořiště zatím nejsou.
 
 ## Interiéry
 
