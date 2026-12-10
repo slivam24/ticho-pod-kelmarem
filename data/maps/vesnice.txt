@@ -34,6 +34,8 @@ at:
 5,19 warp res://scenes/maps/hajovna.tscn 4,6
 28,18 warp res://scenes/maps/kovarna.tscn 5,7
 16,19 warp res://scenes/maps/kozeluzna.tscn 5,7
+13,8 station tree 2,2
+36,16 station tree 2,2
 map:
 hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh
 h......................................h

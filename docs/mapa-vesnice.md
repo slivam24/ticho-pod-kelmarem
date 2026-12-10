@@ -19,7 +19,7 @@ Stav: 10. 12. 2026, K2-M1 a K2-M2 (jádro vesnice). Mapy jsou text v `data/maps`
 | Radnice | 12 × 9 | starosta Ambrož Kalina u stolu: hlášení, splacení dluhu, úkoly radnice |
 | Hostinec | 14 × 9 | hostinský Matěj Strnad, jídlo u pultu za 3 zlaťáky (jednou denně, jako snídaně ve vězení), pec (Vaření, denní vstup), zakázky |
 | Obchod | 10 × 8 | Eliška Strnadová prodává a vykupuje |
-| Kovárna | 12 × 9 | kovář Bořek, výheň, kovadlina a pracovní stůl (denní vstup), zakázky |
+| Kovárna | 12 × 9 | kovář Bořek, výheň, kovadlina a pracovní stůl (denní vstup), zakázky, lekce Truhlařství (10 zl) a truhlářská sada (30 zl) |
 | Koželužna a krejčovství | 12 × 9 | káď a rám (Činění), šicí stůl (Šití), denní vstup. Zatím bez postavy. |
 
 ## Kdo kde stojí

@@ -41,7 +41,7 @@ static func can_sell(id: String) -> bool:
 
 
 ## Kapitola 2: obchod Elišky Strnadové (zatím, rozhodl Claude): k jídlu a lektvarům i suroviny pro úkoly radnice.
-const GOODS_VILLAGE: Array[String] = ["potion_healing", "potion_energy", "potion_mana", "rag", "tanned_leather", "copper_wire", "copper_brick", "bread_cheese", "stew"]
+const GOODS_VILLAGE: Array[String] = ["potion_healing", "potion_energy", "potion_mana", "rag", "tanned_leather", "copper_wire", "copper_brick", "copper_axe", "wood", "bread_cheese", "stew"]
 
 
 static func goods() -> Array[String]:

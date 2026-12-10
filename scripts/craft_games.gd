@@ -15,6 +15,8 @@ var narrow := 1.0
 
 ## Vlastnost, která zvětšuje okno minihry (docs: další plány 2.1).
 const STAT := {"drum": "mdr", "heat": "odl", "tension": "sil", "ring": "int", "stitch": "obr"}
+## Minihry kapitoly 2 zatím převezmou mechaniku a obrázky stávajících, mají vlastní nápovědu (shortcut: vlastní obrázky a pravidla až po hraní).
+const BASE := {"carve": "stitch", "chop": "tension", "drops": "ring", "split": "drum"}
 const STAT_BONUS := 0.02
 
 

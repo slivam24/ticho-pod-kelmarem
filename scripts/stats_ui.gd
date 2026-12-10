@@ -61,6 +61,8 @@ func open() -> void:
 	_row(tr("STATS_MINING") % (Hero.mining_level() + Gear.mining_bonus()), "mining")
 	_row(tr("STATS_ZONE") % roundi(Help.mining_zone() * 100), "zone")
 	_row(tr("STATS_CRAFT") % Hero.craft_level(), "craft")
+	if not Hero.craft_sub.is_empty():
+		_row(tr("STATS_WOOD") % Hero.wood_level(), "wood")
 	for k in Hero.craft_sub:  # kapitola 2: řemesla pod celkovou Výrobou
 		_row(tr("STATS_SUB") % [tr("CRAFT_SUB_" + k.to_upper()), Hero.sub_level(k)], "sub_" + k)
 	for lvl in Hero.craft_perks:  # zvolené schopnosti stromu Výroby
@@ -117,7 +119,11 @@ func describe(key: String) -> String:
 			var need: int = Hero.CRAFT_XP[Hero.craft_level()] if Hero.craft_level() < Hero.CRAFT_XP.size() else -1
 			from = [tr("SRC_CRAFT") % [Hero.craft_xp, need] if need > 0 else tr("SRC_CRAFT_MAX")]
 			does = tr("STATS_DO_CRAFT" if Hero.craft_sub.is_empty() else "STATS_DO_CRAFT_K2")
-		"sub_tanning", "sub_sewing", "sub_smithing", "sub_cooking":
+		"wood":
+			var need: int = Hero.CRAFT_XP[Hero.wood_level()] if Hero.wood_level() < Hero.CRAFT_XP.size() else -1
+			from = [tr("SRC_CRAFT") % [Hero.wood_xp, need] if need > 0 else tr("SRC_CRAFT_MAX")]
+			does = tr("STATS_DO_WOOD")
+		_ when key.begins_with("sub_"):
 			var k := key.trim_prefix("sub_")
 			var need: int = Hero.CRAFT_XP[Hero.sub_level(k)] if Hero.sub_level(k) < Hero.CRAFT_XP.size() else -1
 			from = [tr("SRC_CRAFT") % [Hero.craft_sub[k], need] if need > 0 else tr("SRC_CRAFT_MAX")]

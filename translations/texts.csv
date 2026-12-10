@@ -724,6 +724,38 @@ CRAFT_SUB_TANNING,Činění
 CRAFT_SUB_SEWING,Šití
 CRAFT_SUB_SMITHING,Kování
 CRAFT_SUB_COOKING,Vaření
+CRAFT_SUB_CARPENTRY,Truhlařství
+CRAFT_SUB_ALCHEMY,Alchymie
+CRAFT_SUB_STONEWORK,Kamenictví
+CRAFT_GAME_carve,"Řezba: šipkami nahoru a dolů veď dláto po čáře."
+CRAFT_GAME_chop,"Kácení: držením Enteru napřáhneš sekyru. Pusť, až je síla v zeleném."
+CRAFT_GAME_drops,"Kapky: zapamatuj si pořadí přísad (šipky) a pak je zopakuj."
+CRAFT_GAME_split,"Štěpení: když se kruh stáhne, udeř do kamene (Enter)."
+IT_WOOD,Dřevo
+IT_WOOD_DESC,"Obyčejné dřevo z lesa. Palivo (3 kusy zaplatí vstup do dílny) a surovina pro Truhlařství."
+IT_PLANK,Prkno
+IT_PLANK_DESC,"Opracované prkno. Na nábytek do hájovny."
+IT_COPPER_AXE,Měděná sekyra
+IT_COPPER_AXE_DESC,"Ke kácení stromů. Stačí ji mít v batohu, nezničí se."
+AXE_NAME,Vykovat sekyru
+PLANKS_NAME,Nařezat prkna
+COMFY_BED_NAME,Pohodlná postel
+FURNITURE_BED_DONE,"Postel v hájovně je hotová: ráno +1 energie."
+VILLAGE_BED_BONUS,"Pohodlná postel: +1 energie."
+CHOP_NO_AXE,"Ke kácení potřebuješ sekyru (obchod nebo kovadlina)."
+CHOP_DONE_TODAY,"Tenhle strom už dnes padl. Zítra doroste."
+CHOP_WOOD,"Dřevo +%d."
+CHOP_LEVEL,"Kácení %d!"
+STATS_WOOD,"Kácení %d"
+STATS_DO_WOOD,"Víc dřeva ze stromu (zatím jen úroveň minihry)."
+FEE_PAY_WOOD,"Zaplatit %d dřeva"
+SMITH_OFFER,"Dřevo a železo k sobě patří. Naučím tě truhlařinu a prodám ti nářadí na stůl."
+SMITH_LESSON,"Lekce Truhlařství (%d zl)"
+SMITH_KIT,"Truhlářská sada (%d zl)"
+SMITH_JUST_TALK,Jen se zastavím
+SMITH_NO_GOLD,"Na to nemáš. Přijď, až budeš mít."
+SMITH_LESSON_DONE,"Pila, dláto, hoblík. Prkna se řežou po vláknu. Truhlařství máš na úrovni 1."
+SMITH_KIT_DONE,"Sadu ti donesu ke stolu v hájovně. Prkna a nábytek děláš tam."
 CRAFT_NEED_ITEMS,"Chybí suroviny."
 CRAFT_NEED_ENERGY,"Nemáš dost energie. Výroba nezačne, kdyby tě měla dorazit."
 CRAFT_NEED_SPACE,"V inventáři není místo."

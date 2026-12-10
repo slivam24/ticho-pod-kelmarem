@@ -31,6 +31,10 @@ const RECIPES := {
 	"ring_mana": {"game": "ring", "level": 7, "in": {"copper_wire": 4}, "piece": "ring_mana"},
 	"ring_cha": {"game": "ring", "level": 8, "in": {"copper_wire": 4}, "piece": "ring_cha"},
 	"plate": {"game": "tension", "level": 3, "in": {"copper_brick": 2}, "out": {"copper_plate": 1}, "ch2": true},  ## výztuž (kapitola 2)
+	"axe": {"game": "tension", "level": 3, "in": {"copper_brick": 3, "wood": 1}, "out": {"copper_axe": 1}, "ch2": true},
+	## Truhlařství (kapitola 2): pracovní stůl s truhlářskou sadou, minihra Řezba.
+	"planks": {"game": "carve", "level": 1, "in": {"wood": 2}, "out": {"plank": 1}, "station": "bench", "sub": "carpentry", "kit": "carpentry"},
+	"comfy_bed": {"game": "carve", "level": 3, "in": {"plank": 6}, "furniture": "bed", "icon": "plank", "station": "bench", "sub": "carpentry", "kit": "carpentry"},
 }
 ## Kusy s výztuží (druhý slot materiálu, kapitola 2): 1 kus výztuže na kus, účinky v Gear.REIN.
 const REIN_PIECES := ["leather_helmet", "leather_vest", "sturdy_vest", "leather_boots", "leather_gloves"]
@@ -72,7 +76,7 @@ const GOOD_LEVEL := 6  ## Dobrá (Mistrovské dílo) od úrovně podkategorie 6 
 
 
 func sub_of(id: String) -> String:
-	return SUB[station(id)]
+	return RECIPES[id].get("sub", SUB.get(station(id), ""))
 
 
 ## Úroveň, podle které se recept posuzuje: podkategorie v kapitole 2, jinak celková Výroba.
@@ -92,8 +96,13 @@ func made_at(id: String, st: String) -> bool:
 
 ## Recept je v seznamu: v kapitole 1 od své úrovně, v kapitole 2 nejvýš 6 nad podkategorií.
 func listed(id: String) -> bool:
-	if RECIPES[id].get("ch2") and Hero.craft_sub.is_empty():
+	var r: Dictionary = RECIPES[id]
+	if (r.get("ch2") or r.has("sub")) and Hero.craft_sub.is_empty():
 		return false
+	if r.has("sub") and not Hero.craft_sub.has(r.sub) or r.has("kit") and not r.kit in Village.kits:
+		return false  # řemeslo od učitele a nářadí na stole
+	if r.has("furniture") and Village.furniture.get(r.furniture):
+		return false  # nábytek se staví jednou
 	return Hero.craft_level() >= RECIPES[id].level if Hero.craft_sub.is_empty() else gap(id) <= GAP_MAX
 
 
@@ -109,6 +118,8 @@ func is_cooking(id: String) -> bool:
 
 
 func station(id: String) -> String:
+	if RECIPES[id].has("station"):
+		return RECIPES[id].station
 	if RECIPES[id].game == "heat":
 		return "oven" if is_cooking(id) else "forge"
 	return GAME_STATION[RECIPES[id].game]
@@ -122,7 +133,7 @@ func next_station(item: String) -> String:
 	return ""
 
 
-## Zpracování suroviny (ne jídlo, ne hotový kus).
+## Zpracování suroviny (ne jídlo, ne hotový kus, ne nábytek).
 func is_process(id: String) -> bool:
 	return RECIPES[id].has("out") and not RECIPES[id].has("food")
 
@@ -130,7 +141,7 @@ func is_process(id: String) -> bool:
 ## Největší dávka receptu podle úrovně Výroby a toho, kolik má hráč surovin (a místa u hotových kusů).
 func batch_max(id: String) -> int:
 	var r: Dictionary = RECIPES[id]
-	if r.has("food"):
+	if r.has("food") or r.has("furniture"):
 		return 1
 	var n := 1
 	for row in (BATCH_PROCESS if is_process(id) else BATCH_PIECE):
@@ -215,6 +226,8 @@ func missing(id: String, count := 1, rein := "") -> String:
 			return "CRAFT_NEED_ITEMS"
 	if Hero.c.energy < ENERGY + 1:
 		return "CRAFT_NEED_ENERGY"
+	if r.has("furniture"):
+		return ""
 	if r.has("piece") and Inventory.used_slots() + count > Inventory.slots():
 		return "CRAFT_NEED_SPACE"
 	# Výrobek bez svého stohu v batohu potřebuje volné místo, jinak by se suroviny spotřebovaly a výrobek ztratil.
@@ -270,6 +283,11 @@ func finish(id: String, accuracy: float, count := 1, rein := "") -> Dictionary:
 		out.item = r.get("food_out", "rat_steak_%d" % q)
 		Inventory.add(out.item)
 		_xp(id, 2)
+	elif r.has("furniture"):  # nábytek hájovny: postaví se a hned platí
+		Village.furniture[r.furniture] = true
+		_xp(id, 3 + r.level)
+		out.item = "plank"
+		out.bonus.append(tr("FURNITURE_" + r.furniture.to_upper() + "_DONE"))
 	elif r.has("piece"):
 		if q == Gear.NORMAL and accuracy >= master_acc() and (Hero.craft_sub.is_empty() or level_for(id) >= good_level()) and rng.randf() < master_chance():  # Mistrovské dílo
 			q += 1

@@ -44,7 +44,7 @@ func _ready() -> void:
 
 
 func play(kind_: String, level: int, narrow := 1.0, inputs_ := {}, output_ := "", out_count_ := 1) -> float:
-	kind = kind_
+	kind = CraftGames.BASE.get(kind_, kind_)
 	inputs = inputs_
 	output = output_
 	out_count = out_count_
@@ -53,7 +53,7 @@ func play(kind_: String, level: int, narrow := 1.0, inputs_ := {}, output_ := ""
 	_build_row()
 	game = CraftGames.make(kind, level, null, narrow, Hero.mod(CraftGames.STAT.get(kind, "obr")))  # vlastnost minihry zvětší okno
 	result_time = -1.0
-	hint.text = tr("CRAFT_GAME_heat_steak" if output.begins_with("rat_steak") else ("CRAFT_GAME_heat_cook" if _cooking() else "CRAFT_GAME_" + kind))
+	hint.text = tr("CRAFT_GAME_heat_steak" if output.begins_with("rat_steak") else ("CRAFT_GAME_heat_cook" if _cooking() else "CRAFT_GAME_" + kind_))
 	_focus = get_viewport().gui_get_focus_owner()
 	get_viewport().gui_release_focus()
 	show()

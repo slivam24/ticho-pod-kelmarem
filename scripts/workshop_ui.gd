@@ -242,6 +242,7 @@ func _refresh() -> void:
 		"bench":
 			_table_repairs()
 			_orders()
+			_recipes()  # Truhlařství (kapitola 2, s lekcí a sadou)
 		_:
 			_perk_choice()
 			_recipes()
@@ -388,7 +389,7 @@ func _batch_text(id: String, n: int) -> String:
 ## Předmět, který recept vyrobí (kus vybavení nebo první výstup).
 func _output(id: String) -> String:
 	var r: Dictionary = Craft.RECIPES[id]
-	return r.piece if r.has("piece") else r.out.keys()[0]
+	return r.piece if r.has("piece") else (r.out.keys()[0] if r.has("out") else r.icon)
 
 
 ## lacking = chybí suroviny nebo úroveň: tlačítko je ztlumené, Enter řekne proč.

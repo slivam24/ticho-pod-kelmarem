@@ -860,6 +860,8 @@ func talk_to(npc: Npc) -> void:
 	if npc.workshop:
 		await _workshop(npc)
 		return
+	if npc.speaker == "NPC_SMITH" and Village.chapter == 2 and await _smith():
+		return
 	if npc.takes_tails and (Inventory.count("rat_tail") > 0 or Inventory.count("big_rat_tail") > 0):
 		var big := Inventory.count("big_rat_tail")
 		var tails := Inventory.count("rat_tail") + big
@@ -1136,6 +1138,9 @@ func _workshop(npc: Npc) -> void:
 func open_station(spot: Spot) -> void:
 	if craft_next == spot.station:
 		craft_next = ""
+	if spot.station == "tree":
+		await chop_tree(spot)
+		return
 	player.busy = true
 	if not await _station_fee():
 		player.busy = false
@@ -1143,6 +1148,62 @@ func open_station(spot: Spot) -> void:
 	workshop_ui.open(spot.station)
 	await workshop_ui.closed
 	player.busy = false
+
+
+## Kácení (kapitola 2): sekyra v batohu, 1 energie za strom, strom se obnoví další den, minihra na Sílu.
+func chop_tree(spot: Spot) -> void:
+	var key := Village.tree_key(spot.cell(), map.scene_file_path)
+	var why := "CHOP_NO_AXE" if Inventory.count("copper_axe") == 0 else ("CHOP_DONE_TODAY" if not Village.can_chop(key) else ("MINE_NO_ENERGY" if Hero.c.energy < 1 else ""))
+	if why != "":
+		hud.show_message(tr(why))
+		return
+	player.busy = true
+	var acc: float = await $CraftGame.play("chop", Hero.wood_level(), 1.0, {}, "wood")
+	player.busy = false
+	if acc < 0.0:
+		return
+	Hero.c.energy -= 1
+	Village.chopped[key] = Day.day
+	var wood := 1 + roundi(acc * 2.0)
+	Inventory.add("wood", wood, true)
+	var before := Hero.wood_level()
+	Hero.wood_xp += wood
+	hud.show_message(tr("CHOP_WOOD") % wood + ("  " + tr("CHOP_LEVEL") % Hero.wood_level() if Hero.wood_level() > before else ""))
+
+
+## Kovář Bořek (kapitola 2): učí Truhlařství a prodává truhlářskou sadu. True = rozhovor skončil nákupem.
+func _smith() -> bool:
+	var opts: Array[String] = []
+	if not Hero.craft_sub.has("carpentry"):
+		opts.append("lesson")
+	if not "carpentry" in Village.kits:
+		opts.append("kit")
+	if opts.is_empty():
+		return false
+	var labels := PackedStringArray()
+	for o in opts:
+		labels.append(tr("SMITH_" + o.to_upper()) % (Village.LESSON_PRICE if o == "lesson" else Village.KIT_PRICE))
+	labels.append("SMITH_JUST_TALK")
+	dialog.start("NPC_SMITH", PackedStringArray(["SMITH_OFFER"]), labels)
+	var i: int = await dialog.chosen
+	if i < 0 or i >= opts.size():
+		await _settle()
+		player.busy = true
+		return false
+	var price: int = Village.LESSON_PRICE if opts[i] == "lesson" else Village.KIT_PRICE
+	if Inventory.gold < price:
+		dialog.start("NPC_SMITH", PackedStringArray(["SMITH_NO_GOLD"]))
+		return true
+	Inventory.gold -= price
+	Inventory.changed.emit()
+	Sound.sfx("coin")
+	if opts[i] == "lesson":
+		Hero.craft_sub["carpentry"] = 0
+	else:
+		Village.kits.append("carpentry")
+		Reputation.add("crafters", 1)
+	dialog.start("NPC_SMITH", PackedStringArray(["SMITH_" + opts[i].to_upper() + "_DONE"]))
+	return true
 
 
 ## Denní vstup do cizí dílny v kapitole 2. True = smí pracovat.
@@ -1154,10 +1215,16 @@ func _station_fee() -> bool:
 			await dialog.finished
 			return false
 		"pay":
-			dialog.start("", PackedStringArray([tr("FEE_ASK") % Village.fee()]), PackedStringArray([tr("FEE_PAY") % Village.fee(), "FEE_LEAVE"]))
-			if await dialog.chosen != 0:
+			var wood := Inventory.count("wood") >= Village.FEE_WOOD
+			var labels := PackedStringArray([tr("FEE_PAY") % Village.fee()])
+			if wood:
+				labels.append(tr("FEE_PAY_WOOD") % Village.FEE_WOOD)
+			labels.append("FEE_LEAVE")
+			dialog.start("", PackedStringArray([tr("FEE_ASK") % Village.fee()]), labels)
+			var i: int = await dialog.chosen
+			if i < 0 or i >= labels.size() - 1:
 				return false
-			if not Village.pay_fee(place):
+			if not Village.pay_fee(place, i == 1):
 				dialog.start("", PackedStringArray(["FEE_NO_GOLD"]))
 				await dialog.finished
 				return false

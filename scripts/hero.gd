@@ -33,6 +33,7 @@ func reset(keep_gear := false) -> void:
 	mining_xp = 0
 	craft_xp = 0
 	craft_sub = {}
+	wood_xp = 0
 	craft_perks = {}
 	perk_day = -1
 	points = {}
@@ -126,7 +127,7 @@ func _recompute() -> void:
 
 
 func to_save() -> Dictionary:
-	return {"hp": c.hp, "energy": c.energy, "mana": c.mana, "xp": xp, "points": points, "loadout": c.abilities, "mining_xp": mining_xp, "craft_xp": craft_xp, "craft_sub": craft_sub, "craft_perks": craft_perks, "perk_day": perk_day, "temp": temp, "unlocked": unlocked, "meditated": c.meditated, "casts": c.casts}
+	return {"hp": c.hp, "energy": c.energy, "mana": c.mana, "xp": xp, "points": points, "loadout": c.abilities, "mining_xp": mining_xp, "craft_xp": craft_xp, "craft_sub": craft_sub, "wood_xp": wood_xp, "craft_perks": craft_perks, "perk_day": perk_day, "temp": temp, "unlocked": unlocked, "meditated": c.meditated, "casts": c.casts}
 
 
 ## null = starší uložená hra bez hrdiny (platí, hrdina začne s plnými zdroji).
@@ -157,6 +158,7 @@ func load_state(d) -> void:
 		for lvl in perks:
 			craft_perks[int(lvl)] = str(perks[lvl])
 	perk_day = int(d.get("perk_day", -1))
+	wood_xp = maxi(int(d.get("wood_xp", 0)), 0)
 	var sub = d.get("craft_sub", {})
 	if sub is Dictionary:
 		for k in CRAFTS:
@@ -269,12 +271,17 @@ static func level_of(points_: int) -> int:
 
 ## Podkategorie Výroby od kapitoly 2 (docs: inventar-a-vyroba, Výroba v kapitole 2): podkategorie -> zkušenosti.
 ## Prázdné = kapitola 1, jedna Výroba. Alchymie, Truhlařství a Kamenictví přibudou u učitelů (začnou od 1).
-const CRAFTS := ["tanning", "sewing", "smithing", "cooking"]
+const CRAFTS := ["tanning", "sewing", "smithing", "cooking", "carpentry", "alchemy", "stonework"]  ## poslední tři od učitelů (začnou od 1)
 var craft_sub := {}
 
 ## Strom voleb Výroby (kapitola 2, docs: inventar-a-vyroba): na celkové Výrobě 3, 5, 7 a 9 jedna ze dvou schopností.
 const PERKS := {3: ["steady_hand", "quick_hands"], 5: ["quick_start", "regular"], 7: ["master_touch", "apprentice"], 9: ["workshop_master", "mender"]}
 var craft_perks := {}  ## úroveň -> zvolená schopnost
+var wood_xp := 0  ## Kácení: samostatná úroveň (rozhodl uživatel 10. 12. 2026), tabulka jako Výroba
+
+
+func wood_level() -> int:
+	return level_of(wood_xp)
 var perk_day := -1  ## den, kdy už byla použita Rychlá práce
 
 
@@ -315,7 +322,7 @@ func add_sub_xp(k: String, amount: int) -> int:
 ## Přechod do kapitoly 2: každá podkategorie dostane dosavadní úroveň Výroby (od začátku úrovně), celková si nechá své zkušenosti.
 func split_crafts() -> void:
 	if craft_sub.is_empty():
-		for k in CRAFTS:
+		for k in CRAFTS.slice(0, 4):  # nová řemesla se učí u učitelů
 			craft_sub[k] = CRAFT_XP[craft_level() - 1]
 
 

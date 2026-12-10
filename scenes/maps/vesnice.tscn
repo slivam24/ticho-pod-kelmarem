@@ -2,6 +2,8 @@
 
 [ext_resource type="TileSet" path="res://assets/ninja/tiles/prison.tres" id="1_tre57"]
 [ext_resource type="Script" path="res://scripts/warp.gd" id="2_blso2"]
+[ext_resource type="PackedScene" path="res://scenes/spot.tscn" id="3_kxfyl"]
+[ext_resource type="Script" path="res://scripts/spot.gd" id="4_klkt0"]
 
 [node name="Vesnice" type="Node2D" unique_id=942062678]
 
@@ -13,44 +15,62 @@ tile_set = ExtResource("1_tre57")
 tile_map_data = PackedByteArray("AAAAAAAAAAACAAkAAAABAAAAAAABAAkAAAACAAAAAAABAAkAAAADAAAAAAABAAkAAAAEAAAAAAABAAkAAAAFAAAAAAABAAkAAAAGAAAAAAABAAkAAAAHAAAAAAABAAkAAAAIAAAAAAABAAkAAAAJAAAAAAABAAkAAAAKAAAAAAABAAkAAAALAAAAAAABAAkAAAAMAAAAAAABAAkAAAANAAAAAAACAAkAAAAOAAAAAAACAAkAAAAPAAAAAAABAAkAAAAQAAAAAAABAAkAAAARAAAAAAABAAkAAAASAAAAAAABAAkAAAATAAAAAAABAAkAAAAUAAAAAAABAAkAAAAVAAAAAAABAAkAAAAWAAAAAAABAAkAAAAXAAAAAAABAAkAAAAYAAAAAAABAAkAAAAZAAAAAAABAAkAAAAaAAAAAAABAAkAAAAbAAAAAAACAAkAAAAcAAAAAAACAAkAAAAdAAAAAAABAAkAAAAeAAAAAAABAAkAAAAfAAAAAAABAAkAAAAgAAAAAAABAAkAAAAhAAAAAAABAAkAAAAiAAAAAAABAAkAAAAjAAAAAAABAAkAAAAkAAAAAAABAAkAAAAlAAAAAAABAAkAAAAmAAAAAAABAAkAAAAnAAAAAAABAAkAAAAAAAEAAAABAAkAAAAnAAEAAAABAAkAAAAAAAIAAAABAAkAAAAnAAIAAAABAAkAAAAAAAMAAAABAAkAAAACAAMAAAACAAcAAAAnAAMAAAABAAkAAAAAAAQAAAABAAkAAAAnAAQAAAABAAkAAAAAAAUAAAABAAkAAAAnAAUAAAABAAkAAAAAAAYAAAABAAkAAAAnAAYAAAABAAkAAAAAAAcAAAABAAkAAAALAAcAAAAOAAYAAAAMAAcAAAANAAYAAAANAAcAAAAAAAcAAAAbAAcAAAAFAAYAAAAkAAcAAAAFAAYAAAAnAAcAAAABAAkAAAAAAAgAAAACAAkAAAANAAgAAAAGAAkAAAAOAAgAAAAHAAkAAAAnAAgAAAABAAkAAAAAAAkAAAABAAkAAAANAAkAAAAIAAkAAAAOAAkAAAAJAAkAAAAWAAkAAAABAAYAAAAXAAkAAAACAAYAAAAYAAkAAAAAAAwAAAAnAAkAAAABAAkAAAAAAAoAAAABAAkAAAAVAAoAAAAAAAwAAAAWAAoAAAADAAYAAAAXAAoAAAAEAAYAAAAnAAoAAAABAAkAAAAAAAsAAAABAAkAAAABAAsAAAAKAAYAAAAmAAsAAAAKAAYAAAAnAAsAAAABAAkAAAAnAAwAAAABAAkAAAAAAA0AAAABAAkAAAAnAA0AAAABAAkAAAAAAA4AAAABAAkAAAAMAA4AAAAEAAgAAAANAA4AAAAFAAgAAAAOAA4AAAAGAAgAAAAnAA4AAAABAAkAAAAAAA8AAAABAAkAAAACAA8AAAAEAAkAAAAnAA8AAAABAAkAAAAAABAAAAACAAkAAAAkABAAAAAGAAkAAAAlABAAAAAHAAkAAAAnABAAAAABAAkAAAAAABEAAAABAAkAAAAJABEAAAAEAAkAAAAWABEAAAAEAAkAAAAkABEAAAAIAAkAAAAlABEAAAAJAAkAAAAnABEAAAABAAkAAAAAABIAAAABAAkAAAAnABIAAAABAAkAAAAAABMAAAABAAkAAAAaABMAAAACAAgAAAAbABMAAAADAAgAAAAnABMAAAABAAkAAAAAABQAAAABAAkAAAAPABQAAAADAAkAAAAnABQAAAABAAkAAAAAABUAAAABAAkAAAABABUAAAADAAkAAAAlABUAAAAEAAkAAAAnABUAAAABAAkAAAAAABYAAAABAAkAAAAXABYAAAADAAkAAAAnABYAAAABAAkAAAAAABcAAAABAAkAAAAnABcAAAABAAkAAAAAABgAAAABAAkAAAABABgAAAABAAkAAAACABgAAAABAAkAAAADABgAAAABAAkAAAAEABgAAAABAAkAAAAFABgAAAABAAkAAAAGABgAAAABAAkAAAAHABgAAAABAAkAAAAIABgAAAABAAkAAAAJABgAAAABAAkAAAAKABgAAAABAAkAAAALABgAAAABAAkAAAAMABgAAAABAAkAAAANABgAAAABAAkAAAAOABgAAAABAAkAAAAPABgAAAABAAkAAAAQABgAAAABAAkAAAARABgAAAABAAkAAAASABgAAAABAAkAAAATABgAAAABAAkAAAAUABgAAAABAAkAAAAVABgAAAACAAkAAAAWABgAAAABAAkAAAAXABgAAAABAAkAAAAYABgAAAABAAkAAAAZABgAAAACAAkAAAAaABgAAAABAAkAAAAbABgAAAABAAkAAAAcABgAAAACAAkAAAAdABgAAAACAAkAAAAeABgAAAABAAkAAAAfABgAAAACAAkAAAAgABgAAAABAAkAAAAhABgAAAABAAkAAAAiABgAAAABAAkAAAAjABgAAAABAAkAAAAkABgAAAABAAkAAAAlABgAAAABAAkAAAAmABgAAAABAAkAAAAnABgAAAABAAkAAAA=")
 tile_set = ExtResource("1_tre57")
 
-[node name="Warp" type="Node2D" parent="." unique_id=837433953]
+[node name="Warp" type="Node2D" parent="." unique_id=822792517]
 position = Vector2(112, 96)
 script = ExtResource("2_blso2")
 target_map = "res://scenes/maps/obchod.tscn"
 target_cell = Vector2i(4, 6)
 metadata/generated = true
 
-[node name="Warp2" type="Node2D" parent="." unique_id=107880763]
+[node name="Warp2" type="Node2D" parent="." unique_id=1911306176]
 position = Vector2(304, 96)
 script = ExtResource("2_blso2")
 target_map = "res://scenes/maps/radnice.tscn"
 target_cell = Vector2i(5, 7)
 metadata/generated = true
 
-[node name="Warp3" type="Node2D" parent="." unique_id=1384330071]
+[node name="Warp3" type="Node2D" parent="." unique_id=151450754]
 position = Vector2(496, 96)
 script = ExtResource("2_blso2")
 target_map = "res://scenes/maps/hostinec.tscn"
 target_cell = Vector2i(6, 7)
 metadata/generated = true
 
-[node name="Warp4" type="Node2D" parent="." unique_id=1805036293]
+[node name="Warp4" type="Node2D" parent="." unique_id=1972480518]
 position = Vector2(80, 304)
 script = ExtResource("2_blso2")
 target_map = "res://scenes/maps/hajovna.tscn"
 target_cell = Vector2i(4, 6)
 metadata/generated = true
 
-[node name="Warp5" type="Node2D" parent="." unique_id=1627888173]
+[node name="Warp5" type="Node2D" parent="." unique_id=1383654937]
 position = Vector2(448, 288)
 script = ExtResource("2_blso2")
 target_map = "res://scenes/maps/kovarna.tscn"
 target_cell = Vector2i(5, 7)
 metadata/generated = true
 
-[node name="Warp6" type="Node2D" parent="." unique_id=1277800326]
+[node name="Warp6" type="Node2D" parent="." unique_id=330655049]
 position = Vector2(256, 304)
 script = ExtResource("2_blso2")
 target_map = "res://scenes/maps/kozeluzna.tscn"
 target_cell = Vector2i(5, 7)
+metadata/generated = true
+
+[node name="Station1" type="Node2D" parent="." unique_id=293629764 instance=ExtResource("3_kxfyl")]
+position = Vector2(208, 128)
+script = ExtResource("4_klkt0")
+action = "station"
+station = "tree"
+width = 2
+height = 2
+metadata/generated = true
+
+[node name="Station2" type="Node2D" parent="." unique_id=1654388378 instance=ExtResource("3_kxfyl")]
+position = Vector2(576, 256)
+script = ExtResource("4_klkt0")
+action = "station"
+station = "tree"
+width = 2
+height = 2
 metadata/generated = true

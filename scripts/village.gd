@@ -41,6 +41,9 @@ func reset() -> void:
 	reported = false
 	start_day = 0
 	fee_paid = {}
+	chopped = {}
+	kits = []
+	furniture = {}
 	changed.emit()
 
 
@@ -114,6 +117,9 @@ func night(day: int) -> PackedStringArray:
 			out.append(tr("VILLAGE_TAX_DEBT") % [TAX, debt])
 	if debt > 0:
 		out.append(tr("VILLAGE_DEBT_REP") % Reputation.add("mayor", DEBT_REP))
+	if furniture.get("bed"):  # pohodlná postel z prken
+		Hero.c.energy += 1
+		out.append(tr("VILLAGE_BED_BONUS"))
 	if day >= report_by():
 		if not reported:
 			out.append(tr("VILLAGE_REPORT_MISSED") % Reputation.add("mayor", REPORT_MISSED))
@@ -199,6 +205,7 @@ func fetch(id: String, amount: int) -> bool:
 ## 10 u výrobců, zdarma od 40, při záporné reputaci zavřeno. Hájovna je zdarma.
 ## shortcut: platí se jen zlaťáky, 3 dřeva a vstup zdarma za zakázku přibudou s dřevem (K2-M5).
 const FEE := 4
+const FEE_WOOD := 3  ## nebo 3 dřeva (palivo)
 const FEE_PLACES := ["kovarna", "kozeluzna", "hostinec"]
 var fee_paid := {}  ## místo -> den zaplacení
 
@@ -216,7 +223,30 @@ func fee_state(place: String) -> String:
 	return "" if fee() == 0 or fee_paid.get(place, -1) == Day.day else "pay"
 
 
-func pay_fee(place: String) -> bool:
+## Pokácené stromy: "mapa:x,y" -> den. Strom se obnoví další den (docs: inventar-a-vyroba, Dřevo a Kácení).
+var chopped := {}
+## Stolní nářadí v hájovně (koupené jednou, nezabírá místo): "carpentry", "stone".
+var kits := []
+## Nábytek hájovny: "bed" = pohodlná postel (+1 energie ráno).
+var furniture := {}
+const KIT_PRICE := 30
+const LESSON_PRICE := 10  ## lekce nového řemesla u učitele
+
+
+func tree_key(cell: Vector2i, map_path: String) -> String:
+	return "%s:%d,%d" % [map_path.get_file().get_basename(), cell.x, cell.y]
+
+
+func can_chop(key: String) -> bool:
+	return chopped.get(key, -1) != Day.day
+
+
+func pay_fee(place: String, wood := false) -> bool:
+	if wood:
+		if not Inventory.remove("wood", FEE_WOOD):
+			return false
+		fee_paid[place] = Day.day
+		return true
 	if Inventory.gold < fee():
 		return false
 	Inventory.gold -= fee()
@@ -226,7 +256,7 @@ func pay_fee(place: String) -> bool:
 
 
 func to_save() -> Dictionary:
-	return {"chapter": chapter, "chest": chest, "debt": debt, "tax_from": tax_from, "window_start": window_start, "reported": reported, "start_day": start_day, "fee_paid": fee_paid}
+	return {"chapter": chapter, "chest": chest, "debt": debt, "tax_from": tax_from, "window_start": window_start, "reported": reported, "start_day": start_day, "fee_paid": fee_paid, "chopped": chopped, "kits": kits, "furniture": furniture}
 
 
 ## null = uložená hra z doby před kapitolou 2.
@@ -247,6 +277,16 @@ func load_state(d) -> void:
 	window_start = int(d.get("window_start", 0))
 	reported = d.get("reported", false) == true
 	start_day = int(d.get("start_day", 0))
+	if d.get("chopped") is Dictionary:
+		for k in d.chopped:
+			chopped[str(k)] = int(d.chopped[k])
+	if d.get("kits") is Array:
+		for k in d.kits:
+			if k in ["carpentry", "stone"] and not k in kits:
+				kits.append(k)
+	if d.get("furniture") is Dictionary:
+		for k in d.furniture:
+			furniture[str(k)] = d.furniture[k] == true
 	var fp = d.get("fee_paid", {})
 	if fp is Dictionary:
 		for place in fp:

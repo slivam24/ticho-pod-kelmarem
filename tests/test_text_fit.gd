@@ -281,10 +281,18 @@ func _initialize() -> void:
 	root.get_node("Hero").craft_sub["smithing"] = 0
 	root.get_node("Hero").craft_sub["sewing"] = 0
 	root.get_node("Hero").craft_xp = root.get_node("Hero").CRAFT_XP[8]  # Výroba 9: čeká volba stromu
-	for st in ["anvil", "sewing", "oven", "hearth"]:
+	root.get_node("Hero").craft_sub["carpentry"] = 0
+	village.kits.append("carpentry")
+	for st in ["anvil", "sewing", "oven", "hearth", "bench"]:
 		main.workshop_ui.open(st)
 		await sweep(main.workshop_ui, "dílna kapitoly 2 " + st)
 		main.workshop_ui.hide()
+	var cg2 = main.get_node("CraftGame")  # minihry kapitoly 2 s vlastní nápovědou
+	for k in ["chop", "carve", "drops", "split"]:
+		cg2.play(k, 1, 1.0, {"wood": 2} if k == "carve" else {}, "wood" if k == "chop" else "plank")
+		await process_frame
+		check_fit(cg2, "minihra " + k)
+		cg2._end(-1.0)
 	root.get_node("Hero").craft_perks = {3: "steady_hand", 5: "regular", 7: "apprentice", 9: "workshop_master"}
 	main.stats_ui.open()
 	await sweep(main.stats_ui, "staty kapitoly 2")

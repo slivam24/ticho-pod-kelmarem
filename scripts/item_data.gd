@@ -65,6 +65,9 @@ const ITEMS := {
 	"ring_miner": {"name": "IT_RING_MINER", "desc": "IT_RING_MINER_DESC", "kind": "gear", "slot": "ring", "zone": 3, "dur": 30, "icon": "res://assets/own/items/ring_miner.png"},
 	"rag": {"name": "IT_RAG", "desc": "IT_RAG_DESC", "kind": "material", "buy": 2, "icon": "res://assets/own/rag.png"},
 	"tanned_leather": {"name": "IT_TANNED_LEATHER", "desc": "IT_TANNED_LEATHER_DESC", "kind": "material", "buy": 8, "icon": "res://assets/own/tanned_leather.png"},
+	"wood": {"name": "IT_WOOD", "desc": "IT_WOOD_DESC", "kind": "material", "sell": 1, "buy": 4, "icon": "res://assets/own/wood.png"},  ## kácení v lese (kapitola 2)
+	"plank": {"name": "IT_PLANK", "desc": "IT_PLANK_DESC", "kind": "material", "sell": 3, "buy": 10, "icon": "res://assets/own/plank.png"},
+	"copper_axe": {"name": "IT_COPPER_AXE", "desc": "IT_COPPER_AXE_DESC", "kind": "material", "sell": 8, "buy": 25, "icon": "res://assets/own/copper_axe.png"},  ## nezničitelná, stačí ji mít v batohu
 	"copper_plate": {"name": "IT_COPPER_PLATE", "desc": "IT_COPPER_PLATE_DESC", "kind": "material", "sell": 7, "buy": 14, "icon": "res://assets/own/copper_plate.png"},  ## výztuž kožených kusů (kapitola 2)
 	"copper_wire": {"name": "IT_COPPER_WIRE", "desc": "IT_COPPER_WIRE_DESC", "kind": "material", "buy": 3, "icon": "res://assets/own/copper_wire.png"},
 	"herb": {"name": "IT_HERB", "desc": "IT_HERB_DESC", "kind": "quest", "icon": "res://assets/ninja/objects/Plant.png"},

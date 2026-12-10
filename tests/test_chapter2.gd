@@ -101,6 +101,29 @@ func _initialize() -> void:
 		if x.q == 6:
 			gear.owned.erase(x)
 
+	# Dřevo, Truhlařství (lekce u kováře a sada na stole), nábytek, vstup dřevem, kácení
+	check(not craft.listed("planks") and not hero.craft_sub.has("carpentry"), "Truhlařství až od učitele")
+	hero.craft_sub["carpentry"] = 0
+	check(not craft.listed("planks"), "bez sady prkna nejdou")
+	village.kits.append("carpentry")
+	inv.add("wood", 2, true)
+	check(craft.listed("planks") and craft.made_at("planks", "bench") and craft.missing("planks") == "", "prkna u stolu po lekci a se sadou")
+	res = craft.finish("planks", 1.0)
+	check(inv.count("plank") >= 1 and hero.craft_sub.carpentry > 0, "prkna z dřeva, zkušenost Truhlařství")
+	inv.add("plank", 6, true)
+	hero.craft_sub["carpentry"] = hero.CRAFT_XP[2]
+	check(craft.batch_max("comfy_bed") == 1, "nábytek po jednom")
+	res = craft.finish("comfy_bed", 1.0)
+	check(village.furniture.get("bed") == true and not craft.listed("comfy_bed"), "postel se postaví jednou: " + str(res))
+	inv.add("wood", 3, true)
+	check(village.pay_fee("hostinec", true) and village.fee_paid.has("hostinec") and inv.count("wood") == 0, "vstup za 3 dřeva")
+	village.fee_paid.erase("hostinec")
+	var tk: String = village.tree_key(Vector2i(13, 8), "res://scenes/maps/vesnice.tscn")
+	check(tk == "vesnice:13,8" and village.can_chop(tk), "strom se dá pokácet")
+	village.chopped[tk] = day.day
+	check(not village.can_chop(tk), "strom padl, do zítřka ne")
+	village.chopped = {}
+
 	# Strom voleb Výroby: Výroba 5 nabídne nejdřív úroveň 3, pak 5
 	check(hero.pending_perk() == 3 and not hero.pick_perk("regular"), "čeká volba úrovně 3, cizí volba nejde")
 	inv.add("copper_brick", 9, true)
@@ -142,6 +165,17 @@ func _initialize() -> void:
 	check(village.fee_state("hostinec") == "closed" and village.fee_state("hajovna") == "", "při záporné reputaci zavřeno, hájovna vždy zdarma")
 	rep.crafters = 0
 	hero.craft_sub["smithing"] = hero.CRAFT_XP[4]
+	# Kovář prodá truhlářskou sadu (lekce už je), pak mluví normálně
+	village.kits.erase("carpentry")
+	inv.gold = 40
+	main.talk_to(main.map.get_node("Kovar"))
+	await frames(1)
+	read_dialog()
+	check(choices().size() == 2 and choices()[0] == "Truhlářská sada (30 zl)", "kovář nabízí sadu " + str(choices()))
+	main.dialog.choose(0)
+	await frames()
+	read_dialog()
+	check(inv.gold == 10 and "carpentry" in village.kits, "sada koupena")
 
 	# Přechody vesnice: každé dveře vedou na průchozí políčko cílové mapy a odtud zpět dveřmi na jihu
 	for m in ["vesnice", "hajovna", "radnice", "hostinec", "obchod", "kovarna", "kozeluzna"]:
@@ -234,7 +268,7 @@ func _initialize() -> void:
 	village.reset()
 	hero.craft_sub = {}
 	var vest_uid: int = vest.uid
-	check(main.load_game(path) and village.chapter == 2 and village.chest.get("rag", 0) == rag - 3 and village.debt == 3 and hero.sub_level("smithing") == 5 and village.fee_paid.has("kovarna") and gear.piece(vest_uid).get("rein") == "copper_wire", "načtení kapitoly 2 s truhlou, dluhem, řemesly, vstupem a výztuží")
+	check(main.load_game(path) and village.chapter == 2 and village.chest.get("rag", 0) == rag - 3 and village.debt == 3 and hero.sub_level("smithing") == 5 and village.fee_paid.has("kovarna") and gear.piece(vest_uid).get("rein") == "copper_wire" and hero.craft_sub.has("carpentry") and "carpentry" in village.kits and village.furniture.get("bed") == true, "načtení kapitoly 2 s truhlou, dluhem, řemesly, vstupem a výztuží")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 
 	# Obchod a zakázky ve vesnici
