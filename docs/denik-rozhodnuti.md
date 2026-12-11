@@ -12,6 +12,10 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech. (Prvních pár vět při propuštění 9. 12. 2026.)
 
+**Robot: truhlařina a houby (11. 12. 2026)**
+- Uživatel: naučit robota truhlařinu a sbírat houby. Robot při Lavicích koupí u kováře lekci a sadu, u Elišky dřevo (rezerva 20 zl na jídlo a platbu) a prkna dělá u ponku v kovárně; při Houbách sebere hřiby v první oblasti dolu, než jde hlouběji.
+- Výsledek (seed 0, 30 dní): oba roboti splní Lavice, Houby i Zástěry, robot s úkoly i Brus (+44 u starosty, bez dluhu). Ekonomický robot se po truhlařině a s cestami pro houby dostane do dluhu (+30 u starosty, dluh 16). Oba se zastaví na Divočácích: do lesa za kanci nechodí.
+
 **Víc úkolů ve vesnici (11. 12. 2026)**
 - Uživatel: začít bodem víc úkolů ve vesnici. Obsah Claude: tři další úkoly radnice za sebou (Lavice z prken, Divočáci za 3 kančí kůže, Lucerny z měděných plátů), aby úkoly radnice daly +50 u starosty; kovář a Strnad po dvou hlavních úkolech (+10 u skupiny); každý úkol chce jiné řemeslo nebo místo (Truhlařství, les, Kování, Kamenictví, důl, Činění). Drby: Strnad místo pevných řádků řekne pozdrav a drb dne (6 drbů, jen stopy).
 - Pravidla počtu (uživatel 11. 12. 2026, po prvním běhu robota): v kapitole 2 žádný limit rozpracovaných úkolů ani jeden nový za den; jen postava nenabídne další úkol, dokud hráč nesplní její rozpracovaný (Valkovy úkoly živlů také). Kapitola 1 má limity dál. Důvod: dva úkoly, na které hráč zatím nemá, zablokovaly všechno ostatní.

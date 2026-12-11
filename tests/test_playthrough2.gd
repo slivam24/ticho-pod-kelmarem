@@ -14,6 +14,7 @@ const KOVARNA := "res://scenes/maps/kovarna.tscn"
 const KOZELUZNA := "res://scenes/maps/kozeluzna.tscn"
 const RINGS_WANTED := 5  ## výrobní den (uživatel 11. 12. 2026): 5 prstenů Odolnosti, kožená přilba a boty, opravy
 const LEATHER := ["leather_helmet", "leather_boots"]
+const GOLD_KEEP := 20  ## rezerva na jídlo a denní platbu (10 zl), když robot platí lekci, sadu nebo dřevo
 const MAYOR_QUESTS := ["q_k2_roof", "q_k2_well", "q_k2_benches", "q_k2_boars", "q_k2_lanterns"]
 const GIVERS := [["res://scenes/maps/kovarna.tscn", "Kovar"], ["res://scenes/maps/hostinec.tscn", "Strnad"]]  ## zadavatelé zakázek kapitoly 2
 const HOME_RESERVE := 4  ## energie na cestu z dolu domů (kroky v lese a rezerva na přepadení; přechod energii nebere)
@@ -82,7 +83,12 @@ func pick_choice() -> int:
 	if want_work:
 		prefs.append(tr("MAYOR_CHOICE_WORK"))
 	prefs.append(tr("MAYOR_CHOICE_BYE"))
-	prefs.append(tr("TEACH_JUST_TALK"))  # u kováře lekci nekupuje
+	if main.dialog.name_label.text == tr("NPC_SMITH") and quest_needs().has("plank"):  # truhlařina na Lavice: lekce, pak sada
+		if not hero().craft_sub.has("carpentry") and inv().gold >= vil().LESSON_PRICE + GOLD_KEEP:
+			prefs.append(_prefix("TEACH_LESSON"))
+		elif hero().craft_sub.has("carpentry") and not "carpentry" in vil().kits and inv().gold >= vil().KIT_PRICE + GOLD_KEEP:
+			prefs.append(_prefix("TEACH_KIT"))
+	prefs.append(tr("TEACH_JUST_TALK"))
 	var pay := _prefix("MINE_PAY")
 	if OS.get_environment("BOT_MINE") == "tithe":  # BOT_MINE=tithe: vždy odvod poloviny místo poplatku
 		prefs.append(_prefix("MINE_TITHE"))
@@ -115,6 +121,12 @@ func shop(ui) -> void:
 	if extra > 0:
 		k2_stats.sold += extra
 		ui.sell("ore", extra)
+	if ui.speaker != "NPC_STONEMASON" and "carpentry" in vil().kits:  # dřevo na prkna pro Lavice
+		while inv().count("wood") < 2 * quest_needs().get("plank", 0) and inv().gold >= Shop.buy_price("wood") + GOLD_KEEP:
+			var g0: int = inv().gold
+			ui.buy("wood")
+			if inv().gold == g0:
+				break
 	if craft_today():
 		for uid in spare_pieces():
 			var g0: int = inv().gold
@@ -231,6 +243,9 @@ func craft_next(st: String) -> String:
 		"forge":
 			if ok.call("smelt") and (inv().count("copper_brick") * 2 < wire_needed() or inv().count("copper_brick") < 2 * quest_needs().get("copper_plate", 0)):
 				return "smelt"
+		"bench":
+			if quest_needs().has("plank") and ok.call("planks"):
+				return "planks"
 		"anvil":
 			if quest_needs().has("copper_plate") and ok.call("plate"):
 				return "plate"
@@ -258,7 +273,7 @@ func to_repair(st: String) -> int:
 func craft_day() -> void:
 	var today: int = day().day
 	await givers()
-	for place in [[KOZELUZNA, ["tanning", "sewing"]], [KOVARNA, ["forge", "anvil"]]]:
+	for place in [[KOZELUZNA, ["tanning", "sewing"]], [KOVARNA, ["forge", "anvil", "bench"]]]:
 		if day().day != today or not await goto(place[0]):
 			return
 		for st in place[1]:
@@ -357,6 +372,12 @@ func civil_mine() -> void:
 	for p in vil().MINE_LEVELS:
 		if hero().mining_level() >= vil().MINE_LEVELS[p]:
 			deepest = p
+	if quest_needs().has("cave_bolete") and await goto(vil().MINE):  # hřiby rostou jen v první oblasti a ve druhé
+		for m in main.map.get_children().filter(func(n): return n is Pickup and quest_needs().has(n.item)):
+			if day().day != today:
+				return
+			await interact(m)
+			trace("houba %s" % m.item if is_instance_valid(m) else "houba")
 	if not await goto(deepest):
 		return
 	for i in 30:
