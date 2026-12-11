@@ -62,7 +62,7 @@ func workshop(ui) -> void:
 
 
 func needs_stone() -> bool:
-	return q().wants("q_e_earth") and inv().count("cut_stone") == 0
+	return q().wants("q_e_earth") and inv().count("cut_stone") == 0 or quest_needs().has("cut_stone")  # i brus pro kováře
 
 
 ## Podložka v hájovně (bez návštěvy domů nic).

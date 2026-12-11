@@ -23,7 +23,7 @@ lines = PackedStringArray("MAYOR_IDLE")
 quest_id = "q_k2_roof"
 sprite = ExtResource("s_Noble")
 faceset = ExtResource("f_Noble")
-quests = PackedStringArray("q_k2_roof", "q_k2_well")
+quests = PackedStringArray("q_k2_roof", "q_k2_well", "q_k2_benches", "q_k2_boars", "q_k2_lanterns")
 mayor = true
 
 [node name="Warp" type="Node2D" parent="." unique_id=1979279330]

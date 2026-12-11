@@ -358,6 +358,20 @@ func _initialize() -> void:
 	lines = read_dialog()
 	check(q.status("q_k2_roof") == "done" and rep.mayor == 12, "střecha odevzdána, +10 u starosty: " + str(lines))
 	check(inv.count("rag") == 0 and village.chest.get("rag", 0) == rag + 1 - 4, "hadry nejdřív z batohu, zbytek z truhly")
+	# Další úkoly vesnice (uživatel 11. 12. 2026): radnice za sebou, kovář a Strnad vlastní řady
+	check(not q.gate_missing("q_k2_benches").is_empty() and not q.gate_missing("q_k2_lanterns").is_empty(), "lavice a lucerny až po Rumpálu")
+	check(q.gate_missing("q_k2_nails").is_empty() and not q.gate_missing("q_k2_whetstone").is_empty(), "kovář: hřebíky hned, brus po nich")
+	var cr0: int = rep.crafters
+	day.day += 1  # nový úkol jen jeden za den
+	q.talk("q_k2_nails", "NPC_SMITH")
+	var w0: int = inv.count("copper_wire")
+	inv.add("copper_wire", 6, true)
+	q.talk("q_k2_nails", "NPC_SMITH")
+	check(q.status("q_k2_nails") == "done" and rep.crafters >= cr0 + 10 and inv.count("copper_wire") == w0, "hřebíky: 6 drátů, +10 u výrobců")
+	q.state.erase("q_k2_nails")
+	rep.crafters = cr0
+	day.day -= 1
+	check(main.RUMORS == 6 and tr("RUMOR_%d" % main.RUMORS) != "RUMOR_%d" % main.RUMORS, "drby v hostinci mají texty")
 	await frames()
 	if main.dialog.visible:
 		read_dialog()

@@ -56,6 +56,7 @@ const REGION_HOURS := 60
 var last_outcome := ""  ## výsledek posledního boje (přepadení: po útěku napětí klesne na polovinu)
 const TORCH_RADIUS := 72  ## kruh světla kolem hrdiny v tmavé oblasti (px)
 ## Sběrné houby podle oblasti (docs: další plány 4.1).
+const RUMORS := 6  ## drby v hostinci RUMOR_1 až RUMOR_6
 const MUSHROOMS := {1: {"cave_bolete": 4}, 2: {"cave_bolete": 3, "glowcap": 2}, 3: {"glowcap": 4}}
 const PICKUP := preload("res://scenes/pickup.tscn")
 const DRAGON_LIGHT := 30  ## drak v dole zvětší kruh světla jako svítivka (K2-M4/M5, rozhodl uživatel: drak svítí v dole)
@@ -1135,6 +1136,9 @@ func talk_to(npc: Npc) -> void:
 	if lines.is_empty():
 		if npc.recap:
 			await _recap(npc)
+			return
+		if npc.speaker == "NPC_STRNAD":  # drby v hostinci: každý den jiný (uživatel 11. 12. 2026)
+			dialog.start(npc.speaker, PackedStringArray(["STRNAD_1", "RUMOR_%d" % (Day.day % RUMORS + 1)]))
 			return
 		dialog.start(npc.speaker, npc.lines if npc.staff_lines.is_empty() else PackedStringArray([npc.staff_lines[0 if Reputation.staff < 0 else (1 if Reputation.staff < 30 else 2)]]))
 		return

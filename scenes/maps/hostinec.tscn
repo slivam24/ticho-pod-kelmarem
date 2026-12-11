@@ -22,6 +22,7 @@ tile_set = ExtResource("1_n3pxd")
 position = Vector2(48, 32)
 speaker = "NPC_STRNAD"
 lines = PackedStringArray("STRNAD_1", "STRNAD_2", "STRNAD_3")
+quests = PackedStringArray("q_k2_kitchen", "q_k2_aprons")
 sprite = ExtResource("s_Villager4")
 faceset = ExtResource("f_Villager4")
 

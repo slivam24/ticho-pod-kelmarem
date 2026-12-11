@@ -35,6 +35,20 @@ Jména starosty, Elišky a kováře vymyslel Claude (zatím, lze změnit). Matě
 |---|---|---|
 | Střecha hájovny | přinést starostovi 4 hadry a 1 vyčiněnou kůži | +10 u starosty, 4 zkušenosti |
 | Rumpál na návsi (po Střeše) | 2 měděné dráty a 1 měděnou cihlu | +10 u starosty, +2 u výrobců, 10 zlaťáků, 4 zkušenosti |
+| Lavice na návsi (po Rumpálu) | 4 prkna (Truhlařství) | +10 u starosty, 4 zkušenosti |
+| Divočáci v zelí (po Lavicích) | 3 kančí kůže z lesa | +10 u starosty, 8 zlaťáků, 4 zkušenosti |
+| Lucerny u brány (po Divočácích) | 2 měděné pláty (Kování 3) | +10 u starosty, +2 u výrobců, 5 zkušeností |
+
+## Hlavní úkoly výrobců a obchodníků (11. 12. 2026, obsah Claude)
+
+| Zadavatel | Úkol | Co | Odměna |
+|---|---|---|---|
+| kovář Bořek | Hřebíky pro tesaře | 6 měděných drátů | +10 u výrobců, 6 zlaťáků, 3 zkušenosti |
+| kovář Bořek | Brusný kámen (po Hřebících) | 2 opracované kameny | +10 u výrobců, 4 zkušenosti |
+| Strnad | Houby do kuchyně | 6 jeskynních hřibů z dolu | +10 u obchodníků, 6 zlaťáků, 3 zkušenosti |
+| Strnad | Kožené zástěry (po Houbách) | 3 vyčiněné kůže | +10 u obchodníků, 4 zkušenosti |
+
+**Drby v hostinci:** Strnad každý den řekne jinou ze šesti zpráv (Dorgan v Kamenné bráně, stopy za palisádou, Kubát, goblini na východě, starosta, kněžka a kletby). Jen nálada a stopy, nic neprozradí.
 
 Suroviny prodává Eliška. Předměty k odevzdání se berou nejdřív z batohu, pak z truhly.
 

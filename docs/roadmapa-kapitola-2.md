@@ -21,8 +21,9 @@ Cíle kapitoly (9.7): reputace 100 u starosty (konec zkušební doby), šamansk�
   - Platba starostovi 5 zlatých denně, prvních 5 dní zdarma. Když hrdina nemá, jde částka do dluhu (platí se při hlášení), každý den dluhu −1 reputace u starosty.
   - Reputace: pět skupin, prostý průměr. Zapnuté tři: starosta, výrobci, obchodníci. Bez časového limitu, konec zkušební doby je reputace 100 u starosty plus hlavní úkoly.
   - Obchod, hostinec, kovárna. Energie, hlad, spánek a denní cyklus jako v kapitole 1, norma ne.
-- **Hotovo:** starosta (hlášení, splacení dluhu, úkoly Střecha hájovny a Rumpál na návsi, každý +10), denní platba a dluh, HUD s hlášením a dluhem, reputace pěti skupin v datech a tři na obrazovce Staty (průměr nahoře), obchod Elišky (suroviny, +1 u obchodníků za 20 zl obratu, nejvýš +2 denně, ceny podle obchodníků), hostinec (jídlo za 3 zl jednou denně), kovárna (výheň, kovadlina, pracovní stůl zdarma), zakázky kováře (výrobci) a Strnada (obchodníci), jen kůže a měď, po nich opakované za dvojnásobek; plný výkup kusů s nasycením trhu (11. 12. 2026).
-- **Zbývá:** víc úkolů radnice (cíl 4 až 5 po +10), hlavní úkoly výrobců a obchodníků, drby v hostinci, rozvrh postav. Zdroje reputace jsou podle návrhu 9.10, čísla doladit hraním.
+- **Hotovo:** starosta (hlášení, splacení dluhu, úkoly Střecha hájovny, Rumpál na návsi, Lavice, Divočáci a Lucerny, každý +10), denní platba a dluh, HUD s hlášením a dluhem, reputace pěti skupin v datech a tři na obrazovce Staty (průměr nahoře), obchod Elišky (suroviny, +1 u obchodníků za 20 zl obratu, nejvýš +2 denně, ceny podle obchodníků), hostinec (jídlo za 3 zl jednou denně), kovárna (výheň, kovadlina, pracovní stůl zdarma), zakázky kováře (výrobci) a Strnada (obchodníci), jen kůže a měď, po nich opakované za dvojnásobek; plný výkup kusů s nasycením trhu (11. 12. 2026).
+- **Hotovo (11. 12. 2026):** pět úkolů radnice, hlavní úkoly kováře a Strnada (po dvou, +10), drby v hostinci (pribeh-kapitola-2).
+- **Zbývá:** rozvrh postav, další hlavní úkoly skupin (výrobci a obchodníci mají po dvou, cíl 4 až 5). Zdroje reputace jsou podle návrhu 9.10, čísla doladit hraním.
 
 ## K2-M3 Výroba (první část ve hře)
 

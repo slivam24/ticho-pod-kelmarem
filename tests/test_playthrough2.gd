@@ -14,6 +14,7 @@ const KOVARNA := "res://scenes/maps/kovarna.tscn"
 const KOZELUZNA := "res://scenes/maps/kozeluzna.tscn"
 const RINGS_WANTED := 5  ## výrobní den (uživatel 11. 12. 2026): 5 prstenů Odolnosti, kožená přilba a boty, opravy
 const LEATHER := ["leather_helmet", "leather_boots"]
+const MAYOR_QUESTS := ["q_k2_roof", "q_k2_well", "q_k2_benches", "q_k2_boars", "q_k2_lanterns"]
 const GIVERS := [["res://scenes/maps/kovarna.tscn", "Kovar"], ["res://scenes/maps/hostinec.tscn", "Strnad"]]  ## zadavatelé zakázek kapitoly 2
 const HOME_RESERVE := 4  ## energie na cestu z dolu domů (kroky v lese a rezerva na přepadení; přechod energii nebere)
 const MINE_ENERGY := 12  ## s menší energií ráno do dolu nejde (cesta tam a zpět 4 až 6, žíla asi 5), den odpočívá
@@ -164,7 +165,19 @@ func owns(id: String) -> int:
 ## Kolik drátu ještě chybí na prsteny Odolnosti (4 na prsten).
 func wire_needed() -> int:
 	var rings: int = maxi(0, RINGS_WANTED - owns("ring_odl")) + order_needs().keys().filter(func(k): return k.begins_with("ring")).map(func(k): return order_needs()[k]).reduce(func(a, b): return a + b, 0)
-	return maxi(0, rings * 4 - inv().count("copper_wire"))
+	return maxi(0, rings * 4 + quest_needs().get("copper_wire", 0) - inv().count("copper_wire"))
+
+
+## Suroviny, které chybí na rozpracované úkoly (i v truhle): {surovina: počet}.
+func quest_needs() -> Dictionary:
+	var out := {}
+	for id in q().state:
+		if q().status(id) == "active":
+			var c: Dictionary = q().QUESTS[id].get("consume", {})
+			for item in c:
+				if c[item] > vil().total(item):
+					out[item] = out.get(item, 0) + c[item] - vil().total(item)
+	return out
 
 
 ## Kusy, které chybí na aktivní zakázky (v batohu nové, plná odolnost): {kus: počet}.
@@ -206,7 +219,7 @@ func craft_next(st: String) -> String:
 	match st:
 		"tanning":
 			for id in ["tan_boar", "tan"]:
-				if ok.call(id) and (LEATHER.any(func(l): return owns(l) == 0) or inv().count("tanned_leather") < 2 or order_needs().keys().any(func(k): return k.begins_with("leather"))):  # 2 usně v záloze na opravy
+				if ok.call(id) and (LEATHER.any(func(l): return owns(l) == 0) or inv().count("tanned_leather") < 2 + quest_needs().get("tanned_leather", 0) or order_needs().keys().any(func(k): return k.begins_with("leather"))):  # 2 usně v záloze na opravy
 					return id
 		"sewing":
 			for id in order_needs():
@@ -216,9 +229,11 @@ func craft_next(st: String) -> String:
 				if owns(id) == 0 and ok.call(id):
 					return id
 		"forge":
-			if ok.call("smelt") and inv().count("copper_brick") * 2 < wire_needed():
+			if ok.call("smelt") and (inv().count("copper_brick") * 2 < wire_needed() or inv().count("copper_brick") < 2 * quest_needs().get("copper_plate", 0)):
 				return "smelt"
 		"anvil":
+			if quest_needs().has("copper_plate") and ok.call("plate"):
+				return "plate"
 			for id in order_needs():
 				if id.begins_with("ring") and ok.call(id):
 					return id
@@ -268,7 +283,7 @@ func needs_brick() -> bool:
 
 ## Je co dělat pro radnici: nový úkol, nebo odevzdat ten rozdělaný.
 func has_work() -> bool:
-	for id in ["q_k2_roof", "q_k2_well"]:
+	for id in MAYOR_QUESTS:
 		var s: String = q().status(id)
 		if s == "new" and q().gate_missing(id).is_empty():
 			return true
@@ -440,7 +455,7 @@ func _initialize() -> void:
 		print("INFO %s: %s" % [k, milestones[k]])
 	print("INFO kapitola 2 seed %d, %d dní od fáze %s: kolapsy z únavy %d, poplatky za důl %d zl, odvedeno rudy %d, prodáno rudy %d, vyrobeno %d, opraveno %d, zakázky %d, za kusy %d zl, prsteny Odolnosti %d, přilba %d, boty %d, %s" % [bot_seed, k2_stats.days, start_phase if start_phase != "" else "start", k2_stats.late, k2_stats.fee, k2_stats.tithe, k2_stats.sold, k2_stats.made, k2_stats.repaired, root.get_node("Orders").ended.size(), k2_stats.pieces, owns("ring_odl"), owns("leather_helmet"), owns("leather_boots"), summary()])
 	print("INFO výbava: %s" % [root.get_node("Gear").owned.map(func(p): return "%s %d/%d" % [p.id, p.dur, p.max])])
-	for id in ["q_k2_roof", "q_k2_well"]:
+	for id in MAYOR_QUESTS + ["q_k2_nails", "q_k2_whetstone", "q_k2_kitchen", "q_k2_aprons"]:
 		print("INFO úkol %s: %s" % [id, q().status(id)])
 	report_extra()
 	check(start_phase != "" or vil().has_permit(), "těžební povolení získané")

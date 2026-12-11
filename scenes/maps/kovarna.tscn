@@ -22,6 +22,7 @@ tile_set = ExtResource("1_fb2e4")
 position = Vector2(80, 48)
 speaker = "NPC_SMITH"
 lines = PackedStringArray("SMITH_1", "SMITH_2")
+quests = PackedStringArray("q_k2_nails", "q_k2_whetstone")
 sprite = ExtResource("s_Hunter")
 faceset = ExtResource("f_Hunter")
 
