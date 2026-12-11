@@ -12,6 +12,9 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech. (Prvních pár vět při propuštění 9. 12. 2026.)
 
+**Robot s úkoly jen ve výrobní den (11. 12. 2026)**
+- Uživatel: úkoly a zakázky jen ve výrobní den (každý třetí), ostatní dny těžba. Robot s úkoly (seed 0, odvod) pak za 25 dní splní všechny úkoly i draka a skončí na 199 zl bez dluhu, za 40 dní 296 zl (krátký dluh jen kolem dne 37 až 39). Většinu příjmu dává prodej rudy (223 kusů za 25 dní), za kusy jen 12 zl.
+
 **Nájem a vybavení místo vstupu do dílen (11. 12. 2026)**
 - Uživatel: denní platba starostovi 10 zl, napůl nájem 5 a vybavení 5; dílny vesnice zdarma; vybavení zlevňuje reputace u výrobců (zvedají ji zakázky). Claude převzal stávající slevu: −1 zl za každých 10, od 50 jen nájem; Dílenská známost ruší část za vybavení. Dílny při záporné reputaci u výrobců dál zavřené. Placení vstupu dřevem zrušeno s celým vstupem.
 - Robot (seed 0, odvod): ekonomický za 15 dní 60 → 35 zl (se vstupem 41). S úkoly za 25 dní úkoly a drak, ale dluh 142: po lekci a sadě u kameníka (43 zl) má málo, 10 zl denně nevydělá a propadá do dluhu, Rumpál nedokončil.

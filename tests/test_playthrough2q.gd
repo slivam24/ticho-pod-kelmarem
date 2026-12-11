@@ -107,7 +107,8 @@ func shaman() -> void:
 
 
 func play_day() -> void:
-	await shaman()
+	if craft_today():  # úkoly jen ve výrobní den, ostatní dny těží (uživatel 11. 12. 2026)
+		await shaman()
 	await super()
 
 
