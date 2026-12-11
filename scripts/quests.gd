@@ -465,6 +465,10 @@ func _track(id: String) -> String:
 func _slot_free(id: String) -> bool:
 	if not gates:
 		return true
+	if Village.chapter == 2:  # bez limitu úkolů, ale postava nedá další, dokud hráč nesplní její rozpracovaný (uživatel 11. 12. 2026)
+		var givers: Dictionary = preload("res://scripts/quest_log.gd").GIVERS
+		var who: String = givers.get(id, "")
+		return who == "" or not state.keys().any(func(o): return o != id and state[o].status == "active" and givers.get(o, "") == who)
 	var track := _track(id)
 	var mastery := track != "main"
 	var active := 0

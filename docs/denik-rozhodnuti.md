@@ -14,8 +14,8 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 **Víc úkolů ve vesnici (11. 12. 2026)**
 - Uživatel: začít bodem víc úkolů ve vesnici. Obsah Claude: tři další úkoly radnice za sebou (Lavice z prken, Divočáci za 3 kančí kůže, Lucerny z měděných plátů), aby úkoly radnice daly +50 u starosty; kovář a Strnad po dvou hlavních úkolech (+10 u skupiny); každý úkol chce jiné řemeslo nebo místo (Truhlařství, les, Kování, Kamenictví, důl, Činění). Drby: Strnad místo pevných řádků řekne pozdrav a drb dne (6 drbů, jen stopy).
-- Platí pravidla úkolů z kapitoly 1: jeden nový úkol za den, nejvýš 2 rozpracované.
-- Robot (seed 0, 25 dní): splní Střechu, Rumpál a Hřebíky; Lavice (neumí truhlařinu) a Houby (nesbírá houby) mu zůstanou rozpracované a zaberou oba sloty, takže Brus a Zástěry nevezme. Starosta +34 až +38.
+- Pravidla počtu (uživatel 11. 12. 2026, po prvním běhu robota): v kapitole 2 žádný limit rozpracovaných úkolů ani jeden nový za den; jen postava nenabídne další úkol, dokud hráč nesplní její rozpracovaný (Valkovy úkoly živlů také). Kapitola 1 má limity dál. Důvod: dva úkoly, na které hráč zatím nemá, zablokovaly všechno ostatní.
+- Robot (seed 0, 25 dní): splní Střechu, Rumpál a Hřebíky; Lavice (neumí truhlařinu) a Houby (nesbírá houby) mu zůstanou rozpracované a zaberou oba sloty, takže Brus a Zástěry nevezme. Starosta +34 až +38. Po zrušení limitu vezme i Brus (robot s úkoly ho splní); Lavice a Houby dál čekají, takže řada radnice stojí.
 
 **Robot s úkoly jen ve výrobní den (11. 12. 2026)**
 - Uživatel: úkoly a zakázky jen ve výrobní den (každý třetí), ostatní dny těžba. Robot s úkoly (seed 0, odvod) pak za 25 dní splní všechny úkoly i draka a skončí na 199 zl bez dluhu, za 40 dní 296 zl (krátký dluh jen kolem dne 37 až 39). Většinu příjmu dává prodej rudy (223 kusů za 25 dní), za kusy jen 12 zl.

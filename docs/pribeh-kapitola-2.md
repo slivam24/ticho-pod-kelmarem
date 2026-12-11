@@ -48,6 +48,8 @@ Jména starosty, Elišky a kováře vymyslel Claude (zatím, lze změnit). Matě
 | Strnad | Houby do kuchyně | 6 jeskynních hřibů z dolu | +10 u obchodníků, 6 zlaťáků, 3 zkušenosti |
 | Strnad | Kožené zástěry (po Houbách) | 3 vyčiněné kůže | +10 u obchodníků, 4 zkušenosti |
 
+**Počet úkolů:** bez limitu, ale postava nedá další úkol, dokud hráč nesplní její rozpracovaný.
+
 **Drby v hostinci:** Strnad každý den řekne jinou ze šesti zpráv (Dorgan v Kamenné bráně, stopy za palisádou, Kubát, goblini na východě, starosta, kněžka a kletby). Jen nálada a stopy, nic neprozradí.
 
 Suroviny prodává Eliška. Předměty k odevzdání se berou nejdřív z batohu, pak z truhly.

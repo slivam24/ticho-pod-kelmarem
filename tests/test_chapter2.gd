@@ -369,6 +369,11 @@ func _initialize() -> void:
 	q.talk("q_k2_nails", "NPC_SMITH")
 	check(q.status("q_k2_nails") == "done" and rep.crafters >= cr0 + 10 and inv.count("copper_wire") == w0, "hřebíky: 6 drátů, +10 u výrobců")
 	q.state.erase("q_k2_nails")
+	q.talk("q_k2_kitchen", "NPC_STRNAD")
+	check(q.status("q_k2_kitchen") == "active" and q.available("q_k2_nails", "NPC_SMITH"), "bez limitu: další úkol týž den u jiné postavy")
+	q.state["q_k2_kitchen"].progress = 0
+	check(not q._slot_free("q_k2_aprons"), "Strnad nedá další, dokud nesplníš rozpracovaný")
+	q.state.erase("q_k2_kitchen")
 	rep.crafters = cr0
 	day.day -= 1
 	check(main.RUMORS == 6 and tr("RUMOR_%d" % main.RUMORS) != "RUMOR_%d" % main.RUMORS, "drby v hostinci mají texty")
