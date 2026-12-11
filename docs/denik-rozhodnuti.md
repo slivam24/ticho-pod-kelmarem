@@ -12,6 +12,10 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech. (Prvních pár vět při propuštění 9. 12. 2026.)
 
+**Robot: les, kanci a kácení (11. 12. 2026)**
+- Uživatel: robot má chodit do lesa na kance a těžit dřevo. Při Divočácích jde robot místo dolu do lesa a chodí mezi stromy, tábořištěm a kameníkem, dokud mu přepadení nedají 3 kančí kůže. Při Lavicích si u Elišky koupí měděnou sekeru (25 zl) a dřevo kácí ve vesnici a v lese; dřevo kupuje, jen dokud sekeru nemá. Minihru kácení hraje s průměrnou přesností.
+- Výsledek (seed 0, 35 dní): ekonomický robot splní všech 5 úkolů radnice (+62 u starosty, 45 zl, bez dluhu), chybí mu jen Brus (kámen nedělá). Robot s úkoly splní všech 12 úkolů kapitoly 2 včetně draka (+66 u starosty, 8 zl).
+
 **Robot: truhlařina a houby (11. 12. 2026)**
 - Uživatel: naučit robota truhlařinu a sbírat houby. Robot při Lavicích koupí u kováře lekci a sadu, u Elišky dřevo (rezerva 20 zl na jídlo a platbu) a prkna dělá u ponku v kovárně; při Houbách sebere hřiby v první oblasti dolu, než jde hlouběji.
 - Výsledek (seed 0, 30 dní): oba roboti splní Lavice, Houby i Zástěry, robot s úkoly i Brus (+44 u starosty, bez dluhu). Ekonomický robot se po truhlařině a s cestami pro houby dostane do dluhu (+30 u starosty, dluh 16). Oba se zastaví na Divočácích: do lesa za kanci nechodí.

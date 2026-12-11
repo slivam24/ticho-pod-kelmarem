@@ -128,6 +128,8 @@ func settle() -> void:
 			main.mining_ui.strike_at(clampf(g.center + rng.randfn(0.0, g.zone * 0.6), 0.0, 1.0))
 		elif main.battle_ui.visible and main.battle_ui.menu.get_child_count() > 0:
 			battle_move(main.battle_ui)
+		elif main.get_node("CraftGame").visible and main.get_node("CraftGame").is_processing():  # kácení (kapitola 2): průměrná přesnost
+			main.get_node("CraftGame")._end(rng.randf_range(0.5, 0.95))
 		elif main.shop_ui.visible:
 			shop(main.shop_ui)
 		elif main.workshop_ui.visible:

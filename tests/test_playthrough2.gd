@@ -12,6 +12,8 @@ const OBCHOD := "res://scenes/maps/obchod.tscn"
 const HOSTINEC := "res://scenes/maps/hostinec.tscn"
 const KOVARNA := "res://scenes/maps/kovarna.tscn"
 const KOZELUZNA := "res://scenes/maps/kozeluzna.tscn"
+const LES := "res://scenes/maps/les.tscn"
+const VESNICE := "res://scenes/maps/vesnice.tscn"
 const RINGS_WANTED := 5  ## výrobní den (uživatel 11. 12. 2026): 5 prstenů Odolnosti, kožená přilba a boty, opravy
 const LEATHER := ["leather_helmet", "leather_boots"]
 const GOLD_KEEP := 20  ## rezerva na jídlo a denní platbu (10 zl), když robot platí lekci, sadu nebo dřevo
@@ -121,7 +123,9 @@ func shop(ui) -> void:
 	if extra > 0:
 		k2_stats.sold += extra
 		ui.sell("ore", extra)
-	if ui.speaker != "NPC_STONEMASON" and "carpentry" in vil().kits:  # dřevo na prkna pro Lavice
+	if ui.speaker != "NPC_STONEMASON" and wood_needed() > 0 and inv().count("copper_axe") == 0 and inv().gold >= Shop.buy_price("copper_axe") + GOLD_KEEP:
+		ui.buy("copper_axe")  # sekera: dřevo pak z kácení
+	if ui.speaker != "NPC_STONEMASON" and "carpentry" in vil().kits and inv().count("copper_axe") == 0:  # bez sekery dřevo kupuje
 		while inv().count("wood") < 2 * quest_needs().get("plank", 0) and inv().gold >= Shop.buy_price("wood") + GOLD_KEEP:
 			var g0: int = inv().gold
 			ui.buy("wood")
@@ -393,6 +397,40 @@ func civil_mine() -> void:
 		trace("žíla")
 
 
+## Les: chodí mezi stromy a kameníkem, dokud přepadení (divočáci) nedají kůže na úkol, nebo nedojde energie či den.
+func forest() -> void:
+	var today: int = day().day
+	if not await goto(LES):
+		return
+	await chop_trees(LES)
+	var spots: Array = main.map.get_children().filter(func(n): return (n is Spot and n.station in ["tree", "camp"]) or n is Npc).map(func(n): return n.cell())
+	for i in 40:
+		if day().day != today or main.map.scene_file_path != LES:
+			return
+		if not quest_needs().has("boar_hide") or hero().c.energy < HOME_RESERVE + 2 or day().clock >= LEAVE_AT or hero().c.hp < hero().c.max_hp * 0.5:
+			break
+		await go(spots[i % spots.size()])
+		trace("les, kůže %d" % inv().count("boar_hide"))
+
+
+## Kolik dřeva ještě chybí na prkna pro úkoly.
+func wood_needed() -> int:
+	return maxi(0, 2 * quest_needs().get("plank", 0) - inv().count("wood")) if "carpentry" in vil().kits else 0
+
+
+## Pokácí stromy na mapě (se sekyrou, jednou za den každý), dokud chybí dřevo. Sekeru koupí u Elišky.
+func chop_trees(path: String) -> void:
+	var today: int = day().day
+	if inv().count("copper_axe") == 0 or not await goto(path):
+		return
+	for t in main.map.get_children().filter(func(n): return n is Spot and n.station == "tree"):
+		if day().day != today or wood_needed() == 0 or hero().c.energy < HOME_RESERVE + 1:
+			return
+		if vil().can_chop(vil().tree_key(t.cell(), path)):
+			await interact(t)
+			trace("kácení, dřevo %d" % inv().count("wood"))
+
+
 func smelt_brick() -> void:
 	if needs_brick() and inv().count("ore") >= 3 and inv().gold >= 8 and await goto(KOVARNA):
 		var forge: Array = main.map.get_children().filter(func(n): return n is Spot and n.station == "forge")
@@ -404,8 +442,12 @@ func play_day() -> void:
 	var today: int = day().day
 	var e0: int = hero().c.energy
 	await mayor()
+	if wood_needed() > 0 and day().day == today:
+		await chop_trees(VESNICE)
 	if craft_today() and day().day == today:
 		await craft_day()
+	elif quest_needs().has("boar_hide") and day().day == today and hero().c.energy >= MINE_ENERGY:
+		await forest()
 	elif vil().has_permit() and day().day == today and hero().c.energy >= (MINE_ENERGY if inv().gold >= 3 else HOME_RESERVE + VEIN_ENERGY):  # bez peněz na jídlo jde i s méně energie, jinak by nikdy nevydělal
 		await civil_mine()
 	elif vil().has_permit():

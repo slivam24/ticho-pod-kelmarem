@@ -4,8 +4,6 @@ extends "res://tests/test_playthrough2.gd"
 ## a body stromu dává do větví. Spuštění a proměnné stejné jako u test_playthrough2.gd:
 ## godot --headless --path . -s res://tests/test_playthrough2q.gd   (BOT_MINE=tithe, BOT_K2_DAYS, BOT_LOG=1, BOT_SEED)
 
-const VESNICE := "res://scenes/maps/vesnice.tscn"
-const LES := "res://scenes/maps/les.tscn"
 const STONES := 2  ## surový kámen na jeden opracovaný
 const TRIAL_HP := 0.8  ## do zkoušky se Stínem jen skoro zdravý
 const GOLD_RESERVE := 5  ## na jídlo a vstupy do dílen, než robot utratí za kamenictví
