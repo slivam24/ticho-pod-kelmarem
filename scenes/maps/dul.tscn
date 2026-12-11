@@ -30,6 +30,15 @@ lines = PackedStringArray("STEWARD_1", "STEWARD_2", "STEWARD_3")
 sprite = ExtResource("s_V3")
 faceset = ExtResource("f_V3")
 
+[node name="Duch" parent="." instance=ExtResource("npc")]
+position = Vector2(176, 272)
+speaker = "NPC_MINER_GHOST"
+lines = PackedStringArray("GHOST_MINER_1")
+color = Color(0.7, 0.85, 1, 0.6)
+report_event = "dorgan_ghost"
+event_lines = PackedStringArray("D2_GHOST_1", "D2_GHOST_2", "D2_GHOST_3")
+while_quest = "q_d2"
+
 [node name="Warp" type="Node2D" parent="." unique_id=1441092804]
 position = Vector2(496, 32)
 script = ExtResource("5_xhfbm")

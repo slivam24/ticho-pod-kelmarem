@@ -17,7 +17,7 @@ const VESNICE := "res://scenes/maps/vesnice.tscn"
 const RINGS_WANTED := 5  ## výrobní den (uživatel 11. 12. 2026): 5 prstenů Odolnosti, kožená přilba a boty, opravy
 const LEATHER := ["leather_helmet", "leather_boots"]
 const GOLD_KEEP := 20  ## rezerva na jídlo a denní platbu (10 zl), když robot platí lekci, sadu nebo dřevo
-const MAYOR_QUESTS := ["q_k2_roof", "q_k2_well", "q_k2_benches", "q_k2_boars", "q_k2_lanterns"]
+const MAYOR_QUESTS := ["q_k2_roof", "q_k2_well", "q_k2_benches", "q_k2_boars", "q_k2_lanterns", "q_d1", "q_d2", "q_d3"]
 const GIVERS := [["res://scenes/maps/kovarna.tscn", "Kovar"], ["res://scenes/maps/hostinec.tscn", "Strnad"]]  ## zadavatelé zakázek kapitoly 2
 const HOME_RESERVE := 4  ## energie na cestu z dolu domů (kroky v lese a rezerva na přepadení; přechod energii nebere)
 const MINE_ENERGY := 12  ## s menší energií ráno do dolu nejde (cesta tam a zpět 4 až 6, žíla asi 5), den odpočívá
@@ -304,9 +304,9 @@ func needs_brick() -> bool:
 func has_work() -> bool:
 	for id in MAYOR_QUESTS:
 		var s: String = q().status(id)
-		if s == "new" and q().gate_missing(id).is_empty():
+		if s == "new" and q().available(id, "NPC_MAYOR"):
 			return true
-		if s == "active" and q().QUESTS[id].consume.keys().all(func(i): return vil().total(i) >= q().QUESTS[id].consume[i]):
+		if s == "active" and (q().QUESTS[id].count == 0 or q().is_complete(id)) and q().QUESTS[id].get("consume", {}).keys().all(func(i): return vil().total(i) >= q().QUESTS[id].consume[i]):
 			return true
 	return false
 
@@ -376,6 +376,9 @@ func civil_mine() -> void:
 	for p in vil().MINE_LEVELS:
 		if hero().mining_level() >= vil().MINE_LEVELS[p]:
 			deepest = p
+	if q().wants("q_d2") and await goto(vil().MINE):  # Dorganův případ: duch horníka ve staré štole
+		await interact(node("Duch"))
+		trace("duch horníka")
 	if quest_needs().has("cave_bolete") and await goto(vil().MINE):  # hřiby rostou jen v první oblasti a ve druhé
 		for m in main.map.get_children().filter(func(n): return n is Pickup and quest_needs().has(n.item)):
 			if day().day != today:
@@ -520,6 +523,7 @@ func _initialize() -> void:
 	print("INFO výbava: %s" % [root.get_node("Gear").owned.map(func(p): return "%s %d/%d" % [p.id, p.dur, p.max])])
 	for id in MAYOR_QUESTS + ["q_k2_nails", "q_k2_whetstone", "q_k2_kitchen", "q_k2_aprons"]:
 		print("INFO úkol %s: %s" % [id, q().status(id)])
+	print("INFO chybí na úkoly %s, plát: %s, kování %d" % [quest_needs(), root.get_node("Craft").missing("plate"), hero().sub_level("smithing")])
 	report_extra()
 	check(start_phase != "" or vil().has_permit(), "těžební povolení získané")
 	quit(1 if failed else 0)

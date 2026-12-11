@@ -376,6 +376,29 @@ func _initialize() -> void:
 	q.state.erase("q_k2_kitchen")
 	rep.crafters = cr0
 	day.day -= 1
+	# Dorganův případ (uživatel 11. 12. 2026): od 30 u starosty, podpis u kováře, duch ve štole, výdřeva +25
+	var m_rep: int = rep.mayor
+	rep.mayor = 29
+	check(not q.gate_missing("q_d1").is_empty(), "případ až od 30 u starosty")
+	rep.mayor = 30
+	check(q.gate_missing("q_d1").is_empty(), "od 30 se starosta otevře")
+	q.state["q_d1"] = {"status": "active", "progress": 0, "since": day.day}
+	check(q.report("dorgan_signature") and q.is_complete("q_d1"), "kovář porovná podpis")
+	var dul: Node = load("res://scenes/maps/dul.tscn").instantiate()
+	var ghost: Node = dul.get_node("Duch")
+	check(ghost.while_quest == "q_d2" and ghost.report_event == "dorgan_ghost", "duch horníka ve štole jen během úkolu")
+	dul.free()
+	for id in ["q_d1", "q_d2"]:
+		q.state[id] = {"status": "done", "progress": 1, "since": day.day}
+	q.state["q_d3"] = {"status": "active", "progress": 0, "since": day.day}
+	inv.add("plank", 4, true)
+	inv.add("copper_wire", 2, true)
+	var r0: int = rep.mayor
+	q.talk("q_d3", "NPC_MAYOR")
+	check(q.status("q_d3") == "done" and rep.mayor >= r0 + 25, "výdřeva a důkazy: +25 u starosty (%d → %d)" % [r0, rep.mayor])
+	for id in ["q_d1", "q_d2", "q_d3"]:
+		q.state.erase(id)
+	rep.mayor = m_rep
 	check(main.RUMORS == 6 and tr("RUMOR_%d" % main.RUMORS) != "RUMOR_%d" % main.RUMORS, "drby v hostinci mají texty")
 	await frames()
 	if main.dialog.visible:

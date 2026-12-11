@@ -289,6 +289,26 @@ const QUESTS := {
 		"consume": {"tanned_leather": 3},
 		"reward": {"xp": 4, "rep": {"merchants": 10}},
 	},
+	## Dorganův případ (uživatel 11. 12. 2026, zkrácená verze 9.8): spis, podpis (kovář nebo Inteligence), duch ve štole, výdřeva a důkazy.
+	## Strnad je nevinný obětní viník, hráč to zjistí až po finále (rozhodnuto 10. 12. 2026).
+	"q_d1": {
+		"title": "D1_TITLE", "gate": {"mayor": 30}, "event": "dorgan_signature", "count": 1,
+		"offer": ["D1_OFFER_1", "D1_OFFER_2", "D1_OFFER_3"], "progress": ["D1_PROGRESS"], "turn_in": ["D1_TURN_IN"], "done": ["D1_DONE"],
+		"alts": [{"key": "D1_ALT_READ", "check": {"stat": "int", "dc": 12},
+			"success": {"lines": ["D1_ALT_OK"], "complete": true}, "fail": {"lines": ["D1_ALT_FAIL"]}}],
+		"reward": {"xp": 4},
+	},
+	"q_d2": {
+		"title": "D2_TITLE", "gate": {"after": ["q_d1"]}, "event": "dorgan_ghost", "count": 1,
+		"offer": ["D2_OFFER_1", "D2_OFFER_2"], "progress": ["D2_PROGRESS"], "turn_in": ["D2_TURN_IN"], "done": ["D2_DONE"],
+		"reward": {"xp": 4},
+	},
+	"q_d3": {
+		"title": "D3_TITLE", "gate": {"after": ["q_d2"]}, "event": "none", "count": 0,
+		"offer": ["D3_OFFER_1", "D3_OFFER_2"], "progress": ["D3_PROGRESS"], "turn_in": ["D3_TURN_IN_1", "D3_TURN_IN_2", "D3_TURN_IN_3"], "done": ["D3_DONE"],
+		"consume": {"plank": 4, "copper_wire": 2},
+		"reward": {"xp": 8, "rep": {"mayor": 25, "merchants": -5}},
+	},
 	"q_soup": {
 		"title": "Q9_TITLE",
 		"gate": {"day": 5, "inmates": 10, "after": ["q_dispute"]},
@@ -392,7 +412,7 @@ func gate_missing(id: String) -> PackedStringArray:
 		out.append("mining")
 	if Hero.craft_level() < g.get("craft", 0):
 		out.append("craft")
-	for who in ["staff", "inmates"]:
+	for who in ["staff", "inmates", "mayor"]:
 		if Reputation.get(who) < g.get(who, -1000):
 			out.append(who)
 	if g.get("evening", false) and not Day.norm_done:

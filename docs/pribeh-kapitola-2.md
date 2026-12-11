@@ -48,6 +48,18 @@ Jména starosty, Elišky a kováře vymyslel Claude (zatím, lze změnit). Matě
 | Strnad | Houby do kuchyně | 6 jeskynních hřibů z dolu | +10 u obchodníků, 6 zlaťáků, 3 zkušenosti |
 | Strnad | Kožené zástěry (po Houbách) | 3 vyčiněné kůže | +10 u obchodníků, 4 zkušenosti |
 
+## Dorganův případ (11. 12. 2026, zkrácená verze plánu 9.8)
+
+Tři úkoly u starosty, otevřou se při 30 u starosty (a až nemá starosta jiný rozpracovaný úkol):
+
+| Úkol | Co | Odměna |
+|---|---|---|
+| Spis | porovnat podpis z přejímky: kovář Bořek má Dorganovy staré zakázky, nebo spis prostudovat sám (Inteligence 12) | 4 zkušenosti |
+| Svědek | duch horníka ve staré štole civilního dolu (vlevo za vstupem, jen během úkolu): štajgr směnu nepustil, papír přišel druhý den | 4 zkušenosti |
+| Výdřeva | 4 prkna a 2 měděné dráty; pod štolou se najde cizí chodba, starosta hodí vinu na Strnada a pošle žádost o přezkoumání | +25 u starosty, −5 u obchodníků, 8 zkušeností |
+
+Strnad je nevinný obětní viník, hráč to zjistí až po finále. Dorgan je propuštěn, zatím jen zpráva v dialogu (postava ve vesnici později). Kněžka ducha vyprovodí až s K2-M6.
+
 **Počet úkolů:** bez limitu, ale postava nedá další úkol, dokud hráč nesplní její rozpracovaný.
 
 **Drby v hostinci:** Strnad každý den řekne jinou ze šesti zpráv (Dorgan v Kamenné bráně, stopy za palisádou, Kubát, goblini na východě, starosta, kněžka a kletby). Jen nálada a stopy, nic neprozradí.

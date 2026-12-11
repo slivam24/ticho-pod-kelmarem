@@ -23,6 +23,8 @@ position = Vector2(80, 48)
 speaker = "NPC_SMITH"
 lines = PackedStringArray("SMITH_1", "SMITH_2")
 quests = PackedStringArray("q_k2_nails", "q_k2_whetstone")
+report_event = "dorgan_signature"
+event_lines = PackedStringArray("D1_SMITH_1", "D1_SMITH_2")
 sprite = ExtResource("s_Hunter")
 faceset = ExtResource("f_Hunter")
 
