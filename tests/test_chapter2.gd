@@ -128,8 +128,6 @@ func _initialize() -> void:
 	check(village.furniture.get("bed") == true and not craft.listed("comfy_bed"), "postel se postaví jednou: " + str(res))
 	inv.remove("wood", inv.count("wood"))  # zbytek dřeva po prknech závisí na minihře
 	inv.add("wood", 3, true)
-	check(village.pay_fee("hostinec", true) and village.fee_paid.has("hostinec") and inv.count("wood") == 0, "vstup za 3 dřeva")
-	village.fee_paid.erase("hostinec")
 	var tk: String = village.tree_key(Vector2i(13, 8), "res://scenes/maps/vesnice.tscn")
 	check(tk == "vesnice:13,8" and village.can_chop(tk), "strom se dá pokácet")
 	village.chopped[tk] = day.day
@@ -170,27 +168,25 @@ func _initialize() -> void:
 	check(res.energy == 1 or res.bonus.size() > 0, "druhý krok už stojí energii (nebo Hladký krok)")
 	hero.craft_perks = {}
 
-	# Denní vstup do kovárny: 4 zl jednou za den, podruhé zdarma
+	# Kovárna zdarma, vybavení se platí ve denní platbě (uživatel 11. 12. 2026)
 	main.load_map("res://scenes/maps/kovarna.tscn", Vector2i(2, 2))
 	inv.gold = 10
 	main._on_player_interact(Vector2i(1, 1))
-	await frames(1)
-	read_dialog()
-	check(choices().size() == 2 and choices()[0] == "Zaplatit 4 zl", "kovárna chce vstup " + str(choices()))
-	main.dialog.choose(0)
 	await frames()
-	check(inv.gold == 6 and main.workshop_ui.visible and main.workshop_ui.title.text.contains("Kování 2"), "zaplaceno, výheň otevřená: " + main.workshop_ui.title.text)
+	check(inv.gold == 10 and main.workshop_ui.visible and main.workshop_ui.title.text.contains("Kování 2"), "zdarma, výheň otevřená: " + main.workshop_ui.title.text)
 	main.workshop_ui.hide()
 	main.workshop_ui.closed.emit()
 	await frames()
 	main._on_player_interact(Vector2i(8, 1))
 	await frames()
-	check(main.workshop_ui.visible and inv.gold == 6 and not main.dialog.visible, "týž den podruhé bez placení")
+	check(main.workshop_ui.visible and inv.gold == 10 and not main.dialog.visible, "týž den podruhé bez placení")
 	main.workshop_ui.hide()
 	main.workshop_ui.closed.emit()
 	await frames()
 	rep.crafters = 40
-	check(village.fee() == 0 and village.fee_state("kozeluzna") == "", "od 40 u výrobců zdarma")
+	check(village.fee() == 1 and village.tax() == 6, "40 u výrobců: vybavení 1 zl, celkem 6")
+	rep.crafters = 50
+	check(village.fee() == 0 and village.tax() == 5, "od 50 u výrobců jen nájem")
 	rep.crafters = -1
 	check(village.fee_state("hostinec") == "closed" and village.fee_state("hajovna") == "", "při záporné reputaci zavřeno, hájovna vždy zdarma")
 	rep.crafters = 0
@@ -367,7 +363,7 @@ func _initialize() -> void:
 		read_dialog()
 	await frames()
 
-	# Noci: prvních pět dní zdarma, pak 5 zl denně, bez peněz dluh a −1 denně, zameškané hlášení −2
+	# Noci: prvních pět dní zdarma, pak 10 zl denně (nájem 5, vybavení 5), bez peněz dluh a −1 denně, zameškané hlášení −2
 	var start: int = day.day
 	inv.gold = 100
 	for i in village.TAX_FREE_DAYS:
@@ -375,16 +371,16 @@ func _initialize() -> void:
 	check(inv.gold == 100 and village.debt == 0, "prvních pět dní zdarma")
 	check(rep.mayor == 12, "druhé okno hlášení ještě běží")
 	day.sleep(true)  # konec dne 29: platba a konec okna bez hlášení
-	check(inv.gold == 95, "pak 5 zlaťáků denně")
+	check(inv.gold == 90, "pak 10 zlaťáků denně")
 	check(rep.mayor == 12 - 2, "zameškané hlášení −2 (%d)" % rep.mayor)
 	inv.gold = 2
 	var m0: int = rep.mayor
 	var news: PackedStringArray = day.sleep(true)
-	check(village.debt == 5 and rep.mayor == m0 - 1 and inv.gold == 2, "bez peněz dluh 5 a −1 u starosty: " + str(news))
+	check(village.debt == 10 and rep.mayor == m0 - 1 and inv.gold == 2, "bez peněz dluh 10 a −1 u starosty: " + str(news))
 	inv.gold = 50
 	village.reported = false
 	lines = village.report()
-	check(village.debt == 0 and inv.gold == 45, "při hlášení se dluh splatí")
+	check(village.debt == 0 and inv.gold == 40, "při hlášení se dluh splatí")
 	check(day.day == start + 7, "sedm nocí")
 
 	# Uložení a načtení: kapitola, truhla, dluh
@@ -394,7 +390,7 @@ func _initialize() -> void:
 	village.reset()
 	hero.craft_sub = {}
 	var vest_uid: int = vest.uid
-	check(main.load_game(path) and village.chapter == 2 and village.chest.get("rag", 0) == rag - 3 and village.debt == 3 and hero.sub_level("smithing") == 5 and village.fee_paid.has("kovarna") and gear.piece(vest_uid).get("rein") == "copper_wire" and hero.craft_sub.has("carpentry") and "carpentry" in village.kits and village.furniture.get("bed") == true, "načtení kapitoly 2 s truhlou, dluhem, řemesly, vstupem a výztuží")
+	check(main.load_game(path) and village.chapter == 2 and village.chest.get("rag", 0) == rag - 3 and village.debt == 3 and hero.sub_level("smithing") == 5 and gear.piece(vest_uid).get("rein") == "copper_wire" and hero.craft_sub.has("carpentry") and "carpentry" in village.kits and village.furniture.get("bed") == true, "načtení kapitoly 2 s truhlou, dluhem, řemesly a výztuží")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 
 	# Obchod a zakázky ve vesnici

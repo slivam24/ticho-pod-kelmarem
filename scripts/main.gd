@@ -1574,29 +1574,12 @@ func _teacher(speaker: String) -> bool:
 	return true
 
 
-## Denní vstup do cizí dílny v kapitole 2. True = smí pracovat.
+## Dílna v kapitole 2: zavřeno při záporné reputaci u výrobců. True = smí pracovat.
 func _station_fee() -> bool:
-	var place := map.scene_file_path.get_file().get_basename()
-	match Village.fee_state(place):
-		"closed":
-			dialog.start("", PackedStringArray(["FEE_CLOSED"]))
-			await dialog.finished
-			return false
-		"pay":
-			var wood := Inventory.count("wood") >= Village.FEE_WOOD
-			var labels := PackedStringArray([tr("FEE_PAY") % Village.fee()])
-			if wood:
-				labels.append(tr("FEE_PAY_WOOD") % Village.FEE_WOOD)
-			labels.append("FEE_LEAVE")
-			dialog.start("", PackedStringArray([tr("FEE_ASK") % Village.fee()]), labels)
-			var i: int = await dialog.chosen
-			if i < 0 or i >= labels.size() - 1:
-				return false
-			if not Village.pay_fee(place, i == 1):
-				dialog.start("", PackedStringArray(["FEE_NO_GOLD"]))
-				await dialog.finished
-				return false
-			Sound.sfx("coin")
+	if Village.fee_state(map.scene_file_path.get_file().get_basename()) == "closed":
+		dialog.start("", PackedStringArray(["FEE_CLOSED"]))
+		await dialog.finished
+		return false
 	return true
 
 

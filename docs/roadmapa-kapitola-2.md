@@ -33,8 +33,8 @@ Podkategorie (Činění, Šití, Kování, Vaření, Alchymie, Truhlařství, Ka
   - Vaření a Alchymie vedle sebe. Štěpení na Moudrost. Činidla jen rozšiřují okno minihry.
   - Recepty mají tři sloty materiálu (hlavní, výztuž, ozdoba). Strop kvality jen podle úrovně a pracoviště. Názvy tierů zůstávají.
   - Recept nad úrovní: prahy +5 % za bod rozdílu, Slabá od 4 nad úrovní zničí suroviny.
-  - Denní vstup do dílny 4 zl nebo 3 dřeva, zdarma od 40 u výrobců. Krumpáče a sekery nezničitelné. Truhlařství učí kovář. Šamanská hůl až v kapitole 3.
-- **Hotovo (10. 12. 2026):** řemesla Činění, Šití, Kování a Vaření s převodem z kapitoly 1, zkušenosti řemeslu a polovina celkové Výrobě, obtížnost receptů nad úrovní a zkažené suroviny, Dobrá od úrovně řemesla 6, záporné efekty kvality, koželužna a krejčovství, pec v hostinci, denní vstup za zlaťáky, řemesla na obrazovce Staty, krb v hájovně (jednoduché Vaření zdarma), oprava dá 1 zkušenost řemeslu kusu. Pravidla v inventar-a-vyroba (Výroba v kapitole 2).
+  - Dílny zdarma, vybavení v denní platbě 5 zl, −1 za 10 u výrobců (11. 12. 2026, dřív denní vstup 4 zl). Krumpáče a sekery nezničitelné. Truhlařství učí kovář. Šamanská hůl až v kapitole 3.
+- **Hotovo (10. 12. 2026):** řemesla Činění, Šití, Kování a Vaření s převodem z kapitoly 1, zkušenosti řemeslu a polovina celkové Výrobě, obtížnost receptů nad úrovní a zkažené suroviny, Dobrá od úrovně řemesla 6, záporné efekty kvality, koželužna a krejčovství, pec v hostinci, řemesla na obrazovce Staty, krb v hájovně (jednoduché Vaření zdarma), oprava dá 1 zkušenost řemeslu kusu. Pravidla v inventar-a-vyroba (Výroba v kapitole 2).
 - **Hotovo (10. 12. 2026, Alchymie a Kamenictví):** bylinkářka Liduše s kotlíkem a bylinami, lektvary a odvary v Alchymii, kameník Hynek s kamenem a kamenickou sadou, opracovaný kámen a kamenný amulet.
 - **Hotovo (10. 12. 2026, dřevo):** sekyra, Kácení (2 stromy ve vesnici), Truhlařství u kováře s truhlářskou sadou, prkna a pohodlná postel, vstup za 3 dřeva.
 - **Hotovo (10. 12. 2026, strom voleb):** Výroba 3, 5, 7 a 9, dvě schopnosti na úroveň (inventar-a-vyroba).

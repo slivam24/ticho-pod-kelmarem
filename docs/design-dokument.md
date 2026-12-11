@@ -25,11 +25,11 @@ Příběhové RPG v pixel artu, pohled shora, vizuálně blízké původním Pok
 ## Kapitola 2: vesnice (rozestavěná)
 
 - **Stav:** přechod a jádro vesnice (roadmapa-kapitola-2, K2-M1 a K2-M2). Mapa v mapa-vesnice, postavy a úkoly v pribeh-kapitola-2.
-- **Zkušební doba místo normy:** žádná norma ani části dne. Platba starostovi 5 zl denně (prvních 5 dní zdarma, jinak dluh a −1 denně), hlášení jednou za 3 dny (+2, zameškané −2). Konec zkušební doby: reputace 100 u starosty a hlavní úkoly.
+- **Zkušební doba místo normy:** žádná norma ani části dne. Platba starostovi 10 zl denně (nájem 5 a vybavení 5, vybavení o 1 zl míň za každých 10 u výrobců, od 50 zdarma) (prvních 5 dní zdarma, jinak dluh a −1 denně), hlášení jednou za 3 dny (+2, zameškané −2). Konec zkušební doby: reputace 100 u starosty a hlavní úkoly.
 - **Reputace vesnice:** pět skupin (starosta, výrobci, obchodníci, kněžka, zemědělci), prostý průměr, zatím zapnuté tři. Charisma zesiluje zisky jako ve vězení. Ceny v obchodě podle obchodníků.
 - **Hájovna:** postel, truhla na 40 míst (materiály z ní platí na všech pracovištích a pro úkoly, nejdřív se bere z batohu), podložka, pracovní stůl. Ukládá se v ní.
 - **Jídlo:** v hostinci za 3 zl jednou denně (jako snídaně ve vězení), hlad a spánek platí dál.
-- **Výroba po řemeslech:** Činění, Šití, Kování a Vaření s vlastní úrovní, celková Výroba z poloviny jejich zkušeností, recepty až 6 nad úrovní s přísnějšími prahy, záporné efekty Špatné a Zmetku, denní vstup do cizích dílen (inventar-a-vyroba, Výroba v kapitole 2).
+- **Výroba po řemeslech:** Činění, Šití, Kování a Vaření s vlastní úrovní, celková Výroba z poloviny jejich zkušeností, recepty až 6 nad úrovní s přísnějšími prahy, záporné efekty Špatné a Zmetku, dílny vesnice zdarma, vybavení v denní platbě (inventar-a-vyroba, Výroba v kapitole 2).
 
 ## Ovládání, menu a ukládání
 

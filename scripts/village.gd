@@ -5,7 +5,7 @@ extends Node
 
 signal changed
 
-const TAX := 5  ## zlaťáků denně starostovi (uživatel 10. 12. 2026)
+const TAX := 5  ## nájem: zlaťáků denně starostovi (uživatel 10. 12. 2026), k němu za vybavení fee() (uživatel 11. 12. 2026)
 const TAX_FREE_DAYS := 5  ## prvních 5 dní zdarma
 const DEBT_REP := -1  ## za každý den s dluhem u starosty
 const REPORT_EVERY := 3  ## hlášení jednou za 3 dny
@@ -52,7 +52,6 @@ func reset() -> void:
 	window_start = 0
 	reported = false
 	start_day = 0
-	fee_paid = {}
 	chopped = {}
 	kits = []
 	furniture = {}
@@ -125,13 +124,14 @@ func night(day: int) -> PackedStringArray:
 	if chapter != 2:
 		return out
 	if day >= tax_from:
-		if debt == 0 and Inventory.gold >= TAX:
-			Inventory.gold -= TAX
+		var pay := tax()
+		if debt == 0 and Inventory.gold >= pay:
+			Inventory.gold -= pay
 			Inventory.changed.emit()
-			out.append(tr("VILLAGE_TAX_PAID") % TAX)
+			out.append(tr("VILLAGE_TAX_PAID") % pay)
 		else:
-			debt += TAX
-			out.append(tr("VILLAGE_TAX_DEBT") % [TAX, debt])
+			debt += pay
+			out.append(tr("VILLAGE_TAX_DEBT") % [pay, debt])
 	if debt > 0:
 		out.append(tr("VILLAGE_DEBT_REP") % Reputation.add("mayor", DEBT_REP))
 	for id in glut.keys():  # trh se za den trochu vzpamatuje
@@ -222,26 +222,28 @@ func fetch(id: String, amount: int) -> bool:
 	return true
 
 
-## Denní vstup do cizí dílny (docs: inventar-a-vyroba, Výroba v kapitole 2): jednou za den za místo, 4 zl, o 1 zl míň za každých
-## 10 u výrobců, zdarma od 40, při záporné reputaci zavřeno. Hájovna je zdarma.
-## shortcut: platí se jen zlaťáky, 3 dřeva a vstup zdarma za zakázku přibudou s dřevem (K2-M5).
-const FEE := 4
-const FEE_WOOD := 3  ## nebo 3 dřeva (palivo)
+## Dílny vesnice jsou zdarma, vybavení se platí v denní platbě starostovi (uživatel 11. 12. 2026): 5 zl, o 1 zl míň za každých
+## 10 u výrobců, zdarma od 50. Při záporné reputaci u výrobců jsou dílny zavřené. Hájovna je vždy zdarma.
+const FEE := 5
 const FEE_PLACES := ["kovarna", "kozeluzna", "hostinec", "bylinkarka"]
-var fee_paid := {}  ## místo -> den zaplacení
+
+
+## Denní platba: nájem a vybavení.
+func tax() -> int:
+	return TAX + fee()
 
 
 func fee() -> int:
-	return 0 if Hero.has_perk("regular") else maxi(0, FEE - Reputation.crafters / 10)  # Dílenská známost: vstup zdarma
+	return 0 if Hero.has_perk("regular") else maxi(0, FEE - Reputation.crafters / 10)  # Dílenská známost: vybavení zdarma
 
 
-## "" = smí dovnitř k pracovišti, "pay" = musí zaplatit, "closed" = zavřeno.
+## "" = smí k pracovišti, "closed" = zavřeno.
 func fee_state(place: String) -> String:
 	if chapter != 2 or not place in FEE_PLACES:
 		return ""
 	if Reputation.crafters < 0:
 		return "closed"
-	return "" if fee() == 0 or fee_paid.get(place, -1) == Day.day else "pay"
+	return ""
 
 
 ## Pokácené stromy: "mapa:x,y" -> den. Strom se obnoví další den (docs: inventar-a-vyroba, Dřevo a Kácení).
@@ -296,22 +298,8 @@ func can_chop(key: String) -> bool:
 	return chopped.get(key, -1) != Day.day
 
 
-func pay_fee(place: String, wood := false) -> bool:
-	if wood:
-		if not Inventory.remove("wood", FEE_WOOD):
-			return false
-		fee_paid[place] = Day.day
-		return true
-	if Inventory.gold < fee():
-		return false
-	Inventory.gold -= fee()
-	fee_paid[place] = Day.day
-	Inventory.changed.emit()
-	return true
-
-
 func to_save() -> Dictionary:
-	return {"chapter": chapter, "chest": chest, "debt": debt, "tax_from": tax_from, "window_start": window_start, "reported": reported, "start_day": start_day, "fee_paid": fee_paid, "chopped": chopped, "kits": kits, "furniture": furniture, "tent_q": tent_q, "permit": permit, "mine_day": mine_day, "mine_mode": mine_mode, "tithe_ore": tithe_ore, "glut": glut}
+	return {"chapter": chapter, "chest": chest, "debt": debt, "tax_from": tax_from, "window_start": window_start, "reported": reported, "start_day": start_day, "chopped": chopped, "kits": kits, "furniture": furniture, "tent_q": tent_q, "permit": permit, "mine_day": mine_day, "mine_mode": mine_mode, "tithe_ore": tithe_ore, "glut": glut}
 
 
 ## null = uložená hra z doby před kapitolou 2.
@@ -352,9 +340,4 @@ func load_state(d) -> void:
 	if d.get("furniture") is Dictionary:
 		for k in d.furniture:
 			furniture[str(k)] = d.furniture[k] == true
-	var fp = d.get("fee_paid", {})
-	if fp is Dictionary:
-		for place in fp:
-			if place in FEE_PLACES:
-				fee_paid[place] = int(fp[place])
 	changed.emit()

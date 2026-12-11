@@ -859,7 +859,6 @@ CHOP_WOOD,"Dřevo +%d."
 CHOP_LEVEL,"Kácení %d!"
 STATS_WOOD,"Kácení %d"
 STATS_DO_WOOD,"Víc dřeva ze stromu (zatím jen úroveň minihry)."
-FEE_PAY_WOOD,"Zaplatit %d dřeva"
 SMITH_OFFER,"Dřevo a železo k sobě patří. Naučím tě truhlařinu a prodám ti nářadí na stůl."
 TEACH_LESSON,"Lekce: %s (%d zl)"
 TEACH_KIT,"%s (%d zl)"
@@ -1027,7 +1026,7 @@ PERK_QUICK_START,Rychlá práce
 PERK_QUICK_START_DONE,"Rychlá práce: první krok dne bez energie."
 PERK_QUICK_START_DESC,"První krok výroby každý den nestojí energii."
 PERK_REGULAR,Dílenská známost
-PERK_REGULAR_DESC,"Denní vstup do cizích dílen je zdarma."
+PERK_REGULAR_DESC,"Za vybavení vesnice starostovi neplatíš, jen nájem."
 PERK_MASTER_TOUCH,Mistr řemesla
 PERK_MASTER_TOUCH_DESC,"Mistrovské dílo má o 10 % větší šanci a padá už od přesnosti 90 %."
 PERK_APPRENTICE,Zkušený učeň
@@ -1299,10 +1298,6 @@ PLACE_FOREST,les u potoka
 PLACE_CIVIL_MINE,civilní důl
 PLACE_CIVIL_MINE2,civilní důl 2
 PLACE_CIVIL_MINE3,civilní důl 3
-FEE_ASK,"Cizí dílna: za den práce se platí %d zl (o 1 zl míň za každých 10 u výrobců, od 40 zdarma)."
-FEE_PAY,Zaplatit %d zl
-FEE_LEAVE,Odejít
-FEE_NO_GOLD,Na vstup nemáš dost zlaťáků.
 FEE_CLOSED,"Výrobci ti nevěří, do dílny tě nepustí. Napřed si u nich polepši."
 DAY_VILLAGE,ve vesnici
 VILLAGE_HUD,"Den %d  %s   Hlášení do dne %d"
