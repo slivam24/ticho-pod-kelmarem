@@ -14,6 +14,7 @@ const KOVARNA := "res://scenes/maps/kovarna.tscn"
 const KOZELUZNA := "res://scenes/maps/kozeluzna.tscn"
 const RINGS_WANTED := 5  ## výrobní den (uživatel 11. 12. 2026): 5 prstenů Odolnosti, kožená přilba a boty, opravy
 const LEATHER := ["leather_helmet", "leather_boots"]
+const GIVERS := [["res://scenes/maps/kovarna.tscn", "Kovar"], ["res://scenes/maps/hostinec.tscn", "Strnad"]]  ## zadavatelé zakázek kapitoly 2
 const HOME_RESERVE := 4  ## energie na cestu z dolu domů (kroky v lese a rezerva na přepadení; přechod energii nebere)
 const MINE_ENERGY := 12  ## s menší energií ráno do dolu nejde (cesta tam a zpět 4 až 6, žíla asi 5), den odpočívá
 const LEAVE_AT := 1080  ## v 18:00 robot končí s těžbou a jde domů
@@ -23,7 +24,7 @@ const PHASES := ["start", "dul", "oblast2", "oblast3"]
 var links := {}  ## mapa -> cílové mapy jejích přechodů
 var want_work := false
 var phase := "start"
-var k2_stats := {"days": 0, "late": 0, "fee": 0, "tithe": 0, "sold": 0, "made": 0, "repaired": 0}
+var k2_stats := {"days": 0, "late": 0, "fee": 0, "tithe": 0, "sold": 0, "made": 0, "repaired": 0, "pieces": 0}
 
 
 func vil():
@@ -80,6 +81,7 @@ func pick_choice() -> int:
 	if want_work:
 		prefs.append(tr("MAYOR_CHOICE_WORK"))
 	prefs.append(tr("MAYOR_CHOICE_BYE"))
+	prefs.append(tr("TEACH_JUST_TALK"))  # u kováře lekci nekupuje
 	var pay := _prefix("MINE_PAY")
 	if OS.get_environment("BOT_MINE") == "tithe":  # BOT_MINE=tithe: vždy odvod poloviny místo poplatku
 		prefs.append(_prefix("MINE_TITHE"))
@@ -112,6 +114,11 @@ func shop(ui) -> void:
 	if extra > 0:
 		k2_stats.sold += extra
 		ui.sell("ore", extra)
+	if craft_today():
+		for uid in spare_pieces():
+			var g0: int = inv().gold
+			ui.sell_piece(uid)
+			k2_stats.pieces += inv().gold - g0
 	ui.hide()
 	ui.closed.emit()
 
@@ -136,8 +143,10 @@ func workshop(ui) -> void:
 			if res.is_empty():
 				break
 			k2_stats.made += 1
+			var for_order: bool = root.get_node("Orders").active.keys().any(func(o): return root.get_node("Orders").ORDERS[o].items.has(id))  # na zakázku se nenasazuje
 			for p in res.get("pieces", []):
-				root.get_node("Gear").equip(p)
+				if not for_order and not (id == "ring_odl" and owns("ring_odl") > RINGS_WANTED):
+					root.get_node("Gear").equip(p)
 			trace("vyrobeno %s" % id)
 	ui.hide()
 	ui.closed.emit()
@@ -154,7 +163,40 @@ func owns(id: String) -> int:
 
 ## Kolik drátu ještě chybí na prsteny Odolnosti (4 na prsten).
 func wire_needed() -> int:
-	return maxi(0, (RINGS_WANTED - owns("ring_odl")) * 4 - inv().count("copper_wire"))
+	var rings: int = maxi(0, RINGS_WANTED - owns("ring_odl")) + order_needs().keys().filter(func(k): return k.begins_with("ring")).map(func(k): return order_needs()[k]).reduce(func(a, b): return a + b, 0)
+	return maxi(0, rings * 4 - inv().count("copper_wire"))
+
+
+## Kusy, které chybí na aktivní zakázky (v batohu nové, plná odolnost): {kus: počet}.
+func order_needs() -> Dictionary:
+	var orders = root.get_node("Orders")
+	var out := {}
+	for id in orders.active:
+		for piece in orders.ORDERS[id].items:
+			out[piece] = out.get(piece, 0) + orders.ORDERS[id].items[piece]
+	for p in root.get_node("Gear").bag():
+		if out.get(p.id, 0) > 0 and p.dur == p.max:
+			out[p.id] -= 1
+	for k in out.keys():
+		if out[k] <= 0:
+			out.erase(k)
+	return out
+
+
+## Kus z batohu, který robot nepotřebuje na zakázku, se prodá.
+func spare_pieces() -> Array:
+	var keep := {}
+	var orders = root.get_node("Orders")
+	for id in orders.active:
+		for piece in orders.ORDERS[id].items:
+			keep[piece] = keep.get(piece, 0) + orders.ORDERS[id].items[piece]
+	var out := []
+	for p in root.get_node("Gear").bag():
+		if keep.get(p.id, 0) > 0:
+			keep[p.id] -= 1
+		elif Shop.PIECE_VALUE.has(p.id):
+			out.append(p.uid)
+	return out
 
 
 ## Další recept na pracovišti ve výrobní den ("" = nic): kůže → usně → přilba a boty, ruda → cihly → drát → prsteny.
@@ -164,9 +206,12 @@ func craft_next(st: String) -> String:
 	match st:
 		"tanning":
 			for id in ["tan_boar", "tan"]:
-				if ok.call(id) and (LEATHER.any(func(l): return owns(l) == 0) or inv().count("tanned_leather") < 2):  # 2 usně v záloze na opravy
+				if ok.call(id) and (LEATHER.any(func(l): return owns(l) == 0) or inv().count("tanned_leather") < 2 or order_needs().keys().any(func(k): return k.begins_with("leather"))):  # 2 usně v záloze na opravy
 					return id
 		"sewing":
+			for id in order_needs():
+				if id.begins_with("leather") and ok.call(id):
+					return id
 			for id in LEATHER:
 				if owns(id) == 0 and ok.call(id):
 					return id
@@ -174,6 +219,9 @@ func craft_next(st: String) -> String:
 			if ok.call("smelt") and inv().count("copper_brick") * 2 < wire_needed():
 				return "smelt"
 		"anvil":
+			for id in order_needs():
+				if id.begins_with("ring") and ok.call(id):
+					return id
 			if owns("ring_odl") < RINGS_WANTED and ok.call("ring_odl"):
 				return "ring_odl"
 			if wire_needed() > 0 and ok.call("draw"):
@@ -194,6 +242,7 @@ func to_repair(st: String) -> int:
 ## Výrobní den: koželužna (činění, šití), kovárna (výheň, kovadlina), v každé dílně všechna pracoviště.
 func craft_day() -> void:
 	var today: int = day().day
+	await givers()
 	for place in [[KOZELUZNA, ["tanning", "sewing"]], [KOVARNA, ["forge", "anvil"]]]:
 		if day().day != today or not await goto(place[0]):
 			return
@@ -201,6 +250,16 @@ func craft_day() -> void:
 			var spot: Array = main.map.get_children().filter(func(n): return n is Spot and n.station == st)
 			if spot.size() > 0 and day().day == today:
 				await interact(spot[0])
+	if day().day == today:
+		await givers()
+
+
+## Kovář a hostinský: odevzdat hotové zakázky a vzít nové.
+func givers() -> void:
+	var today: int = day().day
+	for g in GIVERS:
+		if day().day == today:
+			await visit_npc(g[0], g[1])
 
 
 func needs_brick() -> bool:
@@ -379,7 +438,7 @@ func _initialize() -> void:
 		update_phase()
 	for k in milestones:
 		print("INFO %s: %s" % [k, milestones[k]])
-	print("INFO kapitola 2 seed %d, %d dní od fáze %s: kolapsy z únavy %d, poplatky (důl a dílny) %d zl, odvedeno rudy %d, prodáno rudy %d, vyrobeno %d, opraveno %d, prsteny Odolnosti %d, přilba %d, boty %d, %s" % [bot_seed, k2_stats.days, start_phase if start_phase != "" else "start", k2_stats.late, k2_stats.fee, k2_stats.tithe, k2_stats.sold, k2_stats.made, k2_stats.repaired, owns("ring_odl"), owns("leather_helmet"), owns("leather_boots"), summary()])
+	print("INFO kapitola 2 seed %d, %d dní od fáze %s: kolapsy z únavy %d, poplatky (důl a dílny) %d zl, odvedeno rudy %d, prodáno rudy %d, vyrobeno %d, opraveno %d, zakázky %d, za kusy %d zl, prsteny Odolnosti %d, přilba %d, boty %d, %s" % [bot_seed, k2_stats.days, start_phase if start_phase != "" else "start", k2_stats.late, k2_stats.fee, k2_stats.tithe, k2_stats.sold, k2_stats.made, k2_stats.repaired, root.get_node("Orders").ended.size(), k2_stats.pieces, owns("ring_odl"), owns("leather_helmet"), owns("leather_boots"), summary()])
 	print("INFO výbava: %s" % [root.get_node("Gear").owned.map(func(p): return "%s %d/%d" % [p.id, p.dur, p.max])])
 	for id in ["q_k2_roof", "q_k2_well"]:
 		print("INFO úkol %s: %s" % [id, q().status(id)])

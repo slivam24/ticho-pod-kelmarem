@@ -21,12 +21,22 @@ const ORDERS := {
 	"o5": {"giver": "NPC_DORGAN", "group": "inmates", "items": {"leather_gloves": 1}, "min": 3, "days": 6, "craft": 4, "after": "o3"},
 	"o6": {"giver": "NPC_VALEK", "group": "staff", "items": {"leather_vest": 1}, "min": 3, "days": 8, "craft": 4, "rep": 10},
 	"o7": {"giver": "NPC_VALEK", "group": "staff", "items": {"sturdy_vest": 1}, "min": 4, "days": 9, "craft": 7, "after": "o6"},
-	# kapitola 2 (zatím, rozhodl Claude): kovář za výrobce, hostinský za obchodníky
-	"o8": {"giver": "NPC_SMITH", "group": "crafters", "items": {"rag_gloves": 2}, "min": 3, "days": 4, "craft": 1, "chapter": 2},
+	# kapitola 2 (zatím, rozhodl Claude): kovář za výrobce, hostinský za obchodníky; jen kůže a měď, hadry ne (uživatel 11. 12. 2026)
+	"o8": {"giver": "NPC_SMITH", "group": "crafters", "items": {"ring_odl": 1}, "min": 3, "days": 4, "craft": 3, "chapter": 2},
 	"o9": {"giver": "NPC_SMITH", "group": "crafters", "items": {"ring_sil": 1}, "min": 4, "days": 5, "craft": 3, "chapter": 2, "after": "o8"},
 	"o10": {"giver": "NPC_STRNAD", "group": "merchants", "items": {"leather_boots": 1}, "min": 3, "days": 6, "craft": 2, "chapter": 2},
-	"o11": {"giver": "NPC_STRNAD", "group": "merchants", "items": {"cloth_cap": 2}, "min": 4, "days": 5, "craft": 1, "chapter": 2, "after": "o10"},
+	"o11": {"giver": "NPC_STRNAD", "group": "merchants", "items": {"leather_gloves": 1}, "min": 4, "days": 5, "craft": 4, "chapter": 2, "after": "o10"},
+	# opakované zakázky kapitoly 2 (uživatel 11. 12. 2026, čísla rozhodl Claude): hlavní výdělek z výroby. Zadavatel po vyřízení
+	# počká REPEAT_GAP dní, pak nabídne další (střídají se podle dne); platí PAY × hodnota kusu, víc než výkup v obchodě.
+	"r1": {"giver": "NPC_SMITH", "group": "crafters", "items": {"ring_odl": 1}, "min": 4, "days": 3, "craft": 3, "chapter": 2, "repeat": true, "after": "o9"},
+	"r2": {"giver": "NPC_SMITH", "group": "crafters", "items": {"ring_sil": 1}, "min": 4, "days": 3, "craft": 4, "chapter": 2, "repeat": true, "after": "o9"},
+	"r3": {"giver": "NPC_SMITH", "group": "crafters", "items": {"ring_miner": 1}, "min": 4, "days": 3, "craft": 4, "chapter": 2, "repeat": true, "after": "o9"},
+	"r4": {"giver": "NPC_STRNAD", "group": "merchants", "items": {"leather_boots": 1}, "min": 4, "days": 4, "craft": 2, "chapter": 2, "repeat": true, "after": "o11"},
+	"r5": {"giver": "NPC_STRNAD", "group": "merchants", "items": {"leather_helmet": 1}, "min": 4, "days": 4, "craft": 3, "chapter": 2, "repeat": true, "after": "o11"},
+	"r6": {"giver": "NPC_STRNAD", "group": "merchants", "items": {"leather_gloves": 1}, "min": 4, "days": 4, "craft": 4, "chapter": 2, "repeat": true, "after": "o11"},
 }
+const REPEAT_GAP := 2  ## dní mezi opakovanými zakázkami jednoho zadavatele
+const PAY := 2.0  ## opakovaná zakázka platí dvojnásobek hodnoty kusu
 
 var active := {}  ## id -> zbývající dny
 var ended := {}  ## id -> den, kdy skončila (splněná i propadlá)
@@ -49,7 +59,7 @@ func reward(id: String, qualities: Array) -> int:
 	for piece in ORDERS[id]["items"]:
 		for n in ORDERS[id]["items"][piece]:
 			var q: int = qualities[i] if i < qualities.size() else Gear.NORMAL
-			total += floori(Shop.PIECE_VALUE[piece] * (GOOD_BONUS if q > Gear.NORMAL else (1.0 if q == Gear.NORMAL else 0.75)))
+			total += floori(Shop.PIECE_VALUE[piece] * (PAY if ORDERS[id].get("repeat") else 1.0) * (GOOD_BONUS if q > Gear.NORMAL else (1.0 if q == Gear.NORMAL else 0.75)))
 			i += 1
 	return floori(total * (1.0 + CHA_REWARD * maxi(0, Hero.mod("cha"))))
 
@@ -58,9 +68,12 @@ func reward(id: String, qualities: Array) -> int:
 func offered(giver: String) -> String:
 	if active.size() >= max_active() or last_end.get(giver, 0) >= Day.day:
 		return ""
+	var repeats := []
 	for id in ORDERS:
 		var o: Dictionary = ORDERS[id]
-		if o.giver != giver or active.has(id) or ended.has(id) or o.get("chapter", 1) != Village.chapter:
+		if o.giver != giver or active.has(id) or (ended.has(id) and not o.get("repeat")) or o.get("chapter", 1) != Village.chapter:
+			continue
+		if o.get("repeat") and (active.keys().any(func(a): return ORDERS[a].giver == giver) or last_end.get(giver, -REPEAT_GAP) > Day.day - REPEAT_GAP):
 			continue
 		if Hero.craft_level() < o.craft or Day.day < o.get("day", 0) or Reputation.staff < o.get("rep", -100):
 			continue
@@ -68,8 +81,11 @@ func offered(giver: String) -> String:
 			continue
 		if o.has("quest") and Quests.status(o.quest) != "done":
 			continue
+		if o.get("repeat"):
+			repeats.append(id)
+			continue
 		return id
-	return ""
+	return repeats[Day.day % repeats.size()] if not repeats.is_empty() else ""  # opakované se střídají podle dne
 
 
 func accept(id: String) -> void:

@@ -12,6 +12,12 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech. (Prvních pár vět při propuštění 9. 12. 2026.)
 
+**Výdělek z výroby: zakázky a nasycení trhu (11. 12. 2026)**
+- Problém: robot s úkoly kamenictví nezaplatí, ekonomický robot za 15 dní 60 → 4 zl. Uživatel navrhl dražší výrobky a zákaz nákupu surovin; Claude navrhl místo zákazu nasycení trhu a opakované zakázky, uživatel souhlasil a k tomu: zakázky kapitoly 2 bez hadrů (hráč chce pracovat s kůží a mědí).
+- Výkup kusů v kapitole 2 za celou hodnotu, −20 % za každý prodaný kus druhu, za noc o krok zpět. Nákup surovin zůstává (opravy), smyčku nedělá, protože kupované suroviny stojí aspoň celou hodnotu kusu.
+- Opakované zakázky po příběhových: dvojnásobek hodnoty, kvalita Normální, další 2 dny po vyřízení.
+- Robot (seed 0, odvod): ekonomický za 15 dní 60 → 41 zl (dřív 4), 6 zakázek, za kusy 31 zl. S úkoly za 25 dní všechny úkoly a drak, skončí na 0 zl bez dluhu (dřív dluh 33). Pořád to není přebytek; páky: PAY, REPEAT_GAP, vstup do dílen.
+
 **Druhý robot: úkoly (11. 12. 2026)**
 - Uživatel: dva roboti, druhý plní i úkoly. `tests/test_playthrough2q.gd` hraje jako ekonomický robot a navíc šamanskou cestu u Valka (voda ze studny, lekce a sada u kameníka, opracovaný kámen, meditace s vizí, zkouška se Stínem) a body stromu dává do větví. Fáze si ukládá zvlášť (k2q_).
 - Výsledek (seed 0, 25 dní, odvod): Hlas vody den 24, Hlas země den 31, zkouška den 37, drak, voda i země na stupni 3, oba úkoly starosty. Ekonomicky ale padá: kamenictví stojí 40 zl (lekce 10, sada 30) a 61 zl s kamenem a rezervou robot nikdy nenašetří (nejvýš 52); s menší rezervou zaplatí, pak nemá na jídlo, ráno má 8 energie a dluh u starosty roste (na konci 33, starosta +34 → +18).

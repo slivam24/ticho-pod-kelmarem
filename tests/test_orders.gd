@@ -140,4 +140,38 @@ func _initialize() -> void:
 	check(orders.reward("o1", [4, 4]) == floori(base * 1.09) and orders.max_active() == 3, "Charisma +3: odměna +9 %, 3 zakázky")
 	check(Shop.piece_price({"id": "leather_boots", "q": 4, "dur": 10, "max": 10}, 0, 10) > Shop.piece_price({"id": "leather_boots", "q": 4, "dur": 10, "max": 10}), "Charisma zvedne výkup kusu")
 	hero.points = {}
+
+	# Kapitola 2 (uživatel 11. 12. 2026): zakázky jen z kůže a mědi, opakované zakázky, plný výkup s nasycením trhu
+	var vil = root.get_node("Village")
+	vil.chapter = 2
+	for id in orders.ORDERS:
+		if orders.ORDERS[id].get("chapter", 1) == 2:
+			check(orders.ORDERS[id].items.keys().all(func(it): return not craft.RECIPES[it].in.has("rag")), "zakázka %s kapitoly 2 bez hadrů" % id)
+	hero.craft_xp = 315  # Výroba 7
+	orders.reset()
+	for id in ["o8", "o9", "o10", "o11"]:
+		orders.ended[id] = 1
+	day.day = 10
+	var r: String = orders.offered("NPC_SMITH")
+	check(orders.ORDERS.get(r, {}).get("repeat", false), "po příběhových zakázkách kovář nabízí opakovanou: " + r)
+	check(orders.reward(r, [4]) == floori(Shop.PIECE_VALUE[orders.ORDERS[r].items.keys()[0]] * orders.PAY), "opakovaná platí dvojnásobek hodnoty")
+	orders.accept(r)
+	check(orders.offered("NPC_SMITH") == "", "druhou opakovanou kovář nedá, dokud běží první")
+	orders._finish(r)
+	day.day = 11
+	check(orders.offered("NPC_SMITH") == "", "den po vyřízení ještě ne")
+	day.day = 12
+	check(orders.offered("NPC_SMITH") != "", "za 2 dny další opakovaná")
+	var ring := {"id": "ring_odl", "q": 4, "dur": 60, "max": 60}
+	var full: int = Shop.piece_price(ring)
+	check(full == Shop.PIECE_VALUE.ring_odl, "kapitola 2: kus za celou hodnotu (%d)" % full)
+	vil.glut = {"ring_odl": 2}
+	check(Shop.piece_price(ring) == floori(full * 0.64), "dva prodané prsteny: cena 64 %")
+	inv.gold = 0
+	gear.owned.append({"uid": 9901, "id": "ring_odl", "q": 4, "dur": 60, "max": 60})
+	check(Shop.sell_piece(inv, gear, 9901) and vil.glut.ring_odl == 3, "prodej zvedne nasycení")
+	vil.night(1)
+	check(vil.glut.ring_odl == 2, "za noc se trh o krok vzpamatuje")
+	check(Shop.buy_price("copper_wire") * 4 >= full and Shop.buy_price("tanned_leather") * 3 >= Shop.PIECE_VALUE.leather_boots, "koupené suroviny stojí aspoň plnou cenu kusu (bez smyčky)")
+	vil.chapter = 1
 	quit(1 if failed else 0)

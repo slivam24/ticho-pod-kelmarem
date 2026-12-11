@@ -30,6 +30,8 @@ const ARRIVAL := Vector2i(2, 12)  ## u západní cesty, odkud hrdina přichází
 var chapter := 1
 var chest := {}  ## id -> počet (jen předměty, ne kusy vybavení)
 var debt := 0
+## Nasycení trhu (uživatel 11. 12. 2026): druh kusu -> kolik jich obchodníci nedávno vykoupili, za den o 1 méně.
+var glut := {}
 var tax_from := 0  ## první den, za který se platí (večer)
 var window_start := 0
 var reported := false  ## v aktuálním okně už se hlásil
@@ -43,6 +45,7 @@ var trade_rep := 0
 
 func reset() -> void:
 	chapter = 1
+	glut = {}
 	chest = {}
 	debt = 0
 	tax_from = 0
@@ -131,6 +134,10 @@ func night(day: int) -> PackedStringArray:
 			out.append(tr("VILLAGE_TAX_DEBT") % [TAX, debt])
 	if debt > 0:
 		out.append(tr("VILLAGE_DEBT_REP") % Reputation.add("mayor", DEBT_REP))
+	for id in glut.keys():  # trh se za den trochu vzpamatuje
+		glut[id] -= 1
+		if glut[id] <= 0:
+			glut.erase(id)
 	if furniture.get("bed") and not Day.camping:  # pohodlná postel z prken (ne ve stanu)
 		Hero.c.energy += 1
 		out.append(tr("VILLAGE_BED_BONUS"))
@@ -304,7 +311,7 @@ func pay_fee(place: String, wood := false) -> bool:
 
 
 func to_save() -> Dictionary:
-	return {"chapter": chapter, "chest": chest, "debt": debt, "tax_from": tax_from, "window_start": window_start, "reported": reported, "start_day": start_day, "fee_paid": fee_paid, "chopped": chopped, "kits": kits, "furniture": furniture, "tent_q": tent_q, "permit": permit, "mine_day": mine_day, "mine_mode": mine_mode, "tithe_ore": tithe_ore}
+	return {"chapter": chapter, "chest": chest, "debt": debt, "tax_from": tax_from, "window_start": window_start, "reported": reported, "start_day": start_day, "fee_paid": fee_paid, "chopped": chopped, "kits": kits, "furniture": furniture, "tent_q": tent_q, "permit": permit, "mine_day": mine_day, "mine_mode": mine_mode, "tithe_ore": tithe_ore, "glut": glut}
 
 
 ## null = uložená hra z doby před kapitolou 2.
@@ -322,6 +329,10 @@ func load_state(d) -> void:
 			chest[id] = int(d.chest[id])
 	debt = maxi(0, int(d.get("debt", 0)))
 	tax_from = int(d.get("tax_from", 0))
+	if d.get("glut") is Dictionary:
+		for k in d.glut:
+			if ItemData.ITEMS.has(k) and int(d.glut[k]) > 0:
+				glut[k] = int(d.glut[k])
 	window_start = int(d.get("window_start", 0))
 	reported = d.get("reported", false) == true
 	start_day = int(d.get("start_day", 0))

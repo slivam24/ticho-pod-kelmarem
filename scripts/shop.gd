@@ -54,8 +54,12 @@ static func goods(speaker := "") -> Array[String]:
 		return GOODS_HERBALIST
 	if speaker == "NPC_STONEMASON":
 		return GOODS_STONEMASON
-	var v := (Engine.get_main_loop() as SceneTree).root.get_node_or_null("Village")  # Shop se načítá i bez autoloadů (testy)
+	var v := _village()
 	return GOODS_VILLAGE if v and v.chapter == 2 else GOODS
+
+
+static func _village() -> Node:
+	return (Engine.get_main_loop() as SceneTree).root.get_node_or_null("Village")  # Shop se načítá i bez autoloadů (testy)
 
 
 static func buy(inv: Node, id: String, rep := 0, speaker := "") -> bool:
@@ -95,14 +99,19 @@ static func sell(inv: Node, id: String, amount := 1, rep := 0, reserved := 0, un
 
 
 ## Výkup kusu: 50 % hodnoty × koeficient kvality × stav (odolnost), reputace u zaměstnanců jako u rudy. 0 = kus se nevykupuje.
+## Kapitola 2 (uživatel 11. 12. 2026): celá hodnota, ale každý vykoupený kus stejného druhu srazí cenu o 20 % (Village.glut), za den se vrátí o krok.
+## Smyčku nákup surovin → výroba → prodej hlídá nákupní cena surovin (2 × jejich hodnota = celá hodnota kusu), test_orders.
 const CHA_SELL := 0.03  ## Charisma: vyrobené kusy +3 % za bod (docs: další plány 2.4)
+const GLUT := 0.8
 
 
 static func piece_price(p: Dictionary, rep := 0, cha := 0) -> int:
 	if not PIECE_VALUE.has(p.id) or p.max <= 0:
 		return 0
 	var coef: float = QUALITY_COEF[mini(p.q, QUALITY_COEF.size()) - 1]
-	return maxi(1, floori(PIECE_VALUE[p.id] * 0.5 * coef * (float(p.dur) / p.max) * (1.0 + rep_factor(rep)) * (1.0 + CHA_SELL * maxi(0, cha))))
+	var v := _village()
+	var share: float = pow(GLUT, v.glut.get(p.id, 0)) if v and v.chapter == 2 else 0.5
+	return maxi(1, floori(PIECE_VALUE[p.id] * share * coef * (float(p.dur) / p.max) * (1.0 + rep_factor(rep)) * (1.0 + CHA_SELL * maxi(0, cha))))
 
 
 ## Prodá nenasazený kus podle uid. False, když nejde.
@@ -111,6 +120,9 @@ static func sell_piece(inv: Node, gear: Node, uid: int, rep := 0, cha := 0) -> b
 	if p.is_empty() or uid in gear.equipped.values() or piece_price(p, rep, cha) == 0:
 		return false
 	inv.gold += piece_price(p, rep, cha)
+	var v := _village()
+	if v and v.chapter == 2:
+		v.glut[p.id] = v.glut.get(p.id, 0) + 1
 	gear.owned.erase(p)
 	gear.changed.emit()
 	inv.changed.emit()

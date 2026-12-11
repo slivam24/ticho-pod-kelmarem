@@ -29,7 +29,7 @@ func pick_choice() -> int:
 		if texts.has(tr("VALEK_TREE")) and hero().tree_points() > 0:
 			return texts.find(tr("VALEK_TREE"))
 		return texts.find(tr("VALEK_BYE"))
-	if texts.has(tr("TEACH_JUST_TALK")):
+	if texts.has(tr("TEACH_JUST_TALK")) and main.dialog.name_label.text == tr("NPC_STONEMASON"):
 		var buy := _prefix("TEACH_LESSON") if not hero().craft_sub.has("stonework") else ""
 		for i in texts.size():
 			if buy != "" and texts[i].begins_with(buy):
