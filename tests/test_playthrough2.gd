@@ -311,7 +311,7 @@ func play_day() -> void:
 	await mayor()
 	if craft_today() and day().day == today:
 		await craft_day()
-	elif vil().has_permit() and day().day == today and hero().c.energy >= MINE_ENERGY:
+	elif vil().has_permit() and day().day == today and hero().c.energy >= (MINE_ENERGY if inv().gold >= 3 else HOME_RESERVE + VEIN_ENERGY):  # bez peněz na jídlo jde i s méně energie, jinak by nikdy nevydělal
 		await civil_mine()
 	elif vil().has_permit():
 		trace("odpočinek, do dolu nejde")
@@ -383,5 +383,11 @@ func _initialize() -> void:
 	print("INFO výbava: %s" % [root.get_node("Gear").owned.map(func(p): return "%s %d/%d" % [p.id, p.dur, p.max])])
 	for id in ["q_k2_roof", "q_k2_well"]:
 		print("INFO úkol %s: %s" % [id, q().status(id)])
+	report_extra()
 	check(start_phase != "" or vil().has_permit(), "těžební povolení získané")
 	quit(1 if failed else 0)
+
+
+## Souhrn navíc pro odvozené roboty (robot s úkoly).
+func report_extra() -> void:
+	pass

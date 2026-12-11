@@ -78,4 +78,5 @@ Dorganův případ (9.8, začíná při 30 u starosty, dává starostovi +20 až
 ## K2-M8 Ladění a vydání
 
 Robot pro kapitolu 2 (start z menu „Začít kapitolou 2“), vyvážení, test vejití textů pro nové obrazovky, build.
+- **Hotovo (11. 12. 2026, robot s úkoly):** `tests/test_playthrough2q.gd` navíc plní Valkovy úkoly a strom živlů (deník 11. 12.).
 - **Hotovo (10. 12. 2026, základ robota):** `tests/test_playthrough2.gd` hraje starostu (hlášení, úkoly, povolení), civilní důl, tavení cihly, prodej, jídlo a spánek. Každý den řádek DEN (konec dne, energie ráno a večer, zlato, reputace), BOT_LOG=1 vypíše přechody a žíly s časem a energií. Fáze start, dul, oblast2 a oblast3 si uloží stav, BOT_PHASE=fáze odehraje jen BOT_DAYS dní od ní. Zatím nehraje šamanskou cestu, les ani výrobu mimo cihlu.

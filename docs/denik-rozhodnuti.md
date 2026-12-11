@@ -12,6 +12,11 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech. (Prvních pár vět při propuštění 9. 12. 2026.)
 
+**Druhý robot: úkoly (11. 12. 2026)**
+- Uživatel: dva roboti, druhý plní i úkoly. `tests/test_playthrough2q.gd` hraje jako ekonomický robot a navíc šamanskou cestu u Valka (voda ze studny, lekce a sada u kameníka, opracovaný kámen, meditace s vizí, zkouška se Stínem) a body stromu dává do větví. Fáze si ukládá zvlášť (k2q_).
+- Výsledek (seed 0, 25 dní, odvod): Hlas vody den 24, Hlas země den 31, zkouška den 37, drak, voda i země na stupni 3, oba úkoly starosty. Ekonomicky ale padá: kamenictví stojí 40 zl (lekce 10, sada 30) a 61 zl s kamenem a rezervou robot nikdy nenašetří (nejvýš 52); s menší rezervou zaplatí, pak nemá na jídlo, ráno má 8 energie a dluh u starosty roste (na konci 33, starosta +34 → +18).
+- Oba roboti nově jdou do dolu i s 8 energiemi, když nemají na jídlo (jinak by nikdy nevydělali).
+
 **Opotřebení a opravy (11. 12. 2026)**
 - Uživatel: kožená zbroj se kazí moc rychle. Odolnost všech kusů dvojnásobná, zásah opotřebí jen jeden kus (náhodný z těch, které drží, dřív všechny čtyři), oprava podle úrovně řemesla: menší přesnost stačí na plnou opravu.
 - Rozhodl Claude: hranice plné opravy 94 % na úrovni 1, o 6 bodů méně za úroveň, 40 % na úrovni 10; pod hranicí se vrátí poměrná část. Kapitola 1 bere celkovou Výrobu. Uložené kusy si nechají staré maximum.
