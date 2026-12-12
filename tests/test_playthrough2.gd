@@ -81,7 +81,7 @@ func summary() -> String:
 ## Volby kapitoly 2: hlášení, dluh, povolení, práce jen když je co dělat; vstup do dolu a dílny zaplatit, když je na co.
 func pick_choice() -> int:
 	var texts: Array = main.dialog.choice_box.get_children().map(func(b): return b.text)
-	var prefs := [tr("MAYOR_CHOICE_REPORT"), _prefix("MAYOR_CHOICE_DEBT"), tr("MAYOR_CHOICE_PERMIT")]
+	var prefs := [tr("MAYOR_CHOICE_REPORT"), _prefix("MAYOR_CHOICE_DEBT") if can_repay() else "-", tr("MAYOR_CHOICE_PERMIT")]
 	if want_work:
 		prefs.append(tr("MAYOR_CHOICE_WORK"))
 	prefs.append(tr("MAYOR_CHOICE_BYE"))
@@ -357,12 +357,17 @@ func visit_npc(map_path: String, n: String) -> void:
 
 
 ## Starosta: hlášení, dluh, povolení a práce, dokud je co řešit (každá volba je nový rozhovor).
+## Dluh splácí dobrovolně, jen když mu zbude na jídlo (hlášení splácí samo, kolik jde).
+func can_repay() -> bool:
+	return vil().debt > 0 and inv().gold >= vil().debt + GOLD_KEEP
+
+
 func mayor() -> void:
 	if not await goto(RADNICE):
 		return
 	for i in 4:
 		want_work = has_work()
-		var busy: bool = vil().can_report() or (vil().debt > 0 and inv().gold > 0) or (not vil().has_permit() and rep().mayor >= vil().PERMIT_REP) or want_work
+		var busy: bool = vil().can_report() or can_repay() or (not vil().has_permit() and rep().mayor >= vil().PERMIT_REP) or want_work
 		if not busy:
 			break
 		await interact(node("Starosta"))

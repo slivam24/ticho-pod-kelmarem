@@ -12,6 +12,11 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Vlastnosti: Síla úder do ložiska +1 a batoh +1 místo za 2 body, Inteligence lekce +1 zk. za bod a od +1 bohaté žíly zdálky, Moudrost meditace +1 energie za 2 body, Charisma cena rudy ±3 % za bod. Proč se Charisma i reputace u rudy počítají z celé dávky: při 1 zl za kus by je zaokrouhlení spolklo (Claude). Tím neplatí poznámka u levnější rudy, že reputace výkup rudy nemění.
 - Zatím ne: dialogy, kde Inteligence odhalí detaily, a rozhovory s duchy jen pro vysokou Moudrost. Potřebují příběhový obsah, zůstávají v dalších plánech. (Prvních pár vět při propuštění 9. 12. 2026.)
 
+**Dluh a denní platba (12. 12. 2026)**
+- Oprava podle dokumentace (pribeh-kapitola-2: do dluhu jde platba, jen když hrdina nemá): s dluhem z dřívějška šla každá další platba do dluhu, i když hrdina peníze měl, takže dluh rostl o 10 denně. Teď se zaplatí, kdykoli na ni hrdina má.
+- Robot dobrovolně splácí dluh, jen když mu zbude 20 zl (dřív dal starostovi všechno, pak neměl na jídlo, ráno měl 8 až 9 energie a nevydělal). Hlášení dál splácí, kolik jde.
+- Ekonomický robot (odvod, 40 dní) tím dál končí v dluhu na seedech 0, 1 i 2 (141 až 217 zl): denní výdaj 13 zl (platba a jídlo) převyšuje to, co při kolapsech a výrobě vydělá. Na Lucernách se zasekne, protože rudu prodá dřív, než z ní udělá pláty.
+
 **Dorganův případ (11. 12. 2026)**
 - Uživatel potvrdil zkrácenou verzi: Strnad nevinný obětní viník (rozhodnuto 10. 12., volba udat nebo dohodnout vypadla), svědek je duch horníka ve staré štole civilního dolu (kněžka a hřbitov ještě nejsou), jeden řetězec tří úkolů u starosty od 30 u starosty, +25 u starosty, Dorgan zatím jen zpráva.
 - Claude: podpis jde porovnat u kováře (rozhovor) nebo hodem na Inteligenci 12 u starosty; ducha bez hodu na Moudrost (šaman duchy slyší, ať se případ nezasekne); výdřeva 4 prkna a 2 dráty; −5 u obchodníků (Strnad padne). Brána podmínky reputace u starosty přibyla do úkolů (gate mayor).

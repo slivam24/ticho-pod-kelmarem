@@ -125,7 +125,7 @@ func night(day: int) -> PackedStringArray:
 		return out
 	if day >= tax_from:
 		var pay := tax()
-		if debt == 0 and Inventory.gold >= pay:
+		if Inventory.gold >= pay:  # do dluhu jen, když hrdina nemá (i s dluhem z dřívějška)
 			Inventory.gold -= pay
 			Inventory.changed.emit()
 			out.append(tr("VILLAGE_TAX_PAID") % pay)

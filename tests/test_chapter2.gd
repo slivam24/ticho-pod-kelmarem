@@ -419,11 +419,13 @@ func _initialize() -> void:
 	var m0: int = rep.mayor
 	var news: PackedStringArray = day.sleep(true)
 	check(village.debt == 10 and rep.mayor == m0 - 1 and inv.gold == 2, "bez peněz dluh 10 a −1 u starosty: " + str(news))
-	inv.gold = 50
+	inv.gold = 60
+	day.sleep(true)
+	check(village.debt == 10 and inv.gold == 50, "s penězi se platí i při dluhu, dluh neroste")
 	village.reported = false
 	lines = village.report()
 	check(village.debt == 0 and inv.gold == 40, "při hlášení se dluh splatí")
-	check(day.day == start + 7, "sedm nocí")
+	check(day.day == start + 8, "osm nocí")
 
 	# Uložení a načtení: kapitola, truhla, dluh
 	village.debt = 3
