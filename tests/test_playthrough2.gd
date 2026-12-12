@@ -184,6 +184,15 @@ func wire_needed() -> int:
 	return maxi(0, rings * 4 + quest_needs().get("copper_wire", 0) - inv().count("copper_wire"))
 
 
+## Kolik kusů suroviny chtějí rozpracované úkoly (ty robot do výroby nedá).
+func reserved(item: String) -> int:
+	var n := 0
+	for id in q().state:
+		if q().status(id) == "active":
+			n += q().QUESTS[id].get("consume", {}).get(item, 0)
+	return n
+
+
 ## Suroviny, které chybí na rozpracované úkoly (i v truhle): {surovina: počet}.
 func quest_needs() -> Dictionary:
 	var out := {}
@@ -231,7 +240,7 @@ func spare_pieces() -> Array:
 ## Další recept na pracovišti ve výrobní den ("" = nic): kůže → usně → přilba a boty, ruda → cihly → drát → prsteny.
 func craft_next(st: String) -> String:
 	var cr = root.get_node("Craft")
-	var ok := func(id): return cr.missing(id) == ""
+	var ok := func(id): return cr.missing(id) == "" and cr.RECIPES[id].in.keys().all(func(i): return inv().count(i) - cr.RECIPES[id].in[i] >= reserved(i))  # suroviny na úkoly nespotřebuje
 	match st:
 		"tanning":
 			for id in ["tan_boar", "tan"]:
@@ -277,7 +286,7 @@ func to_repair(st: String) -> int:
 func craft_day() -> void:
 	var today: int = day().day
 	await givers()
-	for place in [[KOZELUZNA, ["tanning", "sewing"]], [KOVARNA, ["forge", "anvil", "bench"]]]:
+	for place in [[KOZELUZNA, ["tanning", "sewing"]], [KOVARNA, ["bench", "forge", "anvil"]]]:
 		if day().day != today or not await goto(place[0]):
 			return
 		for st in place[1]:
@@ -466,6 +475,8 @@ func play_day() -> void:
 		await mayor()
 	if day().day == today:
 		await visit_npc(OBCHOD, "Eliska")
+	if day().day == today and quest_needs().has("plank") and (not hero().craft_sub.has("carpentry") and inv().gold >= vil().LESSON_PRICE + GOLD_KEEP or hero().craft_sub.has("carpentry") and not "carpentry" in vil().kits and inv().gold >= vil().KIT_PRICE + GOLD_KEEP):
+		await visit_npc(KOVARNA, "Kovar")  # truhlařina až po prodeji, ráno na ni nemá
 	if day().day == today and day().can_eat() and inv().gold >= 3:
 		await visit_npc(HOSTINEC, "Food")
 	var end: String = day().time_text()
@@ -528,7 +539,7 @@ func _initialize() -> void:
 	print("INFO výbava: %s" % [root.get_node("Gear").owned.map(func(p): return "%s %d/%d" % [p.id, p.dur, p.max])])
 	for id in MAYOR_QUESTS + ["q_k2_nails", "q_k2_whetstone", "q_k2_kitchen", "q_k2_aprons"]:
 		print("INFO úkol %s: %s" % [id, q().status(id)])
-	print("INFO chybí na úkoly %s, plát: %s, kování %d" % [quest_needs(), root.get_node("Craft").missing("plate"), hero().sub_level("smithing")])
+	print("INFO chybí na úkoly %s, plát: %s, kování %d, truhlařina %s, sady %s, dřevo %d, sekera %d, prkna: %s" % [quest_needs(), root.get_node("Craft").missing("plate"), hero().sub_level("smithing"), hero().craft_sub.has("carpentry"), vil().kits, inv().count("wood"), inv().count("copper_axe"), root.get_node("Craft").missing("planks")])
 	report_extra()
 	check(start_phase != "" or vil().has_permit(), "těžební povolení získané")
 	quit(1 if failed else 0)
