@@ -183,10 +183,10 @@ func _initialize() -> void:
 	main.workshop_ui.hide()
 	main.workshop_ui.closed.emit()
 	await frames()
+	rep.crafters = 30
+	check(village.fee() == 1 and village.tax() == 5, "30 u výrobců: vybavení 1 zl, celkem 5")
 	rep.crafters = 40
-	check(village.fee() == 1 and village.tax() == 6, "40 u výrobců: vybavení 1 zl, celkem 6")
-	rep.crafters = 50
-	check(village.fee() == 0 and village.tax() == 5, "od 50 u výrobců jen nájem")
+	check(village.fee() == 0 and village.tax() == 4, "od 40 u výrobců jen nájem")
 	rep.crafters = -1
 	check(village.fee_state("hostinec") == "closed" and village.fee_state("hajovna") == "", "při záporné reputaci zavřeno, hájovna vždy zdarma")
 	rep.crafters = 0
@@ -405,7 +405,7 @@ func _initialize() -> void:
 		read_dialog()
 	await frames()
 
-	# Noci: prvních pět dní zdarma, pak 10 zl denně (nájem 5, vybavení 5), bez peněz dluh a −1 denně, zameškané hlášení −2
+	# Noci: prvních pět dní zdarma, pak 8 zl denně (nájem 4, vybavení 4), bez peněz dluh a −1 denně, zameškané hlášení −2
 	var start: int = day.day
 	inv.gold = 100
 	for i in village.TAX_FREE_DAYS:
@@ -413,18 +413,18 @@ func _initialize() -> void:
 	check(inv.gold == 100 and village.debt == 0, "prvních pět dní zdarma")
 	check(rep.mayor == 12, "druhé okno hlášení ještě běží")
 	day.sleep(true)  # konec dne 29: platba a konec okna bez hlášení
-	check(inv.gold == 90, "pak 10 zlaťáků denně")
+	check(inv.gold == 92, "pak 8 zlaťáků denně")
 	check(rep.mayor == 12 - 2, "zameškané hlášení −2 (%d)" % rep.mayor)
 	inv.gold = 2
 	var m0: int = rep.mayor
 	var news: PackedStringArray = day.sleep(true)
-	check(village.debt == 10 and rep.mayor == m0 - 1 and inv.gold == 2, "bez peněz dluh 10 a −1 u starosty: " + str(news))
+	check(village.debt == 8 and rep.mayor == m0 - 1 and inv.gold == 2, "bez peněz dluh 8 a −1 u starosty: " + str(news))
 	inv.gold = 60
 	day.sleep(true)
-	check(village.debt == 10 and inv.gold == 50, "s penězi se platí i při dluhu, dluh neroste")
+	check(village.debt == 8 and inv.gold == 52, "s penězi se platí i při dluhu, dluh neroste")
 	village.reported = false
 	lines = village.report()
-	check(village.debt == 0 and inv.gold == 40, "při hlášení se dluh splatí")
+	check(village.debt == 0 and inv.gold == 44, "při hlášení se dluh splatí")
 	check(day.day == start + 8, "osm nocí")
 
 	# Uložení a načtení: kapitola, truhla, dluh

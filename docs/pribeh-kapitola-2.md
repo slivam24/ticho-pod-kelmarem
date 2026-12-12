@@ -14,7 +14,7 @@ Po propuštění z Kamenné brány má hrdina zkušební dobu v Dolním Brodě, 
 
 ## Zkušební doba (pravidla ve hře)
 
-- **Platba starostovi:** 10 zl denně (nájem 5 a vybavení 5, vybavení o 1 zl míň za každých 10 u výrobců, od 50 zdarma), prvních 5 dní zdarma. Platí se samo ráno za včerejšek. Když hrdina nemá, částka jde do dluhu a každý den s dluhem stojí −1 u starosty. Dluh se splácí u starosty (při hlášení nebo volbou „Splatit dluh“).
+- **Platba starostovi:** 8 zl denně (nájem 4 a vybavení 4, vybavení o 1 zl míň za každých 10 u výrobců, od 40 zdarma), prvních 5 dní zdarma. Platí se samo ráno za včerejšek. Když hrdina nemá, částka jde do dluhu a každý den s dluhem stojí −1 u starosty. Dluh se splácí u starosty (při hlášení nebo volbou „Splatit dluh“).
 - **Hlášení:** jednou v každém okně tří dnů, u starosty volbou „Ohlásit se“ (+2 u starosty). Okno bez hlášení stojí −2. HUD ukazuje, do kterého dne se hlásit, a dluh.
 - **Ukládání:** ručně jen v hájovně, ráno automaticky.
 

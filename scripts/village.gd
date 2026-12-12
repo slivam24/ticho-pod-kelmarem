@@ -5,7 +5,7 @@ extends Node
 
 signal changed
 
-const TAX := 5  ## nájem: zlaťáků denně starostovi (uživatel 10. 12. 2026), k němu za vybavení fee() (uživatel 11. 12. 2026)
+const TAX := 4  ## nájem: zlaťáků denně starostovi (uživatel 10. 12. 2026, celá platba 8 od 12. 12. 2026), k němu za vybavení fee() (uživatel 11. 12. 2026)
 const TAX_FREE_DAYS := 5  ## prvních 5 dní zdarma
 const DEBT_REP := -1  ## za každý den s dluhem u starosty
 const REPORT_EVERY := 3  ## hlášení jednou za 3 dny
@@ -224,7 +224,7 @@ func fetch(id: String, amount: int) -> bool:
 
 ## Dílny vesnice jsou zdarma, vybavení se platí v denní platbě starostovi (uživatel 11. 12. 2026): 5 zl, o 1 zl míň za každých
 ## 10 u výrobců, zdarma od 50. Při záporné reputaci u výrobců jsou dílny zavřené. Hájovna je vždy zdarma.
-const FEE := 5
+const FEE := 4
 const FEE_PLACES := ["kovarna", "kozeluzna", "hostinec", "bylinkarka"]
 
 
