@@ -25,7 +25,7 @@ static func open_station(main: Node, spot: Spot) -> void:
 		await chop_tree(main, spot)
 		return
 	if spot.station == "well":
-		main.draw_water()
+		main.Shaman.draw_water(main)
 		return
 	if spot.station == "camp":
 		await main.camp()

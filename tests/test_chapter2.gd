@@ -221,7 +221,7 @@ func _initialize() -> void:
 		await frames()
 		read_dialog()
 	check(q.status("q_e_water") == "active", "Hlas vody přijat")
-	main.draw_water()
+	main.Shaman.draw_water(main)
 	check(inv.count("well_water") == 1, "voda ze studny")
 	main.player.busy = false
 	main._on_player_interact(Vector2i(7, 3))
@@ -288,12 +288,12 @@ func _initialize() -> void:
 	hero.dragon = false
 	hero.load_state(hs)
 	check(hero.branches.get("water") == 2 and hero.branches.get("earth") == 3 and hero.dragon and hero.c.abilities.size() == 6, "strom a drak se uloží")
-	main.toggle_dragon()
+	main.Shaman.toggle_dragon(main)
 	await frames(1)
 	read_dialog()
 	await frames()
 	check(main.dragon_pet != null, "drak vyvolán")
-	main.toggle_dragon()
+	main.Shaman.toggle_dragon(main)
 	await frames(1)
 	read_dialog()
 	await frames()
@@ -611,7 +611,7 @@ func _initialize() -> void:
 	var scale0: float = main.torch.texture_scale
 	main.dragon_pet = DragonPet.new()
 	main.add_child(main.dragon_pet)
-	main._dragon_sees()
+	main.Shaman.dragon_sees(main)
 	main.apply_light()
 	check(veins_d.all(func(v): return not v.disguised) and main.torch.texture_scale > scale0, "drak ukáže bohaté žíly a posvítí")
 	main.dragon_pet.queue_free()

@@ -69,7 +69,7 @@ static func talk_to(main: Node, npc: Npc) -> void:
 		return
 	if Village.chapter == 2 and Village.TEACH.has(npc.speaker) and await main.Workshops.teacher(main, npc.speaker):
 		return
-	if Village.chapter == 2 and npc.speaker == "NPC_VALEK" and not await main._valek2(npc):
+	if Village.chapter == 2 and npc.speaker == "NPC_VALEK" and not await main.Shaman.valek(main, npc):
 		return
 	if npc.takes_tails and (Inventory.count("rat_tail") > 0 or Inventory.count("big_rat_tail") > 0):
 		var big := Inventory.count("big_rat_tail")

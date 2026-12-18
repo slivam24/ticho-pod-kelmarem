@@ -16,7 +16,7 @@ func pick_choice() -> int:
 	if texts.has(tr("MAT_VALEK")):
 		return texts.find(tr("MAT_VALEK") if mat_mode == "valek" else tr("MAT_MEDITATE"))
 	if texts.has(tr("VALEK_BYE")):
-		for id in main.E_QUESTS:
+		for id in main.Shaman.E_QUESTS:
 			var title: String = tr(q().QUESTS[id].title)
 			if texts.has(title) and (q().status(id) == "new" or q().is_complete(id)):
 				return texts.find(title)
@@ -116,6 +116,6 @@ func phase_path(name: String) -> String:
 
 
 func report_extra() -> void:
-	for id in main.E_QUESTS:
+	for id in main.Shaman.E_QUESTS:
 		print("INFO úkol %s: %s" % [id, q().status(id)])
 	print("INFO strom: body %d, větve %s, drak %s" % [hero().tree_points(), hero().branches, hero().dragon])
