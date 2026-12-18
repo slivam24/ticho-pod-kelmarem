@@ -120,7 +120,7 @@ func _initialize() -> void:
 	# Boj s nulovou energií: ať skončí jakkoli (útěk, usnutí), hrdina zkolabuje
 	var d1: int = day.day
 	hero.c.energy = 0
-	main.start_battle("rat")
+	main.Fight.start_battle(main, "rat")
 	guard = 0
 	while main.player.busy and guard < 300:
 		guard += 1
@@ -134,10 +134,10 @@ func _initialize() -> void:
 	inv.reset()
 	inv.add("ore", 7)
 	var d0: int = day.day
-	main.collapse(true)
+	main.Fight.collapse(main, true)
 	check(inv.count("ore") == 4 and day.day == d0 + 1, "prohra: krysa vzala 3 ze 7 rudy, nový den")
 	inv.reset()
-	main.collapse(true)
+	main.Fight.collapse(main, true)
 	check(inv.count("ore") == 0, "bez rudy krysa nic nevezme")
 
 	# Uložení nových údajů

@@ -8,6 +8,9 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Chyba: čapka z úkolu šla opravit za zlaťáky u Lubora (pak byla celá a u stolu ji opravit nešlo), prodat nebo rozebrat, a na vysoké úrovni ji oprava pod 55 % opravila celou bez splnění. Úkol pak nešel dokončit.
 - Uživatel: během V3 čapku Lubor za peníze neopraví (hráč pochopí, že ji má opravit sám). Claude: když hráč nemá rozbitou čapku, Lubor mu při rozhovoru o úkolu dá novou i s hadrem (pojistka pro prodej, rozebrání a vysokou úroveň).
 
+**Boj a kolaps ve fight.gd (18. 12. 2026)**
+- Uživatel: oddělit z main.gd i boje a kolaps. scripts/fight.gd: přepadení venku, boj (kořist, zkušenosti, nová úroveň), kolaps. Výsledek posledního boje (last_outcome) zůstal v main.gd jako stav hry, kolaps se z boje dál spouští bez čekání jako dřív.
+
 **Šamanská cesta v shaman.gd (18. 12. 2026)**
 - Uživatel: oddělit z main.gd i šamanskou část a podložku. scripts/shaman.gd: místa stopy kapitoly 1, podložka (meditace s vizí, zkouška, Valek a jeho nabídka, drak), studna. Proměnná vyvolaného draka (dragon_pet) zůstala v main.gd, čte ji světlo a testy.
 

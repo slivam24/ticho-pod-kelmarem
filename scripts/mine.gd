@@ -202,9 +202,9 @@ static func mine_vein(main: Node, vein: Vein) -> void:
 	if (Day.day > 1 or Day.intro == 0) and game.rat_appears():
 		main.hud.show_message(main.tr("MINE_RAT"))
 		var group: Array = main._roll_group()
-		await main.start_battle(group[0], null, group.slice(1))
+		await main.Fight.start_battle(main, group[0], null, group.slice(1))
 	elif Hero.c.energy <= 0:
-		main.collapse()
+		main.Fight.collapse(main)
 	else:
 		main.hud.show_message(msg)
 		if main.map is MineArea and Village.chapter == 1:  # události z dolů jsou z vězení

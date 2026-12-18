@@ -8,6 +8,7 @@ const Mine = preload("res://scripts/mine.gd")
 const Inn = preload("res://scripts/inn.gd")
 const Talk = preload("res://scripts/talk.gd")
 const Shaman = preload("res://scripts/shaman.gd")
+const Fight = preload("res://scripts/fight.gd")
 const TILE := 16
 const QUARTERS := "res://scenes/maps/ubikace.tscn"
 const YARD := "res://scenes/maps/prison.tscn"
@@ -61,7 +62,6 @@ var last_outcome := ""  ## výsledek posledního boje (přepadení: po útěku n
 const TORCH_RADIUS := 72  ## kruh světla kolem hrdiny v tmavé oblasti (px)
 const DRAGON_LIGHT := 30  ## drak v dole zvětší kruh světla jako svítivka (K2-M4/M5, rozhodl uživatel: drak svítí v dole)
 const GLOW_LIGHT := 30  ## o kolik px svítivka zvětší kruh světla (docs: další plány 4.3)
-const TRAP_DAMAGE := 15  ## o kolik životů méně má Krysí matka po pasti (alternativa úkolu 5)
 var dragon_pet: DragonPet  ## vyvolaný drak (shaman.gd), null = v odrazu
 var shade := CanvasModulate.new()
 var torch := PointLight2D.new()
@@ -419,7 +419,7 @@ func _on_player_moved(cell: Vector2i) -> void:
 			node.notice(cell, Hero.mod("obr"))
 	for node in map.get_children():
 		if node is Enemy and absi(node.cell().x - cell.x) + absi(node.cell().y - cell.y) == 1:
-			start_battle(node.enemy_id, node)
+			Fight.start_battle(self, node.enemy_id, node)
 			return
 
 
@@ -440,27 +440,15 @@ func _outdoor_step() -> bool:
 				hud.show_message(tr("LOW_ENERGY"))
 			Day.changed.emit()
 	if Day.late():
-		collapse(false, true)
+		Fight.collapse(self, false, true)
 		return true
 	if Hero.c.energy <= 0:
-		collapse()
+		Fight.collapse(self)
 		return true
 	if ZONES.has(place) and Day.danger_step(group_rng):
-		await ambush(place)
+		await Fight.ambush(self, place)
 		return true
 	return false
-
-
-## Přepadení v nebezpečné zóně. V noci je skupina o jednoho silnější.
-func ambush(place: String) -> void:
-	hud.show_message(tr("AMBUSH"))
-	var group := CombatData.roll_group(map.area if map is MineArea else place, false, group_rng)
-	if Day.clock >= Day.NIGHT:
-		group.append(group[0])
-	var before := Day.danger
-	await start_battle(group[0], null, group.slice(1))
-	Day.danger = before / 2 if last_outcome == "fled" else 0
-	Day.changed.emit()
 
 
 ## Přechod mezi částmi mapy (vesnice, les) stojí hodinu a mimo vesnici i energii (rozhodl uživatel 10. 12. 2026).
@@ -474,83 +462,6 @@ func _region_change(target: String) -> void:
 	var to := _region(target)
 	if Village.chapter == 2 and from != to and from in OUTDOOR and to in OUTDOOR:
 		Day.pass_time(REGION_HOURS)  # energii přechod nebere (uživatel 11. 12. 2026)
-
-
-func start_battle(enemy_id: String, node: Enemy = null, extra: Array = []) -> void:
-	player.busy = true
-	var companions: Array = Array(node.companions) if node else extra
-	var enemies := [Combatant.from_enemy(enemy_id)]
-	if enemy_id == "rat_mother" and Quests.flag("q_dungeon", "trap"):
-		enemies[0].hp = maxi(1, enemies[0].hp - TRAP_DAMAGE)  # podříznuté trámy (alternativa úkolu 5)
-	for id in companions:
-		enemies.append(Combatant.from_enemy(id))
-	var battle := Battle.new([Hero.c], enemies, fixed_rng)
-	Sound.music("boss" if enemy_id == "rat_mother" else "battle")
-	battle_ui.start(battle)
-	var outcome: String = await battle_ui.ended
-	last_outcome = outcome
-	Day.work(battle.spent)
-	Gear.wear_battle(Hero.c)
-	match outcome:
-		"won":
-			Quests.report("defeat_" + enemy_id)
-			if node:
-				node.queue_free()  # po await už na node nesahat
-			var loot := CombatData.roll_drops([enemy_id] + companions, Reputation.rng)
-			var found := PackedStringArray()
-			for item in loot:
-				Inventory.add(item, loot[item], true)
-				found.append("%s ×%d" % [tr(ItemData.ITEMS[item].name), loot[item]])
-			if not found.is_empty():
-				hud.show_message(tr("LOOT") % ", ".join(found))
-			var known_before := Hero.known()
-			Hero.add_xp(battle.xp_gain)
-			if Hero.pending_points() > 0:
-				level_up.open()
-				await level_up.done
-			var learned := PackedStringArray()
-			for id in Hero.known():
-				if not id in known_before:
-					learned.append(tr(CombatData.ABILITIES[id].name))
-			if not learned.is_empty():
-				hud.show_message(tr("CHAR_LEARNED") % ", ".join(learned))
-		"fled":
-			if node:
-				node.queue_free()  # skupina zmizí do dalšího vstupu do oblasti
-		"lost", "asleep":
-			collapse(true)
-	map_music()  # po kolapsu ji load_map už nastavil, stejná skladba se nerestartuje
-	if outcome in ["won", "fled"] and Hero.c.energy <= 0:
-		collapse()
-	player.busy = false
-
-
-## Kolaps (energie 0) nebo prohra: hrdina usne, ráno má vše nejvýš do poloviny (docs: Energie, den a jídlo).
-## robbed = prohra v boji, krysa ukradne polovinu nesené rudy. Z dolů a tunelu ho stráže odnesou do ubikace,
-## takže stihne snídani (rozhodl uživatel 6. 12. 2026). Co se stalo, řekne dialog, ne jen krátká hláška.
-func collapse(robbed := false, late := false) -> void:
-	var before := _active_quests()
-	Sound.sfx("collapse")
-	var lines := PackedStringArray([tr("DAY_LATE" if late else "DAY_COLLAPSE")])
-	var stolen := Inventory.count("ore") / 2
-	if robbed and stolen > 0:
-		Inventory.remove("ore", stolen)
-		lines.append(tr("DAY_ROBBED") % stolen)
-	var carried := map.has_meta("return_map") or (map is MineArea and Village.chapter == 1)  # z civilního dolu nikdo nenese
-	if carried:
-		lines.append(tr("DUNGEON_CARRIED" if map.has_meta("return_map") else "MINE_CARRIED"))
-	var events := Day.sleep(false)
-	if carried:
-		load_map(map.get_meta("return_map", QUARTERS), map.get_meta("return_cell", QUARTERS_CELL), false)
-	else:
-		load_map(map.scene_file_path, player.cell, false)  # nový den: obnoví žíly a nepřátele
-	lines.append(tr("DAY_COLLAPSE_WAKE") % Day.day)
-	lines += events + _morning_news()
-	autosave_now()
-	notice(lines)
-	await dialog.finished
-	await _settle()
-	await announce_quests(before)
 
 
 ## Rozpracované úkoly (pro announce_quests).

@@ -147,7 +147,7 @@ func _initialize() -> void:
 		if n is Enemy and n.enemy_id == "rat_guardian":
 			guards += 1
 	check(guards == 0, "strážci v průchodech nejsou")
-	main.start_battle("rat_mother")
+	main.Fight.start_battle(main, "rat_mother")
 	await process_frame
 	var boss = main.battle_ui.battle.fighters.filter(func(f): return f != hero.c)[0]
 	check(boss.hp == boss.max_hp - 15, "Matka začíná s −15 životy (%d/%d)" % [boss.hp, boss.max_hp])

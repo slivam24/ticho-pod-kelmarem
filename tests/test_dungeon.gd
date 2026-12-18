@@ -198,7 +198,7 @@ func _initialize() -> void:
 	check(main.map.get_node_or_null("BigRat1") != null, "velké krysy se obnovují jako v dolech")
 
 	# Kolaps v dungeonu: stráže hrdinu odnesou do ubikace
-	main.collapse()
+	main.Fight.collapse(main)
 	check(main.map.name == "Ubikace" and main.player.cell == Vector2i(2, 3) and main.player.can_walk(Vector2i(2, 3)), "po kolapsu se probudí v ubikaci")
 	check(main.dialog.visible and "
 ".join(main.dialog.lines).contains("vynesly z tunelu"), "dialog o vynesení")

@@ -35,7 +35,7 @@ func _initialize() -> void:
 	check(sound.current == "dungeon", "v dungeonu hraje " + sound.current)
 	check(sound._music.playing and sound._music.stream.loop, "hudba hraje dokola")
 	main.battle_ui.delay = 0.0
-	main.start_battle("rat")
+	main.Fight.start_battle(main, "rat")
 	check(sound.current == "battle", "v boji hraje " + sound.current)
 	var guard := 0
 	while main.player.busy and guard < 300:
