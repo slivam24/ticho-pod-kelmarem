@@ -539,7 +539,6 @@ func _initialize() -> void:
 	print("INFO výbava: %s" % [root.get_node("Gear").owned.map(func(p): return "%s %d/%d" % [p.id, p.dur, p.max])])
 	for id in MAYOR_QUESTS + ["q_k2_nails", "q_k2_whetstone", "q_k2_kitchen", "q_k2_aprons"]:
 		print("INFO úkol %s: %s" % [id, q().status(id)])
-	print("INFO chybí na úkoly %s, plát: %s, kování %d, truhlařina %s, sady %s, dřevo %d, sekera %d, prkna: %s" % [quest_needs(), root.get_node("Craft").missing("plate"), hero().sub_level("smithing"), hero().craft_sub.has("carpentry"), vil().kits, inv().count("wood"), inv().count("copper_axe"), root.get_node("Craft").missing("planks")])
 	report_extra()
 	check(start_phase != "" or vil().has_permit(), "těžební povolení získané")
 	quit(1 if failed else 0)

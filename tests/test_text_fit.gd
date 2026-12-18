@@ -52,6 +52,10 @@ func check_fit(node: Node, where: String) -> void:
 		var r: Rect2 = c.get_global_rect()
 		var font: Font = c.get_theme_font("font")
 		var fsize: int = c.get_theme_font_size("font_size")
+		var missing := Array(text.split("")).filter(func(ch): return ch.unicode_at(0) >= 32 and not font.has_char(ch.unicode_at(0)))
+		if not missing.is_empty():  # písmo znak nemá: místo něj vyšší rámeček s kódem, který odsune řádky
+			fail(where, c, "znak, který písmo nemá: %s" % "".join(missing), text)
+			continue
 		if c is Label and c.autowrap_mode != TextServer.AUTOWRAP_OFF:
 			if c.get_line_count() > c.get_visible_line_count():
 				fail(where, c, "%d řádků, vejde se %d" % [c.get_line_count(), c.get_visible_line_count()], text)
