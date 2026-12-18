@@ -773,7 +773,7 @@ V5_PROGRESS,"Prsten vytrvalosti, aspoň Slabá."
 V5_TURN_IN,"Prsten drží. Od teď ti opravy zlevním na polovinu."
 V5_DONE,"Dobrá práce, kolego."
 WORKSHOP_TITLE,"%s · %d zl · %s %d (%d)"
-WORKSHOP_HINT,"Enter: vyrobit / opravit / rozebrat   ←/→: dávka   Esc: zavřít"
+WORKSHOP_HINT,"Enter: vyrobit / opravit / rozebrat   šipky: dávka   Esc: zavřít"
 WORKSHOP_H_REPAIR,Oprava u Lubora:
 WORKSHOP_H_MAKE,%s:
 WORKSHOP_H_TABLE,Oprava na stole:
@@ -954,7 +954,7 @@ HELP_STAT_ODL,"Životy (8 + Odolnost + 7 za každou další úroveň), energii (
 HELP_STAT_MDR,"Sílu kouzel (Léčení, Blesk, Bouře: +1 za bod), manu (2 + 2× úroveň + Moudrost), minihru Buben, bonus Dar ducha a energii z první meditace dne (+1 za 2 body)."
 HELP_STAT_INT,"Zásah Úderem a Bleskem (+1 za bod proti Obratnosti cíle), zónu těžby a Kroužek (+2 % za bod), Hladký krok a Mistrovské dílo (5 % za bod, nejvýš 30 %), lekci u Lubora (+1 zk. za bod), od +1 bohaté žíly zdálky."
 HELP_STAT_CHA,"Zisk reputace (+10 % za bod), odměnu zakázek a výkup vyrobených kusů (+3 % za bod), cenu rudy (+5 % za bod, s reputací nejvýš 2 zl za kus), od +3 tři zakázky, rozhovory."
-HELP_PREVIEW,"%s %+d → %+d:"
+HELP_PREVIEW,"%s %+d » %+d:"
 HELP_IMPROVES,Zlepšuje:
 HELP_GEAR_DEF,"Obrana +%d (nepřátelé tě trefí asi o %d %% méně)"
 HELP_GEAR_ZONE,"zelená zóna +%d %% (teď %d %%)"
@@ -1189,7 +1189,7 @@ FE_BEG_ASK_FAIL,"Nikdo se nechce dělit a ty sám jídlo nemáš. Stařec svěs�
 EV_INJURED_CARRY,Odtáhnout ho na ošetřovnu
 EV_INJURED_CARRIED,"Hodíš si ho přes rameno a doneseš ho až ke strážnici. Vězni vidí, že ses nebál."
 EV_INJURED_CARRY_FAIL,"Je těžší, než vypadá. Doneseš ho, ale cestou se sotva vlečeš (1 energie)."
-CRAFT_BATCH,"Dávka %d z %d (←/→): %d× %s, 1 energie"
+CRAFT_BATCH,"Dávka %d z %d (šipky): %d× %s, 1 energie"
 CRAFT_BATCH_PART,"Povedlo se %d z %d, zbylé suroviny ti zůstaly."
 CRAFT_BONUS_SMOOTH,Hladký krok
 CRAFT_BONUS_NO_WASTE,Bez odpadu
@@ -1240,7 +1240,7 @@ RES_USED,"Spotřebováno: %s"
 RES_ENERGY,"%d energie"
 RES_XP,"%s +%d zk."
 RES_LEVEL,"Úroveň %d!"
-RES_DUR,"Odolnost: %d → %d z %d (maximum %d → %d)"
+RES_DUR,"Odolnost: %d » %d z %d (maximum %d » %d)"
 RES_GOLD,"%d zl"
 RES_PUT,"Vloženo při výrobě: %s"
 RES_GOT,"Získáno: %s"
@@ -1251,7 +1251,7 @@ SALVAGE_BTN,"Rozebrat: %s"
 SALVAGE_INFO,"Výnos: %s. Prodej u Grima by dal %d zl."
 SALVAGE_ZERO,"Rozebrání nic nedá, surovin je v kusu málo."
 SALVAGE_PIECES,"Kusy (nejhorší první): %s"
-SALVAGE_COST,"Dávka %d z %d (←/→), 1 energie, bez minihry. Nevratné."
+SALVAGE_COST,"Dávka %d z %d (šipky), 1 energie, bez minihry. Nevratné."
 SALVAGE_NO,"Tohle tady rozebrat nejde."
 SALVAGE_NEED_SPARE,"Rozebrat jde jen náhradní kus, jeden si musíš nechat."
 SALVAGE_WARN,"Pozor: %s. Enter znovu rozebere nevratně."

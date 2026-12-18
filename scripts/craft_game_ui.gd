@@ -285,7 +285,7 @@ func _build_row() -> void:
 	parts.append([output, out_count])
 	for p in parts:
 		if p[0] == "":
-			row.add_child(_small_label("→", 12, Color(1, 0.85, 0.4)))
+			row.add_child(_small_label("»", 12, Color(1, 0.85, 0.4)))
 			continue
 		var icon := TextureRect.new()
 		icon.texture = ItemData.icon("rat_steak_4" if p[0].begins_with("rat_steak") else p[0])  # steak ukázat dobře upečený, ne spálený

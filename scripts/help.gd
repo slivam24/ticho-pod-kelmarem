@@ -98,7 +98,7 @@ static func stat_preview(stat: String) -> String:
 	var parts := PackedStringArray()
 	for i in before.size():
 		if before[i][1] != after[i][1]:
-			parts.append("%s %s → %s" % [before[i][0], before[i][1], after[i][1]])
+			parts.append("%s %s » %s" % [before[i][0], before[i][1], after[i][1]])
 	var head := _t("HELP_PREVIEW") % [_t("STAT_" + stat.to_upper()), m, m + 1]
 	return head + ("\n" + "\n".join(parts) if not parts.is_empty() else "")
 
@@ -252,7 +252,7 @@ static func gear_compare(p: Dictionary) -> String:
 	var parts := PackedStringArray()
 	for key in before:
 		if before[key] != after[key]:
-			parts.append("%s %s → %s" % [key, before[key], after[key]])
+			parts.append("%s %s » %s" % [key, before[key], after[key]])
 	return _t("CMP_HEAD") + " " + (", ".join(parts) if not parts.is_empty() else _t("CMP_SAME"))
 
 

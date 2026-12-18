@@ -23,8 +23,8 @@ func _initialize() -> void:
 	hero._recompute()
 	var hp: int = hero.c.hp
 	var p: String = help.stat_preview("mdr")
-	check(p.contains("Mana max %d → %d" % [hero.c.max_mana, hero.c.max_mana + 1]) and hero.points.mdr == 1 and hero.c.hp == hp, "náhled Moudrosti bez změny hrdiny: " + p)
-	check(help.stat_preview("sil").begins_with("Síla +1 → +2"), "bod je hned +1: " + help.stat_preview("sil"))
+	check(p.contains("Mana max %d » %d" % [hero.c.max_mana, hero.c.max_mana + 1]) and hero.points.mdr == 1 and hero.c.hp == hp, "náhled Moudrosti bez změny hrdiny: " + p)
+	check(help.stat_preview("sil").begins_with("Síla +1 » +2"), "bod je hned +1: " + help.stat_preview("sil"))
 	var t: String = help.ability_text("lightning_bolt")
 	check(t.contains("Zásah: Krysa") and t.contains("průměr") and t.contains("Naučíš se úkolem"), "Blesk zamčený: " + t)
 	check(not help.ability_text("strike").contains("Zamčeno"), "Úder odemčený")
