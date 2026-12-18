@@ -8,6 +8,10 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Chyba: čapka z úkolu šla opravit za zlaťáky u Lubora (pak byla celá a u stolu ji opravit nešlo), prodat nebo rozebrat, a na vysoké úrovni ji oprava pod 55 % opravila celou bez splnění. Úkol pak nešel dokončit.
 - Uživatel: během V3 čapku Lubor za peníze neopraví (hráč pochopí, že ji má opravit sám). Claude: když hráč nemá rozbitou čapku, Lubor mu při rozhovoru o úkolu dá novou i s hadrem (pojistka pro prodej, rozebrání a vysokou úroveň).
 
+**Spánek a tábořiště v rest.gd (18. 12. 2026)**
+- Uživatel: oddělit z main.gd i spánek a tábořiště. scripts/rest.gd: noc v posteli, přespání ve stanu, ranní zprávy (sen, náznaky úkolů). Meditace zůstala v main.gd (zadání ji nezmínilo).
+- Robot kapitoly 1 není mezi běhy stejný (48, 58, 63 a 69 soubojů), i když má pevný seed boje, těžby a skupin: část náhody (asi ranní události nebo kořist) běží bez seedu. Porovnání před a po změně proto dělají roboti kapitoly 2.
+
 **Ovládání a menu v controls.gd (18. 12. 2026)**
 - Uživatel: oddělit z main.gd i ovládání a menu. scripts/controls.gd: přiřazení kláves a gamepadu (BINDINGS), vstup na mapě, úvodní menu, pauza, menu se záložkami, rychlé lektvary. V main.gd zůstalo _unhandled_input jako jednořádkové předání, Godot ho volá jen na uzlu.
 

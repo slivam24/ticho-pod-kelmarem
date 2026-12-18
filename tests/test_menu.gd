@@ -38,7 +38,7 @@ func _initialize() -> void:
 	# Ranní automatické uložení a pozice v seznamu
 	main.autosave = true
 	main.load_map(main.QUARTERS, main.QUARTERS_CELL)
-	main.sleep_in_bed()
+	main.Rest.sleep_in_bed(main)
 	await process_frame
 	await process_frame
 	var info: Dictionary = menu.slot_info(0)

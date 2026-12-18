@@ -28,7 +28,7 @@ static func open_station(main: Node, spot: Spot) -> void:
 		main.Shaman.draw_water(main)
 		return
 	if spot.station == "camp":
-		await main.camp()
+		await main.Rest.camp(main)
 		return
 	main.player.busy = true
 	if not await _open_for_work(main):

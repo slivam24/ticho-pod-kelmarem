@@ -93,7 +93,7 @@ func _initialize() -> void:
 		if rep.roll_event() != "":
 			rep.rng.state = s
 			break
-	main.sleep_in_bed()
+	main.Rest.sleep_in_bed(main)
 	var ev_lines := read_dialog()
 	check(main.dialog.visible and main.dialog.choice_box.get_child_count() >= 2 and main.player.busy, "ráno přijde událost s volbou: " + ev_lines[0])
 	main.dialog.choose(1)

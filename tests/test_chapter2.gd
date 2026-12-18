@@ -538,7 +538,7 @@ func _initialize() -> void:
 	hero.c.hp = 1
 	var camp_spot = main.map.get_children().filter(func(n): return n is Spot and n.station == "camp")
 	check(camp_spot.size() == 1, "v lese je tábořiště")
-	main.camp()
+	main.Rest.camp(main)
 	await frames(1)
 	read_dialog()
 	check(choices()[0] == "Postavit stan a spát", "tábořiště nabízí spánek: " + str(choices()))

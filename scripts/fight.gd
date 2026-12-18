@@ -84,7 +84,7 @@ static func collapse(main: Node, robbed := false, late := false) -> void:
 	else:
 		main.load_map(main.map.scene_file_path, main.player.cell, false)  # nový den: obnoví žíly a nepřátele
 	lines.append(main.tr("DAY_COLLAPSE_WAKE") % Day.day)
-	lines += events + main._morning_news()
+	lines += events + main.Rest.morning_news(main)
 	main.autosave_now()
 	main.notice(lines)
 	await main.dialog.finished

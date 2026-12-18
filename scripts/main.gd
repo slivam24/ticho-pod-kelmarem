@@ -10,6 +10,7 @@ const Talk = preload("res://scripts/talk.gd")
 const Shaman = preload("res://scripts/shaman.gd")
 const Fight = preload("res://scripts/fight.gd")
 const Controls = preload("res://scripts/controls.gd")
+const Rest = preload("res://scripts/rest.gd")
 const TILE := 16
 const QUARTERS := "res://scenes/maps/ubikace.tscn"
 const YARD := "res://scenes/maps/prison.tscn"
@@ -391,69 +392,6 @@ func notice(lines: PackedStringArray) -> void:
 	dialog.start("", lines)
 
 
-## Ranní sen (úkol, který začne sám) a náznaky zítřejších úkolů.
-func _morning_news() -> PackedStringArray:
-	var out := PackedStringArray()
-	for key in Quests.morning_starts():
-		out.append(tr(key))
-	for key in Quests.hints_for_tomorrow():
-		out.append(tr(key))
-	return out
-
-
-func sleep_in_bed() -> void:
-	if Village.chapter == 1:
-		await Talk.offer_steak(self)
-	var before := _active_quests()
-	var events := Day.sleep(true)
-	load_map(map.scene_file_path, player.cell, false)
-	var news := events + _morning_news()
-	autosave_now()
-	if news.is_empty():
-		hud.show_message(tr("DAY_WAKE") % Day.day)
-	else:  # co se v noci stalo, je okno k odkliknutí (rozhodl uživatel 6. 12. 2026)
-		notice(PackedStringArray([tr("DAY_WAKE") % Day.day]) + news)
-		await dialog.finished
-		await _settle()
-	await announce_quests(before)
-	var ev := Reputation.roll_event() if Village.chapter == 1 else ""  # ranní události ze spoluvězni
-	if ev:
-		player.busy = true  # uvolní _after_dialog
-		dialog.portrait = null
-		dialog.start("EV_INMATE", PackedStringArray(Reputation.EVENTS[ev].lines), Reputation.event_choices(ev))
-		var i: int = await dialog.chosen
-		dialog.start("EV_INMATE", Reputation.event_choose(ev, i))
-
-
-const CAMP_BUILD := 20  ## postavit stan: 20 minut a 1 energie, sbalit 10 minut (docs: dalsi-plany 9.15)
-const CAMP_PACK := 10
-
-
-## Tábořiště: se stanem se tu dá přespat, bez přepadení. Ráno se stan sbalí.
-func camp() -> void:
-	if Inventory.count("tent") == 0:
-		hud.show_message(tr("CAMP_NO_TENT"))
-		return
-	player.busy = true
-	var pct := roundi(Village.tent_rest() * 100)
-	dialog.portrait = null
-	dialog.start("", PackedStringArray([tr("CAMP_ASK") % pct]), PackedStringArray(["CAMP_SLEEP", "CAMP_LEAVE"]))
-	if await dialog.chosen != 0:
-		player.busy = false  # volba bez dalšího dialogu hráče sama neuvolní
-		return
-	var before := _active_quests()
-	Hero.c.energy = maxi(0, Hero.c.energy - 1)
-	Day.pass_time(CAMP_BUILD)
-	var events := Day.sleep(false, Village.tent_rest())
-	Day.pass_time(CAMP_PACK)
-	load_map(map.scene_file_path, player.cell, false)
-	autosave_now()
-	notice(PackedStringArray([tr("CAMP_WOKE") % [Day.day, pct]]) + events + _morning_news())
-	await dialog.finished
-	await _settle()
-	await announce_quests(before)
-
-
 func meditate() -> void:
 	if Village.chapter == 2:
 		await Shaman.mat(self)
@@ -502,7 +440,7 @@ func _interact_at(cell: Vector2i) -> bool:
 			return true
 		if node is Spot and node.covers(cell):
 			match node.action:
-				"bed": sleep_in_bed()
+				"bed": Rest.sleep_in_bed(self)
 				"food": Inn.eat(self)
 				"meditate": meditate()
 				"station": Workshops.open_station(self, node)
