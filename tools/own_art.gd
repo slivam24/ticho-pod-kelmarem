@@ -12,6 +12,24 @@ const PALETTE := {
 }
 
 const ART := {
+	"boar": [  # kanec na mapě lesa, z boku (jeden snímek)
+		"................",
+		"................",
+		"................",
+		"................",
+		"....o.o.........",
+		"...ododdoooooo..",
+		"..odbbdddddddo..",
+		".odbbbbbbbbbbdo.",
+		"oxbbbbbbbbbbbbdo",
+		"opbbbbbbbbbbbbdo",
+		"opsbbbbbbbbbbbo.",
+		".oobbbbbbbbbbbo.",
+		"...obbbbbbbbbo..",
+		"...od.od..od.od.",
+		"...oo.oo..oo.oo.",
+		"................",
+	],
 	"thunder_crystal": [
 		"..........y.....",
 		".......o..y.....",

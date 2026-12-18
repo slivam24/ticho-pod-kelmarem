@@ -204,6 +204,9 @@ func load_map(path: String, cell: Vector2i, report := true) -> void:
 		if node is Enemy and node.enemy_id == "rat_guardian" and Quests.flag("q_dungeon", "sneak") and Quests.wants("q_dungeon"):
 			node.free()  # hrdina se kolem strážců proplíží (alternativa úkolu 5)
 			continue
+		if node is Enemy and Village.chapter == 2 and not map is MineArea and not Village.can_chop(Village.tree_key(node.cell(), path)):
+			node.free()  # kanec v lese poražený dnes, zítra je tu znovu
+			continue
 		if (node is Pickup or node is Enemy) and node.quest_id and not Quests.wants(node.quest_id):
 			node.free()  # úkol neběží nebo už je splněný (věc nalezená, boss poražen)
 	add_child(map)

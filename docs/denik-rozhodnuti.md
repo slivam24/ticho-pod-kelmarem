@@ -4,6 +4,11 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Divočáci na mapě lesa (18. 12. 2026)**
+- Robot s úkoly se na seedech 1 a 2 nezasekl, jen pomalu sháněl kůže na Divočáky: z přepadení jsou zhruba dvě za den, kanec jen v 55 % skupin (seed 2 měl za celou hru 1 kůži). Uživatel: dát kance na mapu lesa jako krysy do dolů.
+- Claude: tři divočáci na mapě, každý jednou za den (stejný záznam jako pokácený strom), aby kůže nešly sbírat opakovaným vstupem do lesa. Přepadení v lese zůstávají. Sprite kreslí tools/own_art.gd.
+- Výsledek (40 dní): robot s úkoly splní všechny úkoly na seedu 0 i 2 (seed 2 dluh 46), seed 1 došel k Dorganovu případu 2; ekonomický robot +99 u starosty, bez dluhu (dřív dluh 136). Robot s úkoly na seedu 0 skončil s 197 zl místo 461.
+
 **Úkol V3 (oprava čapky) se nedá zaseknout (18. 12. 2026)**
 - Chyba: čapka z úkolu šla opravit za zlaťáky u Lubora (pak byla celá a u stolu ji opravit nešlo), prodat nebo rozebrat, a na vysoké úrovni ji oprava pod 55 % opravila celou bez splnění. Úkol pak nešel dokončit.
 - Uživatel: během V3 čapku Lubor za peníze neopraví (hráč pochopí, že ji má opravit sám). Claude: když hráč nemá rozbitou čapku, Lubor mu při rozhovoru o úkolu dá novou i s hadrem (pojistka pro prodej, rozebrání a vysokou úroveň).

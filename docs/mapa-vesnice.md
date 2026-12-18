@@ -18,6 +18,7 @@ Stav: 10. 12. 2026, K2-M1 a K2-M2 (jádro vesnice). Mapy jsou text v `data/maps`
 - Vstup ze západu z vesnice (0,12), cesta napříč v řádku 12, potok sever-jih (sloupce 24 až 27) s brodem na cestě. Na východě cesta vede do civilního dolu (39,12).
 - Travnatá zem (vlastní dlaždice), potok s vlnkami. Hustý les ze stromů 2 × 2 v mřížce (žádné useknuté stromy), keře, tráva a květiny, rozmístěné ze seedu. **Domek bylinkářky** Liduše (došky, x 9 až 13, y 14 až 16, dveře 11,16, cestička k hlavní cestě), **kameník Hynek** u cesty k dolu (36,11). Dvě místa ke kácení se stromem (6,9 a 33,15) a **tábořiště** s ohništěm (30,9) u cesty za potokem.
 - **Nebezpečná zóna:** přepadení podle napětí (design-dokument, Venku). 
+- **Tři divočáci na mapě** (14,9, 31,18 a 20,23, uzly Kanec až Kanec3): stojí jako krysy v dolech, boj začne dotykem. Poražený divočák se vrátí až další den (Village.chopped jako pokácený strom), po útěku do dalšího vstupu do lesa. Vlastní sprite assets/own/boar.png.
 
 ## Civilní důl (40 × 25, `dul.txt`, scéna `dul.tscn`, K2-M5)
 

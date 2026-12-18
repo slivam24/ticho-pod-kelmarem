@@ -34,6 +34,8 @@ static func start_battle(main: Node, enemy_id: String, node: Enemy = null, extra
 		"won":
 			Quests.report("defeat_" + enemy_id)
 			if node:
+				if Village.chapter == 2 and not main.map is MineArea:
+					Village.chopped[Village.tree_key(node.cell(), main.map.scene_file_path)] = Day.day  # jako pokácený strom: do zítřka
 				node.queue_free()  # po await už na node nesahat
 			var loot := CombatData.roll_drops([enemy_id] + companions, Reputation.rng)
 			var found := PackedStringArray()

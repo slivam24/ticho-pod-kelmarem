@@ -4,6 +4,9 @@
 [ext_resource type="Script" path="res://scripts/warp.gd" id="2_k7wnt"]
 [ext_resource type="PackedScene" path="res://scenes/spot.tscn" id="3_08fsv"]
 [ext_resource type="Script" path="res://scripts/spot.gd" id="4_nnnfm"]
+[ext_resource type="Script" path="res://scripts/enemy.gd" id="10_665t8"]
+[ext_resource type="Texture2D" path="res://assets/own/boar.png" id="boar"]
+[ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="enemy"]
 [ext_resource type="Texture2D" path="res://assets/ninja/actors/OldMan3/Faceset.png" id="f_OldMan3"]
 [ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="npc"]
 [ext_resource type="Texture2D" path="res://assets/ninja/actors/OldMan3/SpriteSheet.png" id="s_OldMan3"]
@@ -26,21 +29,27 @@ shop = true
 sprite = ExtResource("s_OldMan3")
 faceset = ExtResource("f_OldMan3")
 
-[node name="Warp" type="Node2D" parent="." unique_id=1396626831]
+[node name="Kanec" parent="." unique_id=724907047 instance=ExtResource("enemy")]
+position = Vector2(224, 144)
+enemy_id = "boar"
+sprite = ExtResource("boar")
+frames = Vector2i(1, 1)
+
+[node name="Warp" type="Node2D" parent="." unique_id=1097845216]
 position = Vector2(0, 192)
 script = ExtResource("2_k7wnt")
 target_map = "res://scenes/maps/vesnice.tscn"
 target_cell = Vector2i(38, 12)
 metadata/generated = true
 
-[node name="Warp2" type="Node2D" parent="." unique_id=1617823751]
+[node name="Warp2" type="Node2D" parent="." unique_id=120177572]
 position = Vector2(624, 192)
 script = ExtResource("2_k7wnt")
 target_map = "res://scenes/maps/dul.tscn"
 target_cell = Vector2i(23, 22)
 metadata/generated = true
 
-[node name="Station1" type="Node2D" parent="." unique_id=215252089 instance=ExtResource("3_08fsv")]
+[node name="Station1" type="Node2D" parent="." unique_id=698432723 instance=ExtResource("3_08fsv")]
 position = Vector2(96, 144)
 script = ExtResource("4_nnnfm")
 action = "station"
@@ -49,7 +58,7 @@ width = 2
 height = 2
 metadata/generated = true
 
-[node name="Station2" type="Node2D" parent="." unique_id=1899765540 instance=ExtResource("3_08fsv")]
+[node name="Station2" type="Node2D" parent="." unique_id=468863937 instance=ExtResource("3_08fsv")]
 position = Vector2(528, 240)
 script = ExtResource("4_nnnfm")
 action = "station"
@@ -58,7 +67,7 @@ width = 2
 height = 2
 metadata/generated = true
 
-[node name="Station3" type="Node2D" parent="." unique_id=932463338 instance=ExtResource("3_08fsv")]
+[node name="Station3" type="Node2D" parent="." unique_id=452554107 instance=ExtResource("3_08fsv")]
 position = Vector2(480, 144)
 script = ExtResource("4_nnnfm")
 action = "station"
@@ -66,9 +75,25 @@ station = "camp"
 width = 2
 metadata/generated = true
 
-[node name="Warp3" type="Node2D" parent="." unique_id=1421703853]
+[node name="Warp3" type="Node2D" parent="." unique_id=1149393911]
 position = Vector2(176, 256)
 script = ExtResource("2_k7wnt")
 target_map = "res://scenes/maps/bylinkarka.tscn"
 target_cell = Vector2i(4, 6)
+metadata/generated = true
+
+[node name="Kanec2" type="Node2D" parent="." unique_id=941804894 instance=ExtResource("enemy")]
+position = Vector2(496, 288)
+script = ExtResource("10_665t8")
+enemy_id = "boar"
+sprite = ExtResource("boar")
+frames = Vector2i(1, 1)
+metadata/generated = true
+
+[node name="Kanec3" type="Node2D" parent="." unique_id=1353118459 instance=ExtResource("enemy")]
+position = Vector2(320, 368)
+script = ExtResource("10_665t8")
+enemy_id = "boar"
+sprite = ExtResource("boar")
+frames = Vector2i(1, 1)
 metadata/generated = true

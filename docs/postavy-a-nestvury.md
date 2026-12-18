@@ -34,7 +34,7 @@ Stav: zkráceno 7. 12. 2026. Nestvůry kapitoly 1, vzhled postav a zásoba ras a
 
 Čísla rozhodl Claude, zatím (hrdina kapitoly 2 má úroveň 10). Na mapě je nevidět, přepadají (napětí), takže zatím nemají sprite.
 
-- **Divočák:** 18 životů, Obrana 1, Kly 1d8 + Síla 3, 5 zk., kančí kůže vždy (vyčiní se na 2 usně), léčivá bylina 30 %.
+- **Divočák:** 18 životů, Obrana 1, Kly 1d8 + Síla 3, 5 zk., kančí kůže vždy (vyčiní se na 2 usně), léčivá bylina 30 %. V lese stojí tři i na mapě, každý jde porazit jednou za den (mapa-vesnice, Les u potoka).
 - **Potoční mlok** (voda): 10 životů, Vodní plivanec 1d6 + Obratnost 2, odolnost proti vodě 50 %, 3 zk. Léčivá bylina 50 %, svítivka 20 %. Chodí po dvou.
 - **Kamenný krtek** (země): 14 životů, Obrana 2, Drápy 1d6 + Síla 2, Blesk ho bere napůl (4.8), surový kámen 60 %, měděná ruda 50 %, 4 zk.
 - Skupiny: divočák 35 %, dva mloci 25 %, krtek 20 %, divočák s krtkem 20 %. V noci je ve skupině o jednoho nepřítele víc.

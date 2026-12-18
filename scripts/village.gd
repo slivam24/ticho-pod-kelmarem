@@ -247,7 +247,7 @@ func fee_state(place: String) -> String:
 
 
 ## Pokácené stromy: "mapa:x,y" -> den. Strom se obnoví další den (docs: inventar-a-vyroba, Dřevo a Kácení).
-var chopped := {}
+var chopped := {}  ## také poražení kanci na mapě lesa (stejný klíč mapa:x,y)
 ## Stolní nářadí v hájovně (koupené jednou, nezabírá místo): "carpentry", "stone".
 var kits := []
 ## Nábytek hájovny: "bed" = pohodlná postel (+1 energie ráno).

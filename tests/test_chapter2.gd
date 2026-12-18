@@ -497,6 +497,16 @@ func _initialize() -> void:
 	main.load_map("res://scenes/maps/les.tscn", Vector2i(1, 12), false)
 	await frames()
 	check(day.zone_rate > 0.0 and main.hud.status.text.contains("Klidno"), "les je nebezpečná zóna, HUD: " + main.hud.status.text)
+	var boars := func(): return main.map.get_children().filter(func(n): return n is Enemy and n.enemy_id == "boar" and n.get_node("Sprite").texture != null)
+	check(boars.call().size() == 3, "v lese jsou tři kanci se spritem")
+	var boar_key: String = village.tree_key(boars.call()[0].cell(), main.map.scene_file_path)
+	village.chopped[boar_key] = day.day
+	main.load_map("res://scenes/maps/les.tscn", Vector2i(1, 12), false)
+	check(boars.call().size() == 2, "kanec poražený dnes se do zítřka nevrátí")
+	village.chopped[boar_key] = day.day - 1
+	main.load_map("res://scenes/maps/les.tscn", Vector2i(1, 12), false)
+	check(boars.call().size() == 3, "další den je kanec zpátky")
+	await frames()
 	day.danger = 0
 	day.out_steps = 99
 	main.group_rng.seed = 1

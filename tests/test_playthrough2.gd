@@ -420,7 +420,8 @@ func forest() -> void:
 	if not await goto(LES):
 		return
 	await chop_trees(LES)
-	var spots: Array = main.map.get_children().filter(func(n): return (n is Spot and n.station in ["tree", "camp"]) or n is Npc).map(func(n): return n.cell())
+	var spots: Array = main.map.get_children().filter(func(n): return n is Enemy).map(func(n): return n.cell())  # nejdřív kanci na mapě
+	spots += main.map.get_children().filter(func(n): return (n is Spot and n.station in ["tree", "camp"]) or n is Npc).map(func(n): return n.cell())
 	for i in 40:
 		if day().day != today or main.map.scene_file_path != LES:
 			return
