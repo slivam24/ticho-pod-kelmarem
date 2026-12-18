@@ -272,4 +272,15 @@ func _initialize() -> void:
 			if tr(k) == k:
 				missing.append(k)
 	check(missing.is_empty(), "všechny texty úkolů přeložené " + str(missing))
+	# Zadavatel úkolu je u postavy ve scéně i v GIVERS deníku (pravidlo kapitoly 2 „jeden úkol od postavy“ stojí na GIVERS)
+	var givers: Dictionary = load("res://scripts/quest_log.gd").GIVERS  # load: preload by skript přeložil dřív než autoloady
+	var bad := []
+	for f in DirAccess.get_files_at("res://scenes/maps"):
+		if f.ends_with(".tscn"):
+			var s: Node = load("res://scenes/maps/" + f).instantiate()
+			for n in s.find_children("*", "", true, false):
+				if "quests" in n and n.quests is Array:
+					bad.append_array(Array(n.quests).filter(func(id): return givers.get(id, "") != n.speaker))
+			s.free()
+	check(bad.is_empty(), "zadavatelé úkolů ve scénách sedí s GIVERS: " + str(bad))
 	quit(1 if failed else 0)

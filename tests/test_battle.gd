@@ -168,6 +168,7 @@ func _initialize() -> void:
 	main.player.place(rat_cell + Vector2i.DOWN)
 	main._on_player_moved(rat_cell + Vector2i.DOWN)
 	check(main.battle_ui.visible and main.player.busy, "dojití ke kryse spustí boj")
+	main.battle_ui.battle.rng.seed = 1  # boj z mapy hází bez seedu, test pak občas padal
 	# Rychlý lektvar při plném zdraví: nevypije se a tah zůstane hrdinovi
 	guard = 0
 	while main.battle_ui.menu.get_child_count() == 0 and guard < 50:

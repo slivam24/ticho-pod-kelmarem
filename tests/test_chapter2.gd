@@ -429,12 +429,22 @@ func _initialize() -> void:
 
 	# Uložení a načtení: kapitola, truhla, dluh
 	village.debt = 3
+	var keep := [village.glut, village.mine_mode, village.tithe_ore, village.permit]
+	village.glut = {"ring_odl": 2}
+	village.mine_mode = "tithe"
+	village.tithe_ore = 7
+	village.permit = true
 	var path := "user://test_chapter2.json"
 	check(main.save_game(path), "uložení")
 	village.reset()
 	hero.craft_sub = {}
 	var vest_uid: int = vest.uid
 	check(main.load_game(path) and village.chapter == 2 and village.chest.get("rag", 0) == rag - 3 and village.debt == 3 and hero.sub_level("smithing") == 5 and gear.piece(vest_uid).get("rein") == "copper_wire" and hero.craft_sub.has("carpentry") and "carpentry" in village.kits and village.furniture.get("bed") == true, "načtení kapitoly 2 s truhlou, dluhem, řemesly a výztuží")
+	check(village.glut == {"ring_odl": 2} and village.mine_mode == "tithe" and village.tithe_ore == 7 and village.permit, "načtení nasycení trhu, placení za důl a povolení")
+	village.glut = keep[0]
+	village.mine_mode = keep[1]
+	village.tithe_ore = keep[2]
+	village.permit = keep[3]
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 
 	# Obchod a zakázky ve vesnici
