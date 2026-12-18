@@ -120,6 +120,9 @@ func _initialize() -> void:
 	await process_frame
 	main.mining_ui.delay = 0.0
 	main.battle_ui.delay = 0.0
+	main.fixed_rng = RandomNumberGenerator.new()  # těžba a boj s krysou bez seedu: test občas padal
+	main.fixed_rng.seed = 1
+	main.group_rng.seed = 1
 	main.load_map("res://scenes/maps/mine.tscn", Vector2i(18, 4))
 	await process_frame
 	var veins: Array = main.map.get_children().filter(func(n): return n is Vein)
