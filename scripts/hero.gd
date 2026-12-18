@@ -73,7 +73,7 @@ func _init() -> void:
 	reset()
 
 
-## keep_gear: při načtení hry je výbava už načtená (main.load_game načítá Gear před hrdinou), nesmí se smazat.
+## keep_gear: při načtení hry je výbava už načtená (SaveGame.read načítá Gear před hrdinou), nesmí se smazat.
 func reset(keep_gear := false) -> void:
 	c = Combatant.new()
 	c.name_key = "HERO_NAME"

@@ -107,15 +107,15 @@ func _initialize() -> void:
 	# Uložení: úvod se pamatuje, starší uložená hra ho přeskočí
 	var path := "user://test_intro_save.json"
 	day.intro = 3
-	check(main.save_game(path), "uložení")
+	check(main.SaveGame.write(main, path), "uložení")
 	day.intro = 0
-	check(main.load_game(path) and day.intro == 3, "krok úvodu se uloží a načte")
+	check(main.SaveGame.read(main, path) and day.intro == 3, "krok úvodu se uloží a načte")
 	var data = JSON.parse_string(FileAccess.get_file_as_string(path))
 	data.day.erase("intro")
 	var f := FileAccess.open(path, FileAccess.WRITE)
 	f.store_string(JSON.stringify(data))
 	f.close()
-	check(main.load_game(path) and day.intro == 6, "starší uložená hra úvod nehraje")
+	check(main.SaveGame.read(main, path) and day.intro == 6, "starší uložená hra úvod nehraje")
 	DirAccess.remove_absolute(path)
 	# Valek zopakuje odpovědi z úvodu
 	main.load_map("res://scenes/maps/kancelar.tscn", Vector2i(5, 3))

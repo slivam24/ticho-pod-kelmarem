@@ -68,9 +68,9 @@ func _initialize() -> void:
 	root.add_child(main)
 	await process_frame
 	var path := "user://test_energy_save.json"
-	check(main.save_game(path), "uložení")
+	check(main.SaveGame.write(main, path), "uložení")
 	day.meditated = false
-	check(main.load_game(path) and day.meditated, "meditace dne se ukládá")
+	check(main.SaveGame.read(main, path) and day.meditated, "meditace dne se ukládá")
 	DirAccess.remove_absolute(path)
 
 	# Podložka v ubikaci

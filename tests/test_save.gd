@@ -25,7 +25,7 @@ func _initialize() -> void:
 	var q = root.get_node("Quests")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(PATH))
 
-	check(not main.load_game(PATH), "bez uložené hry se nic nenačte")
+	check(not main.SaveGame.read(main, PATH), "bez uložené hry se nic nenačte")
 
 	q.talk("q_pickaxe")  # přijmout úkol
 	main._on_player_moved(Vector2i(19, 0))  # do dolů
@@ -41,14 +41,14 @@ func _initialize() -> void:
 	gear.unequip(ItemData.ITEMS.leather_boots.slot)
 	check(gear.equip(boots.uid) and hero.c.defense > 0, "kožené boty nasazené")
 	var def_before: int = hero.c.defense
-	check(main.save_game(PATH), "uložení")
-	check(main.save_game(PATH), "druhé uložení přepíše soubor")
+	check(main.SaveGame.write(main, PATH), "uložení")
+	check(main.SaveGame.write(main, PATH), "druhé uložení přepíše soubor")
 
 	main.load_map("res://scenes/maps/prison.tscn", Vector2i(14, 10))
 	q.state = {}
 	hero.reset()
 	await process_frame
-	check(main.load_game(PATH), "načtení")
+	check(main.SaveGame.read(main, PATH), "načtení")
 	await process_frame
 	check(main.map.name == "Mine" and main.player.cell == Vector2i(5, 6), "mapa a pozice obnoveny")
 	check(main.player.facing == Vector2i.LEFT, "směr pohledu obnoven")
@@ -63,9 +63,9 @@ func _initialize() -> void:
 			'{"version": 1, "map": "res://scenes/maps/prison.tscn", "cell": [1, 1], "facing": [0, 1], "quests": 5}',
 			'{"version": 1, "map": "res://scenes/maps/prison.tscn", "cell": [1, 1], "facing": [0, 1], "quests": {}, "hero": {"hp": "x"}}']:
 		write(bad)
-		check(not main.load_game(PATH) and main.map.name == "Mine" and q.status("q_pickaxe") == "active", "vadný soubor odmítnut: " + bad.left(40))
+		check(not main.SaveGame.read(main, PATH) and main.map.name == "Mine" and q.status("q_pickaxe") == "active", "vadný soubor odmítnut: " + bad.left(40))
 
 	write('{"version": 1, "map": "res://scenes/maps/prison.tscn", "cell": [3, 3], "facing": [0, 1], "quests": {"neznamy": {}, "q_pickaxe": {"status": "done", "progress": 1}}}')
-	check(main.load_game(PATH) and q.status("q_pickaxe") == "done" and not q.state.has("neznamy"), "neznámý úkol se přeskočí")
+	check(main.SaveGame.read(main, PATH) and q.status("q_pickaxe") == "done" and not q.state.has("neznamy"), "neznámý úkol se přeskočí")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(PATH))
 	quit(1 if failed else 0)

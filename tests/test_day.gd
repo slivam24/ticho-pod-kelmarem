@@ -150,9 +150,9 @@ func _initialize() -> void:
 	day.mined.assign(["res://scenes/maps/mine.tscn:Vein2"])
 	var hc = root.get_node("Hero").c
 	hc.energy = hc.max_energy + 5  # snídaně, jídlo a meditace
-	check(main.save_game(path), "uložení")
+	check(main.SaveGame.write(main, path), "uložení")
 	day.reset()
-	check(main.load_game(path) and day.ate and day.entered_mine and day.mined == ["res://scenes/maps/mine.tscn:Vein2"], "jídlo, doly a vytěžené žíly obnoveny")
+	check(main.SaveGame.read(main, path) and day.ate and day.entered_mine and day.mined == ["res://scenes/maps/mine.tscn:Vein2"], "jídlo, doly a vytěžené žíly obnoveny")
 	hc = root.get_node("Hero").c
 	check(hc.energy == hc.max_energy + 5, "energie nad maximem přežije uložení a načtení")
 	check(main.map.has_node("Vein2") and main.map.has_node("Vein1"), "ložiska se po načtení obnovují")
@@ -163,12 +163,12 @@ func _initialize() -> void:
 	var f := FileAccess.open(path, FileAccess.WRITE)
 	f.store_string(JSON.stringify(data))
 	f.close()
-	check(main.load_game(path) and not day.ate and day.mined.is_empty(), "uložená hra z #38 jde načíst")
+	check(main.SaveGame.read(main, path) and not day.ate and day.mined.is_empty(), "uložená hra z #38 jde načíst")
 	data.day.mined = [3]
 	f = FileAccess.open(path, FileAccess.WRITE)
 	f.store_string(JSON.stringify(data))
 	f.close()
-	check(not main.load_game(path), "vadný seznam žil odmítnut")
+	check(not main.SaveGame.read(main, path), "vadný seznam žil odmítnut")
 	DirAccess.remove_absolute(path)
 
 	# Postel v ubikaci a výdejní okénko v jídelně

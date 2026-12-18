@@ -57,22 +57,22 @@ func _initialize() -> void:
 	day.norm_done = true
 	rep.add("staff", 7)
 	rep.add("inmates", -2)
-	check(main.save_game(path), "uložení")
+	check(main.SaveGame.write(main, path), "uložení")
 	day.reset()
 	rep.reset()
-	check(main.load_game(path) and day.day == 3 and day.norm == 6 and day.norm_done and rep.staff == 7 and rep.inmates == -2, "den, norma a reputace obnoveny")
+	check(main.SaveGame.read(main, path) and day.day == 3 and day.norm == 6 and day.norm_done and rep.staff == 7 and rep.inmates == -2, "den, norma a reputace obnoveny")
 	var data = JSON.parse_string(FileAccess.get_file_as_string(path))
 	data.erase("day")
 	data.erase("reputation")
 	var f := FileAccess.open(path, FileAccess.WRITE)
 	f.store_string(JSON.stringify(data))
 	f.close()
-	check(main.load_game(path) and day.day == 1 and day.norm == 2 * hero.mining_level() and rep.staff == 0, "starší uložená hra: den 1, norma z úrovně těžby")
+	check(main.SaveGame.read(main, path) and day.day == 1 and day.norm == 2 * hero.mining_level() and rep.staff == 0, "starší uložená hra: den 1, norma z úrovně těžby")
 	data.day = {"day": 2, "norm": 1, "norm_done": "ano"}
 	f = FileAccess.open(path, FileAccess.WRITE)
 	f.store_string(JSON.stringify(data))
 	f.close()
-	check(not main.load_game(path), "vadný den odmítnut")
+	check(not main.SaveGame.read(main, path), "vadný den odmítnut")
 	DirAccess.remove_absolute(path)
 
 	# HUD a obchodník

@@ -39,21 +39,21 @@ func _initialize() -> void:
 	await process_frame
 	var path := "user://test_shop_save.json"
 	inv.gold = 37
-	check(main.save_game(path), "uložení")
+	check(main.SaveGame.write(main, path), "uložení")
 	inv.gold = 0
-	check(main.load_game(path) and inv.gold == 37, "zlaťáky obnoveny po načtení")
+	check(main.SaveGame.read(main, path) and inv.gold == 37, "zlaťáky obnoveny po načtení")
 	var data = JSON.parse_string(FileAccess.get_file_as_string(path))
 	data.erase("gold")
 	var f := FileAccess.open(path, FileAccess.WRITE)
 	f.store_string(JSON.stringify(data))
 	f.close()
-	check(main.load_game(path) and inv.gold == 0, "starší uložená hra bez zlaťáků = 0")
+	check(main.SaveGame.read(main, path) and inv.gold == 0, "starší uložená hra bez zlaťáků = 0")
 	data.gold = "hodně"
 	f = FileAccess.open(path, FileAccess.WRITE)
 	f.store_string(JSON.stringify(data))
 	f.close()
 	inv.gold = 5
-	check(not main.load_game(path) and inv.gold == 5, "vadné zlaťáky odmítnuty, nic se nezmění")
+	check(not main.SaveGame.read(main, path) and inv.gold == 5, "vadné zlaťáky odmítnuty, nic se nezmění")
 	DirAccess.remove_absolute(path)
 
 	# Obchodník ve věznici

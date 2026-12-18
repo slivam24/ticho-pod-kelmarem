@@ -4,6 +4,9 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Ukládání v save.gd (18. 12. 2026)**
+- Uživatel: rozdělit main.gd, ukládání a načítání zvlášť. scripts/save.gd má statické write(main, path) a read(main, path), main.gd ho drží jako const SaveGame (preload). Bez class_name: testy se překládají před autoloady a přímý odkaz na skript, který používá autoloady, by se nepřeložil.
+
 **Z dalších plánů do kapitoly 1** (uživatel: „všech 5 bodů zapracuj“, podrobnosti Claude)
 - Okno výsledku po výrobě, opravě a rozebrání, v Nastavení plné nebo zkrácené. Okno stojí místo seznamu, ne přes něj.
 - Rozebírání u pracoviště materiálu: polovina skutečně vložených surovin, 1 energie, bez bonusů a zkušeností, dávka nejhorších kusů. Kus si pamatuje vložené suroviny (staré kusy bez záznamu podle receptu). Krumpáč a plášť jen náhradní, dobrý kus a kus pro zakázku po upozornění. Proč: suroviny se vždy ztrácejí (uživatel), smyčka nic nenamnoží.

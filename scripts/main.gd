@@ -1,10 +1,9 @@
 extends Node2D
-## Drží aktuální mapu a hráče, přepíná mapy přes Warp uzly, ukládá a načítá hru.
+## Drží aktuální mapu a hráče, přepíná mapy přes Warp uzly (ukládání a načítání je v save.gd).
 
 const Help = preload("res://scripts/help.gd")
+const SaveGame = preload("res://scripts/save.gd")
 const TILE := 16
-const SAVE_PATH := "user://save.json"
-const SAVE_VERSION := 1
 const QUARTERS := "res://scenes/maps/ubikace.tscn"
 const YARD := "res://scenes/maps/prison.tscn"
 const GATE_INSIDE := Vector2i(1, 11)  ## u hlavní brány na nádvoří, odtud hrdina na konci kapitoly odchází
@@ -123,7 +122,7 @@ func title_screen() -> void:
 				new_chapter2()
 				return
 			"continue", "load":
-				if load_game(game_menu.slot_path(r[1])):
+				if SaveGame.read(self, game_menu.slot_path(r[1])):
 					player.busy = false
 					return
 				hud.show_message(tr("MSG_NO_SAVE"))
@@ -199,9 +198,9 @@ func pause_menu() -> void:
 	player.busy = false
 	match r[0]:
 		"save":
-			hud.show_message(tr("MSG_SAVED" if save_game(game_menu.slot_path(r[1])) else "MSG_SAVE_FAILED"))
+			hud.show_message(tr("MSG_SAVED" if SaveGame.write(self, game_menu.slot_path(r[1])) else "MSG_SAVE_FAILED"))
 		"load":
-			hud.show_message(tr("MSG_LOADED" if load_game(game_menu.slot_path(r[1])) else "MSG_NO_SAVE"))
+			hud.show_message(tr("MSG_LOADED" if SaveGame.read(self, game_menu.slot_path(r[1])) else "MSG_NO_SAVE"))
 		"title":
 			title_screen()
 
@@ -209,7 +208,7 @@ func pause_menu() -> void:
 ## Každé ráno (po spánku i kolapsu) se hra uloží do automatické pozice.
 func autosave_now() -> void:
 	if autosave:
-		save_game(game_menu.slot_path(0))
+		SaveGame.write(self, game_menu.slot_path(0))
 
 
 ## Ovládání klávesnicí i gamepadem na jednom místě (rozhodl Claude, lze změnit):
@@ -442,74 +441,6 @@ func map_music() -> void:
 
 func vein_key(vein: Vein) -> String:
 	return map.scene_file_path + ":" + vein.name
-
-
-func save_game(path := SAVE_PATH) -> bool:
-	var data := {
-		"version": SAVE_VERSION,
-		"map": map.scene_file_path,
-		"cell": [player.cell.x, player.cell.y],
-		"facing": [player.facing.x, player.facing.y],
-		"quests": Quests.state,
-		"hero": Hero.to_save(),
-		"inventory": Inventory.items,
-		"gold": Inventory.gold,
-		"day": Day.to_save(),
-		"reputation": Reputation.to_save(),
-		"gear": Gear.to_save(),
-		"orders": Orders.to_save(),
-		"village": Village.to_save(),
-		"tracked": Quests.tracked,
-		"meta": {"day": Day.day, "level": Hero.level(),"place": map.scene_file_path.get_file().get_basename(),
-			"time": Time.get_datetime_string_from_system(false, true).left(16), "unix": Time.get_unix_time_from_system()},  # jen pro seznam pozic
-	}
-	# Zápis přes dočasný soubor: výpadek uprostřed zápisu nepoškodí poslední uloženou hru.
-	var tmp := path + ".tmp"
-	var f := FileAccess.open(tmp, FileAccess.WRITE)
-	if f == null:
-		return false
-	f.store_string(JSON.stringify(data, "\t"))
-	f.close()
-	return DirAccess.rename_absolute(tmp, path) == OK
-
-
-## Vrátí false a nic nezmění, když soubor chybí nebo je poškozený.
-func load_game(path := SAVE_PATH) -> bool:
-	if not FileAccess.file_exists(path):
-		return false
-	var data = JSON.parse_string(FileAccess.get_file_as_string(path))
-	if not data is Dictionary or data.get("version") != SAVE_VERSION:
-		return false
-	var map_path = data.get("map")
-	if not (map_path is String and map_path.begins_with("res://scenes/maps/") and not ".." in map_path and ResourceLoader.exists(map_path)):
-		return false
-	var cell = _to_vec(data.get("cell"))
-	var facing = _to_vec(data.get("facing"))
-	if cell == null or facing == null or not data.get("quests") is Dictionary or not Hero.can_load(data.get("hero")) \
-			or not Inventory.can_load(data.get("inventory")) or not (data.get("gold", 0) is int or data.get("gold", 0) is float) \
-			or not Day.can_load(data.get("day")) or not Reputation.can_load(data.get("reputation")) or not Gear.can_load(data.get("gear")) or not Orders.can_load(data.get("orders")) or not Village.can_load(data.get("village")):
-		return false
-	Quests.load_state(data.quests)
-	Gear.load_state(data.get("gear"))  # před hrdinou: maxima many a energie z vybavení platí už při jeho načtení
-	Hero.load_state(data.get("hero"))
-	Inventory.load_state(data.get("inventory"))
-	Quests.drop_leftovers()  # starší hra: úkolový předmět, který po alternativě zůstal v batohu
-	Inventory.gold = maxi(int(data.get("gold", 0)), 0)  # chybí ve starších uložených hrách
-	Reputation.load_state(data.get("reputation"))
-	Village.load_state(data.get("village"))  # před dnem: v kapitole 2 se nepočítá norma
-	Day.load_state(data.get("day"))  # po hrdinovi: bez uloženého dne se norma spočítá z jeho úrovně těžby
-	Orders.load_state(data.get("orders"))
-	var tr_id = data.get("tracked", "")
-	Quests.tracked = tr_id if tr_id is String and Quests.status(tr_id) == "active" else ""
-	load_map(map_path, cell, false)
-	player.facing = facing
-	return true
-
-
-func _to_vec(v) -> Variant:
-	if v is Array and v.size() == 2 and v.all(func(n): return n is float or n is int):
-		return Vector2i(int(v[0]), int(v[1]))
-	return null
 
 
 func _unhandled_input(event: InputEvent) -> void:

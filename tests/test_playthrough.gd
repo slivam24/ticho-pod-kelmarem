@@ -47,7 +47,7 @@ func save_snapshot() -> void:
 ## Uloží hru a vedle ní (.bot) počítadla robota; extra = další stav robota (sdílí s robotem kapitoly 2).
 func save_state(path: String, extra := {}) -> void:
 	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
-	if main.save_game(path):
+	if main.SaveGame.write(main, path):
 		var f := FileAccess.open(path + ".bot", FileAccess.WRITE)
 		f.store_string(JSON.stringify({"stats": stats, "milestones": milestones}.merged(extra)))
 
@@ -69,7 +69,7 @@ func load_snapshot(d: int) -> bool:
 
 ## Načte hru a počítadla robota. Vrátí stav robota (slovník), null když hra nejde načíst.
 func load_state(path: String) -> Variant:
-	if not main.load_game(path):
+	if not main.SaveGame.read(main, path):
 		return null
 	var bot = JSON.parse_string(FileAccess.get_file_as_string(path + ".bot"))
 	if not bot is Dictionary:

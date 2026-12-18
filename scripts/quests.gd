@@ -800,7 +800,7 @@ func load_state(data) -> bool:
 				and (s.get("progress") is float or s.get("progress") is int):
 			loaded[id] = {"status": s.status, "progress": int(s.progress), "since": int(s.get("since", 0)), "alt": bool(s.get("alt", false)), "flags": s.get("flags", {}) if s.get("flags") is Dictionary else {}}
 	state = loaded
-	tracked = ""  # nastaví main.load_game z uložené hry
+	tracked = ""  # nastaví SaveGame.read z uložené hry
 	changed.emit()
 	return true
 
