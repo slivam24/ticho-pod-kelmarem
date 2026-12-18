@@ -44,7 +44,7 @@ func in_scroll(c: Control) -> bool:
 func check_fit(node: Node, where: String) -> void:
 	var placed := []  # [control, kde text opravdu je]: dva texty se nesmí překrývat (zalomený nadpis přes popis)
 	for c in node.find_children("*", "Control", true, false):
-		if not (c is Label or c is Button) or not c.is_visible_in_tree() or in_scroll(c):
+		if not (c is Label or c is Button) or not c.is_visible_in_tree():
 			continue
 		var text: String = c.text
 		if text.strip_edges() == "":
@@ -55,6 +55,8 @@ func check_fit(node: Node, where: String) -> void:
 		var missing := Array(text.split("")).filter(func(ch): return ch.unicode_at(0) >= 32 and not font.has_char(ch.unicode_at(0)))
 		if not missing.is_empty():  # písmo znak nemá: místo něj vyšší rámeček s kódem, který odsune řádky
 			fail(where, c, "znak, který písmo nemá: %s" % "".join(missing), text)
+			continue
+		if in_scroll(c):  # v posuvném okně jen znaky, místo tam je
 			continue
 		if c is Label and c.autowrap_mode != TextServer.AUTOWRAP_OFF:
 			if c.get_line_count() > c.get_visible_line_count():
