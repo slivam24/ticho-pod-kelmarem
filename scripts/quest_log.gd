@@ -72,7 +72,7 @@ func open() -> void:
 	var active := Quests.state.keys().filter(func(id): return Quests.status(id) == "active")
 	_header(tr("QL_ACTIVE"))
 	for id in active:
-		var mark := "[✓] " if Quests.is_complete(id) else "[  ] "
+		var mark := "[x] " if Quests.is_complete(id) else "[  ] "
 		var star := "» " if id == Quests.tracked else ""
 		_button(star + mark + tr(Quests.QUESTS[id].title), _show_quest.bind(id), Color(1, 0.85, 0.4) if star else Color(1, 1, 1), track.bind(id))
 	if active.is_empty():
