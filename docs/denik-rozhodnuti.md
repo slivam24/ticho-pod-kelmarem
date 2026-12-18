@@ -4,6 +4,11 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Robot: výrobní den bez práce v dílně jde do dolu (19. 12. 2026)**
+- Robot s úkoly na seedu 0 měl po divočácích 197 zl místo 461. Příčina: každý třetí den je výrobní a robot ho netěžil, ani když neměl z čeho vyrábět (dny 48, 60 a 63 skončil v 11 hodin s plnou energií). Dřív mu materiál dodala kořist ze dvou dnů v lese navíc.
+- Uživatel: upravit robota. Claude: když ve výrobní den nic nevyrobí ani neopraví, pokračuje jako v běžný den (les, důl). Zkoušené varianty: jít do dolu po každém výrobním dni (víc kolapsů, dluhy, úkoly nesplněné) a nepočítat opravy (horší).
+- Výsledek (40 dní): všechny úkoly splněné na seedech 0, 1 i 2 a nikde dluh (dřív seed 1 nedošel na Dorganův případ 2, seed 2 dluh 46). Starosta +85, +84 a +87 (dřív +98, +69 a +72), zlato 65, 73 a 108 (dřív 197, 126 a 12). Ekonomický robot 166 zl a +100 (dřív 120 a +99). Zlato na konci jednoho seedu hodně kolísá náhodou, porovnávat součty přes seedy.
+
 **Divočáci na mapě lesa (18. 12. 2026)**
 - Robot s úkoly se na seedech 1 a 2 nezasekl, jen pomalu sháněl kůže na Divočáky: z přepadení jsou zhruba dvě za den, kanec jen v 55 % skupin (seed 2 měl za celou hru 1 kůži). Uživatel: dát kance na mapu lesa jako krysy do dolů.
 - Claude: tři divočáci na mapě, každý jednou za den (stejný záznam jako pokácený strom), aby kůže nešly sbírat opakovaným vstupem do lesa. Přepadení v lese zůstávají. Sprite kreslí tools/own_art.gd.

@@ -462,8 +462,11 @@ func play_day() -> void:
 	await mayor()
 	if wood_needed() > 0 and day().day == today:
 		await chop_trees(VESNICE)
+	var made0: int = k2_stats.made + k2_stats.repaired
 	if craft_today() and day().day == today:
 		await craft_day()
+	if craft_today() and k2_stats.made + k2_stats.repaired > made0:
+		pass  # vyráběl nebo opravoval: do dolu už nejde (pozdě, kolaps); den bez práce v dílně nepropadne
 	elif quest_needs().has("boar_hide") and day().day == today and hero().c.energy >= MINE_ENERGY:
 		await forest()
 	elif vil().has_permit() and day().day == today and hero().c.energy >= (MINE_ENERGY if inv().gold >= 3 else HOME_RESERVE + VEIN_ENERGY):  # bez peněz na jídlo jde i s méně energie, jinak by nikdy nevydělal
