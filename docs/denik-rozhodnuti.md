@@ -8,6 +8,9 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Chyba: čapka z úkolu šla opravit za zlaťáky u Lubora (pak byla celá a u stolu ji opravit nešlo), prodat nebo rozebrat, a na vysoké úrovni ji oprava pod 55 % opravila celou bez splnění. Úkol pak nešel dokončit.
 - Uživatel: během V3 čapku Lubor za peníze neopraví (hráč pochopí, že ji má opravit sám). Claude: když hráč nemá rozbitou čapku, Lubor mu při rozhovoru o úkolu dá novou i s hadrem (pojistka pro prodej, rozebrání a vysokou úroveň).
 
+**Dílny a učitelé ve workshops.gd (18. 12. 2026)**
+- Uživatel: oddělit z main.gd i dílny a učitele. scripts/workshops.gd (statické funkce s parametrem main, jako save.gd): Luborova dílna, pracoviště, kácení, učitelé řemesel, zavřená dílna. main.gd je drží jako const Workshops.
+
 **Ukládání v save.gd (18. 12. 2026)**
 - Uživatel: rozdělit main.gd, ukládání a načítání zvlášť. scripts/save.gd má statické write(main, path) a read(main, path), main.gd ho drží jako const SaveGame (preload). Bez class_name: testy se překládají před autoloady a přímý odkaz na skript, který používá autoloady, by se nepřeložil.
 

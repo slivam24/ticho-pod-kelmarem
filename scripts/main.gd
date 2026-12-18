@@ -3,6 +3,7 @@ extends Node2D
 
 const Help = preload("res://scripts/help.gd")
 const SaveGame = preload("res://scripts/save.gd")
+const Workshops = preload("res://scripts/workshops.gd")
 const TILE := 16
 const QUARTERS := "res://scenes/maps/ubikace.tscn"
 const YARD := "res://scenes/maps/prison.tscn"
@@ -910,7 +911,7 @@ func _interact_at(cell: Vector2i) -> bool:
 				"bed": sleep_in_bed()
 				"food": eat()
 				"meditate": meditate()
-				"station": open_station(node)
+				"station": Workshops.open_station(self, node)
 				"chest": open_chest()
 			return true
 	return false
@@ -955,9 +956,9 @@ func talk_to(npc: Npc) -> void:
 		load_map.call_deferred(npc.door_map, npc.door_cell)
 		return
 	if npc.workshop:
-		await _workshop(npc)
+		await Workshops.lubor(self, npc)
 		return
-	if Village.chapter == 2 and Village.TEACH.has(npc.speaker) and await _teacher(npc.speaker):
+	if Village.chapter == 2 and Village.TEACH.has(npc.speaker) and await Workshops.teacher(self, npc.speaker):
 		return
 	if Village.chapter == 2 and npc.speaker == "NPC_VALEK" and not await _valek2(npc):
 		return
@@ -1234,67 +1235,6 @@ func use_spot(spot: ShamanSpot) -> void:
 			hud.show_message(tr("PICKUP_FOUND") % tr(ItemData.ITEMS.silent_stone.name))
 
 
-## Lubor: nová nabídka nebo odevzdání úkolu stopy V, potom (po normě) dílna s opravou a lekcí.
-func _workshop(npc: Npc) -> void:
-	var id := Quests.pick(npc.quests, npc.speaker)
-	if id != "" and Quests.status(id) != "done":
-		var before := _active_quests()
-		dialog.start(npc.speaker, Quests.talk(id, npc.speaker))
-		await dialog.finished
-		await _settle()  # _after_dialog nejdřív uvolní hráče
-		await announce_quests(before)
-		if not is_instance_valid(npc):
-			return
-		player.busy = true
-	workshop_ui.open()
-	await workshop_ui.closed
-	player.busy = false
-
-
-## Pracoviště v dílně: jeho recepty, u pracovního stolu opravy a zakázky (docs: inventar-a-vyroba, Dílna a pracoviště).
-func open_station(spot: Spot) -> void:
-	if craft_next == spot.station:
-		craft_next = ""
-	if spot.station == "tree":
-		await chop_tree(spot)
-		return
-	if spot.station == "well":
-		draw_water()
-		return
-	if spot.station == "camp":
-		await camp()
-		return
-	player.busy = true
-	if not await _station_fee():
-		player.busy = false
-		return
-	workshop_ui.open(spot.station)
-	await workshop_ui.closed
-	player.busy = false
-
-
-## Kácení (kapitola 2): sekyra v batohu, 1 energie za strom, strom se obnoví další den, minihra na Sílu.
-func chop_tree(spot: Spot) -> void:
-	var key := Village.tree_key(spot.cell(), map.scene_file_path)
-	var why := "CHOP_NO_AXE" if Inventory.count("copper_axe") == 0 else ("CHOP_DONE_TODAY" if not Village.can_chop(key) else ("MINE_NO_ENERGY" if Hero.c.energy < 1 else ""))
-	if why != "":
-		hud.show_message(tr(why))
-		return
-	player.busy = true
-	var acc: float = await $CraftGame.play("chop", Hero.wood_level(), 1.0, {}, "wood")
-	player.busy = false
-	if acc < 0.0:
-		return
-	Hero.c.energy -= 1
-	Day.work(1)
-	Village.chopped[key] = Day.day
-	var wood := 1 + roundi(acc * 2.0)
-	Inventory.add("wood", wood, true)
-	var before := Hero.wood_level()
-	Hero.wood_xp += wood
-	hud.show_message(tr("CHOP_WOOD") % wood + ("  " + tr("CHOP_LEVEL") % Hero.wood_level() if Hero.wood_level() > before else ""))
-
-
 ## Podložka v kapitole 2 (K2-M4): meditace (s předmětem úkolu vize elementálu nebo zkouška), zjevení Valka, drak.
 const E_QUESTS := ["q_e_water", "q_e_earth", "q_e_trial"]
 const VISIONS := {"water": ["q_e_water", "well_water", "SPIRIT_WATER"], "earth": ["q_e_earth", "cut_stone", "SPIRIT_EARTH"]}
@@ -1469,53 +1409,6 @@ func draw_water() -> void:
 		hud.show_message(tr("WELL_DRAWN"))
 	else:
 		hud.show_message(tr("WELL_NOTHING"))
-
-
-## Učitel řemesla (kapitola 2, Village.TEACH): lekce a sada na stůl. True = rozhovor skončil nákupem.
-func _teacher(speaker: String) -> bool:
-	var t: Array = Village.TEACH[speaker]
-	var opts: Array[String] = []
-	if not Hero.craft_sub.has(t[0]):
-		opts.append("lesson")
-	if t[1] != "" and not t[1] in Village.kits:
-		opts.append("kit")
-	if opts.is_empty():
-		return false
-	var labels := PackedStringArray()
-	for o in opts:
-		labels.append(tr("TEACH_LESSON") % [tr("CRAFT_SUB_" + t[0].to_upper()), Village.LESSON_PRICE] if o == "lesson" else tr("TEACH_KIT") % [tr("KIT_" + t[1].to_upper()), Village.KIT_PRICE])
-	labels.append("TEACH_JUST_TALK")
-	var who := speaker.trim_prefix("NPC_")
-	dialog.start(speaker, PackedStringArray([who + "_OFFER"]), labels)
-	var i: int = await dialog.chosen
-	if i < 0 or i >= opts.size():
-		await _settle()
-		player.busy = true
-		return false
-	var price: int = Village.LESSON_PRICE if opts[i] == "lesson" else Village.KIT_PRICE
-	if Inventory.gold < price:
-		dialog.start(speaker, PackedStringArray(["TEACH_NO_GOLD"]))
-		return true
-	Inventory.gold -= price
-	Inventory.changed.emit()
-	Sound.sfx("coin")
-	if opts[i] == "lesson":
-		Hero.craft_sub[t[0]] = 0
-		dialog.start(speaker, PackedStringArray([tr("TEACH_LESSON_DONE") % tr("CRAFT_SUB_" + t[0].to_upper())]))
-	else:
-		Village.kits.append(t[1])
-		Reputation.add("crafters", 1)
-		dialog.start(speaker, PackedStringArray([who + "_KIT_DONE"]))
-	return true
-
-
-## Dílna v kapitole 2: zavřeno při záporné reputaci u výrobců. True = smí pracovat.
-func _station_fee() -> bool:
-	if Village.fee_state(map.scene_file_path.get_file().get_basename()) == "closed":
-		dialog.start("", PackedStringArray(["FEE_CLOSED"]))
-		await dialog.finished
-		return false
-	return true
 
 
 ## Rychlý lektvar mimo boj (1, 2, 3 nebo L3 / R3). V boji ho řeší obrazovka boje.
