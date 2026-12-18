@@ -253,7 +253,7 @@ func _refresh() -> void:
 
 ## Lubor: oprava za zlaťáky.
 func _gold_repairs() -> void:
-	var repairs := Gear.owned.filter(func(p): return repair_cost(p) > 0)
+	var repairs := Gear.owned.filter(func(p): return repair_cost(p) > 0 and not (p.id == "cloth_cap" and Quests.status("q_v3") == "active"))  # čapku z V3 musí hráč opravit sám u stolu
 	if not repairs.is_empty():
 		UiList.header(list, tr("WORKSHOP_H_REPAIR"))
 	for p in repairs:

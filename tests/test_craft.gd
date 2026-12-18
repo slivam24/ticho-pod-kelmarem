@@ -126,6 +126,11 @@ func _initialize() -> void:
 	cap.dur = 0
 	craft.repair(cap.uid, 1.0)
 	check(cap.dur == cap.max and q.state.q_v3.progress == 1, "oprava 100 %: plná odolnost a V3")
+	q.state.q_v3.progress = 0
+	var caps: int = gear.owned.filter(func(p): return p.id == "cloth_cap").size()
+	check("V3_REGIVE" in q.talk("q_v3", "NPC_LUBOR") and gear.owned.filter(func(p): return p.id == "cloth_cap" and p.dur == 0).size() == 1 and gear.owned.size() > 0 and gear.owned.filter(func(p): return p.id == "cloth_cap").size() == caps + 1, "bez rozbité čapky dá Lubor novou (zaplacená oprava úkol nezasekne)")
+	check(q.talk("q_v3", "NPC_LUBOR") == PackedStringArray(["V3_PROGRESS"]), "s rozbitou čapkou jen připomene úkol")
+
 	check(not craft.repair(gear.piece(gear.equipped.tool).uid, 1.0), "Věznický krumpáč u stolu ne")
 
 	# Dávky a bonusy (docs: další plány 2.2 a 2.3)

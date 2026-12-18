@@ -68,6 +68,10 @@ func _initialize() -> void:
 	check(q.available("q_v3", "NPC_LUBOR"), "V3 po V2, Výroba 3, den 7")
 	q.talk("q_v3", "NPC_LUBOR")
 	check(gear.bag_count("cloth_cap") == 1 and gear.bag()[0].dur == 0 and inv.count("rag") == 5, "V3: rozbitá čapka a hadr")
+	ui.open()
+	var cap_name: String = tr("IT_CLOTH_CAP")
+	check(not ui.list.find_children("*", "Button", true, false).any(func(b): return cap_name in b.text), "při V3 Lubor čapku za peníze neopraví")
+	ui.hide()
 
 	# Opravy: cena 1 zl za bod, sleva po V5, reputace
 	var cap: Dictionary = gear.bag()[0]

@@ -338,7 +338,7 @@ const QUESTS := {
 	"q_v3": {
 		"title": "V3_TITLE", "track": "v",
 		"gate": {"day": 7, "craft": 3, "after": ["q_v2"]}, "hint": "HINT_V3", "event": "repair_cap", "count": 1,
-		"offer": ["V3_OFFER_1", "V3_OFFER_2"], "progress": ["V3_PROGRESS"], "turn_in": ["V3_TURN_IN"], "done": ["V3_DONE"],
+		"offer": ["V3_OFFER_1", "V3_OFFER_2"], "progress": ["V3_PROGRESS"], "regive": ["V3_REGIVE"], "turn_in": ["V3_TURN_IN"], "done": ["V3_DONE"],
 		"give": {"rag": 1}, "give_gear": {"cloth_cap": {"q": 2, "dur": 0}},
 		"reward": {"xp": 4, "craft_xp": 6, "rep": {"staff": 1}},
 	},
@@ -587,17 +587,15 @@ func talk(id: String, speaker := "") -> PackedStringArray:
 					state[id].progress = q.count
 				for item in paid.get("give", {}):
 					Inventory.add(item, paid.give[item], true)
-			for item in q.get("give", {}):
-				Inventory.add(item, q.give[item], true)
-			for id2 in q.get("give_gear", {}):
-				var g: Dictionary = q.give_gear[id2]
-				if Gear.add_piece(id2, g.q, {}, true):
-					Gear.owned[-1].dur = g.dur
+			_give(q)
 			changed.emit()
 			return lines
 		"active":
 			if not is_complete(id):
 				_flags(id).asked = true  # první pokus: záložka Úkoly pak ukáže jiné cesty
+				if q.has("give_gear") and not Gear.owned.any(func(p): return q.give_gear.has(p.id) and p.dur < p.max):
+					_give(q)  # rozbitý kus hráč nemá (zaplatil opravu, prodal, rozebral): dostane nový, ať úkol jde splnit
+					return _lines(q, "regive", speaker)
 				return _lines(q, "progress", speaker)
 			if not _needs_met(q, id):
 				return _lines(q, "blocked", speaker) if q.has("blocked") else _lines(q, "progress", speaker)
@@ -608,6 +606,16 @@ func talk(id: String, speaker := "") -> PackedStringArray:
 				return _lines(q, "ask", speaker) if q.has("ask") else turn
 			return turn + _finish(id, {})
 	return _lines(q, "done", speaker)
+
+
+## Co úkol hráči dá k práci (předměty a poškozené kusy výbavy).
+func _give(q: Dictionary) -> void:
+	for item in q.get("give", {}):
+		Inventory.add(item, q.give[item], true)
+	for id2 in q.get("give_gear", {}):
+		var g: Dictionary = q.give_gear[id2]
+		if Gear.add_piece(id2, g.q, {}, true):
+			Gear.owned[-1].dur = g.dur
 
 
 ## Řádky úkolu; u slovníku podle mluvčího ty jeho (nebo první, když mluvčí chybí).
