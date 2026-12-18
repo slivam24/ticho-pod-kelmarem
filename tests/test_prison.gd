@@ -95,7 +95,7 @@ func _initialize() -> void:
 	check(main.shade.color == Color.WHITE and not main.torch.enabled, "ráno je nádvoří světlé")
 	day.norm_done = true
 	day.changed.emit()
-	check(main.map.get_node("Jirka").visible and main.shade.color == main.EVENING, "večer: Jirka u studny, nádvoří modré")
+	check(main.map.get_node("Jirka").visible and main.shade.color == main.Light.EVENING, "večer: Jirka u studny, nádvoří modré")
 
 	# Dveře: tam a zpět, uvnitř jde dojít ke všem (od dne 2 je dílna otevřená celý den)
 	day.day = 2

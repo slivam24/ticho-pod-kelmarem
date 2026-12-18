@@ -8,6 +8,10 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Chyba: čapka z úkolu šla opravit za zlaťáky u Lubora (pak byla celá a u stolu ji opravit nešlo), prodat nebo rozebrat, a na vysoké úrovni ji oprava pod 55 % opravila celou bez splnění. Úkol pak nešel dokončit.
 - Uživatel: během V3 čapku Lubor za peníze neopraví (hráč pochopí, že ji má opravit sám). Claude: když hráč nemá rozbitou čapku, Lubor mu při rozhovoru o úkolu dá novou i s hadrem (pojistka pro prodej, rozebrání a vysokou úroveň).
 
+**Světlo v light.gd, mapy zůstaly v main.gd (18. 12. 2026)**
+- Uživatel: oddělit z main.gd i světlo a mapy. scripts/light.gd: barvy map, večer a noc, kruh světla kolem hrdiny (svítivka, drak). Tma a kruh světla (shade, torch) zůstaly jako uzly v main.gd, apply_light v main.gd je jednořádkový cíl signálu Day.changed.
+- Claude nepřesunul načítání map (load_map): je to hlavní úkol main.gd a volá se z 91 míst, přesun by jen přepsal odkazy.
+
 **Spánek a tábořiště v rest.gd (18. 12. 2026)**
 - Meditace (uživatel: oddělit i ji) je v shaman.gd jako meditate_spot: v kapitole 2 vede na podložku a v kapitole 1 nese příběh Š3, samostatný soubor by měl 15 řádků.
 - Uživatel: oddělit z main.gd i spánek a tábořiště. scripts/rest.gd: noc v posteli, přespání ve stanu, ranní zprávy (sen, náznaky úkolů). Meditace zůstala v main.gd (zadání ji nezmínilo).

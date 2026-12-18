@@ -11,6 +11,7 @@ const Shaman = preload("res://scripts/shaman.gd")
 const Fight = preload("res://scripts/fight.gd")
 const Controls = preload("res://scripts/controls.gd")
 const Rest = preload("res://scripts/rest.gd")
+const Light = preload("res://scripts/light.gd")
 const TILE := 16
 const QUARTERS := "res://scenes/maps/ubikace.tscn"
 const YARD := "res://scenes/maps/prison.tscn"
@@ -53,17 +54,10 @@ var chest_ui: CanvasLayer  ## truhla v hájovně (scripts/chest_ui.gd)
 var autosave := false  ## ranní automatické uložení; v testech vypnuté, ať nepřepíšou hráčovu hru
 var field_events := false  ## náhodné události přes den (FieldEvents); testy bez okna je mají vypnuté, robot zapnuté
 
-## Osvětlení (docs: mapa-tabora-a-dolu, Pravidla všech map): barva mapy podle scény, nádvoří večer modré, v tmavých oblastech světlo kolem hrdiny.
-const LIGHTS := {"dul.tscn": Color(0.42, 0.4, 0.5), "dul_2.tscn": Color(0.36, 0.34, 0.44), "dul_3.tscn": Color(0.3, 0.28, 0.38), "mine2.tscn": Color(0.72, 0.7, 0.8), "mine3.tscn": Color(0.3, 0.28, 0.38), "dungeon.tscn": Color(0.26, 0.24, 0.32)}
-const EVENING := Color(0.62, 0.7, 1.0)  ## nádvoří po odevzdání normy
-const NIGHT_SHADE := Color(0.35, 0.38, 0.6)  ## venku ve 22:00 a později (kapitola 2)
 const OUTDOOR := ["vesnice", "les", "dul"]  ## venkovní mapy kapitoly 2: chůze stojí čas, přechod mezi nimi hodinu a energii
 const ZONES := {"les": 0.0001, "dul": 0.00006}  ## nebezpečné zóny: přírůstek šance přepadení za krok, čtvrtina původní (uživatel 10. 12. 2026)
 const REGION_HOURS := 60
 var last_outcome := ""  ## výsledek posledního boje (přepadení: po útěku napětí klesne na polovinu)
-const TORCH_RADIUS := 72  ## kruh světla kolem hrdiny v tmavé oblasti (px)
-const DRAGON_LIGHT := 30  ## drak v dole zvětší kruh světla jako svítivka (K2-M4/M5, rozhodl uživatel: drak svítí v dole)
-const GLOW_LIGHT := 30  ## o kolik px svítivka zvětší kruh světla (docs: další plány 4.3)
 var dragon_pet: DragonPet  ## vyvolaný drak (shaman.gd), null = v odrazu
 var shade := CanvasModulate.new()
 var torch := PointLight2D.new()
@@ -75,20 +69,7 @@ func _ready() -> void:
 	dialog.finished.connect(_after_dialog)
 	intro = preload("res://scripts/intro.gd").new(self)
 	add_child(intro)
-	add_child(shade)
-	var glow := GradientTexture2D.new()
-	glow.fill = GradientTexture2D.FILL_RADIAL
-	glow.fill_from = Vector2(0.5, 0.5)
-	glow.fill_to = Vector2(1.0, 0.5)
-	glow.width = TORCH_RADIUS * 2
-	glow.height = TORCH_RADIUS * 2
-	glow.gradient = Gradient.new()
-	glow.gradient.set_color(0, Color(1, 0.9, 0.7))
-	glow.gradient.set_color(1, Color(1, 0.9, 0.7, 0))
-	torch.texture = glow
-	torch.position = Vector2(8, 8)
-	torch.energy = 0.9
-	player.add_child(torch)
+	Light.setup(self)
 	Day.changed.connect(apply_light)
 	Quests.goal_done.connect(_on_goal_done)
 	tracker = preload("res://scripts/tracker.gd").new(self)
@@ -262,18 +243,8 @@ func load_map(path: String, cell: Vector2i, report := true) -> void:
 			field_event.call_deferred("yard")
 
 
-func apply_light() -> void:
-	if map == null:
-		return
-	var file := map.scene_file_path.get_file()
-	var c: Color = LIGHTS.get(file, Color.WHITE)
-	if file == "prison.tscn" and Day.norm_done:
-		c = EVENING
-	if Village.chapter == 2 and _region(file) in OUTDOOR and not map is MineArea:  # stmívání od 18:00, plná tma ve 22:00
-		c = Color.WHITE.lerp(NIGHT_SHADE, clampf((Day.clock - 1080.0) / 240.0, 0.0, 1.0))
-	shade.color = c
-	torch.enabled = c.get_luminance() < 0.5
-	torch.texture_scale = (TORCH_RADIUS + (GLOW_LIGHT if Day.glow else 0) + (DRAGON_LIGHT if dragon_pet else 0)) / float(TORCH_RADIUS)  # svítivka
+func apply_light() -> void:  # cíl signálu Day.changed a volání odjinud
+	Light.apply(self)
 
 
 func map_music() -> void:
