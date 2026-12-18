@@ -1,6 +1,6 @@
 extends CanvasLayer
 ## Záložka menu Úkoly: rozpracované úkoly a zakázky, vpravo co a kde udělat a za kým se vrátit, dole splněné.
-## Popis bere z řádků "progress" úkolu (stejné řekne i zadavatel). Otevírá main.open_menu.
+## Popis bere z řádků "progress" úkolu (stejné řekne i zadavatel). Otevírá Controls.open_menu (controls.gd).
 
 signal closed
 

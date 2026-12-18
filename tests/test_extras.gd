@@ -60,11 +60,11 @@ func _initialize() -> void:
 	# Rychlý lektvar
 	inv.add("potion_healing")
 	hero.c.hp = 1
-	main.quick_potion("potion_healing")
+	main.Controls.quick_potion(main, "potion_healing")
 	check(hero.c.hp > 1 and inv.count("potion_healing") == 0, "lektvar na klávesu 1")
 	inv.add("potion_healing")
 	hero.c.hp = hero.c.max_hp
-	main.quick_potion("potion_healing")
+	main.Controls.quick_potion(main, "potion_healing")
 	check(inv.count("potion_healing") == 1, "při plném zdraví se lektvar nevypije")
 
 	# Deník rozhovorů

@@ -58,7 +58,7 @@ func _initialize() -> void:
 	await process_frame
 	check(main.hud.list_bg.visible and main.hud.list.text.contains("Zakázka") and not main.hud.label.visible, "J: celý seznam úkolů a zakázek")
 	main.hud.toggle_quests()
-	main.open_menu(1)
+	main.Controls.open_menu(main, 1)
 	await process_frame
 	var ch = main.character
 	check(ch.stats.get_child_count() == 6 and ch.abilities.get_child_count() == hero.known().size(), "6 vlastností, jen naučené schopnosti")
@@ -72,7 +72,7 @@ func _initialize() -> void:
 	# Záložka Úkoly: co a kde udělat, za kým se vrátit
 	var quests = root.get_node("Quests")
 	quests.state["q_s1"] = {"status": "active", "progress": 0, "since": 1}
-	main.open_menu(4)
+	main.Controls.open_menu(main, 4)
 	await process_frame
 	var ql = main.quest_log
 	ql._show_quest("q_s1")

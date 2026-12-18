@@ -1,6 +1,6 @@
 class_name MenuTabs
 ## Záložky jednoho menu nahoře na obrazovkách Batoh, Postava, Schopnosti, Úkoly a Deník (rozhodl uživatel 6. 12. 2026).
-## Q / E přepíná na předchozí a další záložku, Tab na další. Menu otevírá a přepíná main.open_menu.
+## Q / E přepíná na předchozí a další záložku, Tab na další. Menu otevírá a přepíná Controls.open_menu.
 
 const NAMES := ["TAB_BAG", "TAB_CHARACTER", "TAB_STATS", "TAB_ABILITIES", "TAB_QUESTS", "TAB_TALK"]
 const ACTIVE := Color(1, 0.85, 0.4)
@@ -27,7 +27,7 @@ static func make(parent: Node, active: int, names: Array = NAMES) -> HBoxContain
 	return bar
 
 
-## Směr přepnutí: -1 (Q, LB), +1 (E, RB, Tab, Y), 0 jiná klávesa. Akce zakládá main.bind_inputs.
+## Směr přepnutí: -1 (Q, LB), +1 (E, RB, Tab, Y), 0 jiná klávesa. Akce zakládá Controls.bind_inputs.
 static func direction(event: InputEvent) -> int:
 	if event.is_action_pressed("menu"):
 		return 1

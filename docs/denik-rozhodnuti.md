@@ -8,6 +8,9 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Chyba: čapka z úkolu šla opravit za zlaťáky u Lubora (pak byla celá a u stolu ji opravit nešlo), prodat nebo rozebrat, a na vysoké úrovni ji oprava pod 55 % opravila celou bez splnění. Úkol pak nešel dokončit.
 - Uživatel: během V3 čapku Lubor za peníze neopraví (hráč pochopí, že ji má opravit sám). Claude: když hráč nemá rozbitou čapku, Lubor mu při rozhovoru o úkolu dá novou i s hadrem (pojistka pro prodej, rozebrání a vysokou úroveň).
 
+**Ovládání a menu v controls.gd (18. 12. 2026)**
+- Uživatel: oddělit z main.gd i ovládání a menu. scripts/controls.gd: přiřazení kláves a gamepadu (BINDINGS), vstup na mapě, úvodní menu, pauza, menu se záložkami, rychlé lektvary. V main.gd zůstalo _unhandled_input jako jednořádkové předání, Godot ho volá jen na uzlu.
+
 **Boj a kolaps ve fight.gd (18. 12. 2026)**
 - Uživatel: oddělit z main.gd i boje a kolaps. scripts/fight.gd: přepadení venku, boj (kořist, zkušenosti, nová úroveň), kolaps. Výsledek posledního boje (last_outcome) zůstal v main.gd jako stav hry, kolaps se z boje dál spouští bez čekání jako dřív.
 

@@ -1,6 +1,6 @@
 extends CanvasLayer
 ## Záložky menu Postava (hrdina s vybavením, Enter sundá kus, staty a vlastnosti) a Schopnosti (výběr 4 schopností do boje).
-## Ukazuje jen naučené schopnosti (rozhodl uživatel 6. 12. 2026). Otevírá main.open_menu.
+## Ukazuje jen naučené schopnosti (rozhodl uživatel 6. 12. 2026). Otevírá Controls.open_menu (controls.gd).
 
 signal closed(want_points: bool)  ## want_points: hráč chce rozdělit body z nových úrovní
 
