@@ -9,6 +9,7 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Uživatel: během V3 čapku Lubor za peníze neopraví (hráč pochopí, že ji má opravit sám). Claude: když hráč nemá rozbitou čapku, Lubor mu při rozhovoru o úkolu dá novou i s hadrem (pojistka pro prodej, rozebrání a vysokou úroveň).
 
 **Spánek a tábořiště v rest.gd (18. 12. 2026)**
+- Meditace (uživatel: oddělit i ji) je v shaman.gd jako meditate_spot: v kapitole 2 vede na podložku a v kapitole 1 nese příběh Š3, samostatný soubor by měl 15 řádků.
 - Uživatel: oddělit z main.gd i spánek a tábořiště. scripts/rest.gd: noc v posteli, přespání ve stanu, ranní zprávy (sen, náznaky úkolů). Meditace zůstala v main.gd (zadání ji nezmínilo).
 - Robot kapitoly 1 nebyl mezi běhy stejný (48, 58, 63 a 69 soubojů). Příčina: bez seedu běželo opotřebení zbroje (Gear.rng) a účinek lektvarů (Inventory.use si pokaždé vyrobil nový generátor). Lektvary mají teď stálý Inventory.rng a robot nastavuje seed i Gear a Inventory; dva běhy pak dopadnou stejně (74 soubojů, 55 zl). Roboti kapitoly 2 se nezměnili.
 

@@ -219,6 +219,6 @@ func _initialize() -> void:
 	q.gates = false
 	q.state = {"q_s3": {"status": "active", "progress": 0}}
 	day.norm_done = true
-	main.meditate()
+	main.Shaman.meditate_spot(main)
 	check(main.dialog.visible, "Večer ticha i po ranní meditaci: Valek vypráví")
 	quit(1 if failed else 0)

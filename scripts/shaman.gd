@@ -210,3 +210,20 @@ static func draw_water(main: Node) -> void:
 		main.hud.show_message(main.tr("WELL_DRAWN"))
 	else:
 		main.hud.show_message(main.tr("WELL_NOTHING"))
+
+
+## Meditace: v kapitole 1 mana a energie, večer příběh Š3, v kapitole 2 nabídka podložky.
+static func meditate_spot(main: Node) -> void:
+	if Village.chapter == 2:
+		await mat(main)
+		return
+	var c := Hero.c
+	var before := [c.mana, c.energy]
+	if Day.meditate():
+		main.hud.show_message(main.tr("DAY_MEDITATED") % [c.mana - before[0], c.energy - before[1]])
+	elif not (Quests.wants("q_s3") and Day.norm_done):
+		main.hud.show_message(main.tr("DAY_NO_MEDITATION"))
+	if Quests.wants("q_s3") and Day.norm_done:  # Večer ticha jde i po ranní meditaci (uživatel)
+		await main.intro.say_wait("NPC_VALEK", ["S3_STORY_1", "S3_STORY_2", "S3_STORY_3", "S3_STORY_4", "S3_STORY_5"])
+		Quests.report("story_told")
+		main.player.busy = false

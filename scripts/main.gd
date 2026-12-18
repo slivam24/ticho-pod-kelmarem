@@ -392,22 +392,6 @@ func notice(lines: PackedStringArray) -> void:
 	dialog.start("", lines)
 
 
-func meditate() -> void:
-	if Village.chapter == 2:
-		await Shaman.mat(self)
-		return
-	var c := Hero.c
-	var before := [c.mana, c.energy]
-	if Day.meditate():
-		hud.show_message(tr("DAY_MEDITATED") % [c.mana - before[0], c.energy - before[1]])
-	elif not (Quests.wants("q_s3") and Day.norm_done):
-		hud.show_message(tr("DAY_NO_MEDITATION"))
-	if Quests.wants("q_s3") and Day.norm_done:  # Večer ticha jde i po ranní meditaci (uživatel)
-		await intro.say_wait("NPC_VALEK", ["S3_STORY_1", "S3_STORY_2", "S3_STORY_3", "S3_STORY_4", "S3_STORY_5"])
-		Quests.report("story_told")
-		player.busy = false
-
-
 func _on_player_interact(cell: Vector2i) -> void:
 	if not _interact_at(cell):
 		# Věc na zemi jde sebrat i z políčka, kde hrdina stojí, nebo ze sousedního (uživatel 7. 12. 2026)
@@ -442,7 +426,7 @@ func _interact_at(cell: Vector2i) -> bool:
 			match node.action:
 				"bed": Rest.sleep_in_bed(self)
 				"food": Inn.eat(self)
-				"meditate": meditate()
+				"meditate": Shaman.meditate_spot(self)
 				"station": Workshops.open_station(self, node)
 				"chest": open_chest()
 			return true
