@@ -4,6 +4,7 @@ extends Node
 signal changed
 
 var items := {}
+var rng := RandomNumberGenerator.new()  ## účinek lektvarů (robot si nastaví seed)
 var gold := 0  ## zlaťáky
 const SLOTS := 24  ## základ míst v inventáři (stack surovin do 99 je jedno místo, vybavení po kusech)
 const STRENGTH_SLOT := 2  ## +1 místo za každé 2 body Síly (docs: Vlastnosti, Síla)
@@ -95,7 +96,7 @@ func use(id: String, target: Combatant) -> PackedStringArray:
 		return PackedStringArray([tr("ITEM_FULL")])
 	if not ItemData.usable(id) or not remove(id):
 		return PackedStringArray()
-	return ItemData.apply(id, target, RandomNumberGenerator.new())
+	return ItemData.apply(id, target, rng)
 
 
 func reset() -> void:

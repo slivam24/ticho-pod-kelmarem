@@ -10,7 +10,7 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 **Spánek a tábořiště v rest.gd (18. 12. 2026)**
 - Uživatel: oddělit z main.gd i spánek a tábořiště. scripts/rest.gd: noc v posteli, přespání ve stanu, ranní zprávy (sen, náznaky úkolů). Meditace zůstala v main.gd (zadání ji nezmínilo).
-- Robot kapitoly 1 není mezi běhy stejný (48, 58, 63 a 69 soubojů), i když má pevný seed boje, těžby a skupin: část náhody (asi ranní události nebo kořist) běží bez seedu. Porovnání před a po změně proto dělají roboti kapitoly 2.
+- Robot kapitoly 1 nebyl mezi běhy stejný (48, 58, 63 a 69 soubojů). Příčina: bez seedu běželo opotřebení zbroje (Gear.rng) a účinek lektvarů (Inventory.use si pokaždé vyrobil nový generátor). Lektvary mají teď stálý Inventory.rng a robot nastavuje seed i Gear a Inventory; dva běhy pak dopadnou stejně (74 soubojů, 55 zl). Roboti kapitoly 2 se nezměnili.
 
 **Ovládání a menu v controls.gd (18. 12. 2026)**
 - Uživatel: oddělit z main.gd i ovládání a menu. scripts/controls.gd: přiřazení kláves a gamepadu (BINDINGS), vstup na mapě, úvodní menu, pauza, menu se záložkami, rychlé lektvary. V main.gd zůstalo _unhandled_input jako jednořádkové předání, Godot ho volá jen na uzlu.

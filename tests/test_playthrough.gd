@@ -527,7 +527,7 @@ func _initialize() -> void:
 	await process_frame
 	main.battle_ui.delay = 0.0
 	main.mining_ui.delay = 0.0
-	for a in ["Quests", "Reputation", "Day", "Craft"]:
+	for a in ["Quests", "Reputation", "Day", "Craft", "Gear", "Inventory"]:
 		var n = root.get_node(a)
 		if "rng" in n:
 			n.rng.seed = 2 + bot_seed
