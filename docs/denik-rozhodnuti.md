@@ -4,6 +4,11 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Robot: další žílu začne jen s rezervou navíc (19. 12. 2026)**
+- Uživatel: naučit robota odcházet z dolu dřív, aby nekolaboval (po kolapsu má ráno 9 energie a den odpočívá). Příčina kolapsů: krysa ze žíly vezme až 15 energie a přepadení v lese cestou domů další, rezerva 4 na cestu nestačí.
+- Claude: další žílu začne jen s 2 energie navíc (VEIN_MARGIN). Zkoušené: vyšší rezerva HOME_RESERVE 7 a 8 (méně kolapsů, ale robot pak ráno nevyráží a zadluží se) a rezerva navíc 4 (stejně).
+- Výsledek (40 dní): robot s úkoly 141, 115 a 112 zl, +96, +100 a +96 u starosty, vše splněné, bez dluhu (dřív 65, 73 a 108 zl, +85, +84 a +87). Ekonomický robot 139 zl a +100 (dřív 166). Kolapsů skoro stejně (12, 9, 12): méně těžby v jednom dni se vyplatí jinak, kolapsy dál dělá hlavně přepadení cestou.
+
 **Robot: výrobní den bez práce v dílně jde do dolu (19. 12. 2026)**
 - Robot s úkoly na seedu 0 měl po divočácích 197 zl místo 461. Příčina: každý třetí den je výrobní a robot ho netěžil, ani když neměl z čeho vyrábět (dny 48, 60 a 63 skončil v 11 hodin s plnou energií). Dřív mu materiál dodala kořist ze dvou dnů v lese navíc.
 - Uživatel: upravit robota. Claude: když ve výrobní den nic nevyrobí ani neopraví, pokračuje jako v běžný den (les, důl). Zkoušené varianty: jít do dolu po každém výrobním dni (víc kolapsů, dluhy, úkoly nesplněné) a nepočítat opravy (horší).
