@@ -79,7 +79,7 @@ func _initialize() -> void:
 	main._on_player_moved(main.player.cell)
 	await settle()
 	check(day.intro == 3, "u postele: další zastávka jídelna")
-	main.eat()
+	main.Inn.eat(main)
 	await settle()
 	check(day.intro == 4 and day.ate, "snídaně posune úvod ke Grimovi")
 	main.load_map("res://scenes/maps/prison.tscn", Vector2i(31, 6))

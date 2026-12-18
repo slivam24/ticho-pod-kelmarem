@@ -399,7 +399,7 @@ func _initialize() -> void:
 	for id in ["q_d1", "q_d2", "q_d3"]:
 		q.state.erase(id)
 	rep.mayor = m_rep
-	check(main.RUMORS == 6 and tr("RUMOR_%d" % main.RUMORS) != "RUMOR_%d" % main.RUMORS, "drby v hostinci mají texty")
+	check(main.Inn.RUMORS == 6 and tr("RUMOR_%d" % main.Inn.RUMORS) != "RUMOR_%d" % main.Inn.RUMORS, "drby v hostinci mají texty")
 	await frames()
 	if main.dialog.visible:
 		read_dialog()
@@ -551,7 +551,7 @@ func _initialize() -> void:
 	# Civilní důl s těžebním právem (K2-M5, dalsi-plany 9.14)
 	rep.mayor = 0
 	village.permit = false
-	check(not await main._mine_entry(), "bez povolení do dolu nesmí")
+	check(not await main.Mine.entry(main), "bez povolení do dolu nesmí")
 	village.permit = true
 	rep.mayor = -1
 	check(not village.has_permit(), "se zápornou reputací povolení neplatí")
@@ -562,13 +562,13 @@ func _initialize() -> void:
 	inv.gold = 100
 	main.player.busy = false
 	answer_later.call_deferred(1)
-	var entered: bool = await main._mine_entry()
+	var entered: bool = await main.Mine.entry(main)
 	check(seen.size() == 3 and seen[0].begins_with("Zaplatit"), "volby u vstupu: " + str(seen))
 	check(entered and village.mine_mode == "tithe" and village.mine_day == day.day and inv.gold == 100, "odvod: vstup bez peněz")
 	check(not main.player.busy, "po volbě se hráč může hýbat")
 	village.mine_day = 0
 	answer_later.call_deferred(1)
-	await main._mine_entry()
+	await main.Mine.entry(main)
 	check(seen[0].begins_with("Odvést"), "poslední volba je první: " + str(seen))
 	var fee: int = 100 - inv.gold
 	check(village.mine_mode == "pay" and fee > 0, "zaplaceno %d zl" % fee)
@@ -584,7 +584,7 @@ func _initialize() -> void:
 	village.mine_day = 0
 	inv.gold = 100
 	answer_later.call_deferred(0)
-	await main._mine_entry()
+	await main.Mine.entry(main)
 	check(100 - inv.gold > fee, "na úrovni 7 je poplatek vyšší: %d > %d" % [100 - inv.gold, fee])
 	hero.mining_xp = xp0
 	check(main._region("res://scenes/maps/dul_3.tscn") == "dul" and not village.in_mine("res://scenes/maps/les.tscn"), "oblasti dolu jsou jeden kraj")
@@ -592,7 +592,7 @@ func _initialize() -> void:
 	village.tithe_ore = 9
 	inv.remove("ore", inv.count("ore"))
 	inv.add("ore", 9, true)
-	main._mine_exit()
+	main.Mine.exit(main)
 	check(inv.count("ore") == 9 - floori(9 * 0.5 * 0.9), "při odchodu odvod: zbylo %d rudy" % inv.count("ore"))
 	main.load_map(village.MINE, Vector2i(23, 22), false)
 	await frames()
@@ -600,7 +600,7 @@ func _initialize() -> void:
 	# Kolaps v dole: ráno se platí znovu (před těžbou se zeptá správce, odchod = netěží)
 	village.mine_day = day.day - 1
 	answer_later.call_deferred(2)
-	await main.start_mining(main.map.get_children().filter(func(n): return n is Vein)[0])
+	await main.Mine.mine_vein(main, main.map.get_children().filter(func(n): return n is Vein)[0])
 	check(seen.size() == 3 and not main.mining_ui.visible and not main.player.busy, "po kolapsu v dole se před těžbou platí znovu")
 	# Drak v dole: svítí a ukáže bohaté žíly; u vstupu stojí správce
 	check(main.map.get_node_or_null("Steward") != null and main.torch.enabled, "v dole je správce a je tma (pochodeň)")
@@ -620,7 +620,7 @@ func _initialize() -> void:
 	main.group_rng.seed = 3
 	for i in 400:
 		inv.remove("garnet", inv.count("garnet"))
-		if main._mine_finds().contains("Granát"):
+		if main.Mine.finds(main).contains("Granát"):
 			finds += 1
 	check(finds > 0 and finds < 30, "granát je vzácný: %d ze 400" % finds)
 	main.load_map("res://scenes/maps/les.tscn", Vector2i(38, 12), false)

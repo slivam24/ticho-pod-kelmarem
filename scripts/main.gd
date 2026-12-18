@@ -4,6 +4,8 @@ extends Node2D
 const Help = preload("res://scripts/help.gd")
 const SaveGame = preload("res://scripts/save.gd")
 const Workshops = preload("res://scripts/workshops.gd")
+const Mine = preload("res://scripts/mine.gd")
+const Inn = preload("res://scripts/inn.gd")
 const TILE := 16
 const QUARTERS := "res://scenes/maps/ubikace.tscn"
 const YARD := "res://scenes/maps/prison.tscn"
@@ -55,10 +57,6 @@ const ZONES := {"les": 0.0001, "dul": 0.00006}  ## nebezpečné zóny: přírůs
 const REGION_HOURS := 60
 var last_outcome := ""  ## výsledek posledního boje (přepadení: po útěku napětí klesne na polovinu)
 const TORCH_RADIUS := 72  ## kruh světla kolem hrdiny v tmavé oblasti (px)
-## Sběrné houby podle oblasti (docs: další plány 4.1).
-const RUMORS := 6  ## drby v hostinci RUMOR_1 až RUMOR_6
-const MUSHROOMS := {1: {"cave_bolete": 4}, 2: {"cave_bolete": 3, "glowcap": 2}, 3: {"glowcap": 4}}
-const PICKUP := preload("res://scenes/pickup.tscn")
 const DRAGON_LIGHT := 30  ## drak v dole zvětší kruh světla jako svítivka (K2-M4/M5, rozhodl uživatel: drak svítí v dole)
 const GLOW_LIGHT := 30  ## o kolik px svítivka zvětší kruh světla (docs: další plány 4.3)
 const TRAP_DAMAGE := 15  ## o kolik životů méně má Krysí matka po pasti (alternativa úkolu 5)
@@ -268,7 +266,7 @@ func load_map(path: String, cell: Vector2i, report := true) -> void:
 		map.queue_free()
 	map = load(path).instantiate()
 	if map is MineArea:
-		spawn_mushrooms(map)
+		Mine.spawn_mushrooms(self, map)
 		for node in map.get_children():
 			if node is Enemy and not node.quest_id:
 				if Day.day == 1 and Day.intro != 0:  # intro 0 = testy a hra bez úvodu
@@ -299,7 +297,7 @@ func load_map(path: String, cell: Vector2i, report := true) -> void:
 	player.deco = map.get_node_or_null("Deco")
 	player.place(cell)
 	if map is MineArea:
-		scatter_rats(cell)
+		Mine.scatter_rats(self, cell)
 	_dragon_sees()
 	var r := ground.get_used_rect()
 	# Mapa menší než obrazovka (interiér) je vystředěná: meze kamery se rozšíří na velikost obrazovky.
@@ -322,104 +320,6 @@ func load_map(path: String, cell: Vector2i, report := true) -> void:
 			intro.on_mine_entered()
 		if map.scene_file_path.get_file() == "prison.tscn" and Day.intro >= Day.INTRO_DONE:
 			field_event.call_deferred("yard")
-
-
-const RAT_SPACING := 5  ## skupiny krys stojí aspoň tolik dlaždic od sebe
-const RAT_FROM_ENTRY := 7  ## a aspoň tolik od hrdiny a od přechodů
-
-## Sběrné houby (docs: další plány 4.1, upřesnil uživatel 7. 12. 2026): dekorativní houby nejsou, sběrné rostou
-## na volné podlaze, každý den jinde (los podle dne a mapy). Sebraná houba se objeví až další den. Neblokují cestu.
-func spawn_mushrooms(area_map: MineArea) -> void:
-	var ground: TileMapLayer = area_map.get_node_or_null("Ground")
-	var deco: TileMapLayer = area_map.get_node_or_null("Deco")
-	if ground == null or deco == null:
-		return
-	for c in deco.get_used_cells():
-		var d := deco.get_cell_tile_data(c)
-		if d != null and d.get_custom_data("name") == "mushrooms":
-			deco.erase_cell(c)
-	var want: Dictionary = MUSHROOMS.get(area_map.area, {})
-	var taken := {}
-	for node in area_map.get_children():
-		if node is Node2D and not node is TileMapLayer:
-			taken[Vector2i(node.position / TILE)] = true
-	var free := []
-	for c in ground.get_used_cells():
-		var g := ground.get_cell_tile_data(c)
-		if not taken.has(c) and g != null and not g.get_custom_data("solid") and deco.get_cell_tile_data(c) == null:
-			free.append(c)
-	var rng := RandomNumberGenerator.new()
-	rng.seed = hash("%s:%d" % [area_map.scene_file_path, Day.day])
-	_shuffle(free, rng)
-	var k := 0
-	for item in want:
-		for n in want[item]:
-			if k >= free.size():
-				return
-			var key := mushroom_key(area_map, "Mushroom%d" % k)
-			if not key in Day.picked:
-				var p: Pickup = PICKUP.instantiate()
-				p.item = item
-				p.blocks = false
-				p.name = "Mushroom%d" % k
-				p.position = Vector2(free[k] * TILE)
-				area_map.add_child(p)
-			k += 1
-
-
-func mushroom_key(area_map: Node, node_name: String) -> String:
-	return "%s:%s" % [area_map.scene_file_path, node_name]
-
-
-func _shuffle(a: Array, rng: RandomNumberGenerator) -> void:
-	for i in range(a.size() - 1, 0, -1):
-		var j := rng.randi_range(0, i)
-		var t = a[i]
-		a[i] = a[j]
-		a[j] = t
-
-
-## Skupiny krys stojí při každém vstupu jinde (rozhodl uživatel 6. 12. 2026): na místě dosažitelném od vstupu,
-## uprostřed prostoru (všech 8 sousedů volných, dá se obejít), ne u ložiska ani jiné věci, dál od vstupu i od sebe.
-## Když vhodné místo není, skupina zůstane na výchozím místě z mapy.
-func scatter_rats(entry: Vector2i) -> void:
-	var rats: Array = map.get_children().filter(func(n): return n is Enemy and not n.quest_id)
-	if rats.is_empty():
-		return
-	var blocked := {}
-	var exits: Array[Vector2i] = [entry]
-	for n in map.get_children():
-		if n.is_in_group("blocker") and not n in rats:
-			blocked[n.cell()] = true
-		if n is Warp:
-			exits.append(n.cell())
-	var free := func(c: Vector2i) -> bool:
-		return not player.solid_at(c) and not blocked.has(c)
-	var reach := {entry: true}
-	var todo: Array[Vector2i] = [entry]
-	while not todo.is_empty():
-		var c: Vector2i = todo.pop_front()
-		for d in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
-			if not reach.has(c + d) and free.call(c + d):
-				reach[c + d] = true
-				todo.append(c + d)
-	var dist := func(a: Vector2i, b: Vector2i) -> int: return absi(a.x - b.x) + absi(a.y - b.y)
-	var spots: Array[Vector2i] = []
-	for c in reach:
-		var open := true
-		for dx in [-1, 0, 1]:
-			for dy in [-1, 0, 1]:
-				open = open and free.call(c + Vector2i(dx, dy))
-		if open and exits.all(func(e): return dist.call(e, c) >= RAT_FROM_ENTRY):
-			spots.append(c)
-	var placed: Array[Vector2i] = []
-	for r in rats:
-		var ok := spots.filter(func(s): return placed.all(func(p): return dist.call(p, s) >= RAT_SPACING))
-		if ok.is_empty():
-			continue
-		var c: Vector2i = ok[group_rng.randi_range(0, ok.size() - 1)]
-		r.position = Vector2(c * TILE)
-		placed.append(c)
 
 
 func apply_light() -> void:
@@ -497,10 +397,10 @@ func _on_player_moved(cell: Vector2i) -> void:
 			Sound.sfx("locked")
 			return
 		if node is Warp and node.cell() == cell:
-			if Village.chapter == 2 and Village.in_mine(node.target_map) and not Village.in_mine(map.scene_file_path) and not await _mine_entry():
+			if Village.chapter == 2 and Village.in_mine(node.target_map) and not Village.in_mine(map.scene_file_path) and not await Mine.entry(self):
 				return
 			if Village.chapter == 2 and Village.in_mine(map.scene_file_path) and not Village.in_mine(node.target_map):
-				_mine_exit()
+				Mine.exit(self)
 			_region_change(node.target_map)
 			if Reputation.inmates >= Reputation.FRIEND_HUNGER and Day.can_eat() and not map is MineArea and node.target_map.ends_with("mine.tscn") and hunger_warned != Day.day:
 				hunger_warned = Day.day  # Jirka upozorní jednou za den, hráč se může vrátit do jídelny
@@ -561,66 +461,6 @@ func ambush(place: String) -> void:
 
 
 ## Přechod mezi částmi mapy (vesnice, les) stojí hodinu a mimo vesnici i energii (rozhodl uživatel 10. 12. 2026).
-## Vstup do civilního dolu: povolení, pak volba zaplatit nebo odvést (jednou za den, poslední volba je první).
-func _mine_entry() -> bool:
-	if not Village.has_permit():
-		hud.show_message(tr("MINE_NO_PERMIT"))
-		Sound.sfx("locked")
-		return false
-	if Village.mine_day == Day.day:
-		return true
-	var best := Village.MINE  # poplatek podle nejhlubší oblasti, kam hrdinu pustí
-	for p in Village.MINE_LEVELS:
-		if Hero.mining_level() >= Village.MINE_LEVELS[p]:
-			best = p
-	var scene: Node = load(best).instantiate()
-	var veins := scene.get_children().filter(func(n): return n is Vein).size()
-	var fee := Village.mine_fee(veins, scene.ore_yield)
-	scene.free()
-	var opts := [["pay", tr("MINE_PAY") % fee], ["tithe", tr("MINE_TITHE") % roundi(Village.TITHE_SHARE * Village.mine_discount() * 100)]]
-	if Village.mine_mode == "tithe":
-		opts.reverse()
-	var labels := PackedStringArray(opts.map(func(o): return o[1]))
-	labels.append("MINE_LEAVE")
-	player.busy = true
-	dialog.portrait = null
-	dialog.start("NPC_STEWARD", PackedStringArray([tr("MINE_ASK") % fee]), labels)
-	var i: int = await dialog.chosen
-	player.busy = false  # volba bez dalšího dialogu hráče sama neuvolní
-	if i < 0 or i >= opts.size():
-		return false
-	if opts[i][0] == "pay":
-		if Inventory.gold < fee:
-			hud.show_message(tr("INN_NO_GOLD") % fee)
-			return false
-		Inventory.gold -= fee
-		Inventory.changed.emit()
-		Sound.sfx("coin")
-	Village.mine_mode = opts[i][0]
-	Village.mine_day = Day.day
-	Village.tithe_ore = 0
-	return true
-
-
-## Odchod z civilního dolu: v režimu odvodu se odevzdá polovina vytěžené rudy.
-func _mine_exit() -> void:
-	var due := mini(Village.tithe_due(), Inventory.count("ore"))
-	Village.tithe_ore = 0
-	if due > 0:
-		Inventory.remove("ore", due)
-		hud.show_message(tr("MINE_TITHE_TAKEN") % due)
-
-
-## Vzácné nálezy v civilním dole (bez odvodu): úlomky kamene, drahý kámen, krystal.
-func _mine_finds() -> String:
-	var out := ""
-	for id in Village.FINDS:
-		if group_rng.randf() < Village.FINDS[id]:
-			Inventory.add(id, 1, true)
-			out += "  " + tr("PICKUP_FOUND") % tr(ItemData.ITEMS[id].name)
-	return out
-
-
 ## Kraj mapy: oblasti dolu (dul_2, dul_3) patří k dolu.
 func _region(path: String) -> String:
 	return path.get_file().get_basename().get_slice("_", 0)
@@ -839,22 +679,6 @@ func meditate() -> void:
 		player.busy = false
 
 
-const MEAL_PRICE := 3  ## jídlo v hostinci (rozhodl Claude, zatím)
-
-
-func eat() -> void:
-	if Village.chapter == 2 and Day.can_eat():  # jídlo v hostinci se platí
-		if Inventory.gold < MEAL_PRICE:
-			hud.show_message(tr("INN_NO_GOLD") % MEAL_PRICE)
-			return
-		Inventory.gold -= MEAL_PRICE
-		Inventory.changed.emit()
-	var lines := Day.eat()
-	hud.show_message("\n".join(lines) if lines else tr("DAY_NO_FOOD"))
-	if lines:
-		intro.on_ate()
-
-
 ## Jedno menu se záložkami Batoh (I), Postava (Tab), Schopnosti a Úkoly; Q / E přepíná (MenuTabs).
 ## Tlačítko "Rozdělit body" na Postavě přejde na výběr vlastností a pak se vrátí.
 func open_menu(tab: int) -> void:
@@ -896,12 +720,12 @@ func _interact_at(cell: Vector2i) -> bool:
 			Inventory.add(node.item, 1, true)
 			Quests.report(node.event)
 			if node.name.begins_with("Mushroom"):
-				Day.picked.append(mushroom_key(map, node.name))
+				Day.picked.append(Mine.mushroom_key(map, node.name))
 			node.queue_free()
 			hud.show_message(tr("PICKUP_FOUND") % tr(ItemData.ITEMS[node.item].name))
 			return true
 		if node is Vein and node.cell() == cell:
-			start_mining(node)
+			Mine.mine_vein(self, node)
 			return true
 		if node is ShamanSpot and node.cell() == cell:
 			use_spot(node)
@@ -909,7 +733,7 @@ func _interact_at(cell: Vector2i) -> bool:
 		if node is Spot and node.covers(cell):
 			match node.action:
 				"bed": sleep_in_bed()
-				"food": eat()
+				"food": Inn.eat(self)
 				"meditate": meditate()
 				"station": Workshops.open_station(self, node)
 				"chest": open_chest()
@@ -1070,7 +894,7 @@ func talk_to(npc: Npc) -> void:
 			await _recap(npc)
 			return
 		if npc.speaker == "NPC_STRNAD":  # drby v hostinci: každý den jiný (uživatel 11. 12. 2026)
-			dialog.start(npc.speaker, PackedStringArray(["STRNAD_1", "RUMOR_%d" % (Day.day % RUMORS + 1)]))
+			dialog.start(npc.speaker, PackedStringArray(["STRNAD_1", "RUMOR_%d" % (Day.day % Inn.RUMORS + 1)]))
 			return
 		dialog.start(npc.speaker, npc.lines if npc.staff_lines.is_empty() else PackedStringArray([npc.staff_lines[0 if Reputation.staff < 0 else (1 if Reputation.staff < 30 else 2)]]))
 		return
@@ -1140,57 +964,6 @@ func _recap(npc: Npc) -> void:
 	var i: int = await dialog.chosen
 	var answers := [["INTRO_A1_1", "INTRO_A1_2", "INTRO_A1_3"], ["INTRO_A2_1", "INTRO_A2_2", "INTRO_A2_3"], ["RECAP_A3"], ["RECAP_BYE"]]
 	dialog.start(npc.speaker, intro.pages(answers[i]))
-
-
-## Těžba žíly: 1 energie, minihra, ruda do inventáře, případně krysa (docs: Těžba).
-func start_mining(vein: Vein) -> void:
-	if Village.chapter == 2 and Village.in_mine(map.scene_file_path) and Village.mine_day != Day.day and not await _mine_entry():
-		return  # po kolapsu v dole se ráno platí znovu
-	var extra := 1 if Day.pickaxe_hidden else 0  # rival schoval krumpáč: první úder navíc stojí energii
-	if Hero.c.energy < 1 + extra:
-		hud.show_message(tr("MINE_NO_ENERGY"))
-		return
-	player.busy = true
-	Hero.c.energy -= extra
-	Day.pickaxe_hidden = false
-	var game: Mining
-	if map is MineArea:
-		game = Help.mining_for_hero(fixed_rng, Vector2i(map.resist_min, map.resist_max))
-		game.ore_yield = map.ore_yield + (maxi(1, map.ore_yield / 3) if vein.rich else 0)  # bohatá žíla: třetina navíc, aspoň 1
-		game.rat_base = map.rat_base
-	else:
-		game = Help.mining_for_hero(fixed_rng)
-	game.cross_time *= 1.0 + Mining.DEX_SLOW * maxi(0, Hero.mod("obr"))
-	game.hero = Hero.c
-	vein.disguised = false  # při těžbě se pozná, jestli je bohatá
-	mining_ui.start(game)
-	await mining_ui.finished
-	if game.broken():
-		Gear.wear_mine()
-		vein.queue_free()  # ložiska se obnoví při dalším vstupu do oblasti
-	Day.work(game.results.size())  # každý úder 1 energie (mining.gd na Day sahat nesmí, testy ho kompilují bez autoloadů)
-	var ore := game.ore()
-	var msg := tr("MINE_ORE") % ore
-	if ore > 0:
-		Inventory.add("ore", ore, true)
-		Quests.report("mine_ore", ore)
-		if Village.in_mine(map.scene_file_path) and Village.mine_mode == "tithe":
-			Village.tithe_ore += ore
-		if Hero.add_mining_xp(ore) > 0:
-			msg += "  " + tr("MINE_LEVEL") % Hero.mining_level()
-	if game.broken() and Village.in_mine(map.scene_file_path):
-		msg += _mine_finds()
-	if (Day.day > 1 or Day.intro == 0) and game.rat_appears():
-		hud.show_message(tr("MINE_RAT"))
-		var group := _roll_group()
-		await start_battle(group[0], null, group.slice(1))
-	elif Hero.c.energy <= 0:
-		collapse()
-	else:
-		hud.show_message(msg)
-		if map is MineArea and Village.chapter == 1:  # události z dolů jsou z vězení
-			await field_event("mine")
-	player.busy = false
 
 
 ## Skupina nepřátel z tabulky aktuální oblasti. Do Blesku (Š2) nejvýš 1 nepřítel.
