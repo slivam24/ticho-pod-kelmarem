@@ -83,7 +83,7 @@ func _initialize() -> void:
 	await settle()
 	check(day.intro == 4 and day.ate, "snídaně posune úvod ke Grimovi")
 	main.load_map("res://scenes/maps/prison.tscn", Vector2i(31, 6))
-	main.talk_to(main.map.get_node("Merchant"))
+	main.Talk.talk_to(main, main.map.get_node("Merchant"))
 	await settle()
 	check(day.intro == 5 and main.shop_ui.visible, "Grim promluví a pak otevře obchod")
 	main.shop_ui.hide()
@@ -120,7 +120,7 @@ func _initialize() -> void:
 	# Valek zopakuje odpovědi z úvodu
 	main.load_map("res://scenes/maps/kancelar.tscn", Vector2i(5, 3))
 	await process_frame
-	main.talk_to(main.map.get_node("Valek"))
+	main.Talk.talk_to(main, main.map.get_node("Valek"))
 	await process_frame
 	check(main.dialog.visible, "Valek mluví")
 	main.dialog.chosen.emit(1)

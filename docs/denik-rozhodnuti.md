@@ -8,6 +8,9 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Chyba: čapka z úkolu šla opravit za zlaťáky u Lubora (pak byla celá a u stolu ji opravit nešlo), prodat nebo rozebrat, a na vysoké úrovni ji oprava pod 55 % opravila celou bez splnění. Úkol pak nešel dokončit.
 - Uživatel: během V3 čapku Lubor za peníze neopraví (hráč pochopí, že ji má opravit sám). Claude: když hráč nemá rozbitou čapku, Lubor mu při rozhovoru o úkolu dá novou i s hadrem (pojistka pro prodej, rozebrání a vysokou úroveň).
 
+**Rozhovory v talk.gd (18. 12. 2026)**
+- Uživatel: oddělit z main.gd i rozhovory s postavami. scripts/talk.gd: rozhovor s postavou (úkoly a volby, zakázky, obchod a černý trh, ocasy, propuštění), starosta, předák a Jirkův steak. Konstanty propuštění (RELEASE_INT, RELEASE_MDR, GATE_INSIDE) zůstaly v main.gd, testy je čtou odtud. Rozhovor s Valkem u podložky zůstal u šamanských věcí v main.gd.
+
 **Doly v mine.gd, jídlo v inn.gd (18. 12. 2026)**
 - Uživatel: oddělit z main.gd i hostinec a důl. scripts/mine.gd: sběrné houby, rozmístění krys, těžba žíly, civilní důl (vstup, odchod s odvodem, nálezy). scripts/inn.gd: jídlo (jídelna i placené jídlo v hostinci) a počet drbů. Statické funkce s parametrem main jako save.gd a workshops.gd.
 

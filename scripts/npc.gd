@@ -120,7 +120,7 @@ func _process(delta: float) -> void:
 
 
 ## Má pro hrdinu něco důležitého? Nový úkol, splněný úkol k odevzdání, zakázku nebo rozhovor do úkolu.
-## Úkol vybírá stejně jako main.talk_to.
+## Úkol vybírá stejně jako Talk.talk_to (talk.gd).
 func has_news() -> bool:
 	if not visible:
 		return false

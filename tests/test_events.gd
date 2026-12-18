@@ -108,7 +108,7 @@ func _initialize() -> void:
 	rep.inmates = 20
 	inv.gold = 4
 	day.ate = false
-	main.offer_steak()
+	main.Talk.offer_steak(main)
 	read_dialog()
 	check(main.dialog.visible and main.dialog.choice_box.get_child_count() == 2, "Jirka nabídne steak")
 	main.dialog.choose(0)
@@ -119,13 +119,13 @@ func _initialize() -> void:
 	check(inv.gold == 0 and day.ate, "steak koupen za 4 a hrdina se najedl")
 	day.ate = false
 	rep.inmates = 19
-	main.offer_steak()
+	main.Talk.offer_steak(main)
 	check(not main.dialog.visible, "pod +20 nic")
 	rep.inmates = 20
-	main.offer_steak()
+	main.Talk.offer_steak(main)
 	check(not main.dialog.visible, "bez zlaťáků nic")
 	rep.inmates = 40
-	main.offer_steak()
+	main.Talk.offer_steak(main)
 	read_dialog()
 	check(main.dialog.visible, "od +40 zdarma i bez zlaťáků")
 	main.dialog.choose(0)

@@ -194,7 +194,7 @@ func _initialize() -> void:
 	# Kovář prodá truhlářskou sadu (lekce už je), pak mluví normálně
 	village.kits.erase("carpentry")
 	inv.gold = 40
-	main.talk_to(main.map.get_node("Kovar"))
+	main.Talk.talk_to(main, main.map.get_node("Kovar"))
 	await frames(1)
 	read_dialog()
 	check(choices().size() == 2 and choices()[0] == "Truhlářská sada (30 zl)", "kovář nabízí sadu " + str(choices()))
