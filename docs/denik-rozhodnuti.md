@@ -4,6 +4,11 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Finále kapitoly 2: odhalení a útěk z vesnice (19. 12. 2026)**
+- Uživatel: starostu odhalíme, pak mu přijde podpora a hrdina, kněžka, kamarád a předák musí utéct z vesnice a vzít s sebou spoustu místních, aby je zachránili. Kamarád je **Dorgan** (uživatel). Předák je Valek.
+- Claude navrhl průběh ve čtyřech částech (roadmapa K2-M7): opál a kletba, palisáda a talismany, odhalení u přístroje, evakuace a útěk starou štolou pod Kelmarem. Útěk štolou (stará štola v civilním dole se podle plánu otevírá ve finále, Dorgan byl štajgr) a práh reputace 30 u skupiny, aby se vesničan přidal (pět skupin se tak na konci vyplatí), rozhodl Claude, uživatel na ně neodpověděl, lze změnit.
+- Mění rozhodnutí z 9.13: bestie se nevyžene se starostou, vesnice padne a utíkají hrdinové.
+
 **Robot kapitoly 2: prsteny špatné kvality nenosí (19. 12. 2026)**
 - Seed 8 se statkem skončil na 94 zl (bez statku 326). Příčina nebyl statek: robot nosil pět prstenů Odolnosti, tři Zmetky (−1) a dvě Špatné (0), dohromady Odolnost −3, a nové nevyráběl, protože počítal jen kusy. Kvalitu u robota určuje náhoda, statek jen posunul hody.
 - Uživatel: opravit robota. Prsten kvality 1 a 2 robot nenosí, nepočítá do svých pěti, neopravuje a obchod ho vykoupí (BAD_Q).

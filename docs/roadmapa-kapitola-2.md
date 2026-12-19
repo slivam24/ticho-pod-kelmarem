@@ -79,6 +79,12 @@ Bylinkářka a Alchymie (7.4), kameník a jádra (7.8), krejčí a koželuh, kos
 
 Dorganův případ (9.8, začíná při 30 u starosty, dává starostovi +20 až +30), prokleté kameny a kletba (9.12), palisáda a Temný lovec (9.13), goblini a Mor-Gazh (9.14), odhalení starosty (9.11).
 - **Rozhodnuto (uživatel 10. 12. 2026):** finále je odhalení a útěk starosty, bojuje se s jeho strážci. Kletba podle 9.12 (−2 max energie, Moudrost −1, ráno −1 energie), sejme ji kněžka. Strnad je v Dorganově případu nevinný obětní viník, hráč to zjistí po finále. 100 u starosty je podmínka finále, propuštění až po něm.
+- **Změna finále (uživatel 19. 12. 2026):** starostu hrdina odhalí, ale starostovi pak přijde podpora a vesnici neudrží. Hrdina, kněžka Vlasta, kamarád **Dorgan** a předák **Valek** musí utéct a vezmou s sebou co nejvíc místních, aby je zachránili. Starosta s Temným lovcem nejsou vyhnáni, vesnice padne (nahrazuje „vyžene bestii se starostou“ z 9.13).
+- **Návrh průběhu (Claude 19. 12. 2026, schválený uživatelem; útěk štolou a práh 30 rozhodl Claude, lze změnit):**
+  1. **Opál, skrytý důl a kletba (9.12):** starostova zakázka na sošku z Temného opálu, skrytý důl goblinů (jen jméno Mor-Gazh), soška v Kamenictví, kletba po nasazení, kněžka ji očistí, vysvětlí přízeň a naučí Požehnání kamene.
+  2. **Palisáda a Temný lovec (9.13):** brána se večer zavírá, šelma v prstenci kolem vesnice, smrt znamená probuzení u kněžky. Úkol kněžky: 6 posvátných talismanů do palisády.
+  3. **Odhalení:** po 100 u starosty skončí zkušební doba, drak ve vizi ukáže přístroj v zakázané části lesa, hrdina tam najde starostu s goblinami, odhalí ho a porazí jeho stráže. Starosta uteče a vrátí se s vojskem Hlubinné říše (goblini Mor-Gazha, posedlá zvířata, Temný lovec). Valek poprvé přijde osobně, Dorgan se vrátí do vesnice.
+  4. **Evakuace a útěk:** kněžka drží kruh, talismany koupí čas do rána. Hrdina obchází vesničany, přidá se ten, u jehož skupiny má reputaci aspoň 30 (Bořek a Hynek výrobci, Strnad a Eliška obchodníci, Klas zemědělci, Liduše a Kubát podle skupiny). Útěk vede starou zavalenou štolou v civilním dole (Dorgan a Kubát ji znají) pod Kelmarem na druhou stranu hory, v dole hrdina kryje ústup proti goblinům (nejsilnější Mor-Gazh). Na druhé straně Strnad zjistí, že ho starosta obvinil křivě. Kapitola 3 začne jako odboj uprchlíků.
 
 ## K2-M8 Ladění a vydání
 
