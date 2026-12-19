@@ -4,6 +4,12 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Robot: usně na úkol kupuje, na kamenictví prodá rudu (19. 12. 2026)**
+- Příčiny nesplněných úkolů: Zástěry (seed 1) chtějí 3 usně, robot je dělal jen z krysích kožek a z bojů teď utíká; Země, Brus a Zkouška stínu (seed 0) čekají na kamenictví (lekce 10, sada 30, kámen 6 zl), na které robot ráno ve výrobní den před prodejem rudy nikdy neměl.
+- Uživatel: udělat obě úpravy. Claude: chybějící usně na úkol koupí u Elišky (s rezervou 20 zl); když na kamenictví chybí jen peníze za rudu, nejdřív ji prodá. Rezerva po zaplacení kamenictví 15 zl místo 5: s 5 zl robot utratil vše, bez jídla vstával s 8 energie a týdny netěžil.
+- Opravená chyba robota: bez peněz na jídlo jde do dolu s 8 energie, ale rezerva navíc u žíly (10) mu nedovolila těžit, takže každý den došel do dolu a vrátil se prázdný (seed 4, dluh 178). Rezervu navíc teď drží jen s penězi na jídlo.
+- Výsledek (40 dní, seedy 1 až 5): vše splněné, bez dluhu, 49 až 295 zl, starosta +77 až +93. Seed 0 je chudý celou hru (dluh od dne 33) a kamenictví nestihne: Brus, Země a Zkouška stínu zůstanou. Ekonomický robot 257 zl, +90.
+
 **Robot: s málem energie z přepadení uteče (19. 12. 2026)**
 - Uživatel: naučit robota vyhýbat se přepadení v lese cestou domů. Napětí roste krokem v lese i v dole celý den a vynuluje ho jen boj nebo spánek, takže večer cestou domů přepadení přijde skoro jistě a boj dobere energii (kolaps).
 - Claude: s energií pod 10 robot z přepadení uteče (útěk energii nebere, po útěku napětí klesne na půl). Neutíká ze zkoušek a úkolových bojů (jen nestvůry z tabulek přepadení) ani od kořisti, která chybí na úkol. Útěky počítá souhrn robota.

@@ -23,7 +23,7 @@ const HOME_RESERVE := 4  ## energie na cestu z dolu domů (kroky v lese a rezerv
 const MINE_ENERGY := 12  ## s menší energií ráno do dolu nejde (cesta tam a zpět 4 až 6, žíla asi 5), den odpočívá
 const LEAVE_AT := 1080  ## v 18:00 robot končí s těžbou a jde domů
 const VEIN_ENERGY := 4  ## žíla v civilním dole stojí 2 až 4 energie, robot ji nezačne, když by mu pak nezbylo na cestu
-const VEIN_MARGIN := 2  ## další žílu začne jen s rezervou navíc: krysa ze žíly a přepadení cestou berou energii (4 už je moc, robot pak málo těží)
+const VEIN_MARGIN := 2  ## další žílu začne jen s rezervou navíc: krysa ze žíly a přepadení cestou berou energii (4 už je moc, robot pak málo těží; bez peněz na jídlo ji nedrží, jinak by s ranní energií 8 nevytěžil nic)
 const PHASES := ["start", "dul", "oblast2", "oblast3"]
 
 var links := {}  ## mapa -> cílové mapy jejích přechodů
@@ -130,6 +130,12 @@ func shop(ui) -> void:
 		while inv().count("wood") < 2 * quest_needs().get("plank", 0) and inv().gold >= Shop.buy_price("wood") + GOLD_KEEP:
 			var g0: int = inv().gold
 			ui.buy("wood")
+			if inv().gold == g0:
+				break
+	if ui.speaker != "NPC_STONEMASON":  # usně na úkol (Zástěry): z kožek jich je málo, když robot z bojů utíká
+		while quest_needs().get("tanned_leather", 0) > 0 and inv().gold >= Shop.buy_price("tanned_leather") + GOLD_KEEP:
+			var g0: int = inv().gold
+			ui.buy("tanned_leather")
 			if inv().gold == g0:
 				break
 	if craft_today():
@@ -406,7 +412,7 @@ func civil_mine() -> void:
 		if day().day != today:
 			stats.collapses += 1
 			return
-		if hero().c.energy < HOME_RESERVE + VEIN_ENERGY + VEIN_MARGIN or day().clock >= LEAVE_AT or hero().c.hp < hero().c.max_hp * 0.4:
+		if hero().c.energy < HOME_RESERVE + VEIN_ENERGY + (VEIN_MARGIN if inv().gold >= 3 else 0) or day().clock >= LEAVE_AT or hero().c.hp < hero().c.max_hp * 0.4:
 			break
 		var veins: Array = main.map.get_children().filter(func(n): return n is Vein and not n.is_queued_for_deletion())
 		if veins.is_empty():

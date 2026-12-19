@@ -6,7 +6,7 @@ extends "res://tests/test_playthrough2.gd"
 
 const STONES := 2  ## surový kámen na jeden opracovaný
 const TRIAL_HP := 0.8  ## do zkoušky se Stínem jen skoro zdravý
-const GOLD_RESERVE := 5  ## na jídlo a vstupy do dílen, než robot utratí za kamenictví
+const GOLD_RESERVE := 15  ## na jídlo a vstupy do dílen, než robot utratí za kamenictví
 var mat_mode := "valek"  ## co robot u podložky zvolí: "valek" nebo "meditate"
 
 
@@ -87,7 +87,10 @@ func shaman() -> void:
 		# za kameníkem jen s penězi na lekci, sadu a kámen a s rezervou na jídlo a dílny; jinak nejdřív vydělat
 		var cost: int = (0 if hero().craft_sub.has("stonework") else vil().LESSON_PRICE) + (0 if "stone" in vil().kits else vil().KIT_PRICE) \
 				+ maxi(0, STONES - inv().count("rough_stone")) * Shop.buy_price("rough_stone") + GOLD_RESERVE
-		if (not learned or inv().count("rough_stone") < STONES) and inv().gold >= cost:
+		var ore_value: int = Shop.sellable(inv(), "ore", 3 if needs_brick() else 0) * Shop.sell_price("ore")
+		if (not learned or inv().count("rough_stone") < STONES) and inv().gold < cost and inv().gold + ore_value >= cost:
+			await visit_npc(OBCHOD, "Eliska")  # na kamenictví až s penězi za rudu (ráno by je nikdy neměl)
+		if day().day == today and (not learned or inv().count("rough_stone") < STONES) and inv().gold >= cost:
 			await visit_npc(LES, "Kamenik")
 			if not hero().craft_sub.has("stonework") or not "stone" in vil().kits:
 				await visit_npc(LES, "Kamenik")  # lekce a sada jsou dva rozhovory
