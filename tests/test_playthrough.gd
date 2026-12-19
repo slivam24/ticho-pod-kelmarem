@@ -20,8 +20,8 @@ var rng := RandomNumberGenerator.new()
 var ended := false
 var stats := {"battles": 0, "lost": 0, "collapses": 0, "boss_tries": 0, "crafted": 0, "soups": 0}
 const POINTS := ["mdr", "int", "odl"]  ## body za úrovně střídavě (uživatel 9. 12. 2026), shodně s test_balance
-## S Bleskem (uživatel 9. 12. 2026): natěží normu + 30 %, pak loví krysy v oblasti 1, dokud nespotřebuje asi 75 % energie, zbytek dá do výroby.
-const ORE_EXTRA := 1.3
+## S Bleskem (uživatel 9. 12. 2026): natěží normu + 60 % (19. 12. 2026, dřív 30 %: rychlejší těžba), pak loví krysy v oblasti 1, dokud nespotřebuje asi 75 % energie, zbytek dá do výroby.
+const ORE_EXTRA := 1.6
 const HUNT_UNTIL := 0.75
 const CRAFT_SHARE := 0.2  ## kolik energie si robot nechá na výrobu (uživatel 9. 12. 2026: 20 %, aby došel k prstenům Moudrosti)
 ## Zbroj, kterou si robot šije, od nejlepší: první, která je lepší než nasazená a jde vyrobit.

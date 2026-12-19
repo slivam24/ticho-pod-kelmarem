@@ -4,6 +4,10 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Robot kapitoly 1: s Bleskem natěží normu + 60 % (19. 12. 2026)**
+- Uživatel: naučit robota rychleji zvedat těžbu. Zkušenosti z těžby jsou vytěžená ruda; robot s Bleskem natěžil normu + 30 % (13 až 17 rudy denně) a zbytek energie dal do lovu krys a výroby.
+- Claude: norma + 60 %. Seedy 0 až 3: těžba 6 den 15 a 7 den 20 (dřív 5 a 6 až 7), všechny úkoly kapitoly 1 hotové na všech seedech (i Stopa na seedu 2, dřív chyběla těžba 7), propuštění den 22, 23, 21 a 21 (dřív 22, 23, 20 a 23), zlato 33 až 86. Zkoušená norma + 100 %: stejná těžba, seed 2 propuštěn až den 25.
+
 **Robot kapitoly 1: šetří 30 zl na Stopu (19. 12. 2026)**
 - Uživatel: naučit robota platit 30 zl za Stopu (náhrada za reputaci u vězňů). Platba se ve hře strhne sama při rozhovoru s Dorganem, robot jen nikdy neměl 30 zl: na seedu 1 dosáhl těžby 7 den 18, den předtím utratil 75 zl za krumpáč a do konce kapitoly už nevydělal.
 - Claude: od dne 12, když Stopě chybí reputace u vězňů (a případně ještě těžba), robot drží 30 zl stranou (krumpáč a lekce u Lubora jen nad ně). Šetření od prvního dne brzdilo lekce a výrobu, kapitola se protáhla až o 9 dní, proto až od dne 12.
