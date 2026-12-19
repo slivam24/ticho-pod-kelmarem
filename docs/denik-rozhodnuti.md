@@ -4,6 +4,9 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Testovací vydání s celou kapitolou 2 (19. 12. 2026)**
+- Uživatel schválil vydání: pre-release test-2026-12-19 (exe pro Windows, zip pro macOS) a webová verze v gh-pages. Před vydáním prošli roboti kapitoly 1 (propuštění 22. den) a ekonomiky (seedy 0 a 3, 30 dní bez kolapsu). Exe a web ověřené spuštěním (web až po začátek kapitoly 2), verze pro Mac nespuštěná.
+
 **Práh evakuace 20 (19. 12. 2026)**
 - Rozhodl uživatel: vesničan se k útěku přidá od reputace 20 u své skupiny (dřív 30). Robot končí se skupinami mezi 14 a 28, při 30 šel skoro vždy jen Kubát. Síla posledního boje zůstává.
 
