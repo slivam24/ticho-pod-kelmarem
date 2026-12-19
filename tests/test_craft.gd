@@ -104,6 +104,10 @@ func _initialize() -> void:
 	q.state.q_v1.progress = 0
 	craft.finish("cloth_cap", 0.4)
 	check(q.state.q_v1.progress == 0 and gear.bag()[-1].q == 2, "Špatná čapka V1 nesplní")
+	inv.add("rag", 1)
+	check(q.talk("q_v1", "NPC_LUBOR") == PackedStringArray(["V1_REGIVE"]) and inv.count("rag") == 4, "po nepovedené čapce Lubor doplní hadry do 4 (V1 se nezasekne)")
+	check(q.talk("q_v1", "NPC_LUBOR") == PackedStringArray(["V1_PROGRESS"]) and inv.count("rag") == 4, "s hadry jen připomene úkol")
+	inv.remove("rag", 4)
 
 	# Prsten vytrvalosti
 	inv.add("copper_wire", 4)

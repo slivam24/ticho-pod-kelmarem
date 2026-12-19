@@ -325,7 +325,7 @@ const QUESTS := {
 	"q_v1": {
 		"title": "V1_TITLE", "track": "v",
 		"gate": {"day": 2}, "hint": "HINT_V1", "event": "craft_cap", "count": 1,
-		"offer": ["V1_OFFER_1", "V1_OFFER_2"], "progress": ["V1_PROGRESS"], "turn_in": ["V1_TURN_IN"], "done": ["V1_DONE"],
+		"offer": ["V1_OFFER_1", "V1_OFFER_2"], "progress": ["V1_PROGRESS"], "regive": ["V1_REGIVE"], "turn_in": ["V1_TURN_IN"], "done": ["V1_DONE"],
 		"give": {"rag": 4},
 		"reward": {"xp": 2, "craft_xp": 5, "rep": {"staff": 1}},
 	},
@@ -595,6 +595,10 @@ func talk(id: String, speaker := "") -> PackedStringArray:
 				_flags(id).asked = true  # první pokus: záložka Úkoly pak ukáže jiné cesty
 				if q.has("give_gear") and not Gear.owned.any(func(p): return q.give_gear.has(p.id) and p.dur < p.max):
 					_give(q)  # rozbitý kus hráč nemá (zaplatil opravu, prodal, rozebral): dostane nový, ať úkol jde splnit
+					return _lines(q, "regive", speaker)
+				if q.has("regive") and not q.has("give_gear") and q.get("give", {}).keys().any(func(i): return Inventory.count(i) < q.give[i]):
+					for item in q.give:  # materiál spotřebovaný nepovedeným pokusem (V1): doplní do původního počtu
+						Inventory.add(item, maxi(0, q.give[item] - Inventory.count(item)), true)
 					return _lines(q, "regive", speaker)
 				return _lines(q, "progress", speaker)
 			if not _needs_met(q, id):

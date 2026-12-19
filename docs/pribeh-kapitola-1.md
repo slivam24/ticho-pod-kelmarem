@@ -59,9 +59,9 @@ Zadal uživatel: stopa jako u šamana má být i u výrobce, zaměstnance vězni
 
 | # | Úkol | Nejdřív | Podmínky | Co hrdina udělá | Odměna |
 |---|---|---|---|---|---|
-| V1 | První steh | den 2 | | Látková čapka ze 4 hadrů od Lubora | 2 zk., Výroba +5, lekce (strop 3) |
+| V1 | První steh | den 2 | | Látková čapka ze 4 hadrů od Lubora (aspoň Slabá; po nepovedené čapce Lubor hadry doplní) | 2 zk., Výroba +5, lekce (strop 3) |
 | V2 | Cihla do žáru | den 4 | Výroba 2 | měděná cihla, Lubor ji koupí za 8 zl | 3 zk., Výroba +8, strop 5 |
-| V3 | Oprava není hanba | den 7 | Výroba 3 | oprava rozbité čapky u stolu | 4 zk., Výroba +6, Pečlivá oprava |
+| V3 | Oprava není hanba | den 7 | Výroba 3 | oprava rozbité čapky u stolu (bez rozbité čapky dá Lubor novou a hadr) | 4 zk., Výroba +6, Pečlivá oprava |
 | V4 | Kožená zkouška | den 9 | Výroba 4 | Kožené rukavice | 5 zk., Výroba +10, strop 7 |
 | V5 | Prsten z drátu | den 12 | Výroba 5 | Prsten vytrvalosti | 6 zk., Výroba +12, opravy za polovinu |
 
