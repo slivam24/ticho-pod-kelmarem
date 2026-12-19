@@ -4,6 +4,11 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Robot kapitoly 1: šetří 30 zl na Stopu (19. 12. 2026)**
+- Uživatel: naučit robota platit 30 zl za Stopu (náhrada za reputaci u vězňů). Platba se ve hře strhne sama při rozhovoru s Dorganem, robot jen nikdy neměl 30 zl: na seedu 1 dosáhl těžby 7 den 18, den předtím utratil 75 zl za krumpáč a do konce kapitoly už nevydělal.
+- Claude: od dne 12, když Stopě chybí reputace u vězňů (a případně ještě těžba), robot drží 30 zl stranou (krumpáč a lekce u Lubora jen nad ně). Šetření od prvního dne brzdilo lekce a výrobu, kapitola se protáhla až o 9 dní, proto až od dne 12.
+- Výsledek (seedy 0 až 3): Stopa hotová na seedech 0, 1 a 3 (den 20, 20, 18), propuštění den 22, 23, 20 a 23 (dřív 25, 22, 20, 23). Seed 2 má do konce kapitoly těžbu 6 a Stopa chce 7, tu platba nenahradí.
+
 **Robot kapitoly 1: čapka (V3) a Stopa (19. 12. 2026)**
 - Příčiny: robot opravoval první ošoupanou čapku v seznamu, tedy svou vlastní (27/32), ne Luborovu rozbitou (0/24), a s přesností 52 % (úkol chce 55 %) spotřeboval jediný hadr; nový nekoupil. Pečeť pro Stopu leží v oblasti 3, kam robot bez Bouře nechodí, a Bouři dostal až den před koncem kapitoly.
 - Uživatel: opravit obojí. Claude: robot opravuje nejrozbitější čapku a při V3 bez hadru si hadr koupí u obchodníka; při Stopě zajde do oblasti 3 jen pro pečeť (leží u vstupu) a vrátí se těžit do oblasti 2.

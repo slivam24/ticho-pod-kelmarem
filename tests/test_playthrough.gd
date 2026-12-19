@@ -276,7 +276,7 @@ func shop(ui) -> void:
 		var tool: Dictionary = gear.piece(gear.equipped.get("tool", -1))
 		var now: int = ItemData.ITEMS[tool.id].get("mining", 0) if not tool.is_empty() and tool.dur != 0 else 0
 		for id in ["master_pickaxe", "sturdy_pickaxe"]:
-			if ItemData.ITEMS[id].mining > now and inv().gold >= Shop.buy_price(id, rep().staff):
+			if ItemData.ITEMS[id].mining > now and inv().gold >= Shop.buy_price(id, rep().staff) + trace_reserve():
 				ui.buy(id)
 				gear.equip(gear.bag().filter(func(p): return p.id == id).back().uid)
 				pickaxes += "%s den %d " % [id, day().day]
@@ -285,9 +285,16 @@ func shop(ui) -> void:
 	ui.closed.emit()
 
 
+## Šetří na Stopu, když chybí reputace u vězňů: Dorgan ji pak nabídne za zlaťáky (při rozhovoru se zaplatí sama).
+func trace_reserve() -> int:
+	var alt: Dictionary = q().QUESTS["q_trace"].gate.gold_alt
+	var missing: PackedStringArray = q().gate_missing("q_trace")
+	return alt.cost if q().status("q_trace") == "new" and "inmates" in missing and Array(missing).all(func(m): return m in alt.waive or m == "mining") else 0  # od dne 12 šetří dopředu: těžba přijde sama, pak by nebylo z čeho (dřív by šetření brzdilo lekce)
+
+
 ## Dílna u Lubora: lekce, dokud robot nemá Výrobu 3 (rychlý start Výroby), pak zavřít.
 func workshop(ui) -> void:
-	if hero().craft_level() < 3 and ui.lesson_missing() == "":
+	if hero().craft_level() < 3 and ui.lesson_missing() == "" and inv().gold >= trace_reserve() + 1:
 		ui.lesson()
 	ui.hide()
 	ui.closed.emit()
