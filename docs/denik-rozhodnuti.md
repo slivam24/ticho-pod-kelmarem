@@ -4,6 +4,11 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Robot kapitoly 2: prsteny špatné kvality nenosí (19. 12. 2026)**
+- Seed 8 se statkem skončil na 94 zl (bez statku 326). Příčina nebyl statek: robot nosil pět prstenů Odolnosti, tři Zmetky (−1) a dvě Špatné (0), dohromady Odolnost −3, a nové nevyráběl, protože počítal jen kusy. Kvalitu u robota určuje náhoda, statek jen posunul hody.
+- Uživatel: opravit robota. Prsten kvality 1 a 2 robot nenosí, nepočítá do svých pěti, neopravuje a obchod ho vykoupí (BAD_Q).
+- Seedy 0 až 9: zlato 240 až 452 (průměr 340, dřív 296), starosta +97 až +100, vše splněno, kolapsy 0 až 2. Seed 8 432 zl. Ekonomický robot 420 zl (dřív 314).
+
 **Statek a zemědělci (19. 12. 2026, K2-M6)**
 - Uživatel schválil výchozí návrh Claude: hospodář **Bohuslav Klas**, statek na okraji vesnice, úkoly Krysy v sýpce a Plot kolem pole (po +10 u zemědělců), pomoc na poli jednou denně, prodej hadrů, kůže a jídla, bez lnu, vlny a sezonních zakázek.
 - Claude: na okraji vesnice místo nebylo, statek je vlastní mapa za jižním okrajem pojmenovaná vesnice_statek, aby patřila k vesnici (přechod bez hodiny a energie, bez přepadení). Pomoc na poli 3 energie, hodina, 5 zl, zemědělci +1. Kančí kůže u Klase za 10 zl (dřív se nedala koupit, je to náhrada lovu v lese za peníze). Krysa ze sýpky je vlastní druh s čísly velké krysy, aby úkol nesplnily krysy z dolu; nejdřív měla doprovod krysy, tři boje pak robotovi vzaly 11 energie a 4 hodiny, proto sama. Ceny u Klase podle zemědělců (Reputation.shop_rep(speaker)). Skupina zemědělci zapnutá, všech pět skupin je teď na obrazovce Staty.

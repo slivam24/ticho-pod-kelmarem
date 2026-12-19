@@ -19,6 +19,7 @@ const STATEK := "res://scenes/maps/vesnice_statek.tscn"
 const SYPKA := "res://scenes/maps/sypka.tscn"
 const FARM_QUESTS := ["q_k2_granary", "q_k2_fence"]
 const RINGS_WANTED := 5  ## výrobní den (uživatel 11. 12. 2026): 5 prstenů Odolnosti, kožená přilba a boty, opravy
+const BAD_Q := 2  ## prsten kvality Zmetek (−1) a Špatná (0) vlastnost nezvedne: nenosí ho, nepočítá ho a prodá (seed 8: tři Zmetky stály 3 Odolnost)
 const LEATHER := ["leather_helmet", "leather_boots"]
 const GOLD_KEEP := 20  ## rezerva na jídlo a denní platbu (10 zl), když robot platí lekci, sadu nebo dřevo
 const MAYOR_QUESTS := ["q_k2_roof", "q_k2_well", "q_k2_benches", "q_k2_boars", "q_k2_lanterns", "q_d1", "q_d2", "q_d3"]
@@ -168,6 +169,7 @@ func workshop(ui) -> void:
 		ui.finish_craft("smelt", rng.randf_range(0.5, 0.95), 1)
 		stats.crafted += 1
 	if craft_today():
+		shed_bad_rings()
 		for i in 30:
 			var uid := to_repair(ui.station)
 			if uid != -1 and cr.repair(uid, rng.randf_range(0.5, 0.95)):
@@ -184,7 +186,7 @@ func workshop(ui) -> void:
 			var orders = root.get_node("Orders")
 			var for_order: bool = root.get_node("Gear").bag_count(id) <= orders.active.keys().reduce(func(n, o): return n + orders.ORDERS[o].items.get(id, 0), 0)  # na zakázku se nenasazuje, kusy navíc ano (jinak je pak prodá)
 			for p in res.get("pieces", []):
-				if not for_order and not (id == "ring_odl" and owns("ring_odl") > RINGS_WANTED):
+				if not for_order and not (id == "ring_odl" and owns("ring_odl") > RINGS_WANTED) and not bad_ring(p):
 					root.get_node("Gear").equip(p)
 			trace("vyrobeno %s" % id)
 	ui.hide()
@@ -197,7 +199,20 @@ func craft_today() -> bool:
 
 
 func owns(id: String) -> int:
-	return root.get_node("Gear").owned.filter(func(p): return p.id == id and p.dur != 0).size()
+	return root.get_node("Gear").owned.filter(func(p): return p.id == id and p.dur != 0 and not bad_ring(p)).size()
+
+
+func bad_ring(p) -> bool:
+	var pc: Dictionary = root.get_node("Gear").piece(p) if p is int else p
+	return not pc.is_empty() and ItemData.ITEMS[pc.id].slot == "ring" and pc.q <= BAD_Q
+
+
+## Prsteny špatné kvality sundá (do batohu, pak je obchod vykoupí).
+func shed_bad_rings() -> void:
+	var gear = root.get_node("Gear")
+	for slot in gear.equipped.keys():
+		if bad_ring(gear.equipped[slot]) and gear.unequip(slot):
+			trace("sundán špatný prsten")
 
 
 ## Kolik drátu ještě chybí na prsteny Odolnosti (4 na prsten).
@@ -299,7 +314,7 @@ func to_repair(st: String) -> int:
 	var gear = root.get_node("Gear")
 	for p in gear.owned:
 		var info: Array = root.get_node("Craft").repair_info(p.get("id", ""))
-		if p.get("max", 0) > 0 and p.dur < p.max * 0.7 and not info.is_empty() and root.get_node("Craft").GAME_STATION.get(info[1], "") == st and inv().count(info[0]) > 0:
+		if p.get("max", 0) > 0 and not bad_ring(p) and p.dur < p.max * 0.7 and not info.is_empty() and root.get_node("Craft").GAME_STATION.get(info[1], "") == st and inv().count(info[0]) > 0:
 			return p.uid
 	return -1
 
