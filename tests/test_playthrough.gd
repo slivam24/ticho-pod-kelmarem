@@ -269,6 +269,8 @@ func shop(ui) -> void:
 		var extra: int = Shop.sellable(inv(), "ore", day().reserved() + (6 if hero().craft_level() >= 2 else 0))  # 6 rud = 2 cihly = 4 dráty = 1 prsten, nad normu
 		if extra > 0:
 			ui.sell("ore", extra)
+		if q().wants("q_v3") and inv().count("rag") == 0 and inv().gold >= Shop.buy_price("rag", rep().staff):
+			ui.buy("rag")  # hadr na opravu Luborovy čapky (nepovedená oprava ho spotřebuje)
 		# lektvary nekupuje, zlaťáky dá na lepší krumpáč (uživatel 9. 12. 2026: bosse porazí i bez lektvarů, lektvary mu braly všechno zlato)
 		var gear = root.get_node("Gear")
 		var tool: Dictionary = gear.piece(gear.equipped.get("tool", -1))
@@ -435,6 +437,11 @@ func mine_day() -> void:
 	await grab()
 	while (main.map.name != "Mine2" or "thunderstorm" in hero().known()) and await warp_to("res://scenes/maps/mine%d.tscn" % (2 if main.map.name == "Mine" else 3)):  # oblast 3 bez Bouře je pro průměrného hráče příliš těžká
 		await grab()
+	if q().wants("q_trace") and main.map.name == "Mine2" and await warp_to("res://scenes/maps/mine3.tscn"):  # pečeť (Stopa) leží u vstupu do oblasti 3: jen pro ni a zpátky těžit do oblasti 2
+		await grab()
+		log_line("oblast 3 pro pečeť, %s" % ("má ji" if not q().wants("q_trace") else "nemá"))
+		if day().day == today:
+			await warp_to("res://scenes/maps/mine2.tscn")
 	var hunter := has_bolt()
 	var ore_start: int = inv().count("ore")
 	for i in 20:
@@ -570,6 +577,7 @@ func craft_evening(all_left := false) -> void:
 		var acc := rng.randf_range(0.5, 0.95)
 		if id in ["repair_cap", "repair"]:
 			var cap: Array = root.get_node("Gear").owned.filter(func(p): return p.id == "cloth_cap" and p.dur < p.max)
+			cap.sort_custom(func(a, b): return a.dur < b.dur)  # Luborova čapka je rozbitá (0), vlastní jen ošoupaná
 			var uid: int = worn_out() if id == "repair" else (cap[0].uid if cap.size() > 0 else -1)
 			var pc: Dictionary = root.get_node("Gear").piece(uid) if uid != -1 else {}
 			log_line("dílna: %s %s, přesnost %d %%" % [id, "%s %d/%d" % [pc.id, pc.dur, pc.max] if pc else "-", roundi(acc * 100)])

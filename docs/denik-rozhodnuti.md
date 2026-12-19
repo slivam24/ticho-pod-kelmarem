@@ -4,6 +4,11 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Robot kapitoly 1: čapka (V3) a Stopa (19. 12. 2026)**
+- Příčiny: robot opravoval první ošoupanou čapku v seznamu, tedy svou vlastní (27/32), ne Luborovu rozbitou (0/24), a s přesností 52 % (úkol chce 55 %) spotřeboval jediný hadr; nový nekoupil. Pečeť pro Stopu leží v oblasti 3, kam robot bez Bouře nechodí, a Bouři dostal až den před koncem kapitoly.
+- Uživatel: opravit obojí. Claude: robot opravuje nejrozbitější čapku a při V3 bez hadru si hadr koupí u obchodníka; při Stopě zajde do oblasti 3 jen pro pečeť (leží u vstupu) a vrátí se těžit do oblasti 2.
+- Výsledek (seedy 0 až 3): V3, V4 i V5 hotové vždy (den 8 až 12, V5 den 15 až 18); Stopa hotová na seedech 0 a 3 (den 22 a 18). Na seedech 1 a 2 se Stopa do konce kapitoly nenabídne (málo u vězňů, těžba pod 7); robot nevyužívá náhradní platbu 30 zl.
+
 **Logy robotů (19. 12. 2026)**
 - Uživatel: roboti mají dávat podrobné logy, aby se dalo snadno zjistit, co se s nimi dělo. Claude: jeden společný log pro robota kapitoly 1 i 2 (BOT_LOG=1, soubor logs/<robot>_seed<N>.txt, složka v .gitignore). Zapisuje rozdíly stavu hry místo výpisů na desítkách míst: příchod na mapu, změny věcí a zlata (nákup, prodej, výroba, kořist i odvod), úkolů a výbavy (nový kus, oprava), boje s výsledkem, k tomu výrobu s přesností a rozhodnutí robota (útěk a proč). Na konci vždy INFO nesplněno: stav úkolu a co mu chybí (podmínky spouštěče nebo věci).
 - Robot kapitoly 1 seeduje i Inventory; robot kapitoly 2 teď taky (dřív jen kapitola 1).
