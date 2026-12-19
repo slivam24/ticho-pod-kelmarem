@@ -58,7 +58,7 @@ Základ jsou postavy z balíčku Ninja Adventure (CC0, název v závorce), přek
 - **Pištík** (NinjaDark): goblin v hnědé kukle s rouškou, šedozelená kůže (tmavší než Hruboš, aby se nepletli).
 - **Jirka Smola** (Boy): člověk, zrzavé vlasy, bez úprav.
 - **Učitelé kapitoly 2 (zatím, rozhodl Claude 10. 12. 2026):** bylinkářka **Liduše Mátová** (OldWoman), kameník **Hynek** (OldMan3).
-- **Kapitola 2** (schválil uživatel 10. 12. 2026, překreslí se v K2-M8): starosta **Ambrož Kalina** (Noble), hostinský **Matěj Strnad** (Villager4), **Eliška Strnadová** (Woman), kovář **Bořek** (Hunter). Bylinkářka **Liduše Mátová** (K2-M6, vzhled zatím nevybraný).
+- **Kapitola 2** (schválil uživatel 10. 12. 2026, překreslí se v K2-M8): starosta **Ambrož Kalina** (Noble), hostinský **Matěj Strnad** (Villager4), **Eliška Strnadová** (Woman), kovář **Bořek** (Hunter). Bylinkářka **Liduše Mátová** (K2-M6, vzhled zatím nevybraný). Kněžka **Vlasta Svítková** (jméno dal uživatel 19. 12. 2026; Woman přebarvená do bílého roucha, Priestess) v kostele Svitu.
 - **Hanuš Brt** (Villager2): půlčík, bledá nazelenalá kůže (otrava), fialovošedý oděv.
 - **Stráže** (Knight): přebarvená ocelově modrá zbroj.
 - **Krysa** (Mouse), **velká krysa** (MouseBlack), **Krysí strážce** (MouseBlack v tmavě rezavé), **Krysí matka** (GiantRacoon odbarvený do šedohnědé).

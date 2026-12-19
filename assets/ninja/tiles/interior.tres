@@ -507,6 +507,12 @@ texture = ExtResource("1_1hl06")
 3:11/0 = 0
 3:11/0/custom_data_0 = true
 3:11/0/custom_data_1 = "window"
+4:11/0 = 0
+4:11/0/custom_data_0 = true
+4:11/0/custom_data_1 = "altar.0.0"
+5:11/0 = 0
+5:11/0/custom_data_0 = true
+5:11/0/custom_data_1 = "altar.1.0"
 
 [resource]
 custom_data_layer_0/name = "solid"

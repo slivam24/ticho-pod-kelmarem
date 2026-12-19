@@ -72,6 +72,7 @@ func open() -> void:
 		_row(tr("STATS_REP_VILLAGE") % Reputation.average(), "village")
 		for who in Reputation.VILLAGE_ACTIVE:
 			_row(tr("STATS_REP_" + who.to_upper()) % Reputation.get(who), who)
+		_row(tr("STATS_FAVOR") % Reputation.favor, "favor")  # přízeň Svitu: vlastní osa, ne skupina vesnice
 	else:
 		_row(tr("STATS_REP_STAFF") % Reputation.staff, "staff")
 		_row(tr("STATS_REP_INMATES") % Reputation.inmates, "inmates")
@@ -131,7 +132,7 @@ func describe(key: String) -> String:
 		_ when key.begins_with("perk_"):
 			from = [tr("SRC_PERK")]
 			does = tr("PERK_" + key.trim_prefix("perk_").to_upper() + "_DESC")
-		"staff", "inmates", "village", "mayor", "crafters", "merchants":
+		"staff", "inmates", "village", "mayor", "crafters", "merchants", "priest", "favor":
 			from = [tr("SRC_REP")]
 			does = tr("STATS_DO_" + key.to_upper())
 		_:  # vlastnost
@@ -144,6 +145,8 @@ func describe(key: String) -> String:
 					from.append("%s %+d" % [tr(ItemData.ITEMS[p.id].name), n])
 			if Hero.temp.get(key, 0):
 				from.append(tr("SRC_TEMP") % Hero.temp[key])
+			if Hero.blessing.get("kind") == key:
+				from.append(tr("SRC_BLESS") % Hero.blessing.n)
 			return "%s\n%s\n\n%s" % [tr("STATS_FROM"), "\n".join(from), "\n".join(Help.stat_text(key).split("\n").slice(1))]  # bez prvního řádku (název je nahoře)
 	return "%s\n%s\n\n%s" % [tr("STATS_FROM"), "\n".join(from), does]
 

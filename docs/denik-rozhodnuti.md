@@ -4,6 +4,12 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Kostel Svitu a přízeň (19. 12. 2026, K2-M6)**
+- Uživatel schválil návrh: kněžka **Vlasta Svítková**, kostel s oltářem, pokladničkou a léčením, hřbitov zatím jen kulisa. Modlitba jednou denně (30 minut, bez energie, přízeň +1) s požehnáním do rána: +1 k vybrané vlastnosti, odolnost proti zemi nebo zkušenosti navíc, od přízně 50 dvojnásobné. Dar 5 zl jednou denně (přízeň +1, kněžka +1). Od přízně 20 kněžka jednou denně zdarma doléčí. Strop přízně 100. Skupina kněžka zapnutá.
+- Claude: odolnost proti zemi 25 % a zkušenosti +10 % za stupeň (od 50 tedy 50 % a 20 %); nové požehnání nahradí dnešní předchozí (modlitba je stejně jednou denně). Přízeň je Reputation.favor (vlastní osa, ne skupina vesnice), návštěvy dne Village.church. Kostel stojí na východním kraji vesnice (x 34 až 38) se zelenomodrou střechou, pod ním hřbitov; strom ke kácení se posunul z 36,16 na 36,20. Kněžka je Woman z balíčku přebarvená do bílého roucha.
+- Dialog: víc než 5 voleb se skládá do dvou sloupců (6 vlastností u požehnání se pod sebe nevešlo).
+- Roboti modlitbu ani dar zatím nepoužívají (výsledky beze změny).
+
 **Robot kapitoly 2: prsteny navíc nad zakázku nasadí (19. 12. 2026)**
 - Seed 1 spadl z 535 na 188 zl: ráno měl energii 15 až 16 místo 19, takže v dole stihl jednu žílu místo čtyř. Prsteny Odolnosti vyráběl v době, kdy měl od kováře zakázku na prsten, a robot pak nenasadil žádný z nich, ani ty navíc; ty potom prodal jako přebytečné.
 - Claude: na zakázku se odkládá jen tolik kusů, kolik zakázky chtějí, ostatní robot nasadí.

@@ -1500,3 +1500,27 @@ D3_TURN_IN_1,"„Kopáči našli pod štolou cizí chodbu. Žíla byla poddolova
 D3_TURN_IN_2,"„Přejímku tehdy nesl Strnad, byl podílník dolu a spěchal na zisk. Přijde o podíl a dostane pokutu.“"
 D3_TURN_IN_3,"„Posílám správě Kamenné brány žádost o přezkoumání rozsudku. Dorgan bude volný. Udělal jsi pro vesnici víc, než tušíš.“"
 D3_DONE,"„Z Kamenné brány přišla zpráva: Dorgana propustili. Prý ti vzkazuje díky.“"
+NPC_PRIEST,Kněžka Vlasta Svítková
+PRIEST_HELLO,"„Svit tě vidí, poutníku. Přízeň Svitu: %+d. Co tě sem přivádí?“"
+PRIEST_CHOICE_PRAY,Pomodlit se u oltáře
+PRIEST_CHOICE_GIVE,Dar do pokladničky (%d zl)
+PRIEST_CHOICE_HEAL,Požádat o léčení
+PRIEST_CHOICE_BYE,Nic. Na shledanou.
+PRIEST_PRAY_ASK,"„Poklekni. O co Svit poprosíš? Požehnání vydrží do rána.“"
+PRIEST_STAT_ASK,"„Kterou sílu v sobě chceš rozsvítit?“"
+BLESS_STAT,Sílu těla nebo ducha (+%d k vlastnosti)
+BLESS_EARTH,Ochranu před zemí (odolnost %d %%)
+BLESS_XP,Jasnou mysl (zkušenosti +%d %%)
+PRIEST_BLESS,"„Ať tě jeho světlo provází až do rána.“"
+BLESS_STAT_DONE,Požehnání do rána: %s %+d
+BLESS_EARTH_DONE,Požehnání do rána: odolnost proti zemi %d %%
+BLESS_XP_DONE,Požehnání do rána: zkušenosti +%d %%
+FAVOR_GAIN,přízeň Svitu %+d
+PRIEST_THANKS,"„Svit ti to oplatí. Z darů hoří svíce a jedí chudí.“"
+PRIEST_HEALED,"„Polož ruce sem. Tak. Světlo se do tebe vrátilo.“"
+PRIEST_BYE,"„Jdi ve světle.“"
+STATS_REP_PRIEST,Kněžka %+d
+STATS_FAVOR,Přízeň Svitu %+d
+STATS_DO_PRIEST,"Dar do pokladničky v kostele +1 (jednou denně). Úkoly kněžky přijdou s příběhem."
+STATS_DO_FAVOR,"Přízeň Svitu je vztah k bohu, ne k vesnici. Modlitba u oltáře a dar do pokladničky +1 (obojí jednou denně). Od 20 kněžka jednou denně zdarma doléčí, od 50 je požehnání dvojnásobné."
+SRC_BLESS,požehnání Svitu do rána %+d

@@ -27,15 +27,15 @@ offset_bottom = 50.0
 theme_override_font_sizes/font_size = 10
 autowrap_mode = 3
 
-[node name="Choices" type="VBoxContainer" parent="."]
+[node name="Choices" type="GridContainer" parent="."]
 offset_left = 46.0
 offset_top = 60.0
 offset_right = 316.0
 offset_bottom = 122.0
 grow_horizontal = 0
 grow_vertical = 0
-alignment = 2
-theme_override_constants/separation = 1
+theme_override_constants/h_separation = 1
+theme_override_constants/v_separation = 1
 
 [node name="Portrait" type="TextureRect" parent="."]
 offset_left = 4.0

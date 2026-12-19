@@ -562,21 +562,7 @@ func prison() -> void:
 	var styles := [["d8613c", "a0402b", "ef8a5a"], ["5f6f8f", "434e68", "8494b4"], ["7d8f4a", "586735", "a3b56a"],
 			["b08850", "7d5e36", "d2ac6c"], ["6b6566", "4a4546", "8f8889"]]
 	for s in styles.size():
-		var r := roof(Color(styles[s][0]), Color(styles[s][1]), Color(styles[s][2]))
-		var parts := ["r_tl", "r_t", "r_tr", "r_l", "r_c", "r_r", "r_bl", "r_b", "r_br"]
-		for i in 9:
-			add("b%d.%s" % [s, parts[i]], r.get_region(Rect2i((i % 3) * 16, (i / 3) * 16, 16, 16)), true)
-		var plaster := Color("e8d3a8") if s != 4 else Color("a6a09a")
-		var w := house_wall(plaster, Color("8a5a3a"))
-		add("b%d.w_l" % s, w.get_region(Rect2i(0, 0, 16, 16)), true)
-		add("b%d.w_c" % s, w.get_region(Rect2i(16, 0, 16, 16)), true)
-		add("b%d.w_r" % s, w.get_region(Rect2i(32, 0, 16, 16)), true)
-		var win := w.get_region(Rect2i(16, 0, 16, 16))
-		window_(win, 4, 4)
-		add("b%d.w_win" % s, win, true)
-		var d := w.get_region(Rect2i(16, 0, 16, 16))
-		door(d, Color("8a5a3a"))
-		add("b%d.door" % s, d)
+		building_style(s, styles[s], Color("e8d3a8") if s != 4 else Color("a6a09a"))
 	add_parts("well", well())
 	common_props()
 	add("bush", cut("TilesetNature", 0, 10), true)
@@ -634,8 +620,43 @@ func prison() -> void:
 	add("creek", water(2), true)
 	for v in 3:
 		add("meadow", meadow(v))  # travnatá zem v lese (vlastní), vesnice zůstává udusaná hlína; "grass" je ozdoba trsu
+	building_style(5, ["4f9a8a", "356b60", "76c2b0"], Color("f0ebe0"))  # kostel Svitu (K2-M6): bílá omítka, měděná zelenomodrá střecha; na konci kvůli pozicím v atlasu
+	add("grave", grave(), true)
 	save("prison")
 
+
+
+## Budova jednoho stylu: střecha 3×3, stěny s oknem a dveře (b<S>.*).
+func building_style(s: int, col: Array, plaster: Color) -> void:
+	var r := roof(Color(col[0]), Color(col[1]), Color(col[2]))
+	var parts := ["r_tl", "r_t", "r_tr", "r_l", "r_c", "r_r", "r_bl", "r_b", "r_br"]
+	for i in 9:
+		add("b%d.%s" % [s, parts[i]], r.get_region(Rect2i((i % 3) * 16, (i / 3) * 16, 16, 16)), true)
+	var w := house_wall(plaster, Color("8a5a3a"))
+	add("b%d.w_l" % s, w.get_region(Rect2i(0, 0, 16, 16)), true)
+	add("b%d.w_c" % s, w.get_region(Rect2i(16, 0, 16, 16)), true)
+	add("b%d.w_r" % s, w.get_region(Rect2i(32, 0, 16, 16)), true)
+	var win := w.get_region(Rect2i(16, 0, 16, 16))
+	window_(win, 4, 4)
+	add("b%d.w_win" % s, win, true)
+	var d := w.get_region(Rect2i(16, 0, 16, 16))
+	door(d, Color("8a5a3a"))
+	add("b%d.door" % s, d)
+
+
+## Hřbitov (K2-M6): kamenný náhrobek se znamením Svitu (kruh světla) v trávě.
+func grave() -> Image:
+	var img := blank()
+	var st := Color("8f8a86")
+	rect(img, 4, 3, 8, 11, st)
+	rect(img, 5, 2, 6, 1, st)
+	rect(img, 4, 3, 1, 11, st.lightened(0.15))
+	rect(img, 11, 3, 1, 11, st.darkened(0.3))
+	ellipse(img, 8, 7.5, 2.6, 2.6, 0.35, st.darkened(0.35), st)
+	rect(img, 3, 14, 10, 1, Color("4f6b34"))
+	px(img, 2, 13, Color("6f8f45"))
+	px(img, 13, 13, Color("6f8f45"))
+	return img
 
 
 func mine() -> void:
@@ -734,6 +755,7 @@ func _initialize() -> void:
 	cut("TilesetNature", 4, 14).save_png("res://assets/ninja/objects/OreRich.png")
 	cut("TilesetNature", 5, 14).save_png("res://assets/ninja/objects/OrePoor.png")
 	guard_look()
+	priest_look()
 	quit()
 
 
@@ -755,6 +777,40 @@ func guard_look() -> void:
 					c.h = 0.99
 				img.set_pixel(x, y, c)
 		img.save_png("res://assets/ninja/actors/Guard/%s.png" % f)
+
+
+## Kněžka Vlasta (K2-M6): žena z balíčku v bílém rouchu (modré šaty zesvětlené skoro do bílé).
+func priest_look() -> void:
+	DirAccess.make_dir_recursive_absolute("res://assets/ninja/actors/Priestess")
+	for f in ["SpriteSheet", "Faceset"]:
+		var img := Image.load_from_file("res://assets/ninja/actors/Woman/%s.png" % f)
+		img.convert(Image.FORMAT_RGBA8)
+		for y in img.get_height():
+			for x in img.get_width():
+				var c := img.get_pixel(x, y)
+				if c.a < 0.5 or c.s < 0.15 or c.h < 0.45 or c.h > 0.75:
+					continue
+				c.s *= 0.12
+				c.v = lerpf(c.v, 1.0, 0.55)
+				img.set_pixel(x, y, c)
+		img.save_png("res://assets/ninja/actors/Priestess/%s.png" % f)
+
+
+## Oltář Svitu 2×1: kamenný stůl s bílým plátnem, zlatý kruh světla a dvě svíce.
+func altar() -> Image:
+	var img := blank(32, 16)
+	var stone := Color("9c948a")
+	rect(img, 1, 6, 30, 9, stone)
+	rect(img, 1, 14, 30, 1, stone.darkened(0.35))
+	rect(img, 0, 4, 32, 4, Color("f2ede2"))
+	rect(img, 0, 7, 32, 1, Color("cfc6b4"))
+	rect(img, 12, 8, 8, 6, Color("f2ede2"))
+	ellipse(img, 16, 10.5, 2.6, 2.6, 0.35, Color("e8b04a"), Color("f2ede2"))
+	for x in [4, 26]:
+		rect(img, x, 1, 2, 3, Color("f6f0d8"))
+		px(img, x, 0, Color("ffd27a"))
+		px(img, x + 1, 0, Color("ffb347"))
+	return img
 
 
 # --- interiéry (vlastní kresby, zadal uživatel 7. 12. 2026: místnosti bohatší a čitelnější) -----------------
@@ -1452,4 +1508,5 @@ func interior() -> void:
 	var win := blank()
 	window_(win, 4, 4)
 	add("window", win, true)
+	add_parts("altar", altar())  # kostel Svitu (K2-M6), na konci kvůli pozicím v atlasu
 	save("interior")

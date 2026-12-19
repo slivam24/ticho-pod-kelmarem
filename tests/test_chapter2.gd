@@ -638,6 +638,70 @@ func _initialize() -> void:
 	var mole := Combatant.from_enemy("mole")
 	check(mole.resist_of("air") == 0.5 and Combatant.from_enemy("newt").elem == "water", "krtek odolá Blesku napůl, mlok je voda")
 
+	# Kostel Svitu (K2-M6): kněžka, modlitba s požehnáním, dar, léčení, přízeň
+	main.load_map("res://scenes/maps/kostel.tscn", Vector2i(5, 7))
+	await frames()
+	var vlasta = main.map.get_node("Vlasta")
+	check(vlasta is Npc and vlasta.speaker == "NPC_PRIEST", "v kostele stojí kněžka Vlasta")
+	village.church = {}
+	rep.favor = 0
+	hero.blessing = {}
+	inv.gold = 10
+	var odl0: int = hero.mod("odl")
+	var clock0: float = day.clock
+	main.Talk.talk_to(main, vlasta)
+	await frames(1)
+	read_dialog()
+	check(choices() == PackedStringArray(["Pomodlit se u oltáře", "Dar do pokladničky (5 zl)", "Nic. Na shledanou."]), "kněžka nabízí modlitbu a dar: " + str(choices()))
+	main.dialog.choose(0)
+	await frames(1)
+	read_dialog()
+	check(choices().size() == 3, "tři požehnání: " + str(choices()))
+	main.dialog.choose(0)
+	await frames(1)
+	read_dialog()
+	check(choices().size() == 6 and choices()[2] == "Odolnost", "vlastnost k požehnání: " + str(choices()))
+	main.dialog.choose(2)
+	await frames(1)
+	read_dialog()
+	await frames()
+	check(hero.mod("odl") == odl0 + 1 and rep.favor == 1 and is_equal_approx(day.clock, clock0 + 30), "modlitba: Odolnost +1 do rána, přízeň +1, 30 minut")
+	check(not main.player.busy, "po modlitbě se dá chodit")
+	main.Talk.talk_to(main, vlasta)
+	await frames(1)
+	read_dialog()
+	check(choices() == PackedStringArray(["Dar do pokladničky (5 zl)", "Nic. Na shledanou."]), "modlitba jen jednou denně")
+	main.dialog.choose(0)
+	await frames(1)
+	read_dialog()
+	await frames()
+	check(inv.gold == 5 and rep.favor == 2 and rep.priest == 1 and main.Church.done_today("give"), "dar 5 zl: přízeň +1, kněžka +1")
+	check(not main.Church.can_heal(), "léčení až od přízně 20")
+	rep.favor = 20
+	hero.c.hp = 5
+	check(main.Church.can_heal(), "od přízně 20 léčí")
+	main.Church.heal()
+	check(hero.c.hp == hero.c.max_hp and not main.Church.can_heal(), "doléčí jednou denně")
+	village.church.erase("pray")
+	main.Church.pray("earth")
+	check(is_equal_approx(hero.c.resist_of("earth"), 0.25) and hero.mod("odl") == odl0, "požehnání země: odolnost 25 %, předchozí požehnání nahradí")
+	rep.favor = 50
+	village.church.erase("pray")
+	main.Church.pray("xp")
+	var bless_xp0: int = hero.xp
+	hero.add_xp(10)
+	check(hero.xp == bless_xp0 + 12 and hero.blessing.n == 2, "od přízně 50 dvojnásobné: zkušenosti +20 %")
+	var cpath := "user://test_church.json"
+	check(main.SaveGame.write(main, cpath), "uložení s požehnáním")
+	rep.favor = 0
+	hero.blessing = {}
+	village.church = {}
+	check(main.SaveGame.read(main, cpath) and rep.favor == 51 and hero.blessing == {"kind": "xp", "n": 2} and main.Church.done_today("pray") and main.Church.done_today("heal"), "načtení přízně, požehnání a dnešních návštěv kostela")
+	hero.clear_temp()
+	check(hero.blessing.is_empty() and is_equal_approx(hero.c.resist_of("earth"), 0.0), "požehnání platí do rána")
+	rep.favor = 0
+	village.church = {}
+
 	# Nová hra kapitolu 2 vypne (a vynuluje napětí z minulé hry)
 	day.danger = 300
 	day.out_steps = 50

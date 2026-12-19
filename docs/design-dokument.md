@@ -26,7 +26,8 @@ Příběhové RPG v pixel artu, pohled shora, vizuálně blízké původním Pok
 
 - **Stav:** přechod a jádro vesnice (roadmapa-kapitola-2, K2-M1 a K2-M2). Mapa v mapa-vesnice, postavy a úkoly v pribeh-kapitola-2.
 - **Zkušební doba místo normy:** žádná norma ani části dne. Platba starostovi 8 zl denně (nájem 4 a vybavení 4, vybavení o 1 zl míň za každých 10 u výrobců, od 40 zdarma) (prvních 5 dní zdarma, jinak dluh a −1 denně), hlášení jednou za 3 dny (+2, zameškané −2). Konec zkušební doby: reputace 100 u starosty a hlavní úkoly.
-- **Reputace vesnice:** pět skupin (starosta, výrobci, obchodníci, kněžka, zemědělci), prostý průměr, zatím zapnuté tři. Charisma zesiluje zisky jako ve vězení. Ceny v obchodě podle obchodníků.
+- **Reputace vesnice:** pět skupin (starosta, výrobci, obchodníci, kněžka, zemědělci), prostý průměr, zapnuté čtyři (kněžka od K2-M6). Charisma zesiluje zisky jako ve vězení. Ceny v obchodě podle obchodníků.
+- **Kostel Svitu a přízeň (K2-M6):** přízeň Svitu je vlastní osa (−100 až 100), ne skupina vesnice. U kněžky Vlasty jednou denně modlitba (30 minut, bez energie, přízeň +1) s požehnáním do rána podle volby: +1 k vybrané vlastnosti, odolnost proti zemi 25 % nebo zkušenosti +10 %; od přízně 50 dvojnásobné. Dar do pokladničky 5 zl jednou denně (přízeň +1, kněžka +1). Od přízně 20 kněžka jednou denně zdarma doléčí. Ztráty přízně (temné předměty, vázání duchů) přijdou s nimi.
 - **Hájovna:** postel, truhla na 40 míst (materiály z ní platí na všech pracovištích a pro úkoly, nejdřív se bere z batohu), podložka, pracovní stůl. Ukládá se v ní.
 - **Jídlo:** v hostinci za 3 zl jednou denně (jako snídaně ve vězení), hlad a spánek platí dál.
 - **Výroba po řemeslech:** Činění, Šití, Kování a Vaření s vlastní úrovní, celková Výroba z poloviny jejich zkušeností, recepty až 6 nad úrovní s přísnějšími prahy, záporné efekty Špatné a Zmetku, dílny vesnice zdarma, vybavení v denní platbě (inventar-a-vyroba, Výroba v kapitole 2).

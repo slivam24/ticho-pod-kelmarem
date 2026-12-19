@@ -9,8 +9,9 @@ Stav: 10. 12. 2026, K2-M1 a K2-M2 (jádro vesnice). Mapy jsou text v `data/maps`
 - **Náves** se studnou a lampami mezi radnicí a hostincem.
 - **Jižní řada:** hájovna hrdiny (došková střecha, jihozápadní kraj, x 3 až 8, rozhodnutí 9.9/2), koželužna a krejčovství (červená střecha, x 14 až 19, K2-M3) a kovárna (tmavá střecha, x 25 až 31). K jejich dveřím se jde cestičkou kolem.
 - **Bylinkářka a kameník** žijí za palisádou (9.3, přestěhovaní v K2-M5): domek Liduše stojí na kraji lesa, kameník Hynek u cesty k dolu (viz Les u potoka).
-- Dva stromy ke kácení: na návsi (13,8) a u kovárny (36,16).
-- Okraj tvoří keře, místo pro kostel a statky je volné (K2-M6).
+- **Kostel Svitu** (K2-M6, bílá omítka a zelenomodrá střecha, x 34 až 38, y 13 až 16, dveře 36,16) na východním kraji za kovárnou, cestička k němu z cesty u kovárny. Pod ním **hřbitov** s náhrobky (zatím jen kulisa, duchové zemřelých přijdou s příběhem).
+- Dva stromy ke kácení: na návsi (13,8) a na hřbitově pod kostelem (36,20, dřív 36,16, kde stojí kostel).
+- Okraj tvoří keře, místo pro statky je volné (K2-M6).
 - Grafika: dlaždice nádvoří z kapitoly 1 (`prison.tres`), zelenější dvůr jako tráva a dlažba jako cesta (rozhodl Claude, zatím; vlastní venkovská sada až s okolím).
 
 ## Les u potoka (40 × 25, `les.txt`, scéna `les.tscn`, K2-M5)
@@ -35,6 +36,7 @@ Stav: 10. 12. 2026, K2-M1 a K2-M2 (jádro vesnice). Mapy jsou text v `data/maps`
 | Obchod | 10 × 8 | Eliška Strnadová prodává a vykupuje |
 | Kovárna | 12 × 9 | kovář Bořek, výheň, kovadlina a pracovní stůl, zakázky, lekce Truhlařství (10 zl) a truhlářská sada (30 zl) |
 | Domek bylinkářky | 10 × 8 | Liduše Mátová (obchod s bylinami, lekce Alchymie), kotlík |
+| Kostel Svitu | 12 × 9 | kněžka Vlasta Svítková u oltáře: modlitba s požehnáním do rána, dar do pokladničky (5 zl), léčení od přízně 20; lavice, svíce |
 | Koželužna a krejčovství | 12 × 9 | káď a rám (Činění), šicí stůl (Šití). Zatím bez postavy. |
 
 ## Kdo kde stojí

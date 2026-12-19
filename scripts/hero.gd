@@ -65,6 +65,10 @@ var c: Combatant
 var xp := 0
 var points := {}  ## body za úrovně podle vlastnosti, např. {"odl": 2} = Odolnost +2
 var temp := {}  ## dočasná úprava vlastností do rána (jídlo), např. {"sil": -1}
+var blessing := {}  ## požehnání Svitu do rána (kostel, K2-M6): {"kind": vlastnost, "earth" nebo "xp", "n": síla 1 nebo 2}
+const BLESS_EARTH := 0.25  ## odolnost proti zemi za stupeň požehnání
+const BLESS_XP := 0.1  ## zkušenosti navíc za stupeň požehnání
+var _xp_carry := 0.0  ## nevyplacené zlomky zkušeností z požehnání
 var unlocked: Array[String] = []  ## odemčené schopnosti
 
 
@@ -93,6 +97,7 @@ func reset(keep_gear := false) -> void:
 	perk_day = -1
 	points = {}
 	temp = {}
+	blessing = {}
 	_recompute()
 	c.hp = c.max_hp
 	c.energy = c.max_energy
@@ -108,7 +113,7 @@ func level() -> int:
 
 
 func mod(stat: String) -> int:
-	return BASE_MODS[stat] + points.get(stat, 0) + Gear.stat_points(stat) + temp.get(stat, 0)  # bez stropu (rozhodl uživatel 6. 12. 2026)
+	return BASE_MODS[stat] + points.get(stat, 0) + Gear.stat_points(stat) + temp.get(stat, 0) + (int(blessing.n) if blessing.get("kind") == stat else 0)  # bez stropu (rozhodl uživatel 6. 12. 2026)
 
 
 ## Kontrola vlastnosti (docs: další plány, Alternativní řešení): d20 + modifikátor >= obtížnost.
@@ -147,6 +152,10 @@ func pending_points() -> int:
 ## Přidá zkušenosti, vrátí počet nových úrovní.
 func add_xp(amount: int) -> int:
 	var before := level()
+	if blessing.get("kind") == "xp" and amount > 0:
+		_xp_carry += amount * BLESS_XP * int(blessing.n)
+		amount += floori(_xp_carry + 0.000001)
+		_xp_carry -= floori(_xp_carry + 0.000001)
 	xp += amount
 	_recompute()
 	if level() > before:
@@ -170,6 +179,7 @@ func _recompute() -> void:
 		c.mods[stat] = mod(stat)
 	c.level = lvl
 	c.prof = 2 + (lvl - 1) / 4  # +2 na úrovních 1-4, +3 na 5-8, +4 od 9
+	c.resist = {"earth": BLESS_EARTH * int(blessing.n)} if blessing.get("kind") == "earth" else {}
 	c.defense = Gear.defense()  # Obrana jen z výbavy, snižuje poškození (Obratnost dává úhyb)
 	c.strike_sil = Gear.strike_bonus()
 	c.max_hp = 8 + c.mod("odl") + (lvl - 1) * 7  # Odolnost jen jednou (rozhodl uživatel 6. 12. 2026), 7 za úroveň jako dřív s Odolností +2
@@ -182,7 +192,7 @@ func _recompute() -> void:
 
 
 func to_save() -> Dictionary:
-	return {"hp": c.hp, "energy": c.energy, "mana": c.mana, "xp": xp, "points": points, "loadout": c.abilities, "mining_xp": mining_xp, "craft_xp": craft_xp, "craft_sub": craft_sub, "branches": branches, "tree_bonus": tree_bonus, "dragon": dragon, "wood_xp": wood_xp, "craft_perks": craft_perks, "perk_day": perk_day, "temp": temp, "unlocked": unlocked, "meditated": c.meditated, "casts": c.casts}
+	return {"hp": c.hp, "energy": c.energy, "mana": c.mana, "xp": xp, "points": points, "loadout": c.abilities, "mining_xp": mining_xp, "craft_xp": craft_xp, "craft_sub": craft_sub, "branches": branches, "tree_bonus": tree_bonus, "dragon": dragon, "wood_xp": wood_xp, "craft_perks": craft_perks, "perk_day": perk_day, "temp": temp, "blessing": blessing, "unlocked": unlocked, "meditated": c.meditated, "casts": c.casts}
 
 
 ## null = starší uložená hra bez hrdiny (platí, hrdina začne s plnými zdroji).
@@ -231,6 +241,9 @@ func load_state(d) -> void:
 	var t: Dictionary = d.get("temp", {})
 	for stat in t:
 		temp[stat] = clampi(int(t[stat]), -1, 1)  # jídlo dává jen ±1 do rána
+	var b = d.get("blessing", {})
+	if b is Dictionary and (BASE_MODS.has(b.get("kind")) or b.get("kind") in ["earth", "xp"]):
+		blessing = {"kind": b.kind, "n": clampi(int(b.get("n", 1)), 1, 2)}
 	_recompute()
 	c.hp = clampi(int(d.hp), 0, c.max_hp)
 	c.energy = maxi(int(d.energy), 0)  # energie nad maximem (snídaně, jídlo, meditace) platí do spánku
@@ -310,6 +323,7 @@ func add_temp(stat: String, amount: int) -> void:
 
 func clear_temp() -> void:
 	temp = {}
+	blessing = {}  # požehnání Svitu platí do rána jako jídlo
 	_recompute()
 
 

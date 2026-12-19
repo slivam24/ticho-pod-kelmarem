@@ -25,14 +25,15 @@ const CHA_GAIN := 0.1  ## kladné zisky reputace +10 % za bod Charismy (rozhodl 
 
 var staff := 0
 var inmates := 0
-## Kapitola 2: pět skupin vesnice (docs: roadmapa-kapitola-2, K2-M2), prostý průměr. Zatím zapnuté tři (uživatel 10. 12. 2026).
+## Kapitola 2: pět skupin vesnice (docs: roadmapa-kapitola-2, K2-M2), prostý průměr. Zapnuté čtyři (kněžka od K2-M6, uživatel 19. 12. 2026).
 const VILLAGE := ["mayor", "crafters", "merchants", "priest", "farmers"]
-const VILLAGE_ACTIVE := ["mayor", "crafters", "merchants"]
+const VILLAGE_ACTIVE := ["mayor", "crafters", "merchants", "priest"]  ## kněžka od K2-M6 (kostel Svitu)
 var mayor := 0
 var crafters := 0
 var merchants := 0
 var priest := 0
 var farmers := 0
+var favor := 0  ## přízeň Svitu (kostel, K2-M6): vlastní osa, ne skupina vesnice (docs: další plány 10.5), −100..100
 var notes := PackedStringArray()  ## hlášky o změně stupně, které ještě nikdo neukázal
 var rng := RandomNumberGenerator.new()
 var _carry := {}  ## nevyplacené zlomky bonusu z Charismy
@@ -135,6 +136,7 @@ func reset() -> void:
 	inmates = 0
 	for who in VILLAGE:
 		set(who, 0)
+	favor = 0
 	_carry = {}
 	notes = PackedStringArray()
 	changed.emit()
@@ -144,6 +146,7 @@ func to_save() -> Dictionary:
 	var d := {"staff": staff, "inmates": inmates}
 	for who in VILLAGE:
 		d[who] = get(who)
+	d.favor = favor
 	return d
 
 
@@ -159,6 +162,7 @@ func load_state(d) -> void:
 		inmates = clampi(int(d.inmates), MIN, MAX)
 		for who in VILLAGE:
 			set(who, clampi(int(d.get(who, 0)), MIN, MAX))
+		favor = clampi(int(d.get("favor", 0)), MIN, MAX) if (d.get("favor", 0) is int or d.get("favor", 0) is float) else 0
 
 
 ## Reputace vesnice jako celek: prostý průměr pěti skupin (uživatel 10. 12. 2026).

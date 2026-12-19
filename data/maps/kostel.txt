@@ -1,0 +1,28 @@
+// Kostel Svitu 12×9 (kapitola 2, K2-M6): kněžka Vlasta Svítková u oltáře (modlitba a požehnání, dar do pokladničky, léčení). Vchod z jihu.
+scene: res://scenes/maps/kostel.tscn
+tileset: res://assets/ninja/tiles/interior.tres
+legend:
+# tile 4 look=swall
+. tile 3 look=flag detail=60
+A deco altar
+B deco bench2
+c deco candles
+p deco plant
+k deco chest
++ warp res://scenes/maps/vesnice.tscn 36,17
+at:
+5,2 node Vlasta
+2,0 deco window
+4,0 deco sconce
+7,0 deco sconce
+9,0 deco window
+map:
+############
+#c...AA...c#
+#..........#
+#.BBB..BBB.#
+#..........#
+#.BBB..BBB.#
+#p........k#
+#..........#
+#####+######

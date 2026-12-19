@@ -15,7 +15,7 @@ const HISTORY_MAX := 80
 
 @onready var name_label: Label = $Panel/Name
 @onready var text_label: Label = $Panel/Text
-@onready var choice_box: VBoxContainer = $Choices
+@onready var choice_box: GridContainer = $Choices  ## víc než 5 voleb ve dvou sloupcích (6 vlastností u požehnání), jinak pod sebou
 
 
 func _ready() -> void:
@@ -44,12 +44,14 @@ func advance() -> void:
 	if index < lines.size():
 		text_label.text = lines[index]
 	elif not choice_keys.is_empty():
+		choice_box.columns = 2 if choice_keys.size() > 5 else 1
 		for i in choice_keys.size():
 			var b := Button.new()
 			b.text = tr(choice_keys[i])
 			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # dlouhá volba se zalomí, místo aby se rozšířila pod portrét
 			b.add_theme_font_size_override("font_size", 10)
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			b.pressed.connect(choose.bind(i))
 			choice_box.add_child(b)
 		choice_box.get_child(0).grab_focus()

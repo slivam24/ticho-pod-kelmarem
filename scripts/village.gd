@@ -60,6 +60,7 @@ func reset() -> void:
 	mine_day = 0
 	mine_mode = ""
 	tithe_ore = 0
+	church = {}
 	changed.emit()
 
 
@@ -257,6 +258,7 @@ var mine_day := 0  ## den, kdy hrdina naposledy vstoupil do dolu (platí celý d
 var mine_mode := ""  ## "pay" nebo "tithe" v den mine_day, zároveň poslední volba (nabídne se první)
 var tithe_ore := 0  ## ruda vytěžená dnes v režimu odvodu, polovina se odvede při odchodu
 var tent_q := 0  ## nejlepší vyrobený stan (kvalita), 0 = žádný
+var church := {}  ## kostel Svitu (K2-M6): den poslední modlitby, daru a léčení {"pray": den, "give": den, "heal": den}
 
 
 ## Kolik spánek ve stanu doplní: Normální 70 %, každá kvalita ±10 %, nejvýš 90 % (rozhodl uživatel 10. 12. 2026, plných 100 % jen postel).
@@ -299,7 +301,7 @@ func can_chop(key: String) -> bool:
 
 
 func to_save() -> Dictionary:
-	return {"chapter": chapter, "chest": chest, "debt": debt, "tax_from": tax_from, "window_start": window_start, "reported": reported, "start_day": start_day, "chopped": chopped, "kits": kits, "furniture": furniture, "tent_q": tent_q, "permit": permit, "mine_day": mine_day, "mine_mode": mine_mode, "tithe_ore": tithe_ore, "glut": glut}
+	return {"chapter": chapter, "chest": chest, "debt": debt, "tax_from": tax_from, "window_start": window_start, "reported": reported, "start_day": start_day, "chopped": chopped, "kits": kits, "furniture": furniture, "tent_q": tent_q, "permit": permit, "mine_day": mine_day, "mine_mode": mine_mode, "tithe_ore": tithe_ore, "glut": glut, "church": church}
 
 
 ## null = uložená hra z doby před kapitolou 2.
@@ -332,6 +334,10 @@ func load_state(d) -> void:
 			if k in ["carpentry", "stone"] and not k in kits:
 				kits.append(k)
 	permit = d.get("permit", false) == true
+	if d.get("church") is Dictionary:
+		for k in d.church:
+			if k in ["pray", "give", "heal"] and (d.church[k] is int or d.church[k] is float):
+				church[k] = int(d.church[k])
 	mine_day = int(d.get("mine_day", 0)) if (d.get("mine_day", 0) is int or d.get("mine_day", 0) is float) else 0
 	mine_mode = d.get("mine_mode", "") if d.get("mine_mode", "") in ["", "pay", "tithe"] else ""
 	tithe_ore = maxi(0, int(d.get("tithe_ore", 0))) if (d.get("tithe_ore", 0) is int or d.get("tithe_ore", 0) is float) else 0
