@@ -269,8 +269,9 @@ func shop(ui) -> void:
 		var extra: int = Shop.sellable(inv(), "ore", day().reserved() + (6 if hero().craft_level() >= 2 else 0))  # 6 rud = 2 cihly = 4 dráty = 1 prsten, nad normu
 		if extra > 0:
 			ui.sell("ore", extra)
-		if q().wants("q_v3") and inv().count("rag") == 0 and inv().gold >= Shop.buy_price("rag", rep().staff):
-			ui.buy("rag")  # hadr na opravu Luborovy čapky (nepovedená oprava ho spotřebuje)
+		var rags: int = 4 if q().wants("q_v1") else (1 if q().wants("q_v3") else 0)  # hadry na Luborovu čapku (V1) a její opravu (V3): nepovedený pokus je spotřebuje
+		while inv().count("rag") < rags and inv().gold >= Shop.buy_price("rag", rep().staff):
+			ui.buy("rag")
 		# lektvary nekupuje, zlaťáky dá na lepší krumpáč (uživatel 9. 12. 2026: bosse porazí i bez lektvarů, lektvary mu braly všechno zlato)
 		var gear = root.get_node("Gear")
 		var tool: Dictionary = gear.piece(gear.equipped.get("tool", -1))

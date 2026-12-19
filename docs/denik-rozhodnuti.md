@@ -4,6 +4,11 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Robot kapitoly 1: hadry na Luborovu čapku dokoupí (19. 12. 2026)**
+- Seed 5: robot ušil čapku na V1 s přesností 55 %, kvalita pod Slabou se do úkolu nepočítá (MIN_QUALITY_EVENT) a 4 hadry od Lubora byly pryč. Nové nekoupil, V1 zůstal rozdělaný a V2 až V5 se nenabídly; výroba den 15 jen 1, propuštění den 27.
+- Claude: robot u obchodníka dokoupí hadry na V1 (4) i na opravu ve V3 (1). Seedy 0 až 5: všechny úkoly kapitoly 1 hotové, V1 den 3 až 4, propuštění den 21 až 26 (seed 5 den 22).
+- Ve hře zůstává: hráč, kterému se čapka na V1 nepovede, musí hadry koupit sám; Lubor je znovu nedá (V3 už je dává znovu).
+
 **Robot kapitoly 1: s Bleskem natěží normu + 60 % (19. 12. 2026)**
 - Uživatel: naučit robota rychleji zvedat těžbu. Zkušenosti z těžby jsou vytěžená ruda; robot s Bleskem natěžil normu + 30 % (13 až 17 rudy denně) a zbytek energie dal do lovu krys a výroby.
 - Claude: norma + 60 %. Seedy 0 až 3: těžba 6 den 15 a 7 den 20 (dřív 5 a 6 až 7), všechny úkoly kapitoly 1 hotové na všech seedech (i Stopa na seedu 2, dřív chyběla těžba 7), propuštění den 22, 23, 21 a 21 (dřív 22, 23, 20 a 23), zlato 33 až 86. Zkoušená norma + 100 %: stejná těžba, seed 2 propuštěn až den 25.
