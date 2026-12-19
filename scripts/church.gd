@@ -137,7 +137,7 @@ static func talk(main: Node, npc: Npc) -> bool:
 	if Quests.wants("q_k2_talismans") and Gear.bag_count("holy_figurine") > 0:
 		keys.append(main.tr("PRIEST_CHOICE_TALISMANS") % mini(Gear.bag_count("holy_figurine"), talismans_left()))
 		acts.append("talismans")
-	if Array(npc.quests).any(func(id): return Quests.available(id, npc.speaker) or Quests.status(id) == "active"):
+	if Array(npc.quests).any(func(id): return Quests.status(id) == "active" or Quests.status(id) == "new" and Quests.available(id, npc.speaker)):  # available() hotový úkol nevylučuje
 		keys.append("PRIEST_CHOICE_TALK")
 		acts.append("talk")
 	keys.append("PRIEST_CHOICE_BYE")

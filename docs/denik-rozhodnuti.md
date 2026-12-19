@@ -4,6 +4,11 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Robot dohraje příběh kapitoly 2 (19. 12. 2026)**
+- Robot s úkoly hraje finále ráno před prací: opál a soška (nasadí ji kvůli úkolu), očištění, 6 temných opálů, požehnání, kamení od kameníka, posvátné sošky, palisáda, přístroj, obejití vesničanů (po dvou dnech jde ke štole i bez všech) a štola, až když má energii na boj. Temné kameny kněžce neodevzdává.
+- Našel chybu hry: po talismanech a před Odhalením nabízela kněžka rozhovor o úkolu, který neměla, a hra se zasekla. Opraveno (nabídka jen u nového dostupného nebo rozdělaného úkolu), test v test_chapter2.
+- Výsledky seedů 0 až 3: konec kapitoly 51. až 69. den. Mezi talismany a Odhalením se čeká 6 až 13 dní na 100 u starosty. Přízeň skončí na −21 (sebrání, výroba a nasazení temných kusů, robot nic neodevzdá). Reputace výrobců, obchodníků a zemědělců končí mezi 14 a 28, takže se při prahu 30 přidá skoro vždy jen Kubát (jednou i Eliška a Strnad). Boj ve štole s Mor-Gazhem a dvěma gobliny je těžký: hrdina končí s 1 až 7 energie, na jednom seedu dvakrát padl vyčerpáním. K rozhodnutí uživatele: práh 30, síla posledního boje.
+
 **Útěk z Dolního Brodu, část 4 finále a konec kapitoly 2 (19. 12. 2026)**
 - Podle plánu z deníku (útěk štolou, práh 30). Rozhodl Claude: úkol dává kněžka, Valek a Dorgan stojí v kostele jen během úkolu. Každý vesničan se ptá jednou (výsledek se nemění, aby hráč nemohl reputaci dohnat až po odmítnutí). Bylinkářka patří k výrobcům, Kubát k radnici (při 100 u starosty jde vždy, Dorgan s ním zná štolu).
 - Uvolnění závalu 3 energie, ústup kryje boj s Mor-Gazhem a dvěma gobliny (stejné hodnoty jako v skrytém dole), po prohře nový pokus. Úkol se po vítězství odevzdá rovnou (bez návratu ke kněžce, je s hrdinou). Konec kapitoly používá stejnou obrazovku jako kapitola 1, bez přechodu do další kapitoly, Hrát dál vrátí hráče do hry.

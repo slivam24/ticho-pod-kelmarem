@@ -661,7 +661,7 @@ func _initialize() -> void:
 	log_open()
 	var stop: int = day().day + days
 	var last := 0
-	while day().day < stop and not failed:
+	while day().day < stop and not failed and not ended:  # konec kapitoly (útěk) ukončí běh
 		if day().day == last:
 			check(false, "den %d se nepohnul (%s %s)" % [day().day, main.map.name, main.player.cell])
 			break

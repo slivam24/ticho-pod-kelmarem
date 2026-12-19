@@ -865,10 +865,14 @@ func _initialize() -> void:
 	q.talk("q_k2_talismans", "NPC_PRIEST")
 	while gear.remove_piece("holy_figurine"):
 		pass  # sošky z předchozích částí testu
+	for id in inv.items.keys():  # místo na 4 sošky (batoh se podle náhody předchozích částí plní různě)
+		if inv.slots() - inv.used_slots() >= 4:
+			break
+		inv.items.erase(id)
 	for i in 4:
 		gear.add_piece("holy_figurine")
 	main.Church.place_talismans()
-	check(q.state.q_k2_talismans.progress == 4 and gear.bag_count("holy_figurine") == 0 and main.Church.talismans_left() == 2, "čtyři sošky zasazené, dvě zbývají")
+	check(q.state.q_k2_talismans.progress == 4 and gear.bag_count("holy_figurine") == 0 and main.Church.talismans_left() == 2, "čtyři sošky zasazené, dvě zbývají: %d, v batohu %d, volno %d" % [q.state.q_k2_talismans.progress, gear.bag_count("holy_figurine"), inv.slots() - inv.used_slots()])
 	for i in 3:
 		gear.add_piece("holy_figurine")
 	main.Church.place_talismans()
@@ -913,6 +917,20 @@ func _initialize() -> void:
 	rep.mayor = mayor0
 	for id in ["q_k2_expose", "q_k2_talismans", "q_k2_opal"]:
 		q.state.erase(id)
+
+	# Po talismanech a před Odhalením kněžka nemá úkol: volba rozhovoru o úkolu chybí (dřív prázdný dialog a zaseknutí)
+	q.state.q_k2_opal = {"status": "done", "progress": 1, "since": 0}
+	q.state.q_k2_talismans = {"status": "done", "progress": 6, "since": 0}
+	main.load_map("res://scenes/maps/kostel.tscn", Vector2i(5, 6))
+	await frames()
+	main.Talk.talk_to(main, main.map.get_node("Vlasta"))
+	await frames()
+	read_dialog()
+	check(not choices().has(tr("PRIEST_CHOICE_TALK")), "kněžka bez úkolu nenabízí rozhovor o úkolu: " + str(choices()))
+	main.dialog.choose(choices().size() - 1)
+	await frames(5)
+	read_dialog()
+	await frames()
 
 	# Evakuace a útěk (K2-M7, část 4)
 	for id in ["q_k2_opal", "q_k2_talismans", "q_k2_expose"]:
