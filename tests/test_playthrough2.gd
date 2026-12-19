@@ -9,6 +9,7 @@ extends "res://tests/test_playthrough.gd"
 
 const RADNICE := "res://scenes/maps/radnice.tscn"
 const OBCHOD := "res://scenes/maps/obchod.tscn"
+const KOSTEL := "res://scenes/maps/kostel.tscn"
 const HOSTINEC := "res://scenes/maps/hostinec.tscn"
 const KOVARNA := "res://scenes/maps/kovarna.tscn"
 const KOZELUZNA := "res://scenes/maps/kozeluzna.tscn"
@@ -85,6 +86,11 @@ func summary() -> String:
 ## Volby kapitoly 2: hlášení, dluh, povolení, práce jen když je co dělat; vstup do dolu a dílny zaplatit, když je na co.
 func pick_choice() -> int:
 	var texts: Array = main.dialog.choice_box.get_children().map(func(b): return b.text)
+	if main.dialog.name_label.text == tr("NPC_PRIEST"):  # kostel: modlitba, dar, léčení; požehnání Odolnosti (+1 energie a zdraví do rána)
+		for want in [tr("PRIEST_CHOICE_PRAY"), _prefix("PRIEST_CHOICE_GIVE") if wants_gift() else "-", tr("PRIEST_CHOICE_HEAL") if hero().c.hp < hero().c.max_hp * 0.8 else "-", _prefix("BLESS_STAT"), tr("STAT_ODL"), tr("PRIEST_CHOICE_BYE")]:
+			for i in texts.size():
+				if texts[i].begins_with(want):
+					return i
 	var prefs := [tr("MAYOR_CHOICE_REPORT"), _prefix("MAYOR_CHOICE_DEBT") if can_repay() else "-", tr("MAYOR_CHOICE_PERMIT")]
 	if want_work:
 		prefs.append(tr("MAYOR_CHOICE_WORK"))
@@ -382,6 +388,23 @@ func can_repay() -> bool:
 	return vil().debt > 0 and inv().gold >= vil().debt + GOLD_KEEP
 
 
+## Ráno kostel: modlitba (požehnání Odolnosti), dar a léčení, každé jednou denně.
+func church() -> void:
+	var ch = main.Church
+	for i in 3:
+		if ch.done_today("pray") and (ch.done_today("give") or not wants_gift()) and not (ch.can_heal() and hero().c.hp < hero().c.max_hp * 0.8):
+			return
+		await visit_npc(KOSTEL, "Vlasta")
+		trace("kostel: přízeň %d" % rep().favor)
+
+
+const GIFT_FROM := 100  ## dar do pokladničky jen nad 100 zl (denní dar z menšího jmění bral peníze na lekce a dřevo, úkoly se zasekly)
+
+
+func wants_gift() -> bool:
+	return inv().gold >= GIFT_FROM
+
+
 func mayor() -> void:
 	if not await goto(RADNICE):
 		return
@@ -499,6 +522,8 @@ func play_day() -> void:
 	var today: int = day().day
 	var e0: int = hero().c.energy
 	await mayor()
+	if day().day == today:
+		await church()
 	if wood_needed() > 0 and day().day == today:
 		await chop_trees(VESNICE)
 	var made0: int = k2_stats.made + k2_stats.repaired
