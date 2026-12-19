@@ -29,6 +29,7 @@ const PHASES := ["start", "dul", "oblast2", "oblast3"]
 var links := {}  ## mapa -> cílové mapy jejích přechodů
 var want_work := false
 var phase := "start"
+var in_vein := false  ## boj s krysou ze žíly (z něj neutíká, ruda by propadla)
 var k2_stats := {"days": 0, "late": 0, "fled": 0, "fee": 0, "tithe": 0, "sold": 0, "made": 0, "repaired": 0, "pieces": 0}
 
 
@@ -417,7 +418,9 @@ func civil_mine() -> void:
 		var veins: Array = main.map.get_children().filter(func(n): return n is Vein and not n.is_queued_for_deletion())
 		if veins.is_empty():
 			break
+		in_vein = true
 		await interact(veins[0])
+		in_vein = false
 		trace("žíla")
 
 
@@ -439,6 +442,7 @@ func forest() -> void:
 
 
 ## S málem energie (konec těžby, cesta domů přes les) z přepadení uteče: útěk energii nebere, boj by ji dobral a skončil kolapsem.
+## V dole utíká z přepadení vždy (boj by vzal energii na žíly), z krysy ze žíly ne.
 ## Neutíká ze zkoušek a úkolových bojů ani od kořisti, která chybí na úkol (kančí kůže). Útěk jen v lese dopadl hůř (víc kolapsů).
 func battle_move(ui) -> void:
 	var h: Combatant = ui.battle.current()
@@ -450,7 +454,9 @@ func battle_move(ui) -> void:
 	var foes: Array = ui.battle.foes(h)
 	var plain: bool = foes.all(func(e): return common.has(e.name_key))
 	var needed: bool = plain and foes.any(func(e): return CombatData.ENEMIES[common[e.name_key]].get("drops", {}).keys().any(func(i): return quest_needs().has(i)))  # kořist na úkol
-	if plain and not needed and h.side == 0 and ui.battle.outcome == "" and h.energy < HOME_RESERVE + VEIN_ENERGY + VEIN_MARGIN:
+	var tired: bool = h.energy < HOME_RESERVE + VEIN_ENERGY + VEIN_MARGIN
+	var at_veins: bool = main.map is MineArea and not in_vein  # přepadení v dole: boj (asi 8 energie) by vzal energii na žíly
+	if plain and not needed and h.side == 0 and ui.battle.outcome == "" and (tired or at_veins):
 		k2_stats.fled += 1
 		ui.flee()
 		return

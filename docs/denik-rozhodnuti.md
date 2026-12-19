@@ -4,6 +4,11 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Robot: v dole z přepadení vždy uteče (19. 12. 2026)**
+- Proč byl robot na seedu 0 chudý: 30 žil za 40 dní (seed 4 45). Den s jednou žílou je prodělečný (asi 16 rudy, polovina odvod, zbyde kolem 8 zl proti platbě 8 zl a jídlu 3 zl). Ve čtyřech dnech ho po dlouhé cestě přepadli hned v třetí oblasti, boj vzal 8 energie a půl zdraví a žílu už nezačal.
+- Uživatel: útěk i před těžbou. Claude: v dole robot z přepadení uteče vždy (útěk energii nebere), z krysy ze žíly ne. Zvažované: těžit ve druhé oblasti, platit poplatek místo odvodu.
+- Výsledek (40 dní, seedy 0 až 5): vše splněné, bez dluhu, zlato 306, 131, 322, 314, 420 a 461 (dřív 5 až 295), starosta +88 až +99, kolapsy 1 až 3. Ekonomický robot 365 zl, +98.
+
 **Robot: usně na úkol kupuje, na kamenictví prodá rudu (19. 12. 2026)**
 - Příčiny nesplněných úkolů: Zástěry (seed 1) chtějí 3 usně, robot je dělal jen z krysích kožek a z bojů teď utíká; Země, Brus a Zkouška stínu (seed 0) čekají na kamenictví (lekce 10, sada 30, kámen 6 zl), na které robot ráno ve výrobní den před prodejem rudy nikdy neměl.
 - Uživatel: udělat obě úpravy. Claude: chybějící usně na úkol koupí u Elišky (s rezervou 20 zl); když na kamenictví chybí jen peníze za rudu, nejdřív ji prodá. Rezerva po zaplacení kamenictví 15 zl místo 5: s 5 zl robot utratil vše, bez jídla vstával s 8 energie a týdny netěžil.
