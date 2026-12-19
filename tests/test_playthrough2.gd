@@ -87,7 +87,7 @@ func summary() -> String:
 func pick_choice() -> int:
 	var texts: Array = main.dialog.choice_box.get_children().map(func(b): return b.text)
 	if main.dialog.name_label.text == tr("NPC_PRIEST"):  # kostel: modlitba, dar, léčení; požehnání Odolnosti (+1 energie a zdraví do rána)
-		for want in [tr("PRIEST_CHOICE_PRAY"), _prefix("PRIEST_CHOICE_GIVE") if wants_gift() else "-", tr("PRIEST_CHOICE_HEAL") if hero().c.hp < hero().c.max_hp * 0.8 else "-", _prefix("BLESS_STAT"), tr("STAT_ODL"), tr("PRIEST_CHOICE_BYE")]:
+		for want in [tr("PRIEST_CHOICE_PRAY") if not pit_day() else "-", _prefix("PRIEST_CHOICE_GIVE") if wants_gift() else "-", tr("PRIEST_CHOICE_HEAL") if hero().c.hp < hero().c.max_hp * 0.8 else "-", _prefix("BLESS_STAT"), tr("STAT_ODL"), tr("PRIEST_CHOICE_BYE")]:
 			for i in texts.size():
 				if texts[i].begins_with(want):
 					return i
@@ -392,13 +392,18 @@ func can_repay() -> bool:
 func church() -> void:
 	var ch = main.Church
 	for i in 3:
-		if ch.done_today("pray") and (ch.done_today("give") or not wants_gift()) and not (ch.can_heal() and hero().c.hp < hero().c.max_hp * 0.8):
+		if (ch.done_today("pray") or pit_day()) and (ch.done_today("give") or not wants_gift() or pit_day()) and not (ch.can_heal() and hero().c.hp < hero().c.max_hp * 0.8):
 			return
 		await visit_npc(KOSTEL, "Vlasta")
 		trace("kostel: přízeň %d" % rep().favor)
 
 
 const GIFT_FROM := 100  ## dar do pokladničky jen nad 100 zl (denní dar z menšího jmění bral peníze na lekce a dřevo, úkoly se zasekly)
+
+
+## Den v dole: ranní kostel (78 minut) by stál žílu, jen léčení. Odhad podle play_day: nevyrábí a má povolení.
+func pit_day() -> bool:
+	return vil().has_permit() and not craft_today() and not quest_needs().has("boar_hide")
 
 
 func wants_gift() -> bool:
