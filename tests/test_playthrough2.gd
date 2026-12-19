@@ -21,7 +21,8 @@ const MAYOR_QUESTS := ["q_k2_roof", "q_k2_well", "q_k2_benches", "q_k2_boars", "
 const GIVERS := [["res://scenes/maps/kovarna.tscn", "Kovar"], ["res://scenes/maps/hostinec.tscn", "Strnad"]]  ## zadavatelé zakázek kapitoly 2
 const HOME_RESERVE := 4  ## energie na cestu z dolu domů (kroky v lese a rezerva na přepadení; přechod energii nebere)
 const MINE_ENERGY := 12  ## s menší energií ráno do dolu nejde (cesta tam a zpět 4 až 6, žíla asi 5), den odpočívá
-const LEAVE_AT := 1080  ## v 18:00 robot končí s těžbou a jde domů
+const LEAVE_AT := 1020  ## v 17:00 robot končí s těžbou a jde domů (cesta lesem večer trvá až 4 hodiny)
+const GO_OUT_UNTIL := 900  ## do dolu vyráží nejpozději v 15:00, pozdější cesta končí kolapsem
 const ERRANDS_UNTIL := 1290  ## večerní pochůzky (tavení, starosta, obchod, kovář) jen do 21:30, ať stihne domů do 23:00
 const FOOD_UNTIL := 1320  ## hostinec jen do 22:00
 const VEIN_ENERGY := 4  ## žíla v civilním dole stojí 2 až 4 energie, robot ji nezačne, když by mu pak nezbylo na cestu
@@ -395,6 +396,9 @@ func mayor() -> void:
 ## Den v civilním dole: nejhlubší povolená oblast, žíly, dokud zbývá energie na cestu domů a není 18:00.
 func civil_mine() -> void:
 	var today: int = day().day
+	if day().clock >= GO_OUT_UNTIL:
+		trace("do dolu pozdě")
+		return
 	var deepest: String = vil().MINE
 	for p in vil().MINE_LEVELS:
 		if hero().mining_level() >= vil().MINE_LEVELS[p]:

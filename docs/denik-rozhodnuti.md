@@ -4,6 +4,11 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Robot kapitoly 2: do dolu jen do 15:00, z dolu v 17:00 (19. 12. 2026)**
+- Zbylé kolapsy na seedech 6 a 9: robot vyrážel do dolu i v 18:36 (cesta tam trvá skoro 3 hodiny) nebo odcházel z dolu v 19:05 a cesta lesem domů trvala skoro 4 hodiny; třetí kolaps je souboj s kancem na úkol při 6 až 8 energie.
+- Claude: do dolu vyráží nejpozději v 15:00 (GO_OUT_UNTIL), těžbu a lov končí v 17:00 místo 18:00 (LEAVE_AT). Zkoušené lovit kance jen s energií aspoň 10 zhoršilo seed 1 (jeden kanec denně, víc dní v lese místo dolu, dluh 221 a robot se z chudoby nedostal), proto vráceno: kolaps po kanci zůstává.
+- Výsledek, robot s úkoly seedy 0 až 9: kolapsy 1 až 2 (dřív 1 až 3), zlato 188 až 436, starosta +97 až +100, vše splněno, dluh 0. Ekonomický robot beze změny (292 zl, +100, 0 kolapsů).
+
 **Robot kapitoly 2: večer hlídá čas, při dluhu prodá rudu hned (19. 12. 2026)**
 - Seed 6 měl 6 kolapsů: robot po práci obcházel tavení, starostu, obchod a hostinec bez ohledu na čas a do hájovny do 23:00 nedošel. Seed 9 uvízl ve dnech 31 až 50 na 0 až 2 zl: rudu prodával jen po výrobním dni, výtěžek spolkl poplatek a dluh u starosty, dny s dluhem stály reputaci (starosta +79).
 - Uživatel schválil obě úpravy: pochůzky jen do 21:30, hostinec do 22:00; když robot dluží starostovi nebo nemá na poplatek, prodá rudu kdykoli (výjimka z pravidla "ruda až po výrobním dni").
