@@ -75,6 +75,7 @@ Bylinkářka a Alchymie (7.4), kameník a jádra (7.8), krejčí a koželuh, kos
 
 ## K2-M7 Příběh
 
+- **Hotovo (19. 12. 2026, část 1 finále):** Prokleté kameny: zakázka starosty, skrytý důl goblinů, Temný opál, sošky, kletba, očištění, odevzdání a Požehnání kamene (pribeh-kapitola-2). Další: palisáda a Temný lovec, odhalení, evakuace a útěk.
 - **Hotovo (11. 12. 2026):** Dorganův případ ve zkrácené verzi (spis, podpis, duch ve štole, výdřeva, +25 u starosty), pribeh-kapitola-2.
 
 Dorganův případ (9.8, začíná při 30 u starosty, dává starostovi +20 až +30), prokleté kameny a kletba (9.12), palisáda a Temný lovec (9.13), goblini a Mor-Gazh (9.14), odhalení starosty (9.11).

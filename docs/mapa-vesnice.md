@@ -21,6 +21,14 @@ Stav: 10. 12. 2026, K2-M1 a K2-M2 (jádro vesnice). Mapy jsou text v `data/maps`
 - **Nebezpečná zóna:** přepadení podle napětí (design-dokument, Venku). 
 - **Tři divočáci na mapě** (14,9, 31,18 a 20,23, uzly Kanec až Kanec3): stojí jako krysy v dolech, boj začne dotykem. Poražený divočák se vrátí až další den (Village.chopped jako pokácený strom), po útěku do dalšího vstupu do lesa. Vlastní sprite assets/own/boar.png.
 
+- **Stezka na sever** (K2-M7) vede podél potoka ve sloupci 22 k přechodu 22,0 do skrytého dolu goblinů.
+
+## Skrytý důl goblinů (30 × 20, `opal.txt`, scéna `opal.tscn`, K2-M7)
+
+- Vstup z lesa na jihu (15,19). Jeskyně se dvěma pilíři skály, tábor goblinů u bedny a sudu na severu, pochodně. Přechod z lesa stojí hodinu jako jiný kraj, nebezpečná zóna jako les.
+- **Temný opál** na čtyřech místech (6,4, 22,3, 25,9 a 4,12): sebere se jako houba, doroste další den, každé sebrání stojí přízeň −2.
+- **Tři goblini** (14,6, 20,11, 9,9) stojí jako divočáci, poražený se vrátí další den. **Rozkaz** s podpisem Mor-Gazh (16,3) leží u tábora během úkolu Prokleté kameny, jednou. Tam i **Mor-Gazh** s goblinem (17,2), nepovinný.
+
 ## Civilní důl (40 × 25, `dul.txt`, scéna `dul.tscn`, K2-M5)
 
 - Vstup z lesa na jihu (23,23), koleje jednou tratí od vstupu k vozíku s odbočkou na západ, 6 žil. Přechody v dolech mají schody. Na severozápadě zavalená stará štola (zatím skála, otevře se ve finále, 9.8).

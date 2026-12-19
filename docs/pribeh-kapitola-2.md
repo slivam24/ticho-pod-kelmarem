@@ -60,6 +60,15 @@ Tři úkoly u starosty, otevřou se při 30 u starosty (a až nemá starosta jin
 
 Strnad je nevinný obětní viník, hráč to zjistí až po finále. Dorgan je propuštěn, zatím jen zpráva v dialogu (postava ve vesnici později). Kněžka ducha vyprovodí až s K2-M6.
 
+## Prokleté kameny (K2-M7, 19. 12. 2026, podle plánu 9.12)
+
+Po Dorganově případu dá starosta zakázku **Prokleté kameny**: v lese proti proudu potoka je stará šachta s opálem, ať z něj hrdina vybrousí sošku a nosí ji (varuje před goblini, doufá, že se hrdiny zbaví). Úkol se splní nasazením sošky, odměna 10 zl, 5 zk., +10 u starosty.
+
+- **Skrytý důl goblinů** (mapa-vesnice): Temný opál, tři goblini a rozkaz podepsaný Mor-Gazh (zůstane v batohu jako důkaz pro finále).
+- **Kletba:** soška je Prokletá. Po nasazení stav Kletba (−2 max. energie, Moudrost −1, ráno −1 energie), zůstane i po sundání. V přehledu vlastností je vidět jako zdroj.
+- **Kněžka:** první očištění zdarma a s vysvětlením (sílící temné síly, drží je jen za palisádou, přízeň a temné kameny), další za 10 zl. Očištěná soška už neproklíná a zůstane hrdinovi. Pak kněžka nabízí **odevzdání** Temných opálů (+3 přízně za kus, nejvýš 3 denně) a **Požehnání kamene** (1 energie, až 3 opály denně na posvěcené), z nichž je **posvátná soška**.
+- **Přízeň za temné kameny:** sebrání −2, výroba −2, první nasazení prokletého kusu −3. Rozebrání zatím nejde (talismany se nerozebírají).
+
 **Počet úkolů:** bez limitu, ale postava nedá další úkol, dokud hráč nesplní její rozpracovaný.
 
 **Drby v hostinci:** Strnad každý den řekne jinou ze šesti zpráv (Dorgan v Kamenné bráně, stopy za palisádou, Kubát, goblini na východě, starosta, kněžka a kletby). Jen nálada a stopy, nic neprozradí.

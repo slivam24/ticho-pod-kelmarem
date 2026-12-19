@@ -33,6 +33,7 @@ const ABILITIES := {
 	"bite": {"name": "AB_BITE", "kind": "attack", "stat": "obr", "dice": [1, 3], "target": "enemy"},
 	"big_bite": {"name": "AB_BITE", "kind": "attack", "stat": "obr", "dice": [1, 4], "add_mod": 1, "target": "enemy"},
 	"guardian_bite": {"name": "AB_BITE", "kind": "attack", "stat": "obr", "dice": [1, 6], "add_mod": 1, "target": "enemy"},
+	"goblin_blade": {"name": "AB_GOBLIN_BLADE", "kind": "attack", "stat": "obr", "dice": [1, 6], "add_mod": 1, "target": "enemy"},
 	"claw": {"name": "AB_CLAW", "kind": "attack", "stat": "sil", "dice": [1, 6], "add_mod": 1, "target": "enemy"},
 	"crushing_bite": {"name": "AB_CRUSHING_BITE", "mana": 2, "cd": 1, "kind": "attack", "stat": "sil", "dice": [2, 6], "add_mod": 1, "target": "enemy"},
 }
@@ -71,6 +72,14 @@ const ENEMIES := {
 	## Boss: Krysí matka, síla podle Goblin Boss ze SRD (CR 1). Drtivé kousnutí stojí manu, pak drápy. Rozhodnuto 4. 12. 2026.
 	## Kamenný stín (šamanská zkouška, kapitola 2): stopa cizí vůle ve vizi, zemní, blesk ho skoro nebere.
 	## Les u potoka (K2-M5). Čísla rozhodl Claude, zatím, ladí se hraním (hrdina kapitoly 2 má úroveň 10).
+	## Goblin ze skrytého dolu (K2-M7): služebník Hlubinné říše, čísla rozhodl Claude (hrdina má úroveň 10). Stráží Temný opál.
+	"goblin": {"name": "EN_GOBLIN", "hp": 14, "defense": 1, "energy": 16, "mana": 0, "prof": 3,
+		"mods": {"sil": 1, "obr": 3, "odl": 1}, "abilities": ["goblin_blade"], "xp": 5, "flee_dc": 12,
+		"sprite": "res://assets/own/pistik/SpriteSheet.png", "tint": Color(0.75, 0.9, 0.7), "drops": {"rough_stone": 0.5}},
+	## Mor-Gazh, velitel goblinů (9.14): nepovinný miniboss u tábora, stojí tam jen během úkolu Prokleté kameny, s goblinem po boku.
+	"mor_gazh": {"name": "EN_MOR_GAZH", "hp": 34, "defense": 2, "energy": 24, "mana": 6, "prof": 4,
+		"mods": {"sil": 3, "obr": 2, "odl": 3}, "abilities": ["goblin_blade", "crushing_bite"], "xp": 14, "flee_dc": 15,
+		"sprite": "res://assets/own/pistik/SpriteSheet.png", "tint": Color(0.55, 0.6, 0.5), "drops": {"dark_opal": 1.0}},
 	"boar": {"name": "EN_BOAR", "hp": 18, "defense": 1, "energy": 20, "mana": 0, "prof": 3,
 		"mods": {"sil": 3, "obr": 1, "odl": 2}, "abilities": ["tusk"], "xp": 5, "flee_dc": 12, "drops": {"boar_hide": 1.0, "healing_herb": 0.3}},
 	"newt": {"name": "EN_NEWT", "hp": 10, "defense": 0, "energy": 16, "mana": 0, "prof": 2,

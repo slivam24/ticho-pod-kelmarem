@@ -56,9 +56,10 @@ var chest_ui: CanvasLayer  ## truhla v hájovně (scripts/chest_ui.gd)
 var autosave := false  ## ranní automatické uložení; v testech vypnuté, ať nepřepíšou hráčovu hru
 var field_events := false  ## náhodné události přes den (FieldEvents); testy bez okna je mají vypnuté, robot zapnuté
 
-const OUTDOOR := ["vesnice", "les", "dul"]  ## venkovní mapy kapitoly 2: chůze stojí čas, přechod mezi nimi hodinu a energii
+const OUTDOOR := ["vesnice", "les", "dul", "opal"]  ## venkovní mapy kapitoly 2: chůze stojí čas, přechod mezi nimi hodinu a energii
 const ZONES := {"les": 0.0001, "dul": 0.00006}  ## nebezpečné zóny: přírůstek šance přepadení za krok, čtvrtina původní (uživatel 10. 12. 2026)
 const REGION_HOURS := 60
+const DARK_PICK := 2  ## sebrání Temného opálu: přízeň −2
 var last_outcome := ""  ## výsledek posledního boje (přepadení: po útěku napětí klesne na polovinu)
 var dragon_pet: DragonPet  ## vyvolaný drak (shaman.gd), null = v odrazu
 var shade := CanvasModulate.new()
@@ -208,6 +209,9 @@ func load_map(path: String, cell: Vector2i, report := true) -> void:
 			continue
 		if node is Enemy and Village.chapter == 2 and not map is MineArea and not Village.can_chop(Village.tree_key(node.cell(), path)):
 			node.free()  # kanec v lese poražený dnes, zítra je tu znovu
+			continue
+		if node is Pickup and ((node.item == "dark_opal" and Mine.mushroom_key(map, node.name) in Day.picked) or (node.item == "goblin_order" and Inventory.count("goblin_order") > 0)):
+			node.free()  # opál sebraný dnes, rozkaz už v batohu (důkaz pro finále)
 			continue
 		if (node is Pickup or node is Enemy) and node.quest_id and not Quests.wants(node.quest_id):
 			node.free()  # úkol neběží nebo už je splněný (věc nalezená, boss poražen)
@@ -387,8 +391,10 @@ func _interact_at(cell: Vector2i) -> bool:
 			Sound.sfx("pickup")
 			Inventory.add(node.item, 1, true)
 			Quests.report(node.event)
-			if node.name.begins_with("Mushroom"):
+			if node.name.begins_with("Mushroom") or node.item == "dark_opal":  # houby a opál dorostou zítra
 				Day.picked.append(Mine.mushroom_key(map, node.name))
+			if node.item == "dark_opal":  # sebrání temného kamene: přízeň −2 (docs: dalsi-plany 9.12)
+				Reputation.favor = clampi(Reputation.favor - DARK_PICK, Reputation.MIN, Reputation.MAX)
 			node.queue_free()
 			hud.show_message(tr("PICKUP_FOUND") % tr(ItemData.ITEMS[node.item].name))
 			return true

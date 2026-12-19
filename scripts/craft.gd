@@ -41,6 +41,8 @@ const RECIPES := {
 	## Kamenictví (kapitola 2): pracovní stůl s kamenickou sadou, minihra Štěpení.
 	"cut_stone": {"game": "split", "level": 1, "in": {"rough_stone": 2}, "out": {"cut_stone": 1}, "station": "bench", "sub": "stonework", "kit": "stone"},
 	"stone_amulet": {"game": "split", "level": 3, "in": {"rough_stone": 2, "cut_stone": 1}, "piece": "stone_amulet", "station": "bench", "sub": "stonework", "kit": "stone"},
+	"opal_figurine": {"game": "split", "level": 3, "in": {"dark_opal": 2}, "piece": "opal_figurine", "station": "bench", "sub": "stonework", "kit": "stone", "ch2": true},
+	"holy_figurine": {"game": "split", "level": 3, "in": {"blessed_opal": 1, "cut_stone": 1}, "piece": "holy_figurine", "station": "bench", "sub": "stonework", "kit": "stone", "ch2": true},
 	## Stan (K2-M5, docs: dalsi-plany 9.15): rám z Truhlařství, plachta z Šití. Kvalita stanu určí, kolik spánek doplní.
 	"tent_frame": {"game": "carve", "level": 2, "in": {"plank": 4}, "out": {"tent_frame": 1}, "station": "bench", "sub": "carpentry", "kit": "carpentry"},
 	"tent": {"game": "stitch", "level": 3, "in": {"tent_frame": 1, "tanned_leather": 4, "rag": 4}, "out": {"tent": 1}, "ch2": true, "tent": true},
@@ -261,6 +263,9 @@ func missing(id: String, count := 1, rein := "") -> String:
 ## Provede krok po minihře: odebere suroviny a energii, dá výsledek, zkušenosti a bonusy.
 ## Vrátí souhrn pro okno výsledku (docs: inventar-a-vyroba, Okno výsledku): {quality, item, count, wanted, accuracy, bonus: [texty],
 ## used: {surovina: počet} skutečně spotřebované, energy, xp, level (nová úroveň Výroby, 0 = beze změny), pieces: [uid]}; prázdný, když nejde.
+const DARK_CRAFT := 2  ## výroba z Temného opálu: přízeň −2
+
+
 func finish(id: String, accuracy: float, count := 1, rein := "") -> Dictionary:
 	if missing(id, count, rein) != "":
 		return {}
@@ -271,6 +276,8 @@ func finish(id: String, accuracy: float, count := 1, rein := "") -> Dictionary:
 	for item in ins:
 		used[item] = ins[item] * made
 		Village.take(_any(item) if item == "rat_steak" else item, used[item])
+	if used.has("dark_opal"):  # práce s temným kamenem stojí přízeň (docs: dalsi-plany 9.12)
+		Reputation.favor = clampi(Reputation.favor - DARK_CRAFT, Reputation.MIN, Reputation.MAX)
 	Hero.c.energy -= ENERGY
 	Day.work(ENERGY)
 	var free := Hero.has_perk("quick_start") and Hero.perk_day != Day.day  # Rychlá práce: první krok dne bez energie

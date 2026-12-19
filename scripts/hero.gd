@@ -98,6 +98,7 @@ func reset(keep_gear := false) -> void:
 	points = {}
 	temp = {}
 	blessing = {}
+	cursed = false
 	_recompute()
 	c.hp = c.max_hp
 	c.energy = c.max_energy
@@ -112,8 +113,14 @@ func level() -> int:
 	return lvl
 
 
+## Kletba z prokletého předmětu (K2-M7, docs: dalsi-plany 9.12): −2 max. energie, Moudrost −1, ráno −1 energie. Zůstane i po sundání, očistí kněžka.
+const CURSE_ENERGY := 2
+const CURSE_MDR := 1
+var cursed := false
+
+
 func mod(stat: String) -> int:
-	return BASE_MODS[stat] + points.get(stat, 0) + Gear.stat_points(stat) + temp.get(stat, 0) + (int(blessing.n) if blessing.get("kind") == stat else 0)  # bez stropu (rozhodl uživatel 6. 12. 2026)
+	return BASE_MODS[stat] + points.get(stat, 0) + Gear.stat_points(stat) + temp.get(stat, 0) + (int(blessing.n) if blessing.get("kind") == stat else 0) - (CURSE_MDR if cursed and stat == "mdr" else 0)  # bez stropu (rozhodl uživatel 6. 12. 2026)
 
 
 ## Kontrola vlastnosti (docs: další plány, Alternativní řešení): d20 + modifikátor >= obtížnost.
@@ -183,7 +190,7 @@ func _recompute() -> void:
 	c.defense = Gear.defense()  # Obrana jen z výbavy, snižuje poškození (Obratnost dává úhyb)
 	c.strike_sil = Gear.strike_bonus()
 	c.max_hp = 8 + c.mod("odl") + (lvl - 1) * 7  # Odolnost jen jednou (rozhodl uživatel 6. 12. 2026), 7 za úroveň jako dřív s Odolností +2
-	c.max_energy = maxi(1, 10 + c.mod("odl") + Gear.energy_bonus())
+	c.max_energy = maxi(1, 10 + c.mod("odl") + Gear.energy_bonus() - (CURSE_ENERGY if cursed else 0))
 	c.max_mana = 2 + 2 * lvl + c.mod("mdr") + Gear.mana_bonus()
 	c.hp = clampi(c.hp + maxi(0, c.max_hp - old[0]), 0, c.max_hp)
 	var over := maxi(0, c.energy - old[1])  # energie nad maximum (snídaně, jídlo, meditace) zůstane do spánku
@@ -192,7 +199,7 @@ func _recompute() -> void:
 
 
 func to_save() -> Dictionary:
-	return {"hp": c.hp, "energy": c.energy, "mana": c.mana, "xp": xp, "points": points, "loadout": c.abilities, "mining_xp": mining_xp, "craft_xp": craft_xp, "craft_sub": craft_sub, "branches": branches, "tree_bonus": tree_bonus, "dragon": dragon, "wood_xp": wood_xp, "craft_perks": craft_perks, "perk_day": perk_day, "temp": temp, "blessing": blessing, "unlocked": unlocked, "meditated": c.meditated, "casts": c.casts}
+	return {"hp": c.hp, "energy": c.energy, "mana": c.mana, "xp": xp, "points": points, "loadout": c.abilities, "mining_xp": mining_xp, "craft_xp": craft_xp, "craft_sub": craft_sub, "branches": branches, "tree_bonus": tree_bonus, "dragon": dragon, "wood_xp": wood_xp, "craft_perks": craft_perks, "perk_day": perk_day, "temp": temp, "blessing": blessing, "cursed": cursed, "unlocked": unlocked, "meditated": c.meditated, "casts": c.casts}
 
 
 ## null = starší uložená hra bez hrdiny (platí, hrdina začne s plnými zdroji).
@@ -244,6 +251,7 @@ func load_state(d) -> void:
 	var b = d.get("blessing", {})
 	if b is Dictionary and (BASE_MODS.has(b.get("kind")) or b.get("kind") in ["earth", "xp"]):
 		blessing = {"kind": b.kind, "n": clampi(int(b.get("n", 1)), 1, 2)}
+	cursed = d.get("cursed", false) == true
 	_recompute()
 	c.hp = clampi(int(d.hp), 0, c.max_hp)
 	c.energy = maxi(int(d.energy), 0)  # energie nad maximem (snídaně, jídlo, meditace) platí do spánku

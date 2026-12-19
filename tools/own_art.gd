@@ -431,6 +431,42 @@ const ART := {
 
 ## Šablony ikon předmětů: velká písmena a "i", "t", "T" jsou barvy, které dává varianta (jinak TEMPLATE_COLORS).
 const TEMPLATES := {
+	"figurine": [  # soška z opálu (K2-M7): sedící postavička na podstavci
+		"................",
+		".......oo.......",
+		"......oggo......",
+		"......oggo......",
+		".......oo.......",
+		".....oggggo.....",
+		"....ogsggggo....",
+		"....ogsgggho....",
+		".....oggggo.....",
+		".....ogsgho.....",
+		"....oggggggo....",
+		"...oggggggggo...",
+		"..oNNNNNNNNNNo..",
+		"..oMMMMMMMMMMo..",
+		"...oooooooooo...",
+		"................",
+	],
+	"scroll": [  # svitek s pečetí (rozkaz goblinů)
+		"................",
+		"................",
+		"...oooooooooo...",
+		"..oiiiiiiiiiio..",
+		"..oiTTTTTTTTio..",
+		"..oiiiiiiiiiio..",
+		"..oiTTTTTTiiio..",
+		"..oiiiiiiiiiio..",
+		"..oiTTTTTTTTio..",
+		"..oiiiiiiiiiio..",
+		"..oiTTTTiiGGio..",
+		"..oiiiiiiGHHio..",
+		"..oiiiiiiiHHio..",
+		"...oooooooooo...",
+		"................",
+		"................",
+	],
 	"gem": [
 		"................",
 		"................",
@@ -692,6 +728,11 @@ const TEMPLATES := {
 const TEMPLATE_COLORS := {"i": "fff8e0", "t": "f2c25a", "T": "b07a2a", "S": "8d977f", "M": "b6beb0", "N": "5f7160"}
 ## Ikony předmětů do assets/own/items/: název -> [šablona (TEMPLATES nebo ART), barvy podle písmen].
 const VARIANTS := {
+	"dark_opal": ["gem", {"s": "5ad0c8", "g": "2a2438", "h": "141020"}],  # Temný opál (K2-M7): tmavý s tyrkysovou žilkou
+	"blessed_opal": ["gem", {"s": "fffbe8", "g": "e8dcb0", "h": "b8a070"}],  # posvěcený opál: světlý se zlatým nádechem
+	"opal_figurine": ["figurine", {"g": "2a2438", "s": "5ad0c8", "h": "141020"}],  # prokletá soška
+	"holy_figurine": ["figurine", {"g": "e8dcb0", "s": "fffbe8", "h": "b8a070"}],  # posvátná soška (talisman do palisády)
+	"goblin_order": ["scroll", {"G": "8a2a2a", "H": "5a1414", "T": "6e6858"}],  # rozkaz goblinů podepsaný Mor-Gazh
 	"garnet": ["gem", {"s": "ff9a8a", "g": "c8303c", "h": "7a1424"}],  # drahý kámen z civilního dolu (K2-M5)
 	"earth_crystal": ["crystal", {"s": "e8d8a0", "g": "b08a3a", "h": "6e5420"}],  # zemní krystal
 	"ring_sil": ["ring", {"G": "e0504a", "H": "8e2a2a"}],

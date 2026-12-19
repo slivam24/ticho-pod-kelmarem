@@ -6,6 +6,58 @@ const GIFT := 5  ## dar do pokladničky (zlaťáky), jednou denně
 const STRONG := 50  ## od této přízně je požehnání dvojnásobné
 const HEAL_FAVOR := 20  ## od této přízně kněžka jednou denně zdarma doléčí
 const KINDS := ["stat", "earth", "xp"]
+## Temné předměty (K2-M7, docs: dalsi-plany 9.12): první očištění zdarma (příběh), další za CLEANSE_GOLD.
+## Odevzdání Temného opálu +3 přízně za kus, nejvýš HANDIN_MAX denně. Požehnání kamene (naučí po očištění):
+## 1 energie, až STONE_MAX opálů denně se změní na posvěcené.
+const CLEANSE_GOLD := 10
+const HANDIN_FAVOR := 3
+const HANDIN_MAX := 3
+const STONE_MAX := 3
+const STONE_ENERGY := 1
+
+
+static func cleanse_price() -> int:
+	return 0 if Village.church.get("cleansed", 0) == 0 else CLEANSE_GOLD
+
+
+## Očištění: zruší stav Kletba, prokleté kusy hrdiny už znovu neprokletí. První navíc vysvětlí přízeň a naučí Požehnání kamene.
+static func cleanse() -> PackedStringArray:
+	var first: bool = Village.church.get("cleansed", 0) == 0
+	Inventory.gold -= cleanse_price()
+	Inventory.changed.emit()
+	Village.church.cleansed = Village.church.get("cleansed", 0) + 1
+	Hero.cursed = false
+	for p in Gear.owned:
+		if ItemData.ITEMS[p.id].get("cursed", false):
+			p.clean = true
+	Hero._recompute()
+	Gear.changed.emit()
+	return PackedStringArray(["PRIEST_CLEANSE_1", "PRIEST_CLEANSE_2", "PRIEST_CLEANSE_3", "PRIEST_CLEANSE_4"] if first else ["PRIEST_CLEANSED"])
+
+
+static func can_handin() -> bool:
+	return Village.church.has("cleansed") and not done_today("handin") and Inventory.count("dark_opal") > 0
+
+
+static func handin() -> PackedStringArray:
+	var n := mini(HANDIN_MAX, Inventory.count("dark_opal"))
+	Village.take("dark_opal", n)
+	Village.church.handin = Day.day
+	return PackedStringArray(["PRIEST_HANDIN", TranslationServer.translate("FAVOR_GAIN") % gain_favor(HANDIN_FAVOR * n)])
+
+
+static func can_bless_stone() -> bool:
+	return Village.church.has("cleansed") and not done_today("stone") and Inventory.count("dark_opal") > 0 and Hero.c.energy >= STONE_ENERGY
+
+
+static func bless_stone() -> PackedStringArray:
+	var n := mini(STONE_MAX, Inventory.count("dark_opal"))
+	Village.take("dark_opal", n)
+	Inventory.add("blessed_opal", n)
+	Hero.c.energy -= STONE_ENERGY
+	Day.work(STONE_ENERGY)
+	Village.church.stone = Day.day
+	return PackedStringArray([TranslationServer.translate("PRIEST_STONE") % n])
 
 
 static func done_today(what: String) -> bool:
@@ -73,6 +125,15 @@ static func talk(main: Node, npc: Npc) -> void:
 	if can_heal():
 		keys.append("PRIEST_CHOICE_HEAL")
 		acts.append("heal")
+	if Hero.cursed and Inventory.gold >= cleanse_price():
+		keys.append(main.tr("PRIEST_CHOICE_CLEANSE") % cleanse_price() if cleanse_price() else main.tr("PRIEST_CHOICE_CLEANSE_FREE"))
+		acts.append("cleanse")
+	if can_handin():
+		keys.append(main.tr("PRIEST_CHOICE_HANDIN") % mini(HANDIN_MAX, Inventory.count("dark_opal")))
+		acts.append("handin")
+	if can_bless_stone():
+		keys.append(main.tr("PRIEST_CHOICE_STONE") % mini(STONE_MAX, Inventory.count("dark_opal")))
+		acts.append("stone")
 	keys.append("PRIEST_CHOICE_BYE")
 	acts.append("bye")
 	main.dialog.start(npc.speaker, PackedStringArray([main.tr("PRIEST_HELLO") % Reputation.favor]), keys)
@@ -89,6 +150,12 @@ static func talk(main: Node, npc: Npc) -> void:
 			main.dialog.start(npc.speaker, give())
 		"heal":
 			main.dialog.start(npc.speaker, heal())
+		"cleanse":
+			main.dialog.start(npc.speaker, cleanse())
+		"handin":
+			main.dialog.start(npc.speaker, handin())
+		"stone":
+			main.dialog.start(npc.speaker, bless_stone())
 		"bye":
 			main.dialog.start(npc.speaker, PackedStringArray(["PRIEST_BYE"]))
 

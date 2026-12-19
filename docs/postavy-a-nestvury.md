@@ -38,6 +38,8 @@ Stav: zkráceno 7. 12. 2026. Nestvůry kapitoly 1, vzhled postav a zásoba ras a
 - **Potoční mlok** (voda): 10 životů, Vodní plivanec 1d6 + Obratnost 2, odolnost proti vodě 50 %, 3 zk. Léčivá bylina 50 %, svítivka 20 %. Chodí po dvou.
 - **Kamenný krtek** (země): 14 životů, Obrana 2, Drápy 1d6 + Síla 2, Blesk ho bere napůl (4.8), surový kámen 60 %, měděná ruda 50 %, 4 zk.
 - **Krysa ze sýpky** (statek, K2-M6): čísla velké krysy (7 životů, Obrana 1, kousnutí +5, 1d4 + 3, 3 zk.), vlastní druh, aby se do úkolu Krysy v sýpce nepočítaly krysy z dolu. Tři stojí v sýpce, dokud úkol běží, každá sama (s doprovodem krysy stály tři boje robota 11 energie a 4 hodiny). Kořist kožešina a maso.
+- **Goblin** (skrytý důl, K2-M7): služebník Hlubinné říše, 14 životů, Obrana 1, Zubatý nůž 1d6 + Obratnost 3, 5 zk., surový kámen 50 %. Tři stojí v dole jako divočáci. Sprite goblina z kapitoly 1 (assets/own/pistik) do zelena. 
+- **Mor-Gazh** (velitel goblinů, 9.14): nepovinný miniboss u tábora (17,2) s goblinem po boku, stojí tam jen během úkolu Prokleté kameny. 34 životů, Obrana 2, Zubatý nůž a Drtivé kousnutí, 14 zk., vždy Temný opál. Poražený se vrátí další den (jako divočák). Ve finále velí pronásledování.
 - Skupiny: divočák 35 %, dva mloci 25 %, krtek 20 %, divočák s krtkem 20 %. V noci je ve skupině o jednoho nepřítele víc.
 
 ## Povolání a rasy (zásoba pro další kapitoly)

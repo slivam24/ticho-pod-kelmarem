@@ -69,6 +69,12 @@ const ITEMS := {
 	"well_water": {"name": "IT_WELL_WATER", "desc": "IT_WELL_WATER_DESC", "kind": "quest", "icon": "res://assets/ninja/objects/WaterPot.png"},  ## úkol Hlas vody (K2-M4)
 	"healing_herb": {"name": "IT_HEALING_HERB", "desc": "IT_HEALING_HERB_DESC", "kind": "material", "sell": 1, "buy": 3, "icon": "res://assets/ninja/objects/Plant.png"},  ## Alchymie (kapitola 2), prodává bylinkářka
 	"rough_stone": {"name": "IT_ROUGH_STONE", "desc": "IT_ROUGH_STONE_DESC", "kind": "material", "sell": 1, "buy": 3, "icon": "res://assets/ninja/objects/Rock.png"},  ## Kamenictví, prodává kameník
+	## Temný opál a sošky (K2-M7, docs: dalsi-plany 9.12): prokletá soška má silný bonus a kletbu, posvátná je bez ní.
+	"dark_opal": {"name": "IT_DARK_OPAL", "desc": "IT_DARK_OPAL_DESC", "kind": "material", "sell": 1, "icon": "res://assets/own/items/dark_opal.png"},
+	"blessed_opal": {"name": "IT_BLESSED_OPAL", "desc": "IT_BLESSED_OPAL_DESC", "kind": "material", "sell": 4, "icon": "res://assets/own/items/blessed_opal.png"},
+	"opal_figurine": {"name": "IT_OPAL_FIGURINE", "desc": "IT_OPAL_FIGURINE_DESC", "kind": "gear", "slot": "talisman", "points": {"odl": 2, "sil": 1}, "cursed": true, "icon": "res://assets/own/items/opal_figurine.png"},
+	"holy_figurine": {"name": "IT_HOLY_FIGURINE", "desc": "IT_HOLY_FIGURINE_DESC", "kind": "gear", "slot": "talisman", "def": 1, "points": {"mdr": 1}, "icon": "res://assets/own/items/holy_figurine.png"},
+	"goblin_order": {"name": "IT_GOBLIN_ORDER", "desc": "IT_GOBLIN_ORDER_DESC", "kind": "quest", "icon": "res://assets/own/items/goblin_order.png"},
 	"cut_stone": {"name": "IT_CUT_STONE", "desc": "IT_CUT_STONE_DESC", "kind": "material", "sell": 8, "buy": 16, "icon": "res://assets/own/cut_stone.png"},
 	"wood": {"name": "IT_WOOD", "desc": "IT_WOOD_DESC", "kind": "material", "sell": 1, "buy": 4, "icon": "res://assets/own/wood.png"},  ## kácení v lese (kapitola 2)
 	"garnet": {"name": "IT_GARNET", "desc": "IT_GARNET_DESC", "kind": "material", "sell": 40, "buy": 120, "icon": "res://assets/own/items/garnet.png"},

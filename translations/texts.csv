@@ -1546,3 +1546,35 @@ K2F2_TURN_IN,"„Dobré dřevo, rovné. Tohle divočáky zastaví.“"
 K2F2_DONE,"„Plot stojí a pole je celé. Na statku jsi vítaný kdykoli.“"
 STATS_REP_FARMERS,Zemědělci %+d
 STATS_DO_FARMERS,"Pomoc na poli u Klase +1 (jednou denně) a úkoly statku. Zlevňuje zboží u Klase."
+IT_DARK_OPAL,Temný opál
+IT_DARK_OPAL_DESC,"Tmavý kámen s tyrkysovými žilkami. Neobvykle těžký a chladný, i když ho držíš v dlani."
+IT_BLESSED_OPAL,Posvěcený opál
+IT_BLESSED_OPAL_DESC,"Opál po požehnání kněžky. Žilky zbledly a kámen je teplý. Kamenictví z něj udělá posvátnou sošku."
+IT_OPAL_FIGURINE,Opálová soška
+IT_OPAL_FIGURINE_DESC,"Talisman z Temného opálu. Prokletý: po nasazení přijde Kletba (max. energie −2, Moudrost −1, ráno −1 energie) a zůstane i po sundání, dokud ji neočistí kněžka."
+IT_HOLY_FIGURINE,Posvátná soška
+IT_HOLY_FIGURINE_DESC,"Talisman z posvěceného opálu. Chrání a zostřuje mysl, kletba na ní neulpí."
+IT_GOBLIN_ORDER,Rozkaz goblinů
+IT_GOBLIN_ORDER_DESC,"Svitek s rudou pečetí. Hrubé písmo, rozumíš jen pár slov: opál, vesnice a podpis Mor-Gazh."
+EN_GOBLIN,Goblin
+AB_GOBLIN_BLADE,Zubatý nůž
+K2O1_TITLE,Prokleté kameny
+K2O1_OFFER_1,"„Mám pro tebe zakázku. V lese, proti proudu potoka, je stará šachta. Těží se tam opál, tmavý a krásný.“"
+K2O1_OFFER_2,"„Přines ho a vybrus z něj sošku. Vezmi si ji na krk, ať vidím, jak se nosí. Dobře zaplatím.“"
+K2O1_OFFER_3,"„Jen opatrně, v šachtě se usadili goblini. Ale ty si s nimi poradíš, ne?“"
+K2O1_PROGRESS,"Natěžit Temný opál ve skrytém dole na sever od lesa, vybrousit sošku (Kamenictví) a nasadit ji."
+K2O1_TURN_IN,"„Sluší ti. Vidíš, říkal jsem, že to zvládneš.“"
+K2O1_DONE,"Starosta se usmívá, ale dívá se na sošku déle, než by musel. Od rána je ti těžko."
+PRIEST_CHOICE_CLEANSE,Očistit kletbu (%d zl)
+PRIEST_CHOICE_CLEANSE_FREE,Očistit kletbu
+PRIEST_CHOICE_HANDIN,Odevzdat temné kameny (%d)
+PRIEST_CHOICE_STONE,Požehnat kamenům (%d)
+PRIEST_CLEANSE_1,"„Na tobě leží stín. Cítím ho od dveří. Kde jsi ten kámen vzal?“"
+PRIEST_CLEANSE_2,"„V poslední době sílí temné síly. Dělám všechno, abych vesnici chránila, ale jsou silnější než já. Dokážu je jen držet za palisádou.“"
+PRIEST_CLEANSE_3,"„Tak, kletba je pryč. Každý temný kámen, který vezmeš do ruky, ti ubere přízeň Svitu. Přines mi je a vrátím ti víc, než vzaly.“"
+PRIEST_CLEANSE_4,"„A naučím tě požehnat jim. Z požehnaného kamene vybrousíš sošku, na které stín neulpí.“"
+PRIEST_CLEANSED,"„Zase stín? Buď opatrnější. Tak, je pryč.“"
+PRIEST_HANDIN,"„Tyhle kameny už nikomu neublíží.“"
+PRIEST_STONE,"Kněžka položí ruce na kameny a ty zblednou. Posvěcený opál: %d."
+SRC_CURSE,"Kletba %+d (očistí kněžka, ráno −1 energie)"
+EN_MOR_GAZH,Mor-Gazh

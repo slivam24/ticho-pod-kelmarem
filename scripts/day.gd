@@ -212,6 +212,8 @@ func sleep(in_bed: bool, rest := 0.0) -> PackedStringArray:
 		c.mana = maxi(c.mana, int(c.max_mana * part))
 	if in_bed and stomach > 0:
 		c.energy = maxi(1, c.energy - stomach)
+	if Hero.cursed:
+		c.energy = maxi(1, c.energy - 1)  # kletba: ráno −1 energie
 	stomach = 0
 	hungry = in_bed and not ate
 	if not norm_done:

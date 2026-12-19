@@ -97,6 +97,8 @@ func describe(key: String) -> String:
 			does = tr("STATS_DO_HP")
 		"energy":
 			from = PackedStringArray([tr("SRC_BASE") % 10, tr("SRC_STAT") % [tr("STAT_ODL"), Hero.mod("odl")]]) + _gear("energy")
+			if Hero.cursed:
+				from.append(tr("SRC_CURSE") % -Hero.CURSE_ENERGY)
 			does = tr("STATS_DO_ENERGY")
 		"mana":
 			from = PackedStringArray([tr("SRC_BASE") % 2, tr("SRC_LEVELS") % (2 * lvl), tr("SRC_STAT") % [tr("STAT_MDR"), Hero.mod("mdr")]]) + _gear("mana")
@@ -147,6 +149,8 @@ func describe(key: String) -> String:
 				from.append(tr("SRC_TEMP") % Hero.temp[key])
 			if Hero.blessing.get("kind") == key:
 				from.append(tr("SRC_BLESS") % Hero.blessing.n)
+			if Hero.cursed and key == "mdr":
+				from.append(tr("SRC_CURSE") % -Hero.CURSE_MDR)
 			return "%s\n%s\n\n%s" % [tr("STATS_FROM"), "\n".join(from), "\n".join(Help.stat_text(key).split("\n").slice(1))]  # bez prvního řádku (název je nahoře)
 	return "%s\n%s\n\n%s" % [tr("STATS_FROM"), "\n".join(from), does]
 

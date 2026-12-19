@@ -4,6 +4,11 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Prokleté kameny, část 1 finále (19. 12. 2026)**
+- Podle 9.12 s čísly přízně z plánu (sebrání −2, výroba −2, nasazení −3 jednou za kus, odevzdání +3, nejvýš 3 denně). Kletba −2 max. energie, Moudrost −1, ráno −1 energie.
+- Rozhodl Claude: skrytý důl je nová mapa na sever od lesa stezkou podél potoka (přechod stojí hodinu). Opál leží jako houby a doroste druhý den, místo těžby v žíle (bez nové minihry). Úkol se splní nasazením sošky (starosta chce, aby ji hrdina nosil). Opálová soška Odolnost +2 a Síla +1, posvátná Obrana 1 a Moudrost +1. Očištění zachová sošce celý bonus (plán navrhoval polovinu u nálezů; soška není nález). První očištění zdarma, další 10 zl. Požehnání kamene dělá kněžka (1 energie hrdiny, 3 kusy denně), hráč se ho neučí jako schopnost. Goblini 14 životů, Zubatý nůž 1d6, vrací se denně jako divočáci. Rozkaz s podpisem Mor-Gazh jako jediná stopa jména a důkaz pro finále.
+- Neuděláno: prokleté nálezy na mapě, rozebrání temných předmětů, hlášky při těžbě opálu.
+
 **Finále kapitoly 2: odhalení a útěk z vesnice (19. 12. 2026)**
 - Uživatel: starostu odhalíme, pak mu přijde podpora a hrdina, kněžka, kamarád a předák musí utéct z vesnice a vzít s sebou spoustu místních, aby je zachránili. Kamarád je **Dorgan** (uživatel). Předák je Valek.
 - Claude navrhl průběh ve čtyřech částech (roadmapa K2-M7): opál a kletba, palisáda a talismany, odhalení u přístroje, evakuace a útěk starou štolou pod Kelmarem. Útěk štolou (stará štola v civilním dole se podle plánu otevírá ve finále, Dorgan byl štajgr) a práh reputace 30 u skupiny, aby se vesničan přidal (pět skupin se tak na konci vyplatí), rozhodl Claude, uživatel na ně neodpověděl, lze změnit.

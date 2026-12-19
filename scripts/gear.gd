@@ -5,6 +5,7 @@ extends Node
 signal changed
 
 const SLOTS := ["head", "body", "cloak", "legs", "hands", "tool", "talisman", "ring1", "ring2", "ring3", "ring4", "ring5"]
+const CURSE_FAVOR := 3  ## nasazení prokletého kusu: přízeň −3 (jednou za kus)
 const RINGS := ["ring1", "ring2", "ring3", "ring4", "ring5"]
 const ENDURANCE_MAX := 2  ## Prstenů vytrvalosti na sobě nejvýš
 const NORMAL := 4  ## kvalita Normální, strop kapitoly 1
@@ -110,6 +111,12 @@ func equip(uid: int) -> bool:
 		if slot == "":
 			return false
 	equipped[slot] = uid
+	if ItemData.ITEMS[p.id].get("cursed", false) and not p.get("clean", false):  # prokletý předmět: kletba do očištění u kněžky, přízeň −3 za kus (docs: dalsi-plany 9.12)
+		Hero.cursed = true
+		if not p.get("worn", false):
+			p.worn = true
+			Reputation.favor = clampi(Reputation.favor - CURSE_FAVOR, Reputation.MIN, Reputation.MAX)
+		Quests.report("wear_figurine")
 	changed.emit()
 	return true
 
@@ -261,6 +268,10 @@ func load_state(d) -> void:
 			var piece := {"uid": int(p.uid), "id": p.id, "q": q, "dur": clampi(int(p.get("dur", m)), -1, maxi(m, -1)), "max": m}
 			if REIN.has(p.get("rein", "")):
 				piece.rein = p.rein
+			if p.get("clean") == true:
+				piece.clean = true  # očištěný u kněžky
+			if p.get("worn") == true:
+				piece.worn = true  # prokletý kus už jednou nasazený (přízeň se znovu nebere)
 			if p.get("src") is Dictionary:
 				piece.src = {}
 				for item in p.src:

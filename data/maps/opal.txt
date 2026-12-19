@@ -1,0 +1,45 @@
+// Skrytý důl goblinů 30×20 (kapitola 2, K2-M7, docs: dalsi-plany 9.11 a 9.12): Temný opál (dorůstá každý den, sebrání stojí přízeň), goblini ve službě Hlubinné říše.
+// Vstup z lesa na jihu stezkou podél potoka. Přechod z lesa stojí hodinu jako jiný kraj. Rozkaz s jménem Mor-Gazh leží u tábora, jen během úkolu.
+scene: res://scenes/maps/opal.tscn
+tileset: res://assets/ninja/tiles/mine.tres
+legend:
+# tile 4 look=wall
+. tile 3 look=floor detail=3
+@ warp res://scenes/maps/les.tscn 22,1
+c deco crystal
+b deco barrel
+k deco crate
+at:
+6,4 node Opal
+22,3 node Opal
+25,9 node Opal
+4,12 node Opal
+14,6 node Goblin
+20,11 node Goblin
+9,9 node Goblin
+16,3 node Rozkaz
+17,2 node MorGazh
+15,3 deco torch
+8,14 deco torch
+22,14 deco torch
+map:
+##############################
+#####.......#######......#####
+###...c......####.........####
+##.............bk...........##
+##....#####..............c..##
+##...#######.......###......##
+###..#######......#####.....##
+###...#####.......#####.....##
+####.............######......#
+####.........................#
+###....c.....................#
+##.........######............#
+##........########.......c...#
+###.......########...........#
+####.......######..........###
+#####......................###
+######......#####.........####
+########.....###.......#######
+##############.....###########
+###############@##############

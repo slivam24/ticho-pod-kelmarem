@@ -324,6 +324,13 @@ const QUESTS := {
 		"consume": {"plank": 4, "copper_wire": 2},
 		"reward": {"xp": 8, "rep": {"mayor": 25, "merchants": -5}},
 	},
+	## Prokleté kameny (K2-M7, docs: dalsi-plany 9.12): starosta pošle hrdinu pro Temný opál do skrytého dolu goblinů a chce, aby sošku nosil.
+	## Doufá, že se hrdiny zbaví (goblini, kletba). Nasazení sošky splní úkol a přinese kletbu.
+	"q_k2_opal": {
+		"title": "K2O1_TITLE", "gate": {"after": ["q_d3"]}, "event": "wear_figurine", "count": 1,
+		"offer": ["K2O1_OFFER_1", "K2O1_OFFER_2", "K2O1_OFFER_3"], "progress": ["K2O1_PROGRESS"], "turn_in": ["K2O1_TURN_IN"], "done": ["K2O1_DONE"],
+		"reward": {"xp": 5, "gold": 10, "rep": {"mayor": 10}},
+	},
 	"q_soup": {
 		"title": "Q9_TITLE",
 		"gate": {"day": 5, "inmates": 10, "after": ["q_dispute"]},

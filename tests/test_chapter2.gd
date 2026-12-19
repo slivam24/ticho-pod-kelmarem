@@ -762,6 +762,71 @@ func _initialize() -> void:
 	q.state.erase("q_k2_granary")
 	q.state.erase("q_k2_fence")
 
+	# Prokleté kameny (K2-M7): zakázka starosty, skrytý důl, soška, kletba a kněžka
+	q.state["q_d3"] = {"status": "done", "progress": 0, "since": 0}
+	check(q.available("q_k2_opal", "NPC_MAYOR"), "po Dorganovi starosta nabídne zakázku na opál")
+	q.talk("q_k2_opal", "NPC_MAYOR")
+	main.load_map("res://scenes/maps/les.tscn", Vector2i(22, 2))
+	await frames()
+	main.load_map("res://scenes/maps/opal.tscn", Vector2i(15, 18))
+	await frames()
+	var kids: Array = main.map.get_children()
+	check(kids.filter(func(n): return n is Pickup and n.item == "dark_opal").size() == 4 and kids.filter(func(n): return n is Enemy and n.enemy_id == "goblin").size() == 3 and kids.any(func(n): return n is Pickup and n.item == "goblin_order") and kids.any(func(n): return n is Enemy and n.enemy_id == "mor_gazh"), "skrytý důl: 4 opály, 3 goblini, rozkaz, Mor-Gazh")
+	var opal: Node = kids.filter(func(n): return n is Pickup and n.item == "dark_opal")[0]
+	var fav0: int = rep.favor
+	main._interact_at(opal.cell())
+	check(inv.count("dark_opal") == 1 and rep.favor == fav0 - 2, "sebrání opálu: přízeň −2")
+	main.load_map("res://scenes/maps/opal.tscn", Vector2i(15, 18))
+	await frames()
+	check(main.map.get_children().filter(func(n): return n is Pickup and n.item == "dark_opal").size() == 3, "sebraný opál do zítřka nedoroste")
+	inv.add("dark_opal", 1, true)
+	fav0 = rep.favor
+	res = craft.finish("opal_figurine", 1.0)
+	var fig: Dictionary = gear.piece(res.pieces[0])
+	check(fig.id == "opal_figurine" and rep.favor == fav0 - 2 and inv.count("dark_opal") == 0, "soška z opálu: přízeň −2")
+	var mdr0: int = hero.mod("mdr")
+	var ce0: int = hero.c.max_energy
+	gear.equip(fig.uid)
+	check(hero.cursed and hero.c.max_energy == ce0 - 2 + 2 and hero.mod("mdr") == mdr0 - 1 and rep.favor == fav0 - 5 and q.is_complete("q_k2_opal"), "nasazení: kletba (energie −2 vyrovná Odolnost +2 ze sošky, Moudrost −1), přízeň −3, úkol splněn")
+	gear.unequip("talisman")
+	check(hero.cursed and hero.c.max_energy == ce0 - 2, "kletba zůstane i po sundání")
+	gear.equip(fig.uid)
+	gear.unequip("talisman")
+	check(rep.favor == fav0 - 5, "druhé nasazení přízeň znovu nebere")
+	q.talk("q_k2_opal", "NPC_MAYOR")
+	check(q.status("q_k2_opal") == "done", "starosta zakázku převezme")
+	main.load_map("res://scenes/maps/opal.tscn", Vector2i(15, 18))
+	await frames()
+	check(not main.map.get_children().any(func(n): return n is Enemy and n.enemy_id == "mor_gazh") and not main.map.get_children().any(func(n): return n is Pickup and n.item == "goblin_order"), "po zakázce Mor-Gazh ani rozkaz nejsou")
+	var g0: int = inv.gold
+	var cl: PackedStringArray = main.Church.cleanse()
+	check(not hero.cursed and hero.c.max_energy == ce0 and inv.gold == g0 and cl.size() == 4, "první očištění zdarma, s vysvětlením")
+	gear.equip(fig.uid)
+	check(not hero.cursed, "očištěná soška už neproklíná")
+	gear.unequip("talisman")
+	inv.add("dark_opal", 5, true)
+	fav0 = rep.favor
+	check(main.Church.can_handin(), "po očištění jde odevzdat")
+	main.Church.handin()
+	check(inv.count("dark_opal") == 2 and rep.favor == fav0 + 9 and not main.Church.can_handin(), "odevzdání: nejvýš 3 kusy, +3 za kus, jednou denně")
+	main.Church.bless_stone()
+	check(inv.count("dark_opal") == 0 and inv.count("blessed_opal") == 2 and not main.Church.can_bless_stone(), "požehnání kamene: opál na posvěcený")
+	inv.add("cut_stone", 1, true)
+	res = craft.finish("holy_figurine", 1.0)
+	gear.equip(res.pieces[0])
+	check(gear.piece(res.pieces[0]).id == "holy_figurine" and not hero.cursed, "posvátná soška bez kletby")
+	gear.unequip("talisman")
+	hero.cursed = true
+	var opath := "user://test_opal.json"
+	check(main.SaveGame.write(main, opath), "uložení s kletbou")
+	hero.cursed = false
+	check(main.SaveGame.read(main, opath) and hero.cursed and gear.piece(fig.uid).get("clean") == true and village.church.get("cleansed") == 1, "načtení kletby, očištěné sošky a počtu očištění")
+	check(main.Church.cleanse_price() == main.Church.CLEANSE_GOLD, "další očištění se platí")
+	hero.cursed = false
+	hero._recompute()
+	q.state.erase("q_k2_opal")
+	q.state.erase("q_d3")
+
 	# Nová hra kapitolu 2 vypne (a vynuluje napětí z minulé hry)
 	day.danger = 300
 	day.out_steps = 50

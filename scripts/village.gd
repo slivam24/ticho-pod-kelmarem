@@ -260,7 +260,7 @@ var mine_mode := ""  ## "pay" nebo "tithe" v den mine_day, zároveň poslední v
 var tithe_ore := 0  ## ruda vytěžená dnes v režimu odvodu, polovina se odvede při odchodu
 var tent_q := 0  ## nejlepší vyrobený stan (kvalita), 0 = žádný
 var farm_day := -1  ## statek (K2-M6): den poslední pomoci na poli
-var church := {}  ## kostel Svitu (K2-M6): den poslední modlitby, daru a léčení {"pray": den, "give": den, "heal": den}
+var church := {}  ## kostel Svitu (K2-M6): den poslední modlitby, daru a léčení {"pray": den, "give": den, "heal": den, "handin": den, "stone": den, "cleansed": počet očištění}
 
 
 ## Kolik spánek ve stanu doplní: Normální 70 %, každá kvalita ±10 %, nejvýš 90 % (rozhodl uživatel 10. 12. 2026, plných 100 % jen postel).
@@ -340,7 +340,7 @@ func load_state(d) -> void:
 		farm_day = int(d.farm_day)
 	if d.get("church") is Dictionary:
 		for k in d.church:
-			if k in ["pray", "give", "heal"] and (d.church[k] is int or d.church[k] is float):
+			if k in ["pray", "give", "heal", "handin", "stone", "cleansed"] and (d.church[k] is int or d.church[k] is float):
 				church[k] = int(d.church[k])
 	mine_day = int(d.get("mine_day", 0)) if (d.get("mine_day", 0) is int or d.get("mine_day", 0) is float) else 0
 	mine_mode = d.get("mine_mode", "") if d.get("mine_mode", "") in ["", "pay", "tithe"] else ""
