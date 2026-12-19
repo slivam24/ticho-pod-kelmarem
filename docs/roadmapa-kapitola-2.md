@@ -2,7 +2,7 @@
 
 Stav: 10. 12. 2026. Ve hře je K2-M1 a základ K2-M2 (popis v `pribeh-kapitola-2.md` a `mapa-vesnice.md`), ostatní je plán. Podrobné návrhy jsou v `dalsi-plany.md` (čísla v závorkách), sem se přepisuje, co je rozhodnuté a v jakém pořadí se to postaví. Každý milník jde zahrát a vyladit sám, jako v kapitole 1.
 
-Cíle kapitoly (9.7): reputace 100 u starosty (konec zkušební doby), šamanská zkouška a drak, zlepšení ve výrobě, osvobození Dorgana. Pod tím skrytý příběh se starostou (9.11), kapitola končí jeho odhalením.
+Cíle kapitoly (9.7): důvěra starosty (zkušební doba, končí příběhem), šamanská zkouška a drak, zlepšení ve výrobě, osvobození Dorgana. Pod tím skrytý příběh se starostou (9.11), kapitola končí jeho odhalením.
 
 ## K2-M1 Přechod (ve hře)
 
@@ -19,7 +19,7 @@ Cíle kapitoly (9.7): reputace 100 u starosty (konec zkušební doby), šamansk�
 - **Rozhodnuto:**
   - Radnice se starostou, hlášení každé 3 dny, zameškané −2 reputace u starosty.
   - Platba starostovi 5 zlatých denně, prvních 5 dní zdarma. Když hrdina nemá, jde částka do dluhu (platí se při hlášení), každý den dluhu −1 reputace u starosty.
-  - Reputace: pět skupin, prostý průměr. Zapnuté tři: starosta, výrobci, obchodníci. Bez časového limitu, konec zkušební doby je reputace 100 u starosty plus hlavní úkoly.
+  - Reputace: pět skupin, prostý průměr. Zapnuté tři: starosta, výrobci, obchodníci. Bez časového limitu, konec zkušební doby přinese příběh (Odhalení po talismanech, 19. 12. 2026), reputace 100 u starosty podmínkou není.
   - Obchod, hostinec, kovárna. Energie, hlad, spánek a denní cyklus jako v kapitole 1, norma ne.
 - **Hotovo:** starosta (hlášení, splacení dluhu, úkoly Střecha hájovny, Rumpál na návsi, Lavice, Divočáci a Lucerny, každý +10), denní platba a dluh, HUD s hlášením a dluhem, reputace pěti skupin v datech a tři na obrazovce Staty (průměr nahoře), obchod Elišky (suroviny, +1 u obchodníků za 20 zl obratu, nejvýš +2 denně, ceny podle obchodníků), hostinec (jídlo za 3 zl jednou denně), kovárna (výheň, kovadlina, pracovní stůl zdarma), zakázky kováře (výrobci) a Strnada (obchodníci), jen kůže a měď, po nich opakované za dvojnásobek; plný výkup kusů s nasycením trhu (11. 12. 2026).
 - **Hotovo (11. 12. 2026):** pět úkolů radnice, hlavní úkoly kováře a Strnada (po dvou, +10), drby v hostinci (pribeh-kapitola-2).
@@ -77,17 +77,17 @@ Bylinkářka a Alchymie (7.4), kameník a jádra (7.8), krejčí a koželuh, kos
 
 - **Hotovo (19. 12. 2026, část 1 finále):** Prokleté kameny: zakázka starosty, skrytý důl goblinů, Temný opál, sošky, kletba, očištění, odevzdání a Požehnání kamene (pribeh-kapitola-2). 
 - **Hotovo (19. 12. 2026, část 2 finále):** palisáda s noční bránou, Temný lovec u palisády, probuzení v kostele, nocleh u kameníka a bylinkářky, úkol kněžky Talismany do palisády. 
-- **Hotovo (19. 12. 2026, část 3 finále):** Odhalení: vize draka při 100 u starosty po talismanech, zakázaná část lesa s přístrojem, starostova zpověď, boj se strážemi, útěk starosty, zpráva kněžce. 
+- **Hotovo (19. 12. 2026, část 3 finále):** Odhalení: vize draka ráno po talismanech (od 19. 12. 2026 bez podmínky 100 u starosty), zakázaná část lesa s přístrojem, starostova zpověď, boj se strážemi, útěk starosty, zpráva kněžce. 
 - **Hotovo (19. 12. 2026, část 4 finále):** Útěk z Dolního Brodu: Valek a Dorgan v kostele, přesvědčování vesničanů podle reputace skupiny (20), zával staré štoly, boj s Mor-Gazhem, konec kapitoly se závěrečnými stránkami. Kapitola 2 má příběh dohraný od začátku do konce.
 - **Hotovo (11. 12. 2026):** Dorganův případ ve zkrácené verzi (spis, podpis, duch ve štole, výdřeva, +25 u starosty), pribeh-kapitola-2.
 
 Dorganův případ (9.8, začíná při 30 u starosty, dává starostovi +20 až +30), prokleté kameny a kletba (9.12), palisáda a Temný lovec (9.13), goblini a Mor-Gazh (9.14), odhalení starosty (9.11).
-- **Rozhodnuto (uživatel 10. 12. 2026):** finále je odhalení a útěk starosty, bojuje se s jeho strážci. Kletba podle 9.12 (−2 max energie, Moudrost −1, ráno −1 energie), sejme ji kněžka. Strnad je v Dorganově případu nevinný obětní viník, hráč to zjistí po finále. 100 u starosty je podmínka finále, propuštění až po něm.
+- **Rozhodnuto (uživatel 10. 12. 2026):** finále je odhalení a útěk starosty, bojuje se s jeho strážci. Kletba podle 9.12 (−2 max energie, Moudrost −1, ráno −1 energie), sejme ji kněžka. Strnad je v Dorganově případu nevinný obětní viník, hráč to zjistí po finále. 100 u starosty byla podmínka finále, od 19. 12. 2026 už není (Odhalení hned po talismanech).
 - **Změna finále (uživatel 19. 12. 2026):** starostu hrdina odhalí, ale starostovi pak přijde podpora a vesnici neudrží. Hrdina, kněžka Vlasta, kamarád **Dorgan** a předák **Valek** musí utéct a vezmou s sebou co nejvíc místních, aby je zachránili. Starosta s Temným lovcem nejsou vyhnáni, vesnice padne (nahrazuje „vyžene bestii se starostou“ z 9.13).
 - **Návrh průběhu (Claude 19. 12. 2026, schválený uživatelem; útěk štolou a práh 30 rozhodl Claude, lze změnit):**
   1. **Opál, skrytý důl a kletba (9.12):** starostova zakázka na sošku z Temného opálu, skrytý důl goblinů (jen jméno Mor-Gazh), soška v Kamenictví, kletba po nasazení, kněžka ji očistí, vysvětlí přízeň a naučí Požehnání kamene.
   2. **Palisáda a Temný lovec (9.13):** brána se večer zavírá, šelma v prstenci kolem vesnice, smrt znamená probuzení u kněžky. Úkol kněžky: 6 posvátných talismanů do palisády.
-  3. **Odhalení:** po 100 u starosty skončí zkušební doba, drak ve vizi ukáže přístroj v zakázané části lesa, hrdina tam najde starostu s goblinami, odhalí ho a porazí jeho stráže. Starosta uteče a vrátí se s vojskem Hlubinné říše (goblini Mor-Gazha, posedlá zvířata, Temný lovec). Valek poprvé přijde osobně, Dorgan se vrátí do vesnice.
+  3. **Odhalení:** po talismanech (původně po 100 u starosty) skončí zkušební doba, drak ve vizi ukáže přístroj v zakázané části lesa, hrdina tam najde starostu s goblinami, odhalí ho a porazí jeho stráže. Starosta uteče a vrátí se s vojskem Hlubinné říše (goblini Mor-Gazha, posedlá zvířata, Temný lovec). Valek poprvé přijde osobně, Dorgan se vrátí do vesnice.
   4. **Evakuace a útěk:** kněžka drží kruh, talismany koupí čas do rána. Hrdina obchází vesničany, přidá se ten, u jehož skupiny má reputaci aspoň 20, původně 30 (Bořek a Hynek výrobci, Strnad a Eliška obchodníci, Klas zemědělci, Liduše a Kubát podle skupiny). Útěk vede starou zavalenou štolou v civilním dole (Dorgan a Kubát ji znají) pod Kelmarem na druhou stranu hory, v dole hrdina kryje ústup proti goblinům (nejsilnější Mor-Gazh). Na druhé straně Strnad zjistí, že ho starosta obvinil křivě. Kapitola 3 začne jako odboj uprchlíků.
 
 ## K2-M8 Ladění a vydání

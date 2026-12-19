@@ -338,10 +338,10 @@ const QUESTS := {
 		"offer": ["K2T1_OFFER_1", "K2T1_OFFER_2", "K2T1_OFFER_3"], "progress": ["K2T1_PROGRESS"], "turn_in": ["K2T1_TURN_IN_1", "K2T1_TURN_IN_2"], "done": ["K2T1_DONE"],
 		"reward": {"xp": 8, "rep": {"priest": 15}},
 	},
-	## Odhalení (K2-M7, finále část 3): ráno po 100 u starosty a talismanech drak ve vizi ukáže přístroj v zakázané části lesa.
+	## Odhalení (K2-M7, finále část 3): ráno po talismanech drak ve vizi ukáže přístroj v zakázané části lesa.
 	## U přístroje starosta s gobliny, hrdina ho odhalí a porazí stráže (útěk z boje nejde), starosta zmizí. Odevzdává se kněžce.
 	"q_k2_expose": {
-		"title": "K2X_TITLE", "auto": true, "chapter": 2, "gate": {"mayor": 100, "after": ["q_k2_talismans"]}, "event": "defeat_mayor_guard", "count": 1,
+		"title": "K2X_TITLE", "auto": true, "chapter": 2, "gate": {"after": ["q_k2_talismans"]}, "event": "defeat_mayor_guard", "count": 1,
 		"offer": ["K2X_VISION_1", "K2X_VISION_2", "K2X_VISION_3"], "progress": ["K2X_PROGRESS"], "turn_in": ["K2X_TURN_IN_1", "K2X_TURN_IN_2", "K2X_TURN_IN_3"], "done": ["K2X_DONE"],
 		"reward": {"xp": 15, "rep": {"priest": 10}},
 	},
@@ -596,6 +596,8 @@ func valek_waiting() -> bool:  # bez spouštěčů (testy) se nabízí všechno,
 ## Může mluvčí úkol nabídnout? (předchozí úkol, práh reputace)
 func available(id: String, speaker := "") -> bool:
 	var q: Dictionary = QUESTS[id]
+	if q.get("auto", false):  # automatický úkol začne ráno sám (morning_starts), postava ho nenabízí
+		return false
 	if q.has("requires_done") and status(q.requires_done) != "done":
 		return false
 	if q.has("unlock_rep"):

@@ -894,11 +894,9 @@ func _initialize() -> void:
 	q.state["q_k2_opal"] = {"status": "done", "progress": 1, "since": 0}
 	q.state["q_k2_talismans"] = {"status": "done", "progress": 6, "since": 0}
 	var mayor0: int = rep.mayor
-	rep.mayor = 99
-	check(q.morning_starts().is_empty(), "při 99 u starosty vize nepřijde")
-	rep.mayor = 100
+	rep.mayor = 0  # 100 u starosty už podmínkou není (19. 12. 2026)
 	var vision: PackedStringArray = q.morning_starts()
-	check(vision.size() == 3 and q.status("q_k2_expose") == "active", "při 100 a talismanech ráno vize draka, úkol Odhalení")
+	check(vision.size() == 3 and q.status("q_k2_expose") == "active", "po talismanech ráno vize draka, úkol Odhalení")
 	main.load_map("res://scenes/maps/radnice.tscn", Vector2i(5, 6))
 	await frames()
 	check(not main.map.get_node("Starosta").visible or not main.map.get_node("Starosta").present(), "radnice je prázdná")

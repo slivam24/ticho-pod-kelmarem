@@ -4,7 +4,7 @@ Stav: 10. 12. 2026. Popisuje, co už je ve hře. Plán celé kapitoly je v `road
 
 ## Premisa
 
-Po propuštění z Kamenné brány má hrdina zkušební dobu v Dolním Brodě, vesnici pod horou. Musí se hlásit u starosty, odvádět mu platbu a získat důvěru vesnice. Zkušební doba skončí reputací 100 u starosty a hlavními úkoly kapitoly (bez časového limitu).
+Po propuštění z Kamenné brány má hrdina zkušební dobu v Dolním Brodě, vesnici pod horou. Musí se hlásit u starosty, odvádět mu platbu a získat důvěru vesnice. Zkušební doba skončí příběhem, Odhalením po talismanech (bez časového limitu).
 
 ## Začátek
 
@@ -77,7 +77,7 @@ Po Dorganově případu dá starosta zakázku **Prokleté kameny**: v lese proti
 
 ## Odhalení (K2-M7, 19. 12. 2026, finále část 3)
 
-- **Spouštěč:** 100 u starosty a hotové Talismany do palisády. Ráno po splnění přijde sama **vize draka** (automatický úkol Odhalení): tyrkysové světlo za trním na severovýchodě lesa, muž v drahém kabátě s gobliny. Radnice je od té chvíle prázdná.
+- **Spouštěč:** hotové Talismany do palisády (100 u starosty od 19. 12. 2026 není podmínkou). Ráno po splnění přijde sama **vize draka** (automatický úkol Odhalení): tyrkysové světlo za trním na severovýchodě lesa, muž v drahém kabátě s gobliny. Radnice je od té chvíle prázdná.
 - **U přístroje** starosta Ambrož Kalina promluví jednou: přizná přístroj, šelmu, gobliny i rozkaz Mor-Gazha a že Strnad nevinně platí za chodbu pod štolou. Hlubinná říše si chce vzít celé údolí pod Kelmarem. Pak pošle **stráže** (dva strážci a goblin).
 - **Po vítězství** přístroj zahalí mýtinu mlhou a starosta zmizí, z lesa se ozve roh. Hrdina se vrátí ke **kněžce**, ta pochopí, že starosta šel pro posily, a pošle zprávu Dorganovi. Odměna 15 zk., +10 u kněžky. Navazuje část 4 (evakuace a útěk).
 

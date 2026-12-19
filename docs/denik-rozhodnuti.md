@@ -7,6 +7,11 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 **Testovací vydání s celou kapitolou 2 (19. 12. 2026)**
 - Uživatel schválil vydání: pre-release test-2026-12-19 (exe pro Windows, zip pro macOS) a webová verze v gh-pages. Před vydáním prošli roboti kapitoly 1 (propuštění 22. den) a ekonomiky (seedy 0 a 3, 30 dní bez kolapsu). Exe a web ověřené spuštěním (web až po začátek kapitoly 2), verze pro Mac nespuštěná.
 
+**Odhalení hned po talismanech (19. 12. 2026)**
+- Uživatel: Odhalení přijde ráno po talismanech, podmínka 100 u starosty odpadá (nahrazuje rozhodnutí z 10. 12., že 100 u starosty je podmínka finále). Proč: po starostových úkolech zbývá jen hlášení (+2 za 3 dny), robot čekal 6 až 13 dní a hráč s 70 by čekal přes 40 dní. Zkušební doba tak končí příběhem.
+- Oprava: automatický úkol (spouští ho ráno, například vize) už postava nenabízí. Bez brány 100 nabízela kněžka po talismanech rozhovor o Odhalení.
+- Robot (oblast3, seedy 0 až 3): Odhalení 1 až 2 dny po talismanech, konec kapitoly 50. až 59. den.
+
 **Práh evakuace 20 (19. 12. 2026)**
 - Rozhodl uživatel: vesničan se k útěku přidá od reputace 20 u své skupiny (dřív 30). Robot končí se skupinami mezi 14 a 28, při 30 šel skoro vždy jen Kubát. Síla posledního boje zůstává.
 
