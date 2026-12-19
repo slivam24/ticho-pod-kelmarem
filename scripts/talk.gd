@@ -67,6 +67,8 @@ static func talk_to(main: Node, npc: Npc) -> void:
 	if npc.workshop:
 		await main.Workshops.lubor(main, npc)
 		return
+	if await main.Escape.talk(main, npc):
+		return
 	if await main.Rest.lodge(main, npc):
 		return
 	if Village.chapter == 2 and Village.TEACH.has(npc.speaker) and await main.Workshops.teacher(main, npc.speaker):

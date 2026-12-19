@@ -4,6 +4,11 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Útěk z Dolního Brodu, část 4 finále a konec kapitoly 2 (19. 12. 2026)**
+- Podle plánu z deníku (útěk štolou, práh 30). Rozhodl Claude: úkol dává kněžka, Valek a Dorgan stojí v kostele jen během úkolu. Každý vesničan se ptá jednou (výsledek se nemění, aby hráč nemohl reputaci dohnat až po odmítnutí). Bylinkářka patří k výrobcům, Kubát k radnici (při 100 u starosty jde vždy, Dorgan s ním zná štolu).
+- Uvolnění závalu 3 energie, ústup kryje boj s Mor-Gazhem a dvěma gobliny (stejné hodnoty jako v skrytém dole), po prohře nový pokus. Úkol se po vítězství odevzdá rovnou (bez návratu ke kněžce, je s hrdinou). Konec kapitoly používá stejnou obrazovku jako kapitola 1, bez přechodu do další kapitoly, Hrát dál vrátí hráče do hry.
+- Neuděláno: časový limit do rána, útok vojska na vesnici, posedlá zvířata, Strnad jinde než v závěru, kapitola 3.
+
 **Odhalení starosty, část 3 finále (19. 12. 2026)**
 - Rozhodl Claude: spouštěč je 100 u starosty a hotové talismany (řetězec opál, talismany, odhalení jde popořadě), vize draka přijde ráno jako automatický úkol (váže se na kapitolu 2, jinak by ho test kapitoly 1 bez podmínek spustil). Zakázaná část lesa je mýtina za trním na severovýchodě lesa, přechod se otevře přijetím úkolu (nová volba přechodu open=úkol).
 - Starosta se přizná sám (jeho pýcha), důkazy jmenuje on: rozkaz Mor-Gazha, Strnadova chodba. Bojuje se jen se stráží (dva strážci a goblin, útěk nejde), starosta zmizí v mlze přístroje. Úkol se odevzdá kněžce, ta pošle zprávu Dorganovi (most do části 4). Radnice je od vize prázdná.

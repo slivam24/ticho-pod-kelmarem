@@ -914,6 +914,52 @@ func _initialize() -> void:
 	for id in ["q_k2_expose", "q_k2_talismans", "q_k2_opal"]:
 		q.state.erase(id)
 
+	# Evakuace a útěk (K2-M7, část 4)
+	for id in ["q_k2_opal", "q_k2_talismans", "q_k2_expose"]:
+		q.state[id] = {"status": "done", "progress": 1, "since": 0}
+	check(q.available("q_k2_evacuate", "NPC_PRIEST"), "po Odhalení kněžka nabídne útěk")
+	q.talk("q_k2_evacuate", "NPC_PRIEST")
+	main.load_map("res://scenes/maps/kostel.tscn", Vector2i(5, 6))
+	await frames()
+	check(main.map.get_node("Valek").present() and main.map.get_node("Dorgan").present(), "v kostele čekají Valek a Dorgan")
+	var rc: Array = [rep.crafters, rep.merchants]
+	rep.crafters = 40
+	rep.merchants = 10
+	main.load_map("res://scenes/maps/kovarna.tscn", Vector2i(5, 6))
+	await frames()
+	var smith: Npc = main.map.get_children().filter(func(n): return n is Npc and n.speaker == "NPC_SMITH")[0]
+	main.Talk.talk_to(main, smith)
+	await frames()
+	var said := read_dialog()
+	await frames()
+	check(said.size() == 2 and main.Escape.saved() == PackedStringArray(["NPC_SMITH"]), "kovář při 40 u výrobců jde: " + str(said))
+	main.load_map("res://scenes/maps/hostinec.tscn", Vector2i(6, 6))
+	await frames()
+	var strnad: Npc = main.map.get_children().filter(func(n): return n is Npc and n.speaker == "NPC_STRNAD")[0]
+	main.Talk.talk_to(main, strnad)
+	await frames()
+	read_dialog()
+	await frames()
+	check(main.Escape.asked("NPC_STRNAD") and not "NPC_STRNAD" in main.Escape.saved(), "Strnad při 10 u obchodníků zůstane")
+	main.load_map("res://scenes/maps/dul.tscn", Vector2i(5, 10))
+	await frames()
+	check(main.map.get_node_or_null("Zaval") != null and main.map.get_node("Zaval").cell() == Vector2i(5, 9), "zával staré štoly v civilním dole")
+	q.report("escape")
+	main.Escape.finish(main)
+	await frames()
+	var end_lines := read_dialog()
+	await frames(5)
+	check(q.status("q_k2_evacuate") == "done" and main.ending.visible and main.ending.pages == main.ending.PAGES_2 and " ".join(end_lines).contains("Kovář Bořek"), "útěk: úkol hotový, závěrečné stránky kapitoly 2, zachránění jmenovaní")
+	for i in main.ending.PAGES_2.size():
+		main.ending.next()
+	check(main.ending.menu.get_child_count() == 2, "konec kapitoly 2: jen Hrát dál a Ukončit")
+	main.ending.keep_playing()
+	await frames()
+	rep.crafters = rc[0]
+	rep.merchants = rc[1]
+	for id in ["q_k2_evacuate", "q_k2_expose", "q_k2_talismans", "q_k2_opal"]:
+		q.state.erase(id)
+
 	# Nová hra kapitolu 2 vypne (a vynuluje napětí z minulé hry)
 	day.danger = 300
 	day.out_steps = 50

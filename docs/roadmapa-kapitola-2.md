@@ -77,7 +77,8 @@ Bylinkářka a Alchymie (7.4), kameník a jádra (7.8), krejčí a koželuh, kos
 
 - **Hotovo (19. 12. 2026, část 1 finále):** Prokleté kameny: zakázka starosty, skrytý důl goblinů, Temný opál, sošky, kletba, očištění, odevzdání a Požehnání kamene (pribeh-kapitola-2). 
 - **Hotovo (19. 12. 2026, část 2 finále):** palisáda s noční bránou, Temný lovec u palisády, probuzení v kostele, nocleh u kameníka a bylinkářky, úkol kněžky Talismany do palisády. 
-- **Hotovo (19. 12. 2026, část 3 finále):** Odhalení: vize draka při 100 u starosty po talismanech, zakázaná část lesa s přístrojem, starostova zpověď, boj se strážemi, útěk starosty, zpráva kněžce. Další: evakuace a útěk.
+- **Hotovo (19. 12. 2026, část 3 finále):** Odhalení: vize draka při 100 u starosty po talismanech, zakázaná část lesa s přístrojem, starostova zpověď, boj se strážemi, útěk starosty, zpráva kněžce. 
+- **Hotovo (19. 12. 2026, část 4 finále):** Útěk z Dolního Brodu: Valek a Dorgan v kostele, přesvědčování vesničanů podle reputace skupiny (30), zával staré štoly, boj s Mor-Gazhem, konec kapitoly se závěrečnými stránkami. Kapitola 2 má příběh dohraný od začátku do konce.
 - **Hotovo (11. 12. 2026):** Dorganův případ ve zkrácené verzi (spis, podpis, duch ve štole, výdřeva, +25 u starosty), pribeh-kapitola-2.
 
 Dorganův případ (9.8, začíná při 30 u starosty, dává starostovi +20 až +30), prokleté kameny a kletba (9.12), palisáda a Temný lovec (9.13), goblini a Mor-Gazh (9.14), odhalení starosty (9.11).

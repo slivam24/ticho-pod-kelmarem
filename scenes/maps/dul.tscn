@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" path="res://assets/ninja/actors/Villager3/Faceset.png" id="f_V3"]
 [ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="npc"]
 [ext_resource type="Texture2D" path="res://assets/ninja/actors/Villager3/SpriteSheet.png" id="s_V3"]
+[ext_resource type="Texture2D" path="res://assets/own/rubble.png" id="own_rubble"]
 
 [node name="Dul" type="Node2D" unique_id=1609983954]
 script = ExtResource("1_e0q0v")
@@ -83,3 +84,9 @@ script = ExtResource("5_xhfbm")
 target_map = "res://scenes/maps/les.tscn"
 target_cell = Vector2i(38, 12)
 metadata/generated = true
+
+[node name="Zaval" parent="." instance=ExtResource("npc")]
+position = Vector2(80, 144)
+speaker = "SHAFT_NAME"
+sprite = ExtResource("own_rubble")
+color = Color(0.45, 0.4, 0.35, 1)

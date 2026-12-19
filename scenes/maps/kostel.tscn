@@ -5,6 +5,10 @@
 [ext_resource type="Texture2D" path="res://assets/ninja/actors/Priestess/Faceset.png" id="f_Priestess"]
 [ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="npc"]
 [ext_resource type="Texture2D" path="res://assets/ninja/actors/Priestess/SpriteSheet.png" id="s_Priestess"]
+[ext_resource type="Texture2D" path="res://assets/own/valek/SpriteSheet.png" id="s_Valek"]
+[ext_resource type="Texture2D" path="res://assets/own/valek/Faceset.png" id="f_Valek"]
+[ext_resource type="Texture2D" path="res://assets/own/dorgan/SpriteSheet.png" id="s_Dorgan"]
+[ext_resource type="Texture2D" path="res://assets/own/dorgan/Faceset.png" id="f_Dorgan"]
 
 [node name="Kostel" type="Node2D" unique_id=505463627]
 
@@ -19,7 +23,7 @@ tile_set = ExtResource("1_goche")
 [node name="Vlasta" parent="." unique_id=118570141 instance=ExtResource("npc")]
 position = Vector2(80, 32)
 speaker = "NPC_PRIEST"
-quests = PackedStringArray("q_k2_talismans", "q_k2_expose")
+quests = PackedStringArray("q_k2_talismans", "q_k2_expose", "q_k2_evacuate")
 sprite = ExtResource("s_Priestess")
 faceset = ExtResource("f_Priestess")
 
@@ -29,3 +33,19 @@ script = ExtResource("2_rfr3a")
 target_map = "res://scenes/maps/vesnice.tscn"
 target_cell = Vector2i(36, 17)
 metadata/generated = true
+
+[node name="Valek" parent="." instance=ExtResource("npc")]
+position = Vector2(48, 64)
+speaker = "NPC_VALEK"
+lines = PackedStringArray("EVAC_VALEK_1", "EVAC_VALEK_2")
+sprite = ExtResource("s_Valek")
+faceset = ExtResource("f_Valek")
+while_quest = "q_k2_evacuate"
+
+[node name="Dorgan" parent="." instance=ExtResource("npc")]
+position = Vector2(128, 64)
+speaker = "NPC_DORGAN"
+lines = PackedStringArray("EVAC_DORGAN_1", "EVAC_DORGAN_2")
+sprite = ExtResource("s_Dorgan")
+faceset = ExtResource("f_Dorgan")
+while_quest = "q_k2_evacuate"

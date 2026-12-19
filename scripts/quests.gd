@@ -345,6 +345,13 @@ const QUESTS := {
 		"offer": ["K2X_VISION_1", "K2X_VISION_2", "K2X_VISION_3"], "progress": ["K2X_PROGRESS"], "turn_in": ["K2X_TURN_IN_1", "K2X_TURN_IN_2", "K2X_TURN_IN_3"], "done": ["K2X_DONE"],
 		"reward": {"xp": 15, "rep": {"priest": 10}},
 	},
+	## Evakuace a útěk (K2-M7, finále část 4): kněžka po Odhalení. Vesničané se přidají podle reputace (escape.gd),
+	## úkol se splní útěkem starou štolou v civilním dole (boj s Mor-Gazhem) a odevzdá se rovnou tam, konec kapitoly.
+	"q_k2_evacuate": {
+		"title": "K2E_TITLE", "gate": {"after": ["q_k2_expose"]}, "requires_done": "q_k2_expose", "event": "escape", "count": 1,
+		"offer": ["K2E_OFFER_1", "K2E_OFFER_2", "K2E_OFFER_3", "K2E_OFFER_4"], "progress": ["K2E_PROGRESS"], "turn_in": ["K2E_TURN_IN"], "done": ["K2E_DONE"],
+		"reward": {"xp": 20},
+	},
 	"q_soup": {
 		"title": "Q9_TITLE",
 		"gate": {"day": 5, "inmates": 10, "after": ["q_dispute"]},

@@ -81,6 +81,13 @@ Po Dorganově případu dá starosta zakázku **Prokleté kameny**: v lese proti
 - **U přístroje** starosta Ambrož Kalina promluví jednou: přizná přístroj, šelmu, gobliny i rozkaz Mor-Gazha a že Strnad nevinně platí za chodbu pod štolou. Hlubinná říše si chce vzít celé údolí pod Kelmarem. Pak pošle **stráže** (dva strážci a goblin).
 - **Po vítězství** přístroj zahalí mýtinu mlhou a starosta zmizí, z lesa se ozve roh. Hrdina se vrátí ke **kněžce**, ta pochopí, že starosta šel pro posily, a pošle zprávu Dorganovi. Odměna 15 zk., +10 u kněžky. Navazuje část 4 (evakuace a útěk).
 
+## Útěk z Dolního Brodu (K2-M7, 19. 12. 2026, finále část 4, konec kapitoly)
+
+- **Zadání:** po Odhalení nabídne kněžka úkol Útěk z Dolního Brodu. V kostele čekají **Valek** (poprvé osobně) a **Dorgan**. Z hor táhne vojsko Hlubinné říše, kruh ho neudrží. Dorgan zná starou štolu pod civilním dolem, vede pod Kelmarem na druhou stranu hory.
+- **Přesvědčování:** hrdina obejde vesničany. Kdo má u své skupiny reputaci aspoň 30, přidá se, jinak odmítne a zůstane. Jedna šance na každého. Skupiny: kovář Bořek, kameník Hynek a bylinkářka Liduše výrobci, Eliška a Strnad obchodníci, Klas zemědělci, správce Kubát radnice (pracuje pro ni, tedy vždy).
+- **Štola:** zával na severozápadě civilního dolu (5,9). Uvolnění stojí 3 energie, pak dorazí **Mor-Gazh se dvěma gobliny** a hrdina kryje ústup. Po prohře se dá zkusit znovu.
+- **Konec:** po vítězství se štola zřítí, uprchlíci vyjdou za horou. Hra jmenuje zachráněné, Strnad (když jde) zjistí, že ho starosta obvinil křivě. Odměna 20 zk., pak závěrečné stránky kapitoly 2 (Hrát dál nebo Ukončit). Kapitola 3 začne jako odboj uprchlíků.
+
 **Počet úkolů:** bez limitu, ale postava nedá další úkol, dokud hráč nesplní její rozpracovaný.
 
 **Drby v hostinci:** Strnad každý den řekne jinou ze šesti zpráv (Dorgan v Kamenné bráně, stopy za palisádou, Kubát, goblini na východě, starosta, kněžka a kletby). Jen nálada a stopy, nic neprozradí.

@@ -1617,3 +1617,40 @@ EXPOSE_4,"„Dal jsem ti stovku důvěry, abys pracoval pro mě. Škoda, žes by
 EXPOSE_5,"„Stráže! Postarejte se o něj.“"
 EXPOSE_FLED_1,"Když padne poslední strážce, přístroj zahučí a zahalí mýtinu do tmavé mlhy. Než se rozplyne, starosta je pryč."
 EXPOSE_FLED_2,"Z lesa se ozve vzdálený roh. Musíš za kněžkou."
+K2E_TITLE,Útěk z Dolního Brodu
+K2E_OFFER_1,"Do kostela vejde Dorgan, za ním Valek Horn. Poprvé ho vidíš jinde než ve vizi na podložce."
+K2E_OFFER_2,"Valek: „Z hor táhne vojsko Hlubinné říše. Goblini Mor-Gazha, posedlá zvířata a ta šelma v čele. Tvůj kruh to neudrží, kněžko.“"
+K2E_OFFER_3,"Kněžka: „Talismany koupí čas, ale ne vesnici. Vezmi s sebou každého, kdo ti uvěří.“"
+K2E_OFFER_4,"Dorgan: „Pod civilním dolem je stará štola, ještě z mých časů. Vede pod Kelmarem na druhou stranu hory. Zával se dá uvolnit.“"
+K2E_PROGRESS,"Obejít vesničany a přemluvit je k útěku (přidá se, kdo ti věří: reputace jeho skupiny aspoň 30). Pak uvolnit zával staré štoly na severozápadě civilního dolu."
+K2E_TURN_IN,"Kněžka zhasne poslední svíci a jde za vámi do tmy štoly."
+K2E_DONE,"Dolní Brod zůstal za horou."
+EVAC_ASK,"„Starosta slouží Hlubinné říši a vrací se s vojskem. Utíkáme starou štolou pod horou. Pojď s námi.“"
+EVAC_YES,"„Věřím ti. Viděl jsem, cos tu udělal. Sbalím, co unesu, a jdu.“"
+EVAC_NO,"„Utíkat? Kvůli řečem cizince z vězení? Já svůj dům neopustím.“"
+EVAC_VALEK_1,"„Teď se ukáže, co ses naučil. Duchové půjdou s tebou i pod horu.“"
+EVAC_VALEK_2,"„Kryj ústup. Já a Dorgan povedeme lidi štolou.“"
+EVAC_DORGAN_1,"„Tak jsme se zase potkali, chlapče. Tentokrát utíkáme oba.“"
+EVAC_DORGAN_2,"„Zával je na severozápadě civilního dolu, hned vlevo za vstupem. Kubát o něm ví.“"
+SHAFT_NAME,Stará štola
+SHAFT_LINE,"Zavalená stará štola. Kameny drží pevně, sám se tudy neprokopeš."
+SHAFT_TIRED,"Na uvolnění závalu potřebuješ víc sil (3 energie)."
+SHAFT_OPEN_1,"Dorgan ukáže, kde zával povolí. Kámen po kameni se otevírá tma staré štoly."
+SHAFT_OPEN_2,"Za tebou do štoly vchází kněžka, Valek a Dorgan. Vesničanů, kteří ti uvěřili: %d."
+SHAFT_OPEN_3,"Od vstupu do dolu se ozve řev. Goblini Mor-Gazha vás dohnali. Někdo musí krýt ústup."
+ESCAPE_1,"Mor-Gazh padne na kolena a goblini se stáhnou. Štola za vámi se zřítí. Po dlouhé cestě tmou vyjdete na druhé straně Kelmaru."
+ESCAPE_SAVED,"S vámi došli: %s."
+ESCAPE_NOBODY,"nikdo z vesnice, jen kněžka, Valek a Dorgan"
+ESCAPE_STRNAD,"Strnad cestou slyší, co starosta řekl u přístroje. „Chodba pod štolou? To jsem nikdy neviděl. Hodil to na mě...“ Mlčky ti stiskne ruku."
+END2_1,"Za horou je ráno. Dolní Brod zůstal na druhé straně Kelmaru a nad ním vlají prapory Hlubinné říše."
+END2_2,"Kněžka Vlasta drží světlo nad uprchlíky. Valek a Dorgan počítají, kdo došel a kdo zůstal."
+END2_3,"Starosta Ambrož Kalina a jeho šelma žijí. Údolí pod Kelmarem patří vojsku, které se nezastaví u jedné vesnice.
+
+Ale tentokrát nejsi sám."
+END2_4,"Utečenci z Dolního Brodu se nevzdali. Odboj začíná.
+
+KONEC KAPITOLY 2"
+END2_CREDITS,"Ticho pod Kelmarem, kapitoly 1 a 2
+Hra v Godot Engine (licence MIT). Grafika: Ninja Adventure od Pixel-boy (CC0) a vlastní kresby projektu.
+
+This work includes material from the System Reference Document 5.2.1 (""SRD 5.2.1"") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode."

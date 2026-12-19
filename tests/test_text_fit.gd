@@ -141,7 +141,7 @@ func _initialize() -> void:
 	# Dialogové okno: každý text hry jako řeč postavy
 	var d = main.dialog
 	for key in all_keys():
-		if key.begins_with("END_"):  # závěr má vlastní obrazovku
+		if key.begins_with("END"):  # závěry kapitol mají vlastní obrazovku
 			continue
 		d.start("NPC_DORGAN", PackedStringArray([key]))
 		for page in d.lines:
@@ -342,11 +342,12 @@ func _initialize() -> void:
 	village.reset()
 	root.get_node("Hero").craft_sub = {}
 	root.get_node("Hero").craft_perks = {}
-	main.ending.open()
-	for _p in main.ending.PAGES.size():
-		main.ending.next()
-	await sweep(main.ending, "konec kapitoly")
-	main.ending.hide()
+	for pages in [main.ending.PAGES, main.ending.PAGES_2]:  # každá stránka obou závěrů
+		main.ending.open(pages, pages == main.ending.PAGES)
+		for p in pages.size():
+			await sweep(main.ending, "konec kapitoly: " + pages[p])
+			main.ending.next()
+		main.ending.hide()
 
 	print("hotovo, %s" % ("texty se nevejdou" if failed else "vše se vejde"))
 	quit(1 if failed else 0)
