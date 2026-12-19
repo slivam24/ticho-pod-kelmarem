@@ -4,6 +4,10 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Logy robotů (19. 12. 2026)**
+- Uživatel: roboti mají dávat podrobné logy, aby se dalo snadno zjistit, co se s nimi dělo. Claude: jeden společný log pro robota kapitoly 1 i 2 (BOT_LOG=1, soubor logs/<robot>_seed<N>.txt, složka v .gitignore). Zapisuje rozdíly stavu hry místo výpisů na desítkách míst: příchod na mapu, změny věcí a zlata (nákup, prodej, výroba, kořist i odvod), úkolů a výbavy (nový kus, oprava), boje s výsledkem, k tomu výrobu s přesností a rozhodnutí robota (útěk a proč). Na konci vždy INFO nesplněno: stav úkolu a co mu chybí (podmínky spouštěče nebo věci).
+- Robot kapitoly 1 seeduje i Inventory; robot kapitoly 2 teď taky (dřív jen kapitola 1).
+
 **Robot: v dole z přepadení vždy uteče (19. 12. 2026)**
 - Proč byl robot na seedu 0 chudý: 30 žil za 40 dní (seed 4 45). Den s jednou žílou je prodělečný (asi 16 rudy, polovina odvod, zbyde kolem 8 zl proti platbě 8 zl a jídlu 3 zl). Ve čtyřech dnech ho po dlouhé cestě přepadli hned v třetí oblasti, boj vzal 8 energie a půl zdraví a žílu už nezačal.
 - Uživatel: útěk i před těžbou. Claude: v dole robot z přepadení uteče vždy (útěk energii nebere), z krysy ze žíly ne. Zvažované: těžit ve druhé oblasti, platit poplatek místo odvodu.

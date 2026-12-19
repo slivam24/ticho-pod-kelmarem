@@ -34,6 +34,94 @@ var from := 0  ## úsek: den, odkud robot začíná (BOT_FROM)
 const SNAP_DIR := "user://bot"
 
 
+## Podrobný log (BOT_LOG=1) do logs/<robot>_seed<N>.txt: každá změna stavu hry (mapa, den, věci a zlato, úkoly, výbava, boje)
+## s časem, místem, energií a zdravím, k tomu rozhodnutí robota (log_line). Na konci vypíše nesplněné úkoly a co jim chybí.
+var log_file: FileAccess
+var log_seen := {}
+
+
+func log_open() -> void:
+	if not OS.has_environment("BOT_LOG"):
+		return
+	var dir := ProjectSettings.globalize_path("res://logs")
+	DirAccess.make_dir_recursive_absolute(dir)
+	FileAccess.open(dir + "/.gdignore", FileAccess.WRITE)  # editor složku nenačítá
+	var name: String = get_script().resource_path.get_file().get_basename().replace("test_", "")
+	log_file = FileAccess.open("%s/%s_seed%d%s.txt" % [dir, name, bot_seed, "_od%d" % from if from > 0 else ""], FileAccess.WRITE)
+	for a in ["Inventory", "Quests", "Gear", "Day"]:
+		root.get_node(a).changed.connect(log_state)
+	main.battle_ui.ended.connect(func(outcome): log_line("boj s %s: %s" % [", ".join(main.battle_ui.battle.fighters.filter(func(f): return f.side == 1).map(func(f): return TranslationServer.translate(f.name_key))), outcome]))
+	log_state()
+
+
+func log_line(what: String) -> void:
+	if log_file:
+		var c: Combatant = hero().c
+		log_file.store_line("  %s%s: %s  [energie %d, zdraví %d/%d, zlato %d]" % [day().time_text() + " " if root.get_node("Village").chapter == 2 else "", main.map.name if main.map else "-", what, c.energy, c.hp, c.max_hp, inv().gold])
+
+
+## Zapíše, co se od minula změnilo.
+func log_state() -> void:
+	if not log_file or not main.map:
+		return
+	if day().day != log_seen.get("day"):
+		log_file.store_line("=== den %d ===" % day().day)
+		log_file.flush()
+	if main.map.name != log_seen.get("map"):
+		log_line("příchod")
+	var items: Dictionary = inv().items.duplicate()
+	items["zlato"] = inv().gold
+	var old: Dictionary = log_seen.get("items", {})
+	var diff := PackedStringArray()
+	for k in items.merged(old):
+		var d: int = int(items.get(k, 0)) - int(old.get(k, 0))
+		if d != 0:
+			diff.append("%+d %s" % [d, k])
+	if not diff.is_empty():
+		log_line(("batoh na začátku: " if old.is_empty() else "věci ") + ", ".join(diff))
+	var quests := {}
+	for id in q().state:
+		quests[id] = "%s %d/%d" % [q().status(id), q().state[id].progress, q().QUESTS[id].get("count", 0)]
+		if quests[id] != log_seen.get("quests", {}).get(id):
+			log_line("úkol %s: %s" % [id, quests[id]])
+	var gear := {}
+	for p in root.get_node("Gear").owned:
+		gear[p.uid] = [p.id, p.dur, p.max]
+		var was = log_seen.get("gear", {}).get(p.uid)
+		if was == null or p.dur > was[1]:  # nový kus nebo oprava (opotřebení v boji ne)
+			log_line("výbava %s %d/%d%s" % [p.id, p.dur, p.max, "" if was == null else " (z %d)" % was[1]])
+	for uid in log_seen.get("gear", {}):
+		if not gear.has(uid):
+			log_line("výbava pryč: %s" % log_seen.gear[uid][0])
+	log_seen = {"day": day().day, "map": main.map.name, "items": items, "quests": quests, "gear": gear}
+
+
+## Úkoly, které tento robot hraje (kapitola 1, bez kapitoly 2 a šamanské cesty v ní).
+func my_quests() -> Array:
+	return q().QUESTS.keys().filter(func(id): return not (id.begins_with("q_k2_") or id.begins_with("q_e_") or id.begins_with("q_d") and id != "q_dispute" and id != "q_dungeon"))
+
+
+## Nesplněné úkoly a co jim chybí (vždy na výstup, s BOT_LOG i do logu).
+func report_unfinished() -> void:
+	for id in my_quests():
+		var s: String = q().status(id)
+		if s == "done":
+			continue
+		var why := PackedStringArray()
+		if s == "new":
+			why.append("nezadán, chybí " + (", ".join(q().gate_missing(id)) if not q().gate_missing(id).is_empty() else "jen rozhovor"))
+		else:
+			why.append("rozdělaný %d/%d" % [q().state[id].progress, q().QUESTS[id].get("count", 0)])
+			var c: Dictionary = q().QUESTS[id].get("consume", {})
+			for item in c:
+				if inv().count(item) < c[item]:
+					why.append("%s %d/%d" % [item, inv().count(item), c[item]])
+		var line := "INFO nesplněno %s: %s" % [id, "; ".join(why)]
+		print(line)
+		if log_file:
+			log_file.store_line(line)
+
+
 ## Úseky ukládají do bot/next, aby nepřepsaly stav, který jiný úsek právě čte (bot_parallel.sh je pak přesune).
 func snap_path(d: int, write := false) -> String:
 	return "%s%s/seed%d_day%d.json" % [SNAP_DIR, "/next" if write and from > 0 else "", bot_seed, d]
@@ -115,6 +203,8 @@ func settle() -> void:
 	var guard := 0
 	while guard < 20000:
 		guard += 1
+		if log_file and main.map and main.map.name != log_seen.get("map"):
+			log_state()
 		if main.level_up.visible:
 			var given: int = hero().points.values().reduce(func(a, b): return a + b, 0)
 			main.level_up.choose(POINTS[given % POINTS.size()])
@@ -481,10 +571,13 @@ func craft_evening(all_left := false) -> void:
 		if id in ["repair_cap", "repair"]:
 			var cap: Array = root.get_node("Gear").owned.filter(func(p): return p.id == "cloth_cap" and p.dur < p.max)
 			var uid: int = worn_out() if id == "repair" else (cap[0].uid if cap.size() > 0 else -1)
+			var pc: Dictionary = root.get_node("Gear").piece(uid) if uid != -1 else {}
+			log_line("dílna: %s %s, přesnost %d %%" % [id, "%s %d/%d" % [pc.id, pc.dur, pc.max] if pc else "-", roundi(acc * 100)])
 			if uid == -1 or not cr.repair(uid, acc):
 				return
 			stats.crafted += 1
 			continue
+		log_line("dílna: %s, přesnost %d %%" % [id, roundi(acc * 100)])
 		var res: Dictionary = cr.finish(id, acc, cr.batch_max(id))
 		if res.is_empty():
 			return
@@ -507,8 +600,8 @@ func dungeon() -> void:
 	var mother = node("RatMother")
 	if mother:
 		var c: Combatant = hero().c
-		if OS.has_environment("BOT_LOG"):
-			print("boss den %d: hp %d/%d, mana %d, energie %d, lektvary %d/%d, zlato %d, schopnosti %s" % [day().day, c.hp, c.max_hp, c.mana, c.energy, inv().count("potion_healing"), inv().count("potion_energy"), inv().gold, c.abilities])
+		if log_file:
+			log_line("boss den %d: hp %d/%d, mana %d, energie %d, lektvary %d/%d, zlato %d, schopnosti %s" % [day().day, c.hp, c.max_hp, c.mana, c.energy, inv().count("potion_healing"), inv().count("potion_energy"), inv().gold, c.abilities])
 		await go(mother.cell())
 		await settle()
 	if main.map.name == "Dungeon":
@@ -536,6 +629,7 @@ func _initialize() -> void:
 	main.group_rng.seed = 4 + bot_seed
 	if from == 0:
 		clear_snapshots()
+	log_open()
 	if from > 0:
 		await settle()
 		if not load_snapshot(from):
@@ -550,7 +644,7 @@ func _initialize() -> void:
 			break
 		last_day = day().day
 		if day().day % 5 == 0:  # průběžné hlášení
-			var ch1: Array = q().QUESTS.keys().filter(func(id): return not (id.begins_with("q_k2_") or id.begins_with("q_e_") or id.begins_with("q_d") and id != "q_dispute" and id != "q_dungeon"))  # bez úkolů kapitoly 2
+			var ch1: Array = my_quests()
 			var done: int = ch1.filter(func(id): return q().status(id) == "done").size()
 			if day().day != from:
 				save_snapshot()
@@ -593,9 +687,8 @@ func _initialize() -> void:
 			await visit("Merchant")
 			await evening()
 			craft_evening(true)
-			if OS.has_environment("BOT_LOG"):
-				print("s5=%s casts=%s quests=%s" % [q().gate_missing("q_s5"), hero().c.casts, q().active_text().replace("
-", "|")]); print("den %d: stráže %+d, norma %d %s, ruda %d, zlato %d, energie %d, úroveň %d, těžba %d, mapa %s" % [day().day, rep().staff, day().norm, "ok" if day().norm_done else "NE", inv().count("ore"), inv().gold, hero().c.energy, hero().level(), hero().mining_level(), main.map.name])
+			if log_file:
+				log_line("večer: stráže %+d, norma %d %s, ruda %d, energie %d, úroveň %d, těžba %d" % [rep().staff, day().norm, "ok" if day().norm_done else "NE", inv().count("ore"), hero().c.energy, hero().level(), hero().mining_level()])
 			await visit("Bed")
 	if from > 0:  # úsek: jen hlášení, kapitola se dohraje jinde
 		print("INFO úsek seed %d den %d až %d%s" % [bot_seed, from, day().day, ", kapitola dohraná" if ended else ""])
@@ -604,6 +697,7 @@ func _initialize() -> void:
 	note("propuštění")
 	for k in milestones:
 		print("INFO %s: %s" % [k, milestones[k]])
+	report_unfinished()
 	print("INFO souboje %d, kolapsy %d, pokusy o bosse %d, zlato %d, úroveň těžby %d, krumpáč %s" % [stats.battles, stats.collapses, stats.boss_tries, inv().gold, hero().mining_level(), pickaxes])
 	check(ended, "kapitola dohraná do %d dní (den %d)" % [MAX_DAYS, day().day])
 	for id in q().RELEASE_QUESTS:

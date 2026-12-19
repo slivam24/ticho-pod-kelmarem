@@ -70,10 +70,9 @@ func update_phase() -> void:
 		save_phase(now)
 
 
-## Podrobný průběh dne (BOT_LOG=1): kde, kolik je hodin, energie a zdraví.
+## Rozhodnutí robota do logu (BOT_LOG=1, log_line v test_playthrough.gd).
 func trace(what: String) -> void:
-	if OS.has_environment("BOT_LOG"):
-		print("  %s %s: %s, energie %d, zdraví %d/%d, ruda %d, zlato %d, souboje %d" % [day().time_text(), main.map.name, what, hero().c.energy, hero().c.hp, hero().c.max_hp, inv().count("ore"), inv().gold, stats.battles])
+	log_line(what)
 
 
 func summary() -> String:
@@ -458,6 +457,7 @@ func battle_move(ui) -> void:
 	var at_veins: bool = main.map is MineArea and not in_vein  # přepadení v dole: boj (asi 8 energie) by vzal energii na žíly
 	if plain and not needed and h.side == 0 and ui.battle.outcome == "" and (tired or at_veins):
 		k2_stats.fled += 1
+		log_line("útěk (%s)" % ("málo energie" if tired else "přepadení v dole"))
 		ui.flee()
 		return
 	super(ui)
@@ -539,7 +539,7 @@ func _initialize() -> void:
 	await process_frame
 	main.battle_ui.delay = 0.0
 	main.mining_ui.delay = 0.0
-	for a in ["Quests", "Reputation", "Day", "Craft", "Gear"]:
+	for a in ["Quests", "Reputation", "Day", "Craft", "Gear", "Inventory"]:
 		var n = root.get_node(a)
 		if "rng" in n:
 			n.rng.seed = 2 + bot_seed
@@ -560,6 +560,7 @@ func _initialize() -> void:
 		await settle()
 		print("FÁZE start: den %d, %s" % [day().day, summary()])
 		save_phase("start")
+	log_open()
 	var stop: int = day().day + days
 	var last := 0
 	while day().day < stop and not failed:
@@ -576,8 +577,14 @@ func _initialize() -> void:
 	for id in MAYOR_QUESTS + ["q_k2_nails", "q_k2_whetstone", "q_k2_kitchen", "q_k2_aprons"]:
 		print("INFO úkol %s: %s" % [id, q().status(id)])
 	report_extra()
+	report_unfinished()
 	check(start_phase != "" or vil().has_permit(), "těžební povolení získané")
 	quit(1 if failed else 0)
+
+
+## Úkoly kapitoly 2 (radnice, Dorgan, šamanská cesta).
+func my_quests() -> Array:
+	return q().QUESTS.keys().filter(func(id): return id.begins_with("q_k2_") or id.begins_with("q_e_") or id.begins_with("q_d") and id != "q_dispute" and id != "q_dungeon")
 
 
 ## Souhrn navíc pro odvozené roboty (robot s úkoly).

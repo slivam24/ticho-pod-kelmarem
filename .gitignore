@@ -13,3 +13,5 @@ mono_crash.*.json
 Thumbs.db
 # Exporty (build pro PC a web)
 build/
+# Logy robotů (BOT_LOG=1)
+logs/
