@@ -336,14 +336,14 @@ const QUESTS := {
 	"q_k2_talismans": {
 		"title": "K2T1_TITLE", "gate": {"after": ["q_k2_opal"]}, "requires_done": "q_k2_opal", "event": "talisman", "count": 6,
 		"offer": ["K2T1_OFFER_1", "K2T1_OFFER_2", "K2T1_OFFER_3"], "progress": ["K2T1_PROGRESS"], "turn_in": ["K2T1_TURN_IN_1", "K2T1_TURN_IN_2"], "done": ["K2T1_DONE"],
-		"reward": {"xp": 8, "rep": {"priest": 15}},
+		"reward": {"xp": 8, "rep": {"priest": 15}, "favor": 10},
 	},
 	## Odhalení (K2-M7, finále část 3): ráno po talismanech drak ve vizi ukáže přístroj v zakázané části lesa.
 	## U přístroje starosta s gobliny, hrdina ho odhalí a porazí stráže (útěk z boje nejde), starosta zmizí. Odevzdává se kněžce.
 	"q_k2_expose": {
 		"title": "K2X_TITLE", "auto": true, "chapter": 2, "gate": {"after": ["q_k2_talismans"]}, "event": "defeat_mayor_guard", "count": 1,
 		"offer": ["K2X_VISION_1", "K2X_VISION_2", "K2X_VISION_3"], "progress": ["K2X_PROGRESS"], "turn_in": ["K2X_TURN_IN_1", "K2X_TURN_IN_2", "K2X_TURN_IN_3"], "done": ["K2X_DONE"],
-		"reward": {"xp": 15, "rep": {"priest": 10}},
+		"reward": {"xp": 15, "rep": {"priest": 10}, "favor": 10},
 	},
 	## Evakuace a útěk (K2-M7, finále část 4): kněžka po Odhalení. Vesničané se přidají podle reputace (escape.gd),
 	## úkol se splní útěkem starou štolou v civilním dole (boj s Mor-Gazhem) a odevzdá se rovnou tam, konec kapitoly.
@@ -972,6 +972,8 @@ func _give_reward(reward: Dictionary) -> PackedStringArray:
 		parts.append(tr("REWARD_GOLD") % reward.gold)
 	for who in reward.get("rep", {}):
 		parts.append(tr("REWARD_REP_" + who.to_upper()) % Reputation.add(who, reward.rep[who]))
+	if reward.get("favor", 0) > 0:  # přízeň Svitu za úkoly kněžky
+		parts.append(tr("FAVOR_GAIN") % preload("res://scripts/church.gd").gain_favor(reward.favor))
 	return PackedStringArray([tr("QUEST_REWARD") % ", ".join(parts)]) if parts else PackedStringArray()
 
 

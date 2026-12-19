@@ -7,6 +7,9 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 **Testovací vydání s celou kapitolou 2 (19. 12. 2026)**
 - Uživatel schválil vydání: pre-release test-2026-12-19 (exe pro Windows, zip pro macOS) a webová verze v gh-pages. Před vydáním prošli roboti kapitoly 1 (propuštění 22. den) a ekonomiky (seedy 0 a 3, 30 dní bez kolapsu). Exe a web ověřené spuštěním (web až po začátek kapitoly 2), verze pro Mac nespuštěná.
 
+**Přízeň za úkoly kněžky (20. 12. 2026)**
+- Uživatel: přízeň Svitu se vrací i za úkoly kněžky, Talismany do palisády a Odhalení po +10 (čísla navrhl Claude). Úkoly ostatních skupin přízeň nedávají, přízeň je vztah k bohu, ne k vesnici. Proč: temné kameny stáhnou přízeň na −21 a bez modlitby se z ní hráč nedostal. Odměna úkolu má nový klíč favor.
+
 **Testovací vydání 20. 12. 2026**
 - Uživatel schválil nový build s Odhalením hned po talismanech: pre-release test-2026-12-20 a web v gh-pages. Exe a web ověřené spuštěním po začátek kapitoly 2, verze pro Mac nespuštěná.
 

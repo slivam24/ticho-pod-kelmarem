@@ -67,7 +67,7 @@ Po Dorganově případu dá starosta zakázku **Prokleté kameny**: v lese proti
 - **Skrytý důl goblinů** (mapa-vesnice): Temný opál, tři goblini a rozkaz podepsaný Mor-Gazh (zůstane v batohu jako důkaz pro finále).
 - **Kletba:** soška je Prokletá. Po nasazení stav Kletba (−2 max. energie, Moudrost −1, ráno −1 energie), zůstane i po sundání. V přehledu vlastností je vidět jako zdroj.
 - **Kněžka:** první očištění zdarma a s vysvětlením (sílící temné síly, drží je jen za palisádou, přízeň a temné kameny), další za 10 zl. Očištěná soška už neproklíná a zůstane hrdinovi. Pak kněžka nabízí **odevzdání** Temných opálů (+3 přízně za kus, nejvýš 3 denně) a **Požehnání kamene** (1 energie, až 3 opály denně na posvěcené), z nichž je **posvátná soška**.
-- **Přízeň za temné kameny:** sebrání −2, výroba −2, první nasazení prokletého kusu −3. Rozebrání zatím nejde (talismany se nerozebírají).
+- **Přízeň za temné kameny:** sebrání −2, výroba −2, první nasazení prokletého kusu −3. Zpět ji vrátí i úkoly kněžky: Talismany do palisády a Odhalení po +10 (20. 12. 2026). Rozebrání zatím nejde (talismany se nerozebírají).
 
 ## Palisáda a Temný lovec (K2-M7, 19. 12. 2026, podle plánu 9.13)
 

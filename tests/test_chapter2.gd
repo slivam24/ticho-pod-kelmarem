@@ -878,8 +878,9 @@ func _initialize() -> void:
 	main.Church.place_talismans()
 	check(q.is_complete("q_k2_talismans") and gear.bag_count("holy_figurine") == 1, "šestá dokončí úkol, sedmá zůstane hrdinovi")
 	var pr0: int = rep.priest
-	q.talk("q_k2_talismans", "NPC_PRIEST")
-	check(q.status("q_k2_talismans") == "done" and rep.priest == pr0 + 15, "odevzdání: kněžka +15")
+	var fv0: int = rep.favor
+	var talis_lines: PackedStringArray = q.talk("q_k2_talismans", "NPC_PRIEST")
+	check(q.status("q_k2_talismans") == "done" and rep.priest == pr0 + 15 and rep.favor == fv0 + 10 and "\n".join(talis_lines).contains(tr("FAVOR_GAIN") % 10), "odevzdání: kněžka +15, přízeň +10")
 	gear.remove_piece("holy_figurine")
 	q.state.erase("q_k2_talismans")
 	q.state.erase("q_k2_opal")
@@ -910,8 +911,9 @@ func _initialize() -> void:
 	main.load_map("res://scenes/maps/pristroj.tscn", Vector2i(15, 18))
 	await frames()
 	check(main.map.get_node_or_null("Starosta") == null and main.map.get_node_or_null("Straze") == null and not main.dialog.visible, "starosta utekl, stráže pryč, podruhé nemluví")
+	var fv1: int = rep.favor
 	q.talk("q_k2_expose", "NPC_PRIEST")
-	check(q.status("q_k2_expose") == "done", "Odhalení se odevzdá kněžce")
+	check(q.status("q_k2_expose") == "done" and rep.favor == fv1 + 10, "Odhalení se odevzdá kněžce, přízeň +10")
 	rep.mayor = mayor0
 	for id in ["q_k2_expose", "q_k2_talismans", "q_k2_opal"]:
 		q.state.erase(id)
