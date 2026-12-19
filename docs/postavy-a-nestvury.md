@@ -37,6 +37,7 @@ Stav: zkráceno 7. 12. 2026. Nestvůry kapitoly 1, vzhled postav a zásoba ras a
 - **Divočák:** 18 životů, Obrana 1, Kly 1d8 + Síla 3, 5 zk., kančí kůže vždy (vyčiní se na 2 usně), léčivá bylina 30 %. V lese stojí tři i na mapě, každý jde porazit jednou za den (mapa-vesnice, Les u potoka).
 - **Potoční mlok** (voda): 10 životů, Vodní plivanec 1d6 + Obratnost 2, odolnost proti vodě 50 %, 3 zk. Léčivá bylina 50 %, svítivka 20 %. Chodí po dvou.
 - **Kamenný krtek** (země): 14 životů, Obrana 2, Drápy 1d6 + Síla 2, Blesk ho bere napůl (4.8), surový kámen 60 %, měděná ruda 50 %, 4 zk.
+- **Krysa ze sýpky** (statek, K2-M6): čísla velké krysy (7 životů, Obrana 1, kousnutí +5, 1d4 + 3, 3 zk.), vlastní druh, aby se do úkolu Krysy v sýpce nepočítaly krysy z dolu. Tři stojí v sýpce, dokud úkol běží, každá sama (s doprovodem krysy stály tři boje robota 11 energie a 4 hodiny). Kořist kožešina a maso.
 - Skupiny: divočák 35 %, dva mloci 25 %, krtek 20 %, divočák s krtkem 20 %. V noci je ve skupině o jednoho nepřítele víc.
 
 ## Povolání a rasy (zásoba pro další kapitoly)
@@ -58,7 +59,7 @@ Základ jsou postavy z balíčku Ninja Adventure (CC0, název v závorce), přek
 - **Pištík** (NinjaDark): goblin v hnědé kukle s rouškou, šedozelená kůže (tmavší než Hruboš, aby se nepletli).
 - **Jirka Smola** (Boy): člověk, zrzavé vlasy, bez úprav.
 - **Učitelé kapitoly 2 (zatím, rozhodl Claude 10. 12. 2026):** bylinkářka **Liduše Mátová** (OldWoman), kameník **Hynek** (OldMan3).
-- **Kapitola 2** (schválil uživatel 10. 12. 2026, překreslí se v K2-M8): starosta **Ambrož Kalina** (Noble), hostinský **Matěj Strnad** (Villager4), **Eliška Strnadová** (Woman), kovář **Bořek** (Hunter). Bylinkářka **Liduše Mátová** (K2-M6, vzhled zatím nevybraný). Kněžka **Vlasta Svítková** (jméno dal uživatel 19. 12. 2026; Woman přebarvená do bílého roucha, Priestess) v kostele Svitu.
+- **Kapitola 2** (schválil uživatel 10. 12. 2026, překreslí se v K2-M8): starosta **Ambrož Kalina** (Noble), hostinský **Matěj Strnad** (Villager4), **Eliška Strnadová** (Woman), kovář **Bořek** (Hunter). Bylinkářka **Liduše Mátová** (K2-M6, vzhled zatím nevybraný). Kněžka **Vlasta Svítková** (jméno dal uživatel 19. 12. 2026; Woman přebarvená do bílého roucha, Priestess) v kostele Svitu. Hospodář **Bohuslav Klas** (Villager2, jméno navrhl Claude, schválil uživatel 19. 12. 2026) na statku.
 - **Hanuš Brt** (Villager2): půlčík, bledá nazelenalá kůže (otrava), fialovošedý oděv.
 - **Stráže** (Knight): přebarvená ocelově modrá zbroj.
 - **Krysa** (Mouse), **velká krysa** (MouseBlack), **Krysí strážce** (MouseBlack v tmavě rezavé), **Krysí matka** (GiantRacoon odbarvený do šedohnědé).

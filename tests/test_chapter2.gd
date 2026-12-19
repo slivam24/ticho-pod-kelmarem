@@ -702,6 +702,66 @@ func _initialize() -> void:
 	rep.favor = 0
 	village.church = {}
 
+	# Statek (K2-M6): Klas, pomoc na poli, obchod podle zemědělců, krysy v sýpce, plot
+	check("farmers" in rep.VILLAGE_ACTIVE, "skupina zemědělci zapnutá")
+	main.load_map("res://scenes/maps/vesnice.tscn", Vector2i(10, 23))
+	await frames()
+	var farm_warp = main.map.get_children().filter(func(n): return n is Warp and n.cell() == Vector2i(10, 24))
+	check(farm_warp.size() == 1 and farm_warp[0].target_map.ends_with("vesnice_statek.tscn"), "z vesnice vede cestička na statek")
+	var clock_f: float = day.clock
+	main.load_map("res://scenes/maps/vesnice_statek.tscn", Vector2i(10, 1))
+	await frames()
+	var klas = main.map.get_node("Klas")
+	check(klas is Npc and klas.speaker == "NPC_FARMER" and is_equal_approx(day.clock, clock_f), "na statku stojí Klas, přechod bez hodiny")
+	village.farm_day = -1
+	rep.farmers = 0
+	inv.gold = 0
+	hero.c.energy = 10
+	clock_f = day.clock
+	main.Talk.talk_to(main, klas)
+	await frames(1)
+	read_dialog()
+	check(choices().size() == 3, "Klas nabízí práci, obchod a rozhovor: " + str(choices()))
+	main.dialog.choose(0)
+	await frames(1)
+	read_dialog()
+	await frames()
+	check(inv.gold == 5 and rep.farmers == 1 and hero.c.energy == 7 and is_equal_approx(day.clock, clock_f + 60) and not main.Farm.can_work(), "pole: 3 energie, hodina, 5 zl, zemědělci +1, jednou denně")
+	check(not main.player.busy, "po práci se dá chodit")
+	rep.farmers = 40
+	check(Shop.goods("NPC_FARMER").has("boar_hide") and Shop.buy_price("boar_hide", rep.shop_rep("NPC_FARMER")) == 8 and rep.shop_rep() == rep.merchants, "Klas prodává kůže, ceny podle zemědělců")
+	rep.farmers = 0
+	q.state.erase("q_k2_granary")
+	q.state.erase("q_k2_fence")
+	q.talk("q_k2_granary", "NPC_FARMER")
+	check(q.status("q_k2_granary") == "active" and not q.available("q_k2_fence", "NPC_FARMER"), "Klas zadá krysy, plot až po nich")
+	main.load_map("res://scenes/maps/sypka.tscn", Vector2i(4, 6))
+	await frames()
+	var barn_rats = main.map.get_children().filter(func(n): return n is Enemy and n.enemy_id == "barn_rat")
+	check(barn_rats.size() == 3, "v sýpce jsou tři hnízda krys")
+	q.report("defeat_rat")
+	check(q.state.q_k2_granary.progress == 0, "krysy z dolu se nepočítají")
+	for i in 3:
+		q.report("defeat_barn_rat")
+	check(q.is_complete("q_k2_granary"), "tři krysy ze sýpky splní úkol")
+	q.talk("q_k2_granary", "NPC_FARMER")
+	check(q.status("q_k2_granary") == "done" and rep.farmers == 10, "odevzdání: zemědělci +10")
+	main.load_map("res://scenes/maps/sypka.tscn", Vector2i(4, 6))
+	await frames()
+	check(main.map.get_children().filter(func(n): return n is Enemy).is_empty(), "po úkolu jsou krysy pryč")
+	q.talk("q_k2_fence", "NPC_FARMER")
+	var planks0: int = inv.count("plank")
+	inv.add("plank", 4)
+	q.talk("q_k2_fence", "NPC_FARMER")
+	check(q.status("q_k2_fence") == "done" and rep.farmers == 20 and inv.count("plank") == planks0, "plot za 4 prkna: zemědělci +10")
+	var fpath := "user://test_farm.json"
+	check(main.SaveGame.write(main, fpath), "uložení statku")
+	village.farm_day = -1
+	check(main.SaveGame.read(main, fpath) and village.farm_day == day.day, "načtení dne práce na poli")
+	rep.farmers = 0
+	q.state.erase("q_k2_granary")
+	q.state.erase("q_k2_fence")
+
 	# Nová hra kapitolu 2 vypne (a vynuluje napětí z minulé hry)
 	day.danger = 300
 	day.out_steps = 50

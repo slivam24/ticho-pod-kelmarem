@@ -58,6 +58,11 @@ const ENEMIES := {
 		"mods": {"obr": 3, "odl": 0}, "abilities": ["big_bite"], "xp": 3,
 		"flee_dc": 10, "sprite": "res://assets/ninja/actors/MouseBlack/SpriteSheet.png",
 		"drops": {"big_rat_tail": 1.0, "rat_pelt": 1.0, "rat_meat": 0.8}},
+	## Krysa ze sýpky (K2-M6, úkol Krysy v sýpce): velká krysa, vlastní druh, ať se do úkolu nepočítají krysy z dolu.
+	"barn_rat": {"name": "EN_BARN_RAT", "hp": 7, "defense": 1, "energy": 12, "mana": 0, "prof": 2,
+		"mods": {"obr": 3, "odl": 0}, "abilities": ["big_bite"], "xp": 3,
+		"flee_dc": 10, "sprite": "res://assets/ninja/actors/MouseBlack/SpriteSheet.png",
+		"drops": {"rat_pelt": 1.0, "rat_meat": 0.8}},
 	## Krysí strážce (vlastní, 5. 12. 2026, oblast 3): 20 životů, Obrana 2, kousnutí +5 za 1d6 + 3, 6 zkušeností.
 	"rat_guardian": {"name": "EN_RAT_GUARDIAN", "hp": 20, "defense": 2, "energy": 14, "mana": 0, "prof": 2,
 		"mods": {"obr": 3, "odl": 2}, "abilities": ["guardian_bite"], "xp": 6, "flee_dc": 12,

@@ -15,6 +15,9 @@ const KOVARNA := "res://scenes/maps/kovarna.tscn"
 const KOZELUZNA := "res://scenes/maps/kozeluzna.tscn"
 const LES := "res://scenes/maps/les.tscn"
 const VESNICE := "res://scenes/maps/vesnice.tscn"
+const STATEK := "res://scenes/maps/vesnice_statek.tscn"
+const SYPKA := "res://scenes/maps/sypka.tscn"
+const FARM_QUESTS := ["q_k2_granary", "q_k2_fence"]
 const RINGS_WANTED := 5  ## výrobní den (uživatel 11. 12. 2026): 5 prstenů Odolnosti, kožená přilba a boty, opravy
 const LEATHER := ["leather_helmet", "leather_boots"]
 const GOLD_KEEP := 20  ## rezerva na jídlo a denní platbu (10 zl), když robot platí lekci, sadu nebo dřevo
@@ -86,6 +89,8 @@ func summary() -> String:
 ## Volby kapitoly 2: hlášení, dluh, povolení, práce jen když je co dělat; vstup do dolu a dílny zaplatit, když je na co.
 func pick_choice() -> int:
 	var texts: Array = main.dialog.choice_box.get_children().map(func(b): return b.text)
+	if main.dialog.name_label.text == tr("NPC_FARMER"):  # statek: jen úkoly, práce na poli (hodina a 3 energie za 5 zl) se nevyplatí
+		return texts.find(tr("FARMER_CHOICE_TALK"))
 	if main.dialog.name_label.text == tr("NPC_PRIEST"):  # kostel: dar a léčení, bez modlitby (78 minut cesty a modlitby stálo prsten nebo žílu, seedy 5 a 8 o 200 zl chudší)
 		for want in [_prefix("PRIEST_CHOICE_GIVE") if wants_gift() else "-", tr("PRIEST_CHOICE_HEAL") if hero().c.hp < hero().c.max_hp * 0.8 else "-", tr("PRIEST_CHOICE_BYE")]:
 			for i in texts.size():
@@ -410,6 +415,38 @@ func wants_gift() -> bool:
 	return inv().gold >= GIFT_FROM
 
 
+## Statek: Klas zadá nebo převezme úkol, nebo v sýpce běží Krysy v sýpce.
+func farm_work() -> bool:
+	for id in FARM_QUESTS:
+		var st: String = q().status(id)
+		if st == "new" and q().available(id, "NPC_FARMER"):
+			return true
+		if st == "active" and (q().wants(id) and q().QUESTS[id].count > 0 or q().is_complete(id) and q().QUESTS[id].get("consume", {}).keys().all(func(i): return vil().total(i) >= q().QUESTS[id].consume[i])):
+			return true
+	return false
+
+
+## Ráno v den bez dolu: úkoly statku (krysy v sýpce, plot z prken).
+func farm() -> void:
+	var today: int = day().day
+	for i in 4:
+		if not farm_work() or day().day != today:
+			return
+		if q().wants("q_k2_granary"):
+			if not await goto(SYPKA):
+				return
+			for n in main.map.get_children().filter(func(n): return n is Enemy):
+				if day().day != today or main.map.scene_file_path != SYPKA:
+					return
+				if is_instance_valid(n):
+					await go(n.cell())
+					trace("sýpka, krysy %d/3" % q().state.q_k2_granary.progress)
+			if q().wants("q_k2_granary"):
+				return  # krysy jsou zpátky až zítra
+		else:
+			await visit_npc(STATEK, "Klas")
+
+
 func mayor() -> void:
 	if not await goto(RADNICE):
 		return
@@ -529,6 +566,8 @@ func play_day() -> void:
 	await mayor()
 	if day().day == today:
 		await church()
+	if day().day == today and not pit_day() and farm_work():
+		await farm()
 	if wood_needed() > 0 and day().day == today:
 		await chop_trees(VESNICE)
 	var made0: int = k2_stats.made + k2_stats.repaired
@@ -611,7 +650,7 @@ func _initialize() -> void:
 		print("INFO %s: %s" % [k, milestones[k]])
 	print("INFO kapitola 2 seed %d, %d dní od fáze %s: kolapsy z únavy %d, útěky %d, poplatky za důl %d zl, odvedeno rudy %d, prodáno rudy %d, vyrobeno %d, opraveno %d, zakázky %d, za kusy %d zl, prsteny Odolnosti %d, přilba %d, boty %d, %s" % [bot_seed, k2_stats.days, start_phase if start_phase != "" else "start", k2_stats.late, k2_stats.fled, k2_stats.fee, k2_stats.tithe, k2_stats.sold, k2_stats.made, k2_stats.repaired, root.get_node("Orders").ended.size(), k2_stats.pieces, owns("ring_odl"), owns("leather_helmet"), owns("leather_boots"), summary()])
 	print("INFO výbava: %s" % [root.get_node("Gear").owned.map(func(p): return "%s %d/%d" % [p.id, p.dur, p.max])])
-	for id in MAYOR_QUESTS + ["q_k2_nails", "q_k2_whetstone", "q_k2_kitchen", "q_k2_aprons"]:
+	for id in MAYOR_QUESTS + ["q_k2_nails", "q_k2_whetstone", "q_k2_kitchen", "q_k2_aprons"] + FARM_QUESTS:
 		print("INFO úkol %s: %s" % [id, q().status(id)])
 	report_extra()
 	report_unfinished()

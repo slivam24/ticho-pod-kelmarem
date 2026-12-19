@@ -289,6 +289,21 @@ const QUESTS := {
 		"consume": {"tanned_leather": 3},
 		"reward": {"xp": 4, "rep": {"merchants": 10}},
 	},
+	## Statek Bohuslava Klase (K2-M6, návrh Claude schválený uživatelem 19. 12. 2026): krysy v sýpce, pak plot z prken.
+	"q_k2_granary": {
+		"title": "K2F1_TITLE",
+		"event": "defeat_barn_rat", "count": 3,
+		"offer": ["K2F1_OFFER_1", "K2F1_OFFER_2"], "progress": ["K2F1_PROGRESS"], "turn_in": ["K2F1_TURN_IN"], "done": ["K2F1_DONE"],
+		"reward": {"xp": 4, "gold": 6, "rep": {"farmers": 10}},
+	},
+	"q_k2_fence": {
+		"title": "K2F2_TITLE",
+		"gate": {"after": ["q_k2_granary"]},
+		"event": "none", "count": 0,
+		"offer": ["K2F2_OFFER_1", "K2F2_OFFER_2"], "progress": ["K2F2_PROGRESS"], "turn_in": ["K2F2_TURN_IN"], "done": ["K2F2_DONE"],
+		"consume": {"plank": 4},
+		"reward": {"xp": 4, "rep": {"farmers": 10}},
+	},
 	## Dorganův případ (uživatel 11. 12. 2026, zkrácená verze 9.8): spis, podpis (kovář nebo Inteligence), duch ve štole, výdřeva a důkazy.
 	## Strnad je nevinný obětní viník, hráč to zjistí až po finále (rozhodnuto 10. 12. 2026).
 	"q_d1": {

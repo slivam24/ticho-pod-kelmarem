@@ -622,6 +622,8 @@ func prison() -> void:
 		add("meadow", meadow(v))  # travnatá zem v lese (vlastní), vesnice zůstává udusaná hlína; "grass" je ozdoba trsu
 	building_style(5, ["4f9a8a", "356b60", "76c2b0"], Color("f0ebe0"))  # kostel Svitu (K2-M6): bílá omítka, měděná zelenomodrá střecha; na konci kvůli pozicím v atlasu
 	add("grave", grave(), true)
+	for v in 2:
+		add("field", field(v))  # pole na statku (K2-M6), na konci kvůli pozicím v atlasu
 	save("prison")
 
 
@@ -642,6 +644,19 @@ func building_style(s: int, col: Array, plaster: Color) -> void:
 	var d := w.get_region(Rect2i(16, 0, 16, 16))
 	door(d, Color("8a5a3a"))
 	add("b%d.door" % s, d)
+
+
+## Pole na statku (K2-M6): hnědé brázdy s řádky zelených klíčků; varianta 1 s klasy.
+func field(v: int) -> Image:
+	var img := blank()
+	rect(img, 0, 0, 16, 16, Color("7a5634"))
+	for y in [3, 7, 11, 15]:
+		rect(img, 0, y, 16, 1, Color("5e3f25"))
+	for y in [1, 5, 9, 13]:
+		for x in range((y / 4) % 2, 16, 3):
+			px(img, x, y, Color("6f9a3a"))
+			px(img, x, y - 1, Color("8ab84a") if v == 0 else Color("d8b85a"))
+	return img
 
 
 ## Hřbitov (K2-M6): kamenný náhrobek se znamením Svitu (kruh světla) v trávě.

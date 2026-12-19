@@ -35,21 +35,21 @@ enemy_id = "boar"
 sprite = ExtResource("boar")
 frames = Vector2i(1, 1)
 
-[node name="Warp" type="Node2D" parent="." unique_id=1637303856]
+[node name="Warp" type="Node2D" parent="." unique_id=742880557]
 position = Vector2(0, 192)
 script = ExtResource("2_k7wnt")
 target_map = "res://scenes/maps/vesnice.tscn"
 target_cell = Vector2i(38, 12)
 metadata/generated = true
 
-[node name="Warp2" type="Node2D" parent="." unique_id=268787600]
+[node name="Warp2" type="Node2D" parent="." unique_id=1751702670]
 position = Vector2(624, 192)
 script = ExtResource("2_k7wnt")
 target_map = "res://scenes/maps/dul.tscn"
 target_cell = Vector2i(23, 22)
 metadata/generated = true
 
-[node name="Station1" type="Node2D" parent="." unique_id=1453798336 instance=ExtResource("3_08fsv")]
+[node name="Station1" type="Node2D" parent="." unique_id=1414227596 instance=ExtResource("3_08fsv")]
 position = Vector2(96, 144)
 script = ExtResource("4_nnnfm")
 action = "station"
@@ -58,7 +58,7 @@ width = 2
 height = 2
 metadata/generated = true
 
-[node name="Station2" type="Node2D" parent="." unique_id=1309299775 instance=ExtResource("3_08fsv")]
+[node name="Station2" type="Node2D" parent="." unique_id=43884761 instance=ExtResource("3_08fsv")]
 position = Vector2(528, 240)
 script = ExtResource("4_nnnfm")
 action = "station"
@@ -67,7 +67,7 @@ width = 2
 height = 2
 metadata/generated = true
 
-[node name="Station3" type="Node2D" parent="." unique_id=438040778 instance=ExtResource("3_08fsv")]
+[node name="Station3" type="Node2D" parent="." unique_id=1806569879 instance=ExtResource("3_08fsv")]
 position = Vector2(480, 144)
 script = ExtResource("4_nnnfm")
 action = "station"
@@ -75,14 +75,14 @@ station = "camp"
 width = 2
 metadata/generated = true
 
-[node name="Warp3" type="Node2D" parent="." unique_id=934709918]
+[node name="Warp3" type="Node2D" parent="." unique_id=650505272]
 position = Vector2(176, 256)
 script = ExtResource("2_k7wnt")
 target_map = "res://scenes/maps/bylinkarka.tscn"
 target_cell = Vector2i(4, 6)
 metadata/generated = true
 
-[node name="Kanec2" type="Node2D" parent="." unique_id=1224337565 instance=ExtResource("enemy")]
+[node name="Kanec2" type="Node2D" parent="." unique_id=1359925385 instance=ExtResource("enemy")]
 position = Vector2(496, 288)
 script = ExtResource("10_665t8")
 enemy_id = "boar"
@@ -90,7 +90,7 @@ sprite = ExtResource("boar")
 frames = Vector2i(1, 1)
 metadata/generated = true
 
-[node name="Kanec3" type="Node2D" parent="." unique_id=1546750764 instance=ExtResource("enemy")]
+[node name="Kanec3" type="Node2D" parent="." unique_id=963215013 instance=ExtResource("enemy")]
 position = Vector2(320, 368)
 script = ExtResource("10_665t8")
 enemy_id = "boar"

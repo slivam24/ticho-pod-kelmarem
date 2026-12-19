@@ -61,6 +61,7 @@ func reset() -> void:
 	mine_mode = ""
 	tithe_ore = 0
 	church = {}
+	farm_day = -1
 	changed.emit()
 
 
@@ -258,6 +259,7 @@ var mine_day := 0  ## den, kdy hrdina naposledy vstoupil do dolu (platí celý d
 var mine_mode := ""  ## "pay" nebo "tithe" v den mine_day, zároveň poslední volba (nabídne se první)
 var tithe_ore := 0  ## ruda vytěžená dnes v režimu odvodu, polovina se odvede při odchodu
 var tent_q := 0  ## nejlepší vyrobený stan (kvalita), 0 = žádný
+var farm_day := -1  ## statek (K2-M6): den poslední pomoci na poli
 var church := {}  ## kostel Svitu (K2-M6): den poslední modlitby, daru a léčení {"pray": den, "give": den, "heal": den}
 
 
@@ -301,7 +303,7 @@ func can_chop(key: String) -> bool:
 
 
 func to_save() -> Dictionary:
-	return {"chapter": chapter, "chest": chest, "debt": debt, "tax_from": tax_from, "window_start": window_start, "reported": reported, "start_day": start_day, "chopped": chopped, "kits": kits, "furniture": furniture, "tent_q": tent_q, "permit": permit, "mine_day": mine_day, "mine_mode": mine_mode, "tithe_ore": tithe_ore, "glut": glut, "church": church}
+	return {"chapter": chapter, "chest": chest, "debt": debt, "tax_from": tax_from, "window_start": window_start, "reported": reported, "start_day": start_day, "chopped": chopped, "kits": kits, "furniture": furniture, "tent_q": tent_q, "permit": permit, "mine_day": mine_day, "mine_mode": mine_mode, "tithe_ore": tithe_ore, "glut": glut, "church": church, "farm_day": farm_day}
 
 
 ## null = uložená hra z doby před kapitolou 2.
@@ -334,6 +336,8 @@ func load_state(d) -> void:
 			if k in ["carpentry", "stone"] and not k in kits:
 				kits.append(k)
 	permit = d.get("permit", false) == true
+	if d.get("farm_day") is int or d.get("farm_day") is float:
+		farm_day = int(d.farm_day)
 	if d.get("church") is Dictionary:
 		for k in d.church:
 			if k in ["pray", "give", "heal"] and (d.church[k] is int or d.church[k] is float):

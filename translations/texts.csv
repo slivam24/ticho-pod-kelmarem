@@ -1524,3 +1524,25 @@ STATS_FAVOR,Přízeň Svitu %+d
 STATS_DO_PRIEST,"Dar do pokladničky v kostele +1 (jednou denně). Úkoly kněžky přijdou s příběhem."
 STATS_DO_FAVOR,"Přízeň Svitu je vztah k bohu, ne k vesnici. Modlitba u oltáře a dar do pokladničky +1 (obojí jednou denně). Od 20 kněžka jednou denně zdarma doléčí, od 50 je požehnání dvojnásobné."
 SRC_BLESS,požehnání Svitu do rána %+d
+NPC_FARMER,Hospodář Bohuslav Klas
+FARMER_HELLO,"„Svit s tebou, sousede. Práce je tu vždycky dost. S čím přicházíš?“"
+FARMER_LINE,"„Pole se samo nezorá a krysy samy neodejdou. Kdyby ses nudil, víš, kde mě najdeš.“"
+FARMER_CHOICE_WORK,Pomoct na poli (%d energie) za %d zl
+FARMER_CHOICE_SHOP,Koupit
+FARMER_CHOICE_TALK,Potřebuješ s něčím pomoct?
+FARMER_WORKED,"Hodinu okopáváš řádky. Klas ti vtiskne do dlaně %d zl: „Poctivá práce, sousede.“"
+EN_BARN_RAT,Krysa ze sýpky
+K2F1_TITLE,Krysy v sýpce
+K2F1_OFFER_1,"„V sýpce se mi usadily krysy, velké jak kočky. Žerou obilí rychleji, než ho stihnu sklidit.“"
+K2F1_OFFER_2,"„Vyžeň je. Tři hnízda, sýpka je hned za stavením.“"
+K2F1_PROGRESS,"Vyhnat tři hnízda krys ze sýpky na statku."
+K2F1_TURN_IN,"„Ticho v sýpce! Tos zvládl líp než kocour.“"
+K2F1_DONE,"„Obilí zůstane v pytlích. Sousedi z polí už vědí, komu poděkovat.“"
+K2F2_TITLE,Plot kolem pole
+K2F2_OFFER_1,"„Divočáci z lesa mi rozrývají pole. Starý plot je shnilý.“"
+K2F2_OFFER_2,"„Přines čtyři prkna, plot si postavím sám.“"
+K2F2_PROGRESS,"Čtyři prkna pro hospodáře Klase na plot."
+K2F2_TURN_IN,"„Dobré dřevo, rovné. Tohle divočáky zastaví.“"
+K2F2_DONE,"„Plot stojí a pole je celé. Na statku jsi vítaný kdykoli.“"
+STATS_REP_FARMERS,Zemědělci %+d
+STATS_DO_FARMERS,"Pomoc na poli u Klase +1 (jednou denně) a úkoly statku. Zlevňuje zboží u Klase."

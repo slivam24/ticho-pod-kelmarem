@@ -4,6 +4,11 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Statek a zemědělci (19. 12. 2026, K2-M6)**
+- Uživatel schválil výchozí návrh Claude: hospodář **Bohuslav Klas**, statek na okraji vesnice, úkoly Krysy v sýpce a Plot kolem pole (po +10 u zemědělců), pomoc na poli jednou denně, prodej hadrů, kůže a jídla, bez lnu, vlny a sezonních zakázek.
+- Claude: na okraji vesnice místo nebylo, statek je vlastní mapa za jižním okrajem pojmenovaná vesnice_statek, aby patřila k vesnici (přechod bez hodiny a energie, bez přepadení). Pomoc na poli 3 energie, hodina, 5 zl, zemědělci +1. Kančí kůže u Klase za 10 zl (dřív se nedala koupit, je to náhrada lovu v lese za peníze). Krysa ze sýpky je vlastní druh s čísly velké krysy, aby úkol nesplnily krysy z dolu; nejdřív měla doprovod krysy, tři boje pak robotovi vzaly 11 energie a 4 hodiny, proto sama. Ceny u Klase podle zemědělců (Reputation.shop_rep(speaker)). Skupina zemědělci zapnutá, všech pět skupin je teď na obrazovce Staty.
+- Robot s úkoly plní statek v den bez dolu (práci na poli ne). Seedy 0 až 9: vše splněno, starosta +94 až +100, zlato 94 až 452 (dřív 261 až 445, průměr 296 proti 333), kolapsy 0 až 2. Ekonomický robot 314 zl (dřív 376). Pokles jde nejspíš na prkna na plot a ranní cesty na statek, neověřeno.
+
 **Robot kapitoly 2 chodí do kostela (19. 12. 2026)**
 - Uživatel: naučit robota chodit do kostela. Robot se každé ráno po starostovi pomodlí a vybere požehnání Odolnosti (+1 k max. energii a zdraví do rána, od přízně 50 +2), léčit se nechá pod 80 % zdraví (od přízně 20).
 - Dar do pokladničky dával nejdřív kdykoli nad rezervu 20 zl: seedy 5 a 8 pak neměly na truhlařinu a dřevo, úkoly se zasekly (starosta +46 a +48). Proto dar jen nad 100 zl (GIFT_FROM).

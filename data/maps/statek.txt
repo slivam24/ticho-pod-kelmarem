@@ -1,0 +1,43 @@
+// Statek Bohuslava Klase 30×20 (kapitola 2, K2-M6): stavení, sýpka s krysami, pole. Vstup ze severu cestičkou z vesnice, přechod bez hodiny a energie.
+scene: res://scenes/maps/vesnice_statek.tscn
+tileset: res://assets/ninja/tiles/prison.tres
+legend:
+. tile 1 look=meadow detail=35
+: tile 3 look=floor
++ tile 3 look=floor
+F tile 1 look=field
+U building 3
+S building 0
+h deco bush
+t deco tree
+g deco grass
+f deco flowers
+x deco hay
+s deco sack
+b deco barrel
+l deco logs
+at:
+10,0 warp res://scenes/maps/vesnice.tscn 10,23
+18,6 warp res://scenes/maps/sypka.tscn 4,6
+7,7 node Klas
+map:
+hhhhhhhhhh:hhhhhhhhhhhhhhhhhhh
+h.........:..........g.....tth
+h..UUUUUU.:.....SSSSSS.....tth
+h..UUUUUU.:.....SSSSSS..x....h
+h..UUUUUU.:.....SSSSSS..xx...h
+h..UUUUUU.:.....SSSSSS...b...h
+h.b.l..s..:.....SS+SSS.......h
+h::::::::::::::::::::........h
+h.........:..........g.......h
+h.FFFFFFFF:FFFFFFFFFFFFFF.x..h
+h.FFFFFFFF:FFFFFFFFFFFFFF....h
+h.FFFFFFFF:FFFFFFFFFFFFFF.f..h
+h.FFFFFFFF:FFFFFFFFFFFFFF....h
+h.........:..........g.......h
+h.FFFFFFFF:FFFFFFFFFFFFFF..x.h
+h.FFFFFFFF:FFFFFFFFFFFFFF....h
+h.FFFFFFFF:FFFFFFFFFFFFFF.g..h
+h.FFFFFFFF:FFFFFFFFFFFFFF....h
+h..g......:.......f..........h
+hhhhhhhhhhhhhhhhhhhhhhhhhhhhhh

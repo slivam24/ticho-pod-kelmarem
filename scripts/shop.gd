@@ -47,6 +47,7 @@ const GOODS_VILLAGE: Array[String] = ["potion_healing", "potion_energy", "potion
 ## Učitelé kapitoly 2 prodávají suroviny svého řemesla.
 const GOODS_HERBALIST: Array[String] = ["healing_herb"]
 const GOODS_STONEMASON: Array[String] = ["rough_stone"]
+const GOODS_FARMER: Array[String] = ["rag", "boar_hide", "bread_cheese"]  ## statek (K2-M6): hadry, kůže z divočáka, jídlo
 
 
 static func goods(speaker := "") -> Array[String]:
@@ -54,6 +55,8 @@ static func goods(speaker := "") -> Array[String]:
 		return GOODS_HERBALIST
 	if speaker == "NPC_STONEMASON":
 		return GOODS_STONEMASON
+	if speaker == "NPC_FARMER":
+		return GOODS_FARMER
 	var v := _village()
 	return GOODS_VILLAGE if v and v.chapter == 2 else GOODS
 

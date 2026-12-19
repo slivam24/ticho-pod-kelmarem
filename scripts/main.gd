@@ -13,6 +13,7 @@ const Controls = preload("res://scripts/controls.gd")
 const Rest = preload("res://scripts/rest.gd")
 const Light = preload("res://scripts/light.gd")
 const Church = preload("res://scripts/church.gd")
+const Farm = preload("res://scripts/farm.gd")
 const TILE := 16
 const QUARTERS := "res://scenes/maps/ubikace.tscn"
 const YARD := "res://scenes/maps/prison.tscn"

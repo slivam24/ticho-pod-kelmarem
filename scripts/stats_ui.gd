@@ -132,7 +132,7 @@ func describe(key: String) -> String:
 		_ when key.begins_with("perk_"):
 			from = [tr("SRC_PERK")]
 			does = tr("PERK_" + key.trim_prefix("perk_").to_upper() + "_DESC")
-		"staff", "inmates", "village", "mayor", "crafters", "merchants", "priest", "favor":
+		"staff", "inmates", "village", "mayor", "crafters", "merchants", "priest", "farmers", "favor":
 			from = [tr("SRC_REP")]
 			does = tr("STATS_DO_" + key.to_upper())
 		_:  # vlastnost

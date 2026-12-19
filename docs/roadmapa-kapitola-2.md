@@ -70,6 +70,7 @@ Les, pole, potok, civilní důl s těžebním právem (9.14), čas podle kroků,
 Bylinkářka a Alchymie (7.4), kameník a jádra (7.8), krejčí a koželuh, kostel, hřbitov a přízeň Svitu (10), statky a zemědělci. Zapnou se skupiny kněžka a zemědělci.
 - **Rozhodnuto (uživatel 10. 12. 2026):** batohy (sekce 8) se přesouvají do kapitoly 3 včetně zaklínání lehkosti, postih batohu bude pevný. Kostel zůstává. Alchymii učí bylinkářka **Liduše Mátová** (jméno vymyslel Claude). Spojování jader naučí kameník při Kamenictví 6, kombinace po vyzkoušení. Náboženství: jeden bůh a duchové přírody, přízeň začne požehnáním a léčením, temný šaman zatím bez jména.
 - **Hotovo (19. 12. 2026, kostel):** kostel Svitu na východním kraji vesnice, hřbitov jako kulisa, kněžka Vlasta Svítková, přízeň Svitu (modlitba s požehnáním do rána, dar, léčení od 20, od 50 dvojnásobné požehnání), skupina kněžka zapnutá. Zbývá: úkoly kněžky, duchové na hřbitově a ztráty přízně (s příběhem K2-M7).
+- **Hotovo (19. 12. 2026, statek):** statek za vesnicí (mapa a sýpka), hospodář Bohuslav Klas, pomoc na poli, obchod podle zemědělců, úkoly Krysy v sýpce a Plot kolem pole, skupina zemědělci zapnutá. Robot s úkoly statek plní (bez práce na poli). Zbývá: len a vlna (s recepty), sezonní zakázky. K2-M6 je tím hotová až na kostel spojený s příběhem.
 - **Zvážit dál:** co dalšího přesunout do kapitoly 3, kapitola 2 je velká.
 
 ## K2-M7 Příběh

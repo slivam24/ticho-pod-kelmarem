@@ -1,5 +1,5 @@
 // Vesnice Dolní Brod 40×25 (docs: mapa-vesnice). Formát a generátor: tools/build_maps.gd.
-// Do budov se vchází z jihu (docs: další plány 9.5). Západní cesta vede od Kamenné brány, východní do lesa u potoka (K2-M5).
+// Do budov se vchází z jihu (docs: další plány 9.5). Západní cesta vede od Kamenné brány, východní do lesa u potoka (K2-M5), cestička na jih na statek (K2-M6).
 scene: res://scenes/maps/vesnice.tscn
 tileset: res://assets/ninja/tiles/prison.tres
 legend:
@@ -38,6 +38,7 @@ at:
 16,19 warp res://scenes/maps/kozeluzna.tscn 5,7
 39,12 warp res://scenes/maps/les.tscn 1,12
 36,16 warp res://scenes/maps/kostel.tscn 5,7
+10,24 warp res://scenes/maps/vesnice_statek.tscn 10,1
 22,9 station well 2,2
 13,8 station tree 2,2
 36,20 station tree 2,2
@@ -63,7 +64,7 @@ h..UUUUUUf:...ZZZZZZ.:f..DDDDDDD.:::...h
 h..UUUUUU.:...ZZZZZZ.:...DDD+DDD.:f...fh
 h..UU+UUU.:...ZZ+ZZZ.:....ll::::::.....h
 h....::::::....g::::::............G.tt.h
-hg..................................ttGh
-h......................g..........G...fh
-h..................................G.G.h
-hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh
+hg........:.........................ttGh
+h.........:............g..........G...fh
+h.........:........................G.G.h
+hhhhhhhhhh:hhhhhhhhhhhhhhhhhhhhhhhhhhhhh

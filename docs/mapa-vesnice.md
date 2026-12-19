@@ -11,7 +11,7 @@ Stav: 10. 12. 2026, K2-M1 a K2-M2 (jádro vesnice). Mapy jsou text v `data/maps`
 - **Bylinkářka a kameník** žijí za palisádou (9.3, přestěhovaní v K2-M5): domek Liduše stojí na kraji lesa, kameník Hynek u cesty k dolu (viz Les u potoka).
 - **Kostel Svitu** (K2-M6, bílá omítka a zelenomodrá střecha, x 34 až 38, y 13 až 16, dveře 36,16) na východním kraji za kovárnou, cestička k němu z cesty u kovárny. Pod ním **hřbitov** s náhrobky (zatím jen kulisa, duchové zemřelých přijdou s příběhem).
 - Dva stromy ke kácení: na návsi (13,8) a na hřbitově pod kostelem (36,20, dřív 36,16, kde stojí kostel).
-- Okraj tvoří keře, místo pro statky je volné (K2-M6).
+- Okraj tvoří keře. Z cestičky u hájovny vede na jih (10,24) **statek** (K2-M6).
 - Grafika: dlaždice nádvoří z kapitoly 1 (`prison.tres`), zelenější dvůr jako tráva a dlažba jako cesta (rozhodl Claude, zatím; vlastní venkovská sada až s okolím).
 
 ## Les u potoka (40 × 25, `les.txt`, scéna `les.tscn`, K2-M5)
@@ -26,6 +26,12 @@ Stav: 10. 12. 2026, K2-M1 a K2-M2 (jádro vesnice). Mapy jsou text v `data/maps`
 - Vstup z lesa na jihu (23,23), koleje jednou tratí od vstupu k vozíku s odbočkou na západ, 6 žil. Přechody v dolech mají schody. Na severozápadě zavalená stará štola (zatím skála, otevře se ve finále, 9.8).
 - Tři oblasti jako doly kapitoly 1: **oblast 1** (`dul`, 40 × 25, odolnost 12 až 20, výnos 8), **oblast 2** (`dul_2`, 30 × 20, 6 žil, od úrovně těžby 4, odolnost 18 až 30, výnos 12, přechod na severu 31,2), **oblast 3** (`dul_3`, 30 × 20, 6 žil, od úrovně 7, odolnost 25 až 40, výnos 16; bohatá žíla o třetinu víc). Žíly jsou větší a bohatší než v kapitole 1, hrdina už těží na vysoké úrovni (2 až 4 údery na žílu při těžbě 7, uživatel 10. 12. 2026). Přechody mezi oblastmi nestojí hodinu ani energii (jeden kraj). Přepadení krys podle napětí (slabší než les), kroky v dole energii neberou. V dole je tma, svítí pochodeň (a drak). U vstupu stojí **správce Kubát** (21,22): řekne, jak důl funguje, a zmíní zavalenou štolu z doby, kdy byl štajgrem Dorgan.
 
+## Statek (30 × 20, `statek.txt`, scéna `vesnice_statek.tscn`, K2-M6)
+
+- Vstup ze severu z vesnice (10,0), cestička na jih přes pole a cesta v řádku 7. Scéna se jmenuje `vesnice_statek`, aby patřila k vesnici: přechod nestojí hodinu ani energii, chůze ubírá čas a večer se stmívá (jako oblasti dolu patří k dolu).
+- **Stavení** hospodáře (došky, x 3 až 8), před ním **Bohuslav Klas** (7,7). **Sýpka** (červená střecha, x 16 až 21, dveře 18,6). Pod cestou dvě pole s brázdami (vlastní dlaždice), seno, sudy a pytle.
+- Přepadení tu nejsou.
+
 ## Interiéry
 
 | Mapa | Velikost | Co je uvnitř |
@@ -36,6 +42,7 @@ Stav: 10. 12. 2026, K2-M1 a K2-M2 (jádro vesnice). Mapy jsou text v `data/maps`
 | Obchod | 10 × 8 | Eliška Strnadová prodává a vykupuje |
 | Kovárna | 12 × 9 | kovář Bořek, výheň, kovadlina a pracovní stůl, zakázky, lekce Truhlařství (10 zl) a truhlářská sada (30 zl) |
 | Domek bylinkářky | 10 × 8 | Liduše Mátová (obchod s bylinami, lekce Alchymie), kotlík |
+| Sýpka (statek) | 10 × 8 | pytle a sudy, tři krysy ze sýpky, dokud běží úkol Krysy v sýpce |
 | Kostel Svitu | 12 × 9 | kněžka Vlasta Svítková u oltáře: modlitba s požehnáním do rána, dar do pokladničky (5 zl), léčení od přízně 20; lavice, svíce |
 | Koželužna a krejčovství | 12 × 9 | káď a rám (Činění), šicí stůl (Šití). Zatím bez postavy. |
 

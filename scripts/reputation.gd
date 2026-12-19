@@ -27,7 +27,7 @@ var staff := 0
 var inmates := 0
 ## Kapitola 2: pět skupin vesnice (docs: roadmapa-kapitola-2, K2-M2), prostý průměr. Zapnuté čtyři (kněžka od K2-M6, uživatel 19. 12. 2026).
 const VILLAGE := ["mayor", "crafters", "merchants", "priest", "farmers"]
-const VILLAGE_ACTIVE := ["mayor", "crafters", "merchants", "priest"]  ## kněžka od K2-M6 (kostel Svitu)
+const VILLAGE_ACTIVE := ["mayor", "crafters", "merchants", "priest", "farmers"]  ## kněžka a zemědělci od K2-M6 (kostel Svitu, statek)
 var mayor := 0
 var crafters := 0
 var merchants := 0
@@ -174,8 +174,11 @@ func average() -> int:
 
 
 ## Reputace, podle které obchod počítá ceny: ve vězení stráže, ve vesnici obchodníci.
-func shop_rep() -> int:
-	return merchants if Village.chapter == 2 else staff
+## Ceny podle reputace: ve vesnici u obchodníků, u hospodáře na statku u zemědělců, ve vězení u stráží.
+func shop_rep(speaker := "") -> int:
+	if Village.chapter != 2:
+		return staff
+	return farmers if speaker == "NPC_FARMER" else merchants
 
 
 ## Ranní události ve věznici s volbou (rozhodnuto 4. 12. 2026, rozhodl Claude na pokyn uživatele, lze změnit).

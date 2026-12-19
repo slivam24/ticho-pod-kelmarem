@@ -1,0 +1,23 @@
+// Sýpka na statku 10×8 (kapitola 2, K2-M6): pytle a sudy, krysy (úkol Krysy v sýpce, dokud běží). Vchod z jihu.
+scene: res://scenes/maps/sypka.tscn
+tileset: res://assets/ninja/tiles/interior.tres
+legend:
+# tile 4 look=swall
+. tile 3 look=flag detail=60
+s deco sack
+b deco barrel_small
+c deco clutter mix
++ warp res://scenes/maps/vesnice_statek.tscn 18,7
+at:
+2,2 node Krysa
+7,2 node Krysa
+5,4 node Krysa
+map:
+##########
+#sss..bbs#
+#........#
+#s......c#
+#........#
+#b......s#
+#........#
+####+#####
