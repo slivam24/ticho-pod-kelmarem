@@ -777,6 +777,33 @@ const VARIANTS := {
 }
 
 
+## Větší obrázky (šířka podle řádků): [řádky, barvy].
+const BIG := {
+	"dark_hunter": [[  # Temný lovec (K2-M7, 9.13): černá šelma z boku, bledé oko, tmavá mlha u tlapek
+		"................................",
+		"................................",
+		"....o.o.........................",
+		"...oKoKo........................",
+		"..oKKKKKo.......................",
+		".oKKEKKKKoooooooooooooooo.......",
+		"oKKKKKKKKKKKKKKKKKKKKKKKKoo.....",
+		"oDoKKKKKKKKKKKKKKKKKKKKKKKKoo...",
+		".oooKKKKKKKKKKKKKKKKKKKKKKKKKo..",
+		"....oKKKKKKKKKKKKKKKKKKKKKDKKKo.",
+		"....oKKKKKKKKKKKKKKKKKKKKKDoooKo",
+		"....oDKKKKKKKKKKKKKKKKKKKKDo..oo",
+		"....oDDKKKKKKKKKKKKKKKKKKDDo....",
+		".....oDDDDDDDDDDDDDDDDDDDDo.....",
+		".....oKDo.oKDo.....oKDo.oKDo....",
+		".....oKDo.oKDo.....oKDo.oKDo....",
+		".....oKDo.oKDo.....oKDo.oKDo....",
+		"....MoKDoMoKDoMMM.MoKDoMoKDoM...",
+		"...MMooooMooooMMMMMooooMooooMM..",
+		"....MMMM..MMMMM.MMMMMMMMMMMMM...",
+	], {"K": "211d2b", "D": "0e0c14", "E": "dfe6ee", "M": "4a456099"}],
+}
+
+
 func _initialize() -> void:
 	var failed := false
 	for name in ART:
@@ -784,17 +811,20 @@ func _initialize() -> void:
 	for name in VARIANTS:
 		var v: Array = VARIANTS[name]
 		failed = not _save(TEMPLATES.get(v[0], ART.get(v[0])), v[1], "res://assets/own/items/%s.png" % name) or failed
+	for name in BIG:
+		failed = not _save(BIG[name][0], BIG[name][1], "res://assets/own/%s.png" % name) or failed
 	quit(1 if failed else 0)
 
 
 func _save(rows: Array, colors: Dictionary, path: String) -> bool:
-	var img := Image.create(16, 16, false, Image.FORMAT_RGBA8)
-	for y in 16:
+	var w: int = rows[0].length()
+	var img := Image.create(w, rows.size(), false, Image.FORMAT_RGBA8)
+	for y in rows.size():
 		var row: String = rows[y]
-		if row.length() != 16 or rows.size() != 16:
+		if row.length() != w or (w == 16 and rows.size() != 16):
 			printerr("%s: řádek %d nemá 16 znaků" % [path, y])
 			return false
-		for x in 16:
+		for x in w:
 			var hex: String = colors.get(row[x], TEMPLATE_COLORS.get(row[x], PALETTE.get(row[x], "")))
 			if hex:
 				img.set_pixel(x, y, Color(hex))

@@ -38,7 +38,7 @@ var links := {}  ## mapa -> cílové mapy jejích přechodů
 var want_work := false
 var phase := "start"
 var in_vein := false  ## boj s krysou ze žíly (z něj neutíká, ruda by propadla)
-var k2_stats := {"days": 0, "late": 0, "fled": 0, "fee": 0, "tithe": 0, "sold": 0, "made": 0, "repaired": 0, "pieces": 0}
+var k2_stats := {"days": 0, "late": 0, "fled": 0, "fee": 0, "tithe": 0, "sold": 0, "made": 0, "repaired": 0, "pieces": 0, "lodged": 0}
 
 
 func vil():
@@ -90,6 +90,8 @@ func summary() -> String:
 ## Volby kapitoly 2: hlášení, dluh, povolení, práce jen když je co dělat; vstup do dolu a dílny zaplatit, když je na co.
 func pick_choice() -> int:
 	var texts: Array = main.dialog.choice_box.get_children().map(func(b): return b.text)
+	if texts.any(func(t): return t.begins_with(_prefix("LODGE_YES"))):  # brána zavřená: nocleh u kameníka
+		return texts.find(tr("LODGE_YES") % main.Rest.LODGE_GOLD)
 	if main.dialog.name_label.text == tr("NPC_FARMER"):  # statek: jen úkoly, práce na poli (hodina a 3 energie za 5 zl) se nevyplatí
 		return texts.find(tr("FARMER_CHOICE_TALK"))
 	if main.dialog.name_label.text == tr("NPC_PRIEST"):  # kostel: dar a léčení, bez modlitby (78 minut cesty a modlitby stálo prsten nebo žílu, seedy 5 a 8 o 200 zl chudší)
@@ -608,11 +610,16 @@ func play_day() -> void:
 		await visit_npc(HOSTINEC, "Food")
 	var end: String = day().time_text()
 	var e1: int = hero().c.energy
+	if day().day == today and main.gate_closed(VESNICE) and main.map.scene_file_path == LES:  # vrátil se po zavření brány (K2-M7)
+		trace("brána zavřená, nocleh u kameníka")
+		k2_stats.lodged += 1
+		end = "nocleh"
+		await visit_npc(LES, "Kamenik")
 	if day().day == today:
 		await visit_npc(vil().HOME, "Bed")
 	if day().day == today:
 		check(false, "den %d neskončil spánkem (%s %s)" % [today, main.map.name, main.player.cell])
-	elif main.map.scene_file_path != vil().HOME:
+	elif main.map.scene_file_path != vil().HOME and end != "nocleh":
 		k2_stats.late += 1
 		end = "kolaps"
 	k2_stats.days += 1
@@ -663,7 +670,7 @@ func _initialize() -> void:
 		update_phase()
 	for k in milestones:
 		print("INFO %s: %s" % [k, milestones[k]])
-	print("INFO kapitola 2 seed %d, %d dní od fáze %s: kolapsy z únavy %d, útěky %d, poplatky za důl %d zl, odvedeno rudy %d, prodáno rudy %d, vyrobeno %d, opraveno %d, zakázky %d, za kusy %d zl, prsteny Odolnosti %d, přilba %d, boty %d, %s" % [bot_seed, k2_stats.days, start_phase if start_phase != "" else "start", k2_stats.late, k2_stats.fled, k2_stats.fee, k2_stats.tithe, k2_stats.sold, k2_stats.made, k2_stats.repaired, root.get_node("Orders").ended.size(), k2_stats.pieces, owns("ring_odl"), owns("leather_helmet"), owns("leather_boots"), summary()])
+	print("INFO kapitola 2 seed %d, %d dní od fáze %s: kolapsy z únavy %d, noclehy u kameníka %d, útěky %d, poplatky za důl %d zl, odvedeno rudy %d, prodáno rudy %d, vyrobeno %d, opraveno %d, zakázky %d, za kusy %d zl, prsteny Odolnosti %d, přilba %d, boty %d, %s" % [bot_seed, k2_stats.days, start_phase if start_phase != "" else "start", k2_stats.late, k2_stats.lodged, k2_stats.fled, k2_stats.fee, k2_stats.tithe, k2_stats.sold, k2_stats.made, k2_stats.repaired, root.get_node("Orders").ended.size(), k2_stats.pieces, owns("ring_odl"), owns("leather_helmet"), owns("leather_boots"), summary()])
 	print("INFO výbava: %s" % [root.get_node("Gear").owned.map(func(p): return "%s %d/%d" % [p.id, p.dur, p.max])])
 	for id in MAYOR_QUESTS + ["q_k2_nails", "q_k2_whetstone", "q_k2_kitchen", "q_k2_aprons"] + FARM_QUESTS:
 		print("INFO úkol %s: %s" % [id, q().status(id)])

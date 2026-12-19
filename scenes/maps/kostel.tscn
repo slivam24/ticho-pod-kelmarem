@@ -19,6 +19,7 @@ tile_set = ExtResource("1_goche")
 [node name="Vlasta" parent="." unique_id=118570141 instance=ExtResource("npc")]
 position = Vector2(80, 32)
 speaker = "NPC_PRIEST"
+quests = PackedStringArray("q_k2_talismans")
 sprite = ExtResource("s_Priestess")
 faceset = ExtResource("f_Priestess")
 

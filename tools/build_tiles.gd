@@ -624,6 +624,7 @@ func prison() -> void:
 	add("grave", grave(), true)
 	for v in 2:
 		add("field", field(v))  # pole na statku (K2-M6), na konci kvůli pozicím v atlasu
+	add("palisade", palisade(), true)  # palisáda kolem vesnice (K2-M7), na konci kvůli pozicím v atlasu
 	save("prison")
 
 
@@ -656,6 +657,22 @@ func field(v: int) -> Image:
 		for x in range((y / 4) % 2, 16, 3):
 			px(img, x, y, Color("6f9a3a"))
 			px(img, x, y - 1, Color("8ab84a") if v == 0 else Color("d8b85a"))
+	return img
+
+
+## Palisáda (K2-M7, docs: dalsi-plany 9.13): tři zašpičatělé kůly s příčným trámem.
+func palisade() -> Image:
+	var img := blank()
+	var wood := Color("8a5a32")
+	for x0 in [0, 5, 11]:
+		var w := 5 if x0 != 11 else 5
+		rect(img, x0, 3, w, 13, wood if x0 != 5 else wood.darkened(0.12))
+		rect(img, x0 + 1, 1, w - 2, 2, wood)
+		px(img, x0 + 2, 0, wood.lightened(0.1))
+		rect(img, x0, 3, 1, 13, wood.darkened(0.35))
+		rect(img, x0 + w - 1, 3, 1, 13, wood.lightened(0.15))
+	rect(img, 0, 9, 16, 2, Color("5e3f25"))
+	rect(img, 0, 15, 16, 1, Color("4a3020"))
 	return img
 
 

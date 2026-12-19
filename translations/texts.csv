@@ -1578,3 +1578,22 @@ PRIEST_HANDIN,"„Tyhle kameny už nikomu neublíží.“"
 PRIEST_STONE,"Kněžka položí ruce na kameny a ty zblednou. Posvěcený opál: %d."
 SRC_CURSE,"Kletba %+d (očistí kněžka, ráno −1 energie)"
 EN_MOR_GAZH,Mor-Gazh
+EN_DARK_HUNTER,Temný lovec
+AB_HUNTER_MAW,Tlama ze tmy
+GATE_CLOSED,"Brána palisády je zavřená, otevře se až ráno."
+HUNTER_CARRIED,"Ze tmy se vynořily bledé oči a pak už nic. Probudil ses v kostele, kněžka Vlasta nad tebou drží svíci. „Tohle se nedá porazit. Drž se za palisádou.“"
+HUNTER_SEEN,"Mezi stromy u palisády se pohnul černý stín. Nevydává žádný zvuk."
+PRIEST_CHOICE_TALK,Potřebuješ s něčím pomoct?
+PRIEST_CHOICE_TALISMANS,Zasadit posvátné sošky do palisády (%d)
+PRIEST_TALISMANS,"Kněžka odnese sošky k palisádě a zasadíte je do kůlů. Kruh světla zesílil. Zasazeno: %d, zbývá: %d."
+K2T1_TITLE,Talismany do palisády
+K2T1_OFFER_1,"„Za palisádou každou noc chodí něco temného. Cítím, jak se o můj kruh opírá, a každou noc víc.“"
+K2T1_OFFER_2,"„Sama ho dlouho neudržím. Vybrus šest posvátných sošek z požehnaného opálu a zasadíme je do palisády.“"
+K2T1_OFFER_3,"„Každá soška ponese kus světla, abych nemusela nést všechno sama.“"
+K2T1_PROGRESS,"Vybrousit šest posvátných sošek z posvěceného opálu a s kněžkou je zasadit do palisády."
+K2T1_TURN_IN_1,"„Šest světel v kůlech. Slyšíš to? Ticho za plotem je jiné, napjaté.“"
+K2T1_TURN_IN_2,"„Tohle nejsou povídačky. Proti něčemu takovému nestačí strach. Někdo to sem přivedl a krmí to.“"
+K2T1_DONE,"Kruh kolem vesnice je silnější. Kněžka si poprvé po dlouhé době sedla."
+LODGE_ASK,"„Brána už je zavřená, co? Do tmy tě nepustím. Mám v koutě slamník, přespi tady.“"
+LODGE_YES,Přespat (%d zl)
+LODGE_NO,"Ne, děkuju"

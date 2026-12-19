@@ -207,6 +207,9 @@ func load_map(path: String, cell: Vector2i, report := true) -> void:
 		if node is Enemy and node.enemy_id == "rat_guardian" and Quests.flag("q_dungeon", "sneak") and Quests.wants("q_dungeon"):
 			node.free()  # hrdina se kolem strážců proplíží (alternativa úkolu 5)
 			continue
+		if node is Enemy and node.enemy_id == "dark_hunter" and (Village.chapter != 2 or Day.clock < Day.DUSK):
+			node.free()  # shortcut: šelma se objeví jen při vstupu do lesa po soumraku, ne uprostřed pobytu; stačí, dokud nechodí
+			continue
 		if node is Enemy and Village.chapter == 2 and not map is MineArea and not Village.can_chop(Village.tree_key(node.cell(), path)):
 			node.free()  # kanec v lese poražený dnes, zítra je tu znovu
 			continue
@@ -229,6 +232,8 @@ func load_map(path: String, cell: Vector2i, report := true) -> void:
 	if map is MineArea:
 		Mine.scatter_rats(self, cell)
 	Shaman.dragon_sees(self)
+	if map.get_node_or_null("Lovec"):
+		hud.show_message(tr("HUNTER_SEEN"))
 	var r := ground.get_used_rect()
 	# Mapa menší než obrazovka (interiér) je vystředěná: meze kamery se rozšíří na velikost obrazovky.
 	var view := get_viewport().get_visible_rect().size
@@ -277,6 +282,10 @@ func _on_player_moved(cell: Vector2i) -> void:
 			return
 		if node is Warp and node.cell() == cell and node.needs_quest and Quests.status(node.needs_quest) != "done":
 			hud.show_message(tr("KOUT_LOCKED"))
+			Sound.sfx("locked")
+			return
+		if node is Warp and node.cell() == cell and gate_closed(node.target_map):
+			hud.show_message(tr("GATE_CLOSED"))
 			Sound.sfx("locked")
 			return
 		if node is Warp and node.cell() == cell and node.evening_only and Day.day == 1 and not Day.tour():
@@ -337,6 +346,11 @@ func _outdoor_step() -> bool:
 
 ## Přechod mezi částmi mapy (vesnice, les) stojí hodinu a mimo vesnici i energii (rozhodl uživatel 10. 12. 2026).
 ## Kraj mapy: oblasti dolu (dul_2, dul_3) patří k dolu.
+## Palisáda (K2-M7, 9.13): brána mezi vesnicí a lesem je od noci (20:00) do rána zavřená.
+func gate_closed(target: String) -> bool:
+	return Village.chapter == 2 and Day.clock >= Day.NIGHT and [_region(map.scene_file_path), _region(target)].has("vesnice") and [_region(map.scene_file_path), _region(target)].has("les")
+
+
 func _region(path: String) -> String:
 	return path.get_file().get_basename().get_slice("_", 0)
 

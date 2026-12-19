@@ -13,7 +13,7 @@ const GIVERS := {"q_pickaxe": "NPC_DORGAN", "q_dispute": "NPC_JIRKA", "q_sick": 
 	"q_k2_benches": "NPC_MAYOR", "q_k2_boars": "NPC_MAYOR", "q_k2_lanterns": "NPC_MAYOR",
 	"q_k2_nails": "NPC_SMITH", "q_k2_whetstone": "NPC_SMITH", "q_k2_kitchen": "NPC_STRNAD", "q_k2_aprons": "NPC_STRNAD",
 	"q_k2_granary": "NPC_FARMER", "q_k2_fence": "NPC_FARMER",
-	"q_d1": "NPC_MAYOR", "q_d2": "NPC_MAYOR", "q_d3": "NPC_MAYOR", "q_k2_opal": "NPC_MAYOR",
+	"q_d1": "NPC_MAYOR", "q_d2": "NPC_MAYOR", "q_d3": "NPC_MAYOR", "q_k2_opal": "NPC_MAYOR", "q_k2_talismans": "NPC_PRIEST",
 	"q_e_water": "NPC_VALEK", "q_e_earth": "NPC_VALEK", "q_e_trial": "NPC_VALEK"}
 ## Portrét postavy, za kterou se s úkolem vrátit.
 const FACES := {"NPC_DORGAN": "res://assets/own/dorgan/Faceset.png", "NPC_HANUS": "res://assets/own/hanus/Faceset.png",

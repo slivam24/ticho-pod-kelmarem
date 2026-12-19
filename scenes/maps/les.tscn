@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/spot.gd" id="4_nnnfm"]
 [ext_resource type="Script" path="res://scripts/enemy.gd" id="10_665t8"]
 [ext_resource type="Texture2D" path="res://assets/own/boar.png" id="boar"]
+[ext_resource type="Texture2D" path="res://assets/own/dark_hunter.png" id="hunter"]
 [ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="enemy"]
 [ext_resource type="Texture2D" path="res://assets/ninja/actors/OldMan3/Faceset.png" id="f_OldMan3"]
 [ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="npc"]
@@ -28,6 +29,12 @@ lines = PackedStringArray("STONEMASON_1", "STONEMASON_2")
 shop = true
 sprite = ExtResource("s_OldMan3")
 faceset = ExtResource("f_OldMan3")
+
+[node name="Lovec" parent="." instance=ExtResource("enemy")]
+position = Vector2(48, 160)
+enemy_id = "dark_hunter"
+sprite = ExtResource("hunter")
+frames = Vector2i(1, 1)
 
 [node name="Kanec" parent="." unique_id=724907047 instance=ExtResource("enemy")]
 position = Vector2(224, 144)

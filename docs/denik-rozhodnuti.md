@@ -4,6 +4,12 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Palisáda a Temný lovec, část 2 finále (19. 12. 2026)**
+- Podle 9.13. Rozhodl Claude: brána se zavírá ve 20:00 (Začíná noc), jen přechod vesnice a les (statek je uvnitř). Lovec stojí na mapě lesa od soumraku u cesty, ne na ní, takže se mu dá vyhnout; objeví se při vstupu do lesa (zkratka, uprostřed pobytu se nezjeví). Neporazitelný přes čísla (999 životů, útěk nejde), prohra jako kolaps s krádeží rudy a probuzením v kostele.
+- Nocleh u kameníka a bylinkářky za 3 zl jako v posteli, protože bez stanu by hrdina venku jen čekal na 23:00. Robot (seedy 0 až 4) po zavření brány přespí u kameníka 0 až 2× za 40 dní, zlato 240 až 341 (dřív 240 až 413, průměr 302 proti 327), ekonomický robot 339 místo 420 (jeden nocleh). Pozdní návraty z dolu teď stojí: hráč musí z dolu odejít do 19:00.
+- Talismany se odevzdávají kněžce v její nabídce (sošky jsou kusy výbavy, ne předměty batohu, úkol je nezná), zasazení do palisády je jen dialog. Kruh zatím nemá herní účinek.
+- Neuděláno: zvuky a stíny na palisádě, povídačky vesničanů o šelmě, duch horníka o době příchodu.
+
 **Prokleté kameny, část 1 finále (19. 12. 2026)**
 - Podle 9.12 s čísly přízně z plánu (sebrání −2, výroba −2, nasazení −3 jednou za kus, odevzdání +3, nejvýš 3 denně). Kletba −2 max. energie, Moudrost −1, ráno −1 energie.
 - Rozhodl Claude: skrytý důl je nová mapa na sever od lesa stezkou podél potoka (přechod stojí hodinu). Opál leží jako houby a doroste druhý den, místo těžby v žíle (bez nové minihry). Úkol se splní nasazením sošky (starosta chce, aby ji hrdina nosil). Opálová soška Odolnost +2 a Síla +1, posvátná Obrana 1 a Moudrost +1. Očištění zachová sošce celý bonus (plán navrhoval polovinu u nálezů; soška není nález). První očištění zdarma, další 10 zl. Požehnání kamene dělá kněžka (1 energie hrdiny, 3 kusy denně), hráč se ho neučí jako schopnost. Goblini 14 životů, Zubatý nůž 1d6, vrací se denně jako divočáci. Rozkaz s podpisem Mor-Gazh jako jediná stopa jména a důkaz pro finále.

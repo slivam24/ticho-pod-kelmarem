@@ -1,5 +1,7 @@
 ## Boj a kolaps: přepadení venku, boj s nepřítelem (kořist, zkušenosti, nová úroveň), kolaps z únavy nebo po prohře.
 
+const KOSTEL := "res://scenes/maps/kostel.tscn"
+const KOSTEL_CELL := Vector2i(5, 6)
 const TRAP_DAMAGE := 15  ## o kolik životů méně má Krysí matka po pasti (alternativa úkolu 5)
 
 
@@ -59,7 +61,7 @@ static func start_battle(main: Node, enemy_id: String, node: Enemy = null, extra
 			if node:
 				node.queue_free()  # skupina zmizí do dalšího vstupu do oblasti
 		"lost", "asleep":
-			collapse(main, true)
+			collapse(main, true, false, enemy_id == "dark_hunter")
 	main.map_music()  # po kolapsu ji load_map už nastavil, stejná skladba se nerestartuje
 	if outcome in ["won", "fled"] and Hero.c.energy <= 0:
 		collapse(main)
@@ -69,7 +71,7 @@ static func start_battle(main: Node, enemy_id: String, node: Enemy = null, extra
 ## Kolaps (energie 0) nebo prohra: hrdina usne, ráno má vše nejvýš do poloviny (docs: Energie, den a jídlo).
 ## robbed = prohra v boji, krysa ukradne polovinu nesené rudy. Z dolů a tunelu ho stráže odnesou do ubikace,
 ## takže stihne snídani (rozhodl uživatel 6. 12. 2026). Co se stalo, řekne main.dialog, ne jen krátká hláška.
-static func collapse(main: Node, robbed := false, late := false) -> void:
+static func collapse(main: Node, robbed := false, late := false, priest := false) -> void:
 	var before: Array = main._active_quests()
 	Sound.sfx("collapse")
 	var lines := PackedStringArray([main.tr("DAY_LATE" if late else "DAY_COLLAPSE")])
@@ -78,7 +80,12 @@ static func collapse(main: Node, robbed := false, late := false) -> void:
 		Inventory.remove("ore", stolen)
 		lines.append(main.tr("DAY_ROBBED") % stolen)
 	var carried: bool = main.map.has_meta("return_map") or (main.map is MineArea and Village.chapter == 1)  # z civilního dolu nikdo nenese
-	if carried:
+	if priest:  # po Temném lovci ho najde kněžka a donese do kostela (9.13)
+		main.map.set_meta("return_map", KOSTEL)
+		main.map.set_meta("return_cell", KOSTEL_CELL)
+		carried = true
+		lines.append(main.tr("HUNTER_CARRIED"))
+	elif carried:
 		lines.append(main.tr("DUNGEON_CARRIED" if main.map.has_meta("return_map") else "MINE_CARRIED"))
 	var events := Day.sleep(false)
 	if carried:

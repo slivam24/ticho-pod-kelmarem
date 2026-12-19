@@ -331,6 +331,13 @@ const QUESTS := {
 		"offer": ["K2O1_OFFER_1", "K2O1_OFFER_2", "K2O1_OFFER_3"], "progress": ["K2O1_PROGRESS"], "turn_in": ["K2O1_TURN_IN"], "done": ["K2O1_DONE"],
 		"reward": {"xp": 5, "gold": 10, "rep": {"mayor": 10}},
 	},
+	## Talismany do palisády (K2-M7, 9.13): kněžka chce 6 posvátných sošek, s hrdinou je zasadí do palisády a posílí kruh.
+	## Sošky se odevzdávají v nabídce kněžky (jsou to kusy výbavy, ne předměty batohu), každá je jedna událost.
+	"q_k2_talismans": {
+		"title": "K2T1_TITLE", "gate": {"after": ["q_k2_opal"]}, "requires_done": "q_k2_opal", "event": "talisman", "count": 6,
+		"offer": ["K2T1_OFFER_1", "K2T1_OFFER_2", "K2T1_OFFER_3"], "progress": ["K2T1_PROGRESS"], "turn_in": ["K2T1_TURN_IN_1", "K2T1_TURN_IN_2"], "done": ["K2T1_DONE"],
+		"reward": {"xp": 8, "rep": {"priest": 15}},
+	},
 	"q_soup": {
 		"title": "Q9_TITLE",
 		"gate": {"day": 5, "inmates": 10, "after": ["q_dispute"]},

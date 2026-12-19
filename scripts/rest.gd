@@ -34,6 +34,27 @@ static func sleep_in_bed(main: Node) -> void:
 		main.dialog.start("EV_INMATE", Reputation.event_choose(ev, i))
 
 
+## Nocleh mimo palisádu (K2-M7, 9.13): po zavření brány přespí hrdina u kameníka nebo bylinkářky za LODGE_GOLD jako v posteli.
+## Vrátí true, když přespal (rozhovor končí).
+const LODGE_GOLD := 3
+const LODGE_HOSTS := ["NPC_STONEMASON", "NPC_HERBALIST"]
+
+
+static func lodge(main: Node, npc: Npc) -> bool:
+	if Village.chapter != 2 or not npc.speaker in LODGE_HOSTS or Day.clock < Day.NIGHT or Inventory.gold < LODGE_GOLD:
+		return false
+	main.dialog.start(npc.speaker, PackedStringArray(["LODGE_ASK"]), PackedStringArray([main.tr("LODGE_YES") % LODGE_GOLD, "LODGE_NO"]))
+	if await main.dialog.chosen != 0:
+		await main._settle()
+		main.player.busy = true
+		return false
+	Inventory.gold -= LODGE_GOLD
+	Inventory.changed.emit()
+	await main._settle()
+	await sleep_in_bed(main)
+	return true
+
+
 const CAMP_BUILD := 20  ## postavit stan: 20 minut a 1 energie, sbalit 10 minut (docs: dalsi-plany 9.15)
 const CAMP_PACK := 10
 

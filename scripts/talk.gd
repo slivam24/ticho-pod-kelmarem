@@ -67,12 +67,13 @@ static func talk_to(main: Node, npc: Npc) -> void:
 	if npc.workshop:
 		await main.Workshops.lubor(main, npc)
 		return
+	if await main.Rest.lodge(main, npc):
+		return
 	if Village.chapter == 2 and Village.TEACH.has(npc.speaker) and await main.Workshops.teacher(main, npc.speaker):
 		return
 	if Village.chapter == 2 and npc.speaker == "NPC_FARMER" and await main.Farm.talk(main, npc):
 		return
-	if Village.chapter == 2 and npc.speaker == "NPC_PRIEST":
-		await main.Church.talk(main, npc)
+	if Village.chapter == 2 and npc.speaker == "NPC_PRIEST" and await main.Church.talk(main, npc):
 		return
 	if Village.chapter == 2 and npc.speaker == "NPC_VALEK" and not await main.Shaman.valek(main, npc):
 		return

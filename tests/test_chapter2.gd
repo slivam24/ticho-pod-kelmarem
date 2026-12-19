@@ -827,6 +827,57 @@ func _initialize() -> void:
 	q.state.erase("q_k2_opal")
 	q.state.erase("q_d3")
 
+	# Palisáda a Temný lovec (K2-M7, 9.13)
+	day.clock = day.DUSK - 60
+	main.load_map("res://scenes/maps/les.tscn", Vector2i(1, 12))
+	await frames()
+	check(main.map.get_node_or_null("Lovec") == null, "přes den Temný lovec v lese není")
+	day.clock = day.DUSK
+	main.load_map("res://scenes/maps/les.tscn", Vector2i(1, 12))
+	await frames()
+	check(main.map.get_node_or_null("Lovec") != null and main.map.get_node("Lovec").cell() == Vector2i(3, 10), "od soumraku stojí u palisády")
+	check(not main.gate_closed("res://scenes/maps/vesnice.tscn"), "v 19:00 je brána otevřená")
+	day.clock = day.NIGHT
+	check(main.gate_closed("res://scenes/maps/vesnice.tscn") and not main.gate_closed("res://scenes/maps/opal.tscn"), "v noci je brána do vesnice zavřená, jinam se jde")
+	main.load_map("res://scenes/maps/les.tscn", Vector2i(1, 12))
+	await frames()
+	main.player.cell = Vector2i(1, 12)
+	main._on_player_moved(Vector2i(0, 12))
+	await frames(5)
+	check(main.map.scene_file_path.ends_with("les.tscn"), "přes zavřenou bránu hrdina neprojde")
+	main.load_map(village.VILLAGE, Vector2i(38, 12))
+	await frames()
+	check(main.gate_closed("res://scenes/maps/les.tscn") and not main.gate_closed("res://scenes/maps/vesnice_statek.tscn"), "z vesnice do lesa ne, na statek ano")
+	var hunter: Dictionary = load("res://scripts/combat_data.gd").ENEMIES.dark_hunter
+	check(hunter.hp >= 999 and hunter.flee_dc > 30, "Temný lovec je neporazitelný a neuteče se mu")
+	main.load_map("res://scenes/maps/les.tscn", Vector2i(4, 12))
+	await frames()
+	var hd0: int = day.day
+	main.Fight.collapse(main, true, false, true)
+	await frames(3)
+	read_dialog()
+	await frames(5)
+	check(main.map.scene_file_path.ends_with("kostel.tscn") and day.day == hd0 + 1, "po Temném lovci se hrdina probudí v kostele")
+	day.clock = day.DAY_START
+	# Talismany do palisády (úkol kněžky)
+	q.state["q_k2_opal"] = {"status": "done", "progress": 1, "since": 0}
+	check(q.available("q_k2_talismans", "NPC_PRIEST"), "po soše kněžka nabídne talismany")
+	q.talk("q_k2_talismans", "NPC_PRIEST")
+	for i in 4:
+		gear.add_piece("holy_figurine")
+	main.Church.place_talismans()
+	check(q.state.q_k2_talismans.progress == 4 and gear.bag_count("holy_figurine") == 0 and main.Church.talismans_left() == 2, "čtyři sošky zasazené, dvě zbývají")
+	for i in 3:
+		gear.add_piece("holy_figurine")
+	main.Church.place_talismans()
+	check(q.is_complete("q_k2_talismans") and gear.bag_count("holy_figurine") == 1, "šestá dokončí úkol, sedmá zůstane hrdinovi")
+	var pr0: int = rep.priest
+	q.talk("q_k2_talismans", "NPC_PRIEST")
+	check(q.status("q_k2_talismans") == "done" and rep.priest == pr0 + 15, "odevzdání: kněžka +15")
+	gear.remove_piece("holy_figurine")
+	q.state.erase("q_k2_talismans")
+	q.state.erase("q_k2_opal")
+
 	# Nová hra kapitolu 2 vypne (a vynuluje napětí z minulé hry)
 	day.danger = 300
 	day.out_steps = 50

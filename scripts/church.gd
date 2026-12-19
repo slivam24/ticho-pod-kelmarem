@@ -112,8 +112,8 @@ static func heal() -> PackedStringArray:
 	return PackedStringArray(["PRIEST_HEALED"])
 
 
-## Rozhovor s kněžkou: nabídka podle toho, co dnes ještě jde.
-static func talk(main: Node, npc: Npc) -> void:
+## Rozhovor s kněžkou: nabídka podle toho, co dnes ještě jde. False = hráč chce mluvit o úkolu (pokračuje běžný rozhovor).
+static func talk(main: Node, npc: Npc) -> bool:
 	var keys := PackedStringArray()
 	var acts := []
 	if not done_today("pray"):
@@ -134,6 +134,12 @@ static func talk(main: Node, npc: Npc) -> void:
 	if can_bless_stone():
 		keys.append(main.tr("PRIEST_CHOICE_STONE") % mini(STONE_MAX, Inventory.count("dark_opal")))
 		acts.append("stone")
+	if Quests.wants("q_k2_talismans") and Gear.bag_count("holy_figurine") > 0:
+		keys.append(main.tr("PRIEST_CHOICE_TALISMANS") % mini(Gear.bag_count("holy_figurine"), talismans_left()))
+		acts.append("talismans")
+	if Array(npc.quests).any(func(id): return Quests.available(id, npc.speaker) or Quests.status(id) == "active"):
+		keys.append("PRIEST_CHOICE_TALK")
+		acts.append("talk")
 	keys.append("PRIEST_CHOICE_BYE")
 	acts.append("bye")
 	main.dialog.start(npc.speaker, PackedStringArray([main.tr("PRIEST_HELLO") % Reputation.favor]), keys)
@@ -156,8 +162,28 @@ static func talk(main: Node, npc: Npc) -> void:
 			main.dialog.start(npc.speaker, handin())
 		"stone":
 			main.dialog.start(npc.speaker, bless_stone())
+		"talismans":
+			main.dialog.start(npc.speaker, place_talismans())
+		"talk":
+			await main._settle()
+			main.player.busy = true
+			return false
 		"bye":
 			main.dialog.start(npc.speaker, PackedStringArray(["PRIEST_BYE"]))
+	return true
+
+
+static func talismans_left() -> int:
+	return Quests.QUESTS.q_k2_talismans.count - Quests.state.q_k2_talismans.progress
+
+
+## Posvátné sošky do palisády: kněžka je převezme, každá posílí kruh (událost úkolu).
+static func place_talismans() -> PackedStringArray:
+	var n := mini(Gear.bag_count("holy_figurine"), talismans_left())
+	for i in n:
+		Gear.remove_piece("holy_figurine")
+		Quests.report("talisman")
+	return PackedStringArray([TranslationServer.translate("PRIEST_TALISMANS") % [n, talismans_left()]])
 
 
 static func bless_choices(main: Node) -> PackedStringArray:

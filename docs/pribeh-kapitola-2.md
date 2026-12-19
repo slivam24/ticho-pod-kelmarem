@@ -69,6 +69,12 @@ Po Dorganově případu dá starosta zakázku **Prokleté kameny**: v lese proti
 - **Kněžka:** první očištění zdarma a s vysvětlením (sílící temné síly, drží je jen za palisádou, přízeň a temné kameny), další za 10 zl. Očištěná soška už neproklíná a zůstane hrdinovi. Pak kněžka nabízí **odevzdání** Temných opálů (+3 přízně za kus, nejvýš 3 denně) a **Požehnání kamene** (1 energie, až 3 opály denně na posvěcené), z nichž je **posvátná soška**.
 - **Přízeň za temné kameny:** sebrání −2, výroba −2, první nasazení prokletého kusu −3. Rozebrání zatím nejde (talismany se nerozebírají).
 
+## Palisáda a Temný lovec (K2-M7, 19. 12. 2026, podle plánu 9.13)
+
+- Vesnici obklopuje palisáda, brána k lesu se ve 20:00 zavře a otevře ráno. Kdo zůstane venku, přespí u kameníka nebo bylinkářky (3 zl), jinak ve 23:00 odpadne.
+- Od soumraku stojí u palisády v lese **Temný lovec**. Spojení se starostou nikdo nezná. Boj s ním nejde vyhrát, po prohře hrdina procitne v kostele, kam ho donesla kněžka.
+- **Talismany do palisády** (úkol kněžky po Prokletých kamenech): 6 posvátných sošek, které hrdina odevzdá v nabídce kněžky (Zasadit posvátné sošky do palisády). Odměna 8 zk., +15 u kněžky. Kněžka na konci řekne, že šelmu sem někdo přivedl a krmí ji. Kruh zatím nic ve hře nemění, šelma zůstává (odejde až ve finále).
+
 **Počet úkolů:** bez limitu, ale postava nedá další úkol, dokud hráč nesplní její rozpracovaný.
 
 **Drby v hostinci:** Strnad každý den řekne jinou ze šesti zpráv (Dorgan v Kamenné bráně, stopy za palisádou, Kubát, goblini na východě, starosta, kněžka a kletby). Jen nálada a stopy, nic neprozradí.

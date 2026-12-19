@@ -22,6 +22,7 @@ at:
 11,16 warp res://scenes/maps/bylinkarka.tscn 4,6
 36,11 node Kamenik
 22,0 warp res://scenes/maps/opal.tscn 15,18
+3,10 node Lovec
 14,9 node Kanec
 31,18 node Kanec
 20,23 node Kanec

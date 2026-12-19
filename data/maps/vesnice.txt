@@ -1,5 +1,5 @@
 // Vesnice Dolní Brod 40×25 (docs: mapa-vesnice). Formát a generátor: tools/build_maps.gd.
-// Do budov se vchází z jihu (docs: další plány 9.5). Západní cesta vede od Kamenné brány, východní do lesa u potoka (K2-M5), cestička na jih na statek (K2-M6).
+// Do budov se vchází z jihu (docs: další plány 9.5). Západní cesta vede od Kamenné brány, východní do lesa u potoka (K2-M5), cestička na jih na statek (K2-M6). Kolem palisáda (K2-M7), brána k lesu se v noci zavírá.
 scene: res://scenes/maps/vesnice.tscn
 tileset: res://assets/ninja/tiles/prison.tres
 legend:
@@ -17,6 +17,7 @@ G deco grave
 Z building 0
 W deco well
 h deco bush
+P deco palisade
 t deco tree
 L deco lamp
 e deco bench
@@ -43,28 +44,28 @@ at:
 13,8 station tree 2,2
 36,20 station tree 2,2
 map:
-hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh
-h......................................h
-h...OOOOOOO.....KKKKKKKK....JJJJJJJJ...h
-h.x.OOOOOOO.....KKKKKKKK....JJJJJJJJ...h
-h...OOOOOOO.....KKKKKKKK....JJJJJJJJ...h
-h...OOOOOOO.....KKKKKKKK....JJJJJJJJ...h
-h...OOO+OOO.....KKK+KKKK....JJJ+JJJJ...h
-h......:...ans.....:.......b...:....b..h
-h......:.....tt....:...........:.......h
-h......:.....tt....:..WWL......:.......h
-h......:...........:.LWW.......:.......h
-hi.....:...........:...........:......ih
+PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP
+P......................................P
+P...OOOOOOO.....KKKKKKKK....JJJJJJJJ...P
+P.x.OOOOOOO.....KKKKKKKK....JJJJJJJJ...P
+P...OOOOOOO.....KKKKKKKK....JJJJJJJJ...P
+P...OOOOOOO.....KKKKKKKK....JJJJJJJJ...P
+P...OOO+OOO.....KKK+KKKK....JJJ+JJJJ...P
+P......:...ans.....:.......b...:....b..P
+P......:.....tt....:...........:.......P
+P......:.....tt....:..WWL......:.......P
+P......:...........:.LWW.......:.......P
+Pi.....:...........:...........:......iP
 ::::::::::::::::::::::::::::::::::::::::
-h.........:..........:...........:CCCCCh
-h.........:.eee......:...........:CCCCCh
-h.f.......:..........:...DDDDDDD.:CCCCCh
-h..UUUUUU.:...ZZZZZZ.:...DDDDDDD.:CC+CCh
-h..UUUUUUf:...ZZZZZZ.:f..DDDDDDD.:::...h
-h..UUUUUU.:...ZZZZZZ.:...DDD+DDD.:f...fh
-h..UU+UUU.:...ZZ+ZZZ.:....ll::::::.....h
-h....::::::....g::::::............G.tt.h
-hg........:.........................ttGh
-h.........:............g..........G...fh
-h.........:........................G.G.h
-hhhhhhhhhh:hhhhhhhhhhhhhhhhhhhhhhhhhhhhh
+P.........:..........:...........:CCCCCP
+P.........:.eee......:...........:CCCCCP
+P.f.......:..........:...DDDDDDD.:CCCCCP
+P..UUUUUU.:...ZZZZZZ.:...DDDDDDD.:CC+CCP
+P..UUUUUUf:...ZZZZZZ.:f..DDDDDDD.:::...P
+P..UUUUUU.:...ZZZZZZ.:...DDD+DDD.:f...fP
+P..UU+UUU.:...ZZ+ZZZ.:....ll::::::.....P
+P....::::::....g::::::............G.tt.P
+Pg........:.........................ttGP
+P.........:............g..........G...fP
+P.........:........................G.G.P
+PPPPPPPPPP:PPPPPPPPPPPPPPPPPPPPPPPPPPPPP

@@ -6,6 +6,7 @@ Stav: 10. 12. 2026, K2-M1 a K2-M2 (jádro vesnice). Mapy jsou text v `data/maps`
 
 - **Cesta** vede napříč vesnicí v řádku 12. Na západ k Kamenné bráně (odtud hrdina přichází, buňka 2,12), na východ do **lesa u potoka** (přechod 39,12, K2-M5).
 - **Severní řada:** obchod (červená střecha, x 4 až 10), radnice (břidlice, x 16 až 23), hostinec (mech, x 28 až 35). Ke dveřím vedou cestičky z hlavní cesty.
+- **Palisáda** (K2-M7, 9.13): okraj vesnice jsou kůly (vlastní dlaždice, místo keřů), otvory jen pro cesty na západ, k lesu a na statek. Brána k lesu (39,12) je od 20:00 do rána zavřená (hláška, přechod nejde oběma směry). Statek je uvnitř.
 - **Náves** se studnou a lampami mezi radnicí a hostincem.
 - **Jižní řada:** hájovna hrdiny (došková střecha, jihozápadní kraj, x 3 až 8, rozhodnutí 9.9/2), koželužna a krejčovství (červená střecha, x 14 až 19, K2-M3) a kovárna (tmavá střecha, x 25 až 31). K jejich dveřím se jde cestičkou kolem.
 - **Bylinkářka a kameník** žijí za palisádou (9.3, přestěhovaní v K2-M5): domek Liduše stojí na kraji lesa, kameník Hynek u cesty k dolu (viz Les u potoka).
@@ -18,6 +19,8 @@ Stav: 10. 12. 2026, K2-M1 a K2-M2 (jádro vesnice). Mapy jsou text v `data/maps`
 
 - Vstup ze západu z vesnice (0,12), cesta napříč v řádku 12, potok sever-jih (sloupce 24 až 27) s brodem na cestě. Na východě cesta vede do civilního dolu (39,12).
 - Travnatá zem (vlastní dlaždice), potok s vlnkami. Hustý les ze stromů 2 × 2 v mřížce (žádné useknuté stromy), keře, tráva a květiny, rozmístěné ze seedu. **Domek bylinkářky** Liduše (došky, x 9 až 13, y 14 až 16, dveře 11,16, cestička k hlavní cestě), **kameník Hynek** u cesty k dolu (36,11). Dvě místa ke kácení se stromem (6,9 a 33,15) a **tábořiště** s ohništěm (30,9) u cesty za potokem.
+- **Temný lovec** (K2-M7, 9.13): od soumraku (19:00) stojí v prstenci u palisády (3,10, kousek od cesty), objeví se při vstupu do lesa po soumraku s hláškou o stínu. Dotyk znamená boj, který nejde vyhrát ani utéct, a probuzení v kostele (5,6). Dál od vesnice nechodí.
+- **Nocleh:** po zavření brány nabídne kameník Hynek i bylinkářka Liduše slamník za 3 zl (spánek jako v posteli).
 - **Nebezpečná zóna:** přepadení podle napětí (design-dokument, Venku). 
 - **Tři divočáci na mapě** (14,9, 31,18 a 20,23, uzly Kanec až Kanec3): stojí jako krysy v dolech, boj začne dotykem. Poražený divočák se vrátí až další den (Village.chopped jako pokácený strom), po útěku do dalšího vstupu do lesa. Vlastní sprite assets/own/boar.png.
 
