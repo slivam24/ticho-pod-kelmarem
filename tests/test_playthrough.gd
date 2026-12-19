@@ -550,10 +550,11 @@ func _initialize() -> void:
 			break
 		last_day = day().day
 		if day().day % 5 == 0:  # průběžné hlášení
-			var done: int = q().QUESTS.keys().filter(func(id): return q().status(id) == "done").size()
+			var ch1: Array = q().QUESTS.keys().filter(func(id): return not (id.begins_with("q_k2_") or id.begins_with("q_e_") or id.begins_with("q_d") and id != "q_dispute" and id != "q_dungeon"))  # bez úkolů kapitoly 2
+			var done: int = ch1.filter(func(id): return q().status(id) == "done").size()
 			if day().day != from:
 				save_snapshot()
-			print("INFO den %d: úroveň %d, těžba %d, výroba %d (kroků %d, polévek %d, Obrana %d, Odolnost %+d, Moudrost %+d), úkoly %d/%d, zlato %d, ruda %d, stráže %+d, vězni %+d, souboje %d, kolapsy %d, bossové %d" % [day().day, hero().level(), hero().mining_level(), hero().craft_level(), stats.crafted, stats.soups, hero().c.defense, hero().mod("odl"), hero().mod("mdr"), done, q().QUESTS.size(), inv().gold, inv().count("ore"), rep().staff, rep().inmates, stats.battles, stats.collapses, stats.boss_tries])
+			print("INFO den %d: úroveň %d, těžba %d, výroba %d (kroků %d, polévek %d, Obrana %d, Odolnost %+d, Moudrost %+d), úkoly %d/%d, zlato %d, ruda %d, stráže %+d, vězni %+d, souboje %d, kolapsy %d, bossové %d" % [day().day, hero().level(), hero().mining_level(), hero().craft_level(), stats.crafted, stats.soups, hero().c.defense, hero().mod("odl"), hero().mod("mdr"), done, ch1.size(), inv().gold, inv().count("ore"), rep().staff, rep().inmates, stats.battles, stats.collapses, stats.boss_tries])
 		if day().day >= stop:
 			break
 		update_loadout()
