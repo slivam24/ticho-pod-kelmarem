@@ -4,6 +4,11 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Robot: s málem energie z přepadení uteče (19. 12. 2026)**
+- Uživatel: naučit robota vyhýbat se přepadení v lese cestou domů. Napětí roste krokem v lese i v dole celý den a vynuluje ho jen boj nebo spánek, takže večer cestou domů přepadení přijde skoro jistě a boj dobere energii (kolaps).
+- Claude: s energií pod 10 robot z přepadení uteče (útěk energii nebere, po útěku napětí klesne na půl). Neutíká ze zkoušek a úkolových bojů (jen nestvůry z tabulek přepadení) ani od kořisti, která chybí na úkol. Útěky počítá souhrn robota.
+- Porovnáno na seedech 0 až 5 (40 dní): bez útěku 3 až 12 kolapsů a na seedech 4 a 5 nesplněné úkoly (seed 5 dluh 202); útěk jen v lese 5 až 9 kolapsů; útěk všude 1 až 2 kolapsy, zlato 86, 282, 157, 208, 200 a 272, starosta +79 až +100. Nasazen útěk všude. Na seedu 0 zůstaly Brus a dva šamanské úkoly, na seedu 1 Zástěry nesplněné (Brus čeká na zlato na kámen a lekci, ne na útěk). Ekonomický robot 301 zl, +100, bez kolapsu.
+
 **Robot: další žílu začne jen s rezervou navíc (19. 12. 2026)**
 - Uživatel: naučit robota odcházet z dolu dřív, aby nekolaboval (po kolapsu má ráno 9 energie a den odpočívá). Příčina kolapsů: krysa ze žíly vezme až 15 energie a přepadení v lese cestou domů další, rezerva 4 na cestu nestačí.
 - Claude: další žílu začne jen s 2 energie navíc (VEIN_MARGIN). Zkoušené: vyšší rezerva HOME_RESERVE 7 a 8 (méně kolapsů, ale robot pak ráno nevyráží a zadluží se) a rezerva navíc 4 (stejně).

@@ -29,7 +29,7 @@ const PHASES := ["start", "dul", "oblast2", "oblast3"]
 var links := {}  ## mapa -> cílové mapy jejích přechodů
 var want_work := false
 var phase := "start"
-var k2_stats := {"days": 0, "late": 0, "fee": 0, "tithe": 0, "sold": 0, "made": 0, "repaired": 0, "pieces": 0}
+var k2_stats := {"days": 0, "late": 0, "fled": 0, "fee": 0, "tithe": 0, "sold": 0, "made": 0, "repaired": 0, "pieces": 0}
 
 
 func vil():
@@ -432,6 +432,25 @@ func forest() -> void:
 		trace("les, kůže %d" % inv().count("boar_hide"))
 
 
+## S málem energie (konec těžby, cesta domů přes les) z přepadení uteče: útěk energii nebere, boj by ji dobral a skončil kolapsem.
+## Neutíká ze zkoušek a úkolových bojů ani od kořisti, která chybí na úkol (kančí kůže). Útěk jen v lese dopadl hůř (víc kolapsů).
+func battle_move(ui) -> void:
+	var h: Combatant = ui.battle.current()
+	var common := {}  # nestvůry z přepadení (jméno -> id); ze zkoušek a úkolových bojů neutíká
+	for area in CombatData.GROUPS:
+		for row in CombatData.GROUPS[area]:
+			for id in row[1]:
+				common[CombatData.ENEMIES[id].name] = id
+	var foes: Array = ui.battle.foes(h)
+	var plain: bool = foes.all(func(e): return common.has(e.name_key))
+	var needed: bool = plain and foes.any(func(e): return CombatData.ENEMIES[common[e.name_key]].get("drops", {}).keys().any(func(i): return quest_needs().has(i)))  # kořist na úkol
+	if plain and not needed and h.side == 0 and ui.battle.outcome == "" and h.energy < HOME_RESERVE + VEIN_ENERGY + VEIN_MARGIN:
+		k2_stats.fled += 1
+		ui.flee()
+		return
+	super(ui)
+
+
 ## Kolik dřeva ještě chybí na prkna pro úkoly.
 func wood_needed() -> int:
 	return maxi(0, 2 * quest_needs().get("plank", 0) - inv().count("wood")) if "carpentry" in vil().kits else 0
@@ -540,7 +559,7 @@ func _initialize() -> void:
 		update_phase()
 	for k in milestones:
 		print("INFO %s: %s" % [k, milestones[k]])
-	print("INFO kapitola 2 seed %d, %d dní od fáze %s: kolapsy z únavy %d, poplatky za důl %d zl, odvedeno rudy %d, prodáno rudy %d, vyrobeno %d, opraveno %d, zakázky %d, za kusy %d zl, prsteny Odolnosti %d, přilba %d, boty %d, %s" % [bot_seed, k2_stats.days, start_phase if start_phase != "" else "start", k2_stats.late, k2_stats.fee, k2_stats.tithe, k2_stats.sold, k2_stats.made, k2_stats.repaired, root.get_node("Orders").ended.size(), k2_stats.pieces, owns("ring_odl"), owns("leather_helmet"), owns("leather_boots"), summary()])
+	print("INFO kapitola 2 seed %d, %d dní od fáze %s: kolapsy z únavy %d, útěky %d, poplatky za důl %d zl, odvedeno rudy %d, prodáno rudy %d, vyrobeno %d, opraveno %d, zakázky %d, za kusy %d zl, prsteny Odolnosti %d, přilba %d, boty %d, %s" % [bot_seed, k2_stats.days, start_phase if start_phase != "" else "start", k2_stats.late, k2_stats.fled, k2_stats.fee, k2_stats.tithe, k2_stats.sold, k2_stats.made, k2_stats.repaired, root.get_node("Orders").ended.size(), k2_stats.pieces, owns("ring_odl"), owns("leather_helmet"), owns("leather_boots"), summary()])
 	print("INFO výbava: %s" % [root.get_node("Gear").owned.map(func(p): return "%s %d/%d" % [p.id, p.dur, p.max])])
 	for id in MAYOR_QUESTS + ["q_k2_nails", "q_k2_whetstone", "q_k2_kitchen", "q_k2_aprons"]:
 		print("INFO úkol %s: %s" % [id, q().status(id)])
