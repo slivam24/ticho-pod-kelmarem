@@ -22,6 +22,8 @@ const GIVERS := [["res://scenes/maps/kovarna.tscn", "Kovar"], ["res://scenes/map
 const HOME_RESERVE := 4  ## energie na cestu z dolu domů (kroky v lese a rezerva na přepadení; přechod energii nebere)
 const MINE_ENERGY := 12  ## s menší energií ráno do dolu nejde (cesta tam a zpět 4 až 6, žíla asi 5), den odpočívá
 const LEAVE_AT := 1080  ## v 18:00 robot končí s těžbou a jde domů
+const ERRANDS_UNTIL := 1290  ## večerní pochůzky (tavení, starosta, obchod, kovář) jen do 21:30, ať stihne domů do 23:00
+const FOOD_UNTIL := 1320  ## hostinec jen do 22:00
 const VEIN_ENERGY := 4  ## žíla v civilním dole stojí 2 až 4 energie, robot ji nezačne, když by mu pak nezbylo na cestu
 const VEIN_MARGIN := 2  ## další žílu začne jen s rezervou navíc: krysa ze žíly a přepadení cestou berou energii (4 už je moc, robot pak málo těží; bez peněz na jídlo ji nedrží, jinak by s ranní energií 8 nevytěžil nic)
 const PHASES := ["start", "dul", "oblast2", "oblast3"]
@@ -120,7 +122,7 @@ func _number(t: String) -> int:
 ## Obchod Elišky: prodá rudu, kterou nepotřebuje na cihlu pro úkol.
 func shop(ui) -> void:
 	var keep := 3 if needs_brick() else 0
-	var extra: int = Shop.sellable(inv(), "ore", keep) if craft_today() else 0  # ruda se prodává až po výrobním dni
+	var extra: int = Shop.sellable(inv(), "ore", keep) if craft_today() or vil().debt > 0 or inv().gold < vil().tax() else 0  # ruda se prodává až po výrobním dni, při dluhu hned (jinak uvízne v chudobě)
 	if extra > 0:
 		k2_stats.sold += extra
 		ui.sell("ore", extra)
@@ -505,15 +507,15 @@ func play_day() -> void:
 		await civil_mine()
 	elif vil().has_permit():
 		trace("odpočinek, do dolu nejde")
-	if day().day == today:
+	if day().day == today and day().clock < ERRANDS_UNTIL:
 		await smelt_brick()
-	if day().day == today and has_work():
+	if day().day == today and day().clock < ERRANDS_UNTIL and has_work():
 		await mayor()
-	if day().day == today:
+	if day().day == today and day().clock < ERRANDS_UNTIL:
 		await visit_npc(OBCHOD, "Eliska")
-	if day().day == today and quest_needs().has("plank") and (not hero().craft_sub.has("carpentry") and inv().gold >= vil().LESSON_PRICE + GOLD_KEEP or hero().craft_sub.has("carpentry") and not "carpentry" in vil().kits and inv().gold >= vil().KIT_PRICE + GOLD_KEEP):
+	if day().day == today and day().clock < ERRANDS_UNTIL and quest_needs().has("plank") and (not hero().craft_sub.has("carpentry") and inv().gold >= vil().LESSON_PRICE + GOLD_KEEP or hero().craft_sub.has("carpentry") and not "carpentry" in vil().kits and inv().gold >= vil().KIT_PRICE + GOLD_KEEP):
 		await visit_npc(KOVARNA, "Kovar")  # truhlařina až po prodeji, ráno na ni nemá
-	if day().day == today and day().can_eat() and inv().gold >= 3:
+	if day().day == today and day().clock < FOOD_UNTIL and day().can_eat() and inv().gold >= 3:
 		await visit_npc(HOSTINEC, "Food")
 	var end: String = day().time_text()
 	var e1: int = hero().c.energy

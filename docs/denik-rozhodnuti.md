@@ -4,6 +4,11 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Robot kapitoly 2: večer hlídá čas, při dluhu prodá rudu hned (19. 12. 2026)**
+- Seed 6 měl 6 kolapsů: robot po práci obcházel tavení, starostu, obchod a hostinec bez ohledu na čas a do hájovny do 23:00 nedošel. Seed 9 uvízl ve dnech 31 až 50 na 0 až 2 zl: rudu prodával jen po výrobním dni, výtěžek spolkl poplatek a dluh u starosty, dny s dluhem stály reputaci (starosta +79).
+- Uživatel schválil obě úpravy: pochůzky jen do 21:30, hostinec do 22:00; když robot dluží starostovi nebo nemá na poplatek, prodá rudu kdykoli (výjimka z pravidla "ruda až po výrobním dni").
+- Výsledek, robot s úkoly seedy 0 až 9 (40 dní): zlato 241 až 535 (dřív 123 až 615), starosta +97 až +100 (dřív +79 až +100), kolapsy 1 až 3 (dřív 1 až 6), vše splněno, dluh 0. Ekonomický robot 292 zl (dřív 365), +100, 0 kolapsů.
+
 **V1: Lubor doplní hadry (19. 12. 2026)**
 - Uživatel: upravit V1 jako V3. Hráč, kterému se čapka nepovedla (pod Slabou), přišel o 4 hadry a úkol šel splnit jen koupí nových. Teď mu Lubor při rozhovoru doplní hadry do 4 a řekne, že čapka musí být aspoň Slabá (V1_REGIVE). Platí obecně pro úkol s give a regive bez give_gear.
 
