@@ -75,6 +75,12 @@ Po Dorganově případu dá starosta zakázku **Prokleté kameny**: v lese proti
 - Od soumraku stojí u palisády v lese **Temný lovec**. Spojení se starostou nikdo nezná. Boj s ním nejde vyhrát, po prohře hrdina procitne v kostele, kam ho donesla kněžka.
 - **Talismany do palisády** (úkol kněžky po Prokletých kamenech): 6 posvátných sošek, které hrdina odevzdá v nabídce kněžky (Zasadit posvátné sošky do palisády). Odměna 8 zk., +15 u kněžky. Kněžka na konci řekne, že šelmu sem někdo přivedl a krmí ji. Kruh zatím nic ve hře nemění, šelma zůstává (odejde až ve finále).
 
+## Odhalení (K2-M7, 19. 12. 2026, finále část 3)
+
+- **Spouštěč:** 100 u starosty a hotové Talismany do palisády. Ráno po splnění přijde sama **vize draka** (automatický úkol Odhalení): tyrkysové světlo za trním na severovýchodě lesa, muž v drahém kabátě s gobliny. Radnice je od té chvíle prázdná.
+- **U přístroje** starosta Ambrož Kalina promluví jednou: přizná přístroj, šelmu, gobliny i rozkaz Mor-Gazha a že Strnad nevinně platí za chodbu pod štolou. Hlubinná říše si chce vzít celé údolí pod Kelmarem. Pak pošle **stráže** (dva strážci a goblin).
+- **Po vítězství** přístroj zahalí mýtinu mlhou a starosta zmizí, z lesa se ozve roh. Hrdina se vrátí ke **kněžce**, ta pochopí, že starosta šel pro posily, a pošle zprávu Dorganovi. Odměna 15 zk., +10 u kněžky. Navazuje část 4 (evakuace a útěk).
+
 **Počet úkolů:** bez limitu, ale postava nedá další úkol, dokud hráč nesplní její rozpracovaný.
 
 **Drby v hostinci:** Strnad každý den řekne jinou ze šesti zpráv (Dorgan v Kamenné bráně, stopy za palisádou, Kubát, goblini na východě, starosta, kněžka a kletby). Jen nálada a stopy, nic neprozradí.

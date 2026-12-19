@@ -63,6 +63,12 @@ static func start_battle(main: Node, enemy_id: String, node: Enemy = null, extra
 		"lost", "asleep":
 			collapse(main, true, false, enemy_id == "dark_hunter")
 	main.map_music()  # po kolapsu ji load_map už nastavil, stejná skladba se nerestartuje
+	if outcome == "won" and enemy_id == "mayor_guard":  # odhalení: starosta zmizí v mlze u přístroje (K2-M7)
+		var mayor: Node = main.map.get_node_or_null("Starosta")
+		if mayor:
+			mayor.queue_free()
+		main.notice(PackedStringArray(["EXPOSE_FLED_1", "EXPOSE_FLED_2"]))
+		await main.dialog.finished
 	if outcome in ["won", "fled"] and Hero.c.energy <= 0:
 		collapse(main)
 	main.player.busy = false

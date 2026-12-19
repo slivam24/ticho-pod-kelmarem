@@ -4,6 +4,11 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Odhalení starosty, část 3 finále (19. 12. 2026)**
+- Rozhodl Claude: spouštěč je 100 u starosty a hotové talismany (řetězec opál, talismany, odhalení jde popořadě), vize draka přijde ráno jako automatický úkol (váže se na kapitolu 2, jinak by ho test kapitoly 1 bez podmínek spustil). Zakázaná část lesa je mýtina za trním na severovýchodě lesa, přechod se otevře přijetím úkolu (nová volba přechodu open=úkol).
+- Starosta se přizná sám (jeho pýcha), důkazy jmenuje on: rozkaz Mor-Gazha, Strnadova chodba. Bojuje se jen se stráží (dva strážci a goblin, útěk nejde), starosta zmizí v mlze přístroje. Úkol se odevzdá kněžce, ta pošle zprávu Dorganovi (most do části 4). Radnice je od vize prázdná.
+- Robot příběh nehraje (nedělá opál ani talismany), Odhalení mu nikdy nezačne.
+
 **Palisáda a Temný lovec, část 2 finále (19. 12. 2026)**
 - Podle 9.13. Rozhodl Claude: brána se zavírá ve 20:00 (Začíná noc), jen přechod vesnice a les (statek je uvnitř). Lovec stojí na mapě lesa od soumraku u cesty, ne na ní, takže se mu dá vyhnout; objeví se při vstupu do lesa (zkratka, uprostřed pobytu se nezjeví). Neporazitelný přes čísla (999 životů, útěk nejde), prohra jako kolaps s krádeží rudy a probuzením v kostele.
 - Nocleh u kameníka a bylinkářky za 3 zl jako v posteli, protože bez stanu by hrdina venku jen čekal na 23:00. Robot (seedy 0 až 4) po zavření brány přespí u kameníka 0 až 2× za 40 dní, zlato 240 až 341 (dřív 240 až 413, průměr 302 proti 327), ekonomický robot 339 místo 420 (jeden nocleh). Pozdní návraty z dolu teď stojí: hráč musí z dolu odejít do 19:00.

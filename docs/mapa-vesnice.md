@@ -26,6 +26,11 @@ Stav: 10. 12. 2026, K2-M1 a K2-M2 (jádro vesnice). Mapy jsou text v `data/maps`
 
 - **Stezka na sever** (K2-M7) vede podél potoka ve sloupci 22 k přechodu 22,0 do skrytého dolu goblinů.
 
+## Zakázaná část lesa (30 × 20, `pristroj.txt`, scéna `pristroj.tscn`, K2-M7)
+
+- Mýtina obklopená lesem, vstup z lesa na jihu (15,19). Do lesa vede stezka na severovýchodě (sloupec 38, přechod 38,0), která je zarostlá trním, dokud hrdina nemá úkol Odhalení (přechod s volbou open=úkol).
+- Uprostřed **přístroj** Hlubinné říše (vlastní dlaždice, tmavý obelisk s tyrkysovými žilkami, 15,5). Během úkolu u něj stojí **starosta** (15,5 vedle, uzel Starosta) a před ním **stráže** (15,8, dva strážci a goblin).
+
 ## Skrytý důl goblinů (30 × 20, `opal.txt`, scéna `opal.tscn`, K2-M7)
 
 - Vstup z lesa na jihu (15,19). Jeskyně se dvěma pilíři skály, tábor goblinů u bedny a sudu na severu, pochodně. Přechod z lesa stojí hodinu jako jiný kraj, nebezpečná zóna jako les.

@@ -625,6 +625,7 @@ func prison() -> void:
 	for v in 2:
 		add("field", field(v))  # pole na statku (K2-M6), na konci kvůli pozicím v atlasu
 	add("palisade", palisade(), true)  # palisáda kolem vesnice (K2-M7), na konci kvůli pozicím v atlasu
+	add("device", device(), true)  # přístroj Hlubinné říše v zakázané části lesa (K2-M7)
 	save("prison")
 
 
@@ -673,6 +674,23 @@ func palisade() -> Image:
 		rect(img, x0 + w - 1, 3, 1, 13, wood.lightened(0.15))
 	rect(img, 0, 9, 16, 2, Color("5e3f25"))
 	rect(img, 0, 15, 16, 1, Color("4a3020"))
+	return img
+
+
+## Přístroj Hlubinné říše (K2-M7, 9.11): tmavý kamenný obelisk s tyrkysovými žilkami jako Temný opál, kolem tmavá mlha.
+func device() -> Image:
+	var img := blank()
+	var st := Color("2a2438")
+	ellipse(img, 8, 14, 7, 2, 0.5, Color("4a4560"), Color("3a3550"))
+	rect(img, 5, 3, 6, 11, st)
+	rect(img, 6, 1, 4, 2, st)
+	px(img, 7, 0, st)
+	px(img, 8, 0, st)
+	rect(img, 5, 3, 1, 11, st.lightened(0.15))
+	rect(img, 10, 3, 1, 11, Color("141020"))
+	for p in [[7, 4], [8, 5], [8, 6], [7, 7], [7, 8], [8, 9], [9, 10], [7, 11]]:
+		px(img, p[0], p[1], Color("5ad0c8"))
+	px(img, 8, 2, Color("dfe6ee"))
 	return img
 
 

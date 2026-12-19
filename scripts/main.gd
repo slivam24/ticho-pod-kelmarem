@@ -207,6 +207,9 @@ func load_map(path: String, cell: Vector2i, report := true) -> void:
 		if node is Enemy and node.enemy_id == "rat_guardian" and Quests.flag("q_dungeon", "sneak") and Quests.wants("q_dungeon"):
 			node.free()  # hrdina se kolem strážců proplíží (alternativa úkolu 5)
 			continue
+		if node is Npc and node.while_quest == "q_k2_expose" and Quests.is_complete("q_k2_expose"):
+			node.free()  # starosta po boji se strážemi utekl
+			continue
 		if node is Enemy and node.enemy_id == "dark_hunter" and (Village.chapter != 2 or Day.clock < Day.DUSK):
 			node.free()  # shortcut: šelma se objeví jen při vstupu do lesa po soumraku, ne uprostřed pobytu; stačí, dokud nechodí
 			continue
@@ -234,6 +237,12 @@ func load_map(path: String, cell: Vector2i, report := true) -> void:
 	Shaman.dragon_sees(self)
 	if map.get_node_or_null("Lovec"):
 		hud.show_message(tr("HUNTER_SEEN"))
+	var mayor := map.get_node_or_null("Starosta")
+	if mayor is Npc and mayor.while_quest == "q_k2_expose" and not Quests.flag("q_k2_expose", "seen"):
+		Quests._flags("q_k2_expose").seen = true  # odhalení u přístroje (K2-M7): starosta promluví jednou, pak boj se strážemi
+		player.busy = true
+		dialog.portrait = mayor.faceset
+		dialog.start("NPC_MAYOR", PackedStringArray(["EXPOSE_1", "EXPOSE_2", "EXPOSE_3", "EXPOSE_4", "EXPOSE_5"]))
 	var r := ground.get_used_rect()
 	# Mapa menší než obrazovka (interiér) je vystředěná: meze kamery se rozšíří na velikost obrazovky.
 	var view := get_viewport().get_visible_rect().size
@@ -282,6 +291,10 @@ func _on_player_moved(cell: Vector2i) -> void:
 			return
 		if node is Warp and node.cell() == cell and node.needs_quest and Quests.status(node.needs_quest) != "done":
 			hud.show_message(tr("KOUT_LOCKED"))
+			Sound.sfx("locked")
+			return
+		if node is Warp and node.cell() == cell and node.open_quest and Quests.status(node.open_quest) == "new":
+			hud.show_message(tr("THICKET"))
 			Sound.sfx("locked")
 			return
 		if node is Warp and node.cell() == cell and gate_closed(node.target_map):

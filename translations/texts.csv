@@ -1597,3 +1597,23 @@ K2T1_DONE,"Kruh kolem vesnice je silnější. Kněžka si poprvé po dlouhé dob
 LODGE_ASK,"„Brána už je zavřená, co? Do tmy tě nepustím. Mám v koutě slamník, přespi tady.“"
 LODGE_YES,Přespat (%d zl)
 LODGE_NO,"Ne, děkuju"
+THICKET,"Dál vede jen hustý trnitý porost. Tudy se neprodereš, aspoň zatím ne."
+EN_MAYOR_GUARD,Starostův strážce
+AB_GUARD_HALBERD,Úder halapartnou
+K2X_TITLE,Odhalení
+K2X_VISION_1,"V noci se ti zdálo, že letíš nad lesem s drakem na rameni. Za trnitým houštím na severovýchodě svítí tyrkysové světlo, stejné jako žilky Temného opálu."
+K2X_VISION_2,"U světla stojí člověk v drahém kabátě a kolem něj goblini. Zvířata z lesa k němu chodí jako na provázku."
+K2X_VISION_3,"Probudil ses a radnice je zavřená. Drak ti tiskne hlavu k oknu, k severovýchodu."
+K2X_PROGRESS,"Projít trnitým houštím na severovýchodě lesa (stezka od kameníka) k přístroji a zjistit, kdo za tím stojí."
+K2X_TURN_IN_1,"„Starosta? Ambrož Kalina? Bože světla... Celou dobu jsem držela kruh proti jeho šelmě a on mi chodil děkovat za modlitby.“"
+K2X_TURN_IN_2,"„Jestli slouží Hlubinné říši, neutekl. Šel pro posily. Vrátí se a nepřijde sám.“"
+K2X_TURN_IN_3,"„Varuj lidi, ať se připraví. Kruh udržím, jak dlouho to půjde. Pošlu zprávu Dorganovi.“"
+K2X_DONE,"Vesnice ještě spí a neví, co se blíží."
+EXPOSE_MAYOR_LINE,"„Nepřibližuj se.“"
+EXPOSE_1,"„Ty? Tak drak tě přece jen přivedl. Měl jsem tě nechat v opálovém dole.“"
+EXPOSE_2,"„Ano, to já. Přístroj, šelma, goblini, rozkaz s podpisem Mor-Gazh, který nosíš v batohu. Strnad nevinně platí za mou chodbu pod štolou.“"
+EXPOSE_3,"„Dolní Brod je jen první kámen. Hlubinná říše si vezme celé údolí pod Kelmarem a tihle vesničané budou kopat pro nás.“"
+EXPOSE_4,"„Dal jsem ti stovku důvěry, abys pracoval pro mě. Škoda, žes byl tak zvědavý.“"
+EXPOSE_5,"„Stráže! Postarejte se o něj.“"
+EXPOSE_FLED_1,"Když padne poslední strážce, přístroj zahučí a zahalí mýtinu do tmavé mlhy. Než se rozplyne, starosta je pryč."
+EXPOSE_FLED_2,"Z lesa se ozve vzdálený roh. Musíš za kněžkou."

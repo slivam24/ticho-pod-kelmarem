@@ -1,0 +1,36 @@
+// Zakázaná část lesa 30×20 (kapitola 2, K2-M7, docs: dalsi-plany 9.11): mýtina s přístrojem Hlubinné říše, kousek od skrytého dolu goblinů.
+// Vstup z lesa na jihu (stezka ze severovýchodu lesa), projde se jen s úkolem Odhalení. Starosta u přístroje, před ním jeho stráže.
+scene: res://scenes/maps/pristroj.tscn
+tileset: res://assets/ninja/tiles/prison.tres
+legend:
+. tile 1 look=meadow detail=20
+: tile 3 look=floor
+h deco bush
+t deco tree
+g deco grass
+D deco device
+@ warp res://scenes/maps/les.tscn 38,1
+at:
+15,5 node Starosta
+15,8 node Straze
+map:
+hhhhhhhhhhhhhhhhhhhhhhhhhhhhhh
+h.tttttttttttt..tttttttttttt.h
+h.tttttttttttt..tttttttttttt.h
+h.tttt..................tttt.h
+h.tttt...g..........g...tttt.h
+h.tt...........D..........tt.h
+h.tt.......g........g.....tt.h
+h.tt......................tt.h
+h.tt...g.......:......g...tt.h
+h.tttt.........:........tttt.h
+h.tttt.........:........tttt.h
+h.tttttttt.....:....tttttttt.h
+h.tttttttt.....:....tttttttt.h
+h.tttttttttt...:..tttttttttt.h
+h.tttttttttt...:..tttttttttt.h
+h.tttttttttttt.:tttttttttttt.h
+h.tttttttttttt.:tttttttttttt.h
+h.tttttttttttt.:tttttttttttt.h
+h.tttttttttttt.:tttttttttttt.h
+hhhhhhhhhhhhhhh@hhhhhhhhhhhhhh

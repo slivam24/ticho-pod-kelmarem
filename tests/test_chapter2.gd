@@ -863,6 +863,8 @@ func _initialize() -> void:
 	q.state["q_k2_opal"] = {"status": "done", "progress": 1, "since": 0}
 	check(q.available("q_k2_talismans", "NPC_PRIEST"), "po soše kněžka nabídne talismany")
 	q.talk("q_k2_talismans", "NPC_PRIEST")
+	while gear.remove_piece("holy_figurine"):
+		pass  # sošky z předchozích částí testu
 	for i in 4:
 		gear.add_piece("holy_figurine")
 	main.Church.place_talismans()
@@ -877,6 +879,40 @@ func _initialize() -> void:
 	gear.remove_piece("holy_figurine")
 	q.state.erase("q_k2_talismans")
 	q.state.erase("q_k2_opal")
+
+	# Odhalení starosty (K2-M7, část 3)
+	main.load_map("res://scenes/maps/les.tscn", Vector2i(38, 2))
+	await frames()
+	main.player.cell = Vector2i(38, 1)
+	main._on_player_moved(Vector2i(38, 0))
+	await frames(5)
+	check(main.map.scene_file_path.ends_with("les.tscn"), "bez úkolu houštím k přístroji neprojde")
+	q.state["q_k2_opal"] = {"status": "done", "progress": 1, "since": 0}
+	q.state["q_k2_talismans"] = {"status": "done", "progress": 6, "since": 0}
+	var mayor0: int = rep.mayor
+	rep.mayor = 99
+	check(q.morning_starts().is_empty(), "při 99 u starosty vize nepřijde")
+	rep.mayor = 100
+	var vision: PackedStringArray = q.morning_starts()
+	check(vision.size() == 3 and q.status("q_k2_expose") == "active", "při 100 a talismanech ráno vize draka, úkol Odhalení")
+	main.load_map("res://scenes/maps/radnice.tscn", Vector2i(5, 6))
+	await frames()
+	check(not main.map.get_node("Starosta").visible or not main.map.get_node("Starosta").present(), "radnice je prázdná")
+	main.load_map("res://scenes/maps/pristroj.tscn", Vector2i(15, 18))
+	await frames()
+	check(main.map.get_node_or_null("Starosta") != null and main.map.get_node_or_null("Straze") != null and main.dialog.visible, "u přístroje starosta se strážemi a promluví")
+	read_dialog()
+	await frames()
+	q.report("defeat_mayor_guard")
+	check(q.is_complete("q_k2_expose"), "porážka stráží splní Odhalení")
+	main.load_map("res://scenes/maps/pristroj.tscn", Vector2i(15, 18))
+	await frames()
+	check(main.map.get_node_or_null("Starosta") == null and main.map.get_node_or_null("Straze") == null and not main.dialog.visible, "starosta utekl, stráže pryč, podruhé nemluví")
+	q.talk("q_k2_expose", "NPC_PRIEST")
+	check(q.status("q_k2_expose") == "done", "Odhalení se odevzdá kněžce")
+	rep.mayor = mayor0
+	for id in ["q_k2_expose", "q_k2_talismans", "q_k2_opal"]:
+		q.state.erase(id)
 
 	# Nová hra kapitolu 2 vypne (a vynuluje napětí z minulé hry)
 	day.danger = 300

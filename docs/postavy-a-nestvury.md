@@ -40,6 +40,7 @@ Stav: zkráceno 7. 12. 2026. Nestvůry kapitoly 1, vzhled postav a zásoba ras a
 - **Krysa ze sýpky** (statek, K2-M6): čísla velké krysy (7 životů, Obrana 1, kousnutí +5, 1d4 + 3, 3 zk.), vlastní druh, aby se do úkolu Krysy v sýpce nepočítaly krysy z dolu. Tři stojí v sýpce, dokud úkol běží, každá sama (s doprovodem krysy stály tři boje robota 11 energie a 4 hodiny). Kořist kožešina a maso.
 - **Goblin** (skrytý důl, K2-M7): služebník Hlubinné říše, 14 životů, Obrana 1, Zubatý nůž 1d6 + Obratnost 3, 5 zk., surový kámen 50 %. Tři stojí v dole jako divočáci. Sprite goblina z kapitoly 1 (assets/own/pistik) do zelena. 
 - **Mor-Gazh** (velitel goblinů, 9.14): nepovinný miniboss u tábora (17,2) s goblinem po boku, stojí tam jen během úkolu Prokleté kameny. 34 životů, Obrana 2, Zubatý nůž a Drtivé kousnutí, 14 zk., vždy Temný opál. Poražený se vrátí další den (jako divočák). Ve finále velí pronásledování.
+- **Starostův strážce** (odhalení, K2-M7): 24 životů, Obrana 2, Úder halapartnou 1d10 + Síla 3, 10 zk. U přístroje stojí dva s goblinem, jednou, útěk z boje nejde. Sprite stráží z kapitoly 1.
 - **Temný lovec** (starostova šelma, 9.13): černá šelma z boku, bledé oko, mlha u tlapek (vlastní sprite 32 × 20, assets/own/dark_hunter.png). Neporazitelný (999 životů, Obrana 20, Tlama ze tmy 6d10, útěk nejde). Prohra: hrdinu najde kněžka a probudí se v kostele, ukradená ruda jako u každé prohry. Nikdy nezemře.
 - Skupiny: divočák 35 %, dva mloci 25 %, krtek 20 %, divočák s krtkem 20 %. V noci je ve skupině o jednoho nepřítele víc.
 

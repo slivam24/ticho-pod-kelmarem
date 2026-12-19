@@ -6,7 +6,7 @@ class_name MapData
 ## Druhy v legendě: "tile N" (dlaždice N), "vein" (ložisko), "enemy" (strážní bod skupiny), "node Jméno" (pojmenovaný
 ## uzel scény, přesune se na dlaždici; víc dlaždic = kopie Jméno2, Jméno3...), "marker Jméno" (Marker2D, např. kde stojí postava),
 ## "station jméno [š,v]" (pracoviště v dílně, generuje se Spot přes š × v dlaždic od buňky doprava a dolů).
-## "warp scéna x,y [level=N] [quest=úkol] [evening]" (přechod na jinou mapu, generuje se).
+## "warp scéna x,y [level=N] [quest=úkol] [open=úkol] [evening]" (přechod na jinou mapu, generuje se).
 ## Pod každým objektem je dlaždice podlahy (znak "."), pokud legenda neurčí "on N" (číslo dlaždice) nebo "on X" (znak legendy).
 ##
 ## Vzhled (dlaždice s custom data "name", tools/build_tiles.gd): "tile N look=jméno" kreslí dlaždici podle jména, občas
@@ -120,6 +120,8 @@ static func _entry(p: PackedStringArray) -> Dictionary:
 					e.level = int(kv.substr(6))
 				elif kv.begins_with("quest="):
 					e.quest = kv.substr(6)
+				elif kv.begins_with("open="):
+					e.open = kv.substr(5)
 				elif kv == "evening":
 					e.evening = true
 		"node", "marker":
@@ -378,6 +380,7 @@ static func _place(root: Node2D, cell: Vector2i, e: Dictionary, counts: Dictiona
 			node.target_cell = e.target
 			node.min_mining_level = e.get("level", 1)
 			node.needs_quest = e.get("quest", "")
+			node.open_quest = e.get("open", "")
 			node.evening_only = e.get("evening", false)
 		"station":
 			node = load(SPOT_SCENE).instantiate()
