@@ -86,8 +86,8 @@ func summary() -> String:
 ## Volby kapitoly 2: hlášení, dluh, povolení, práce jen když je co dělat; vstup do dolu a dílny zaplatit, když je na co.
 func pick_choice() -> int:
 	var texts: Array = main.dialog.choice_box.get_children().map(func(b): return b.text)
-	if main.dialog.name_label.text == tr("NPC_PRIEST"):  # kostel: modlitba, dar, léčení; požehnání Odolnosti (+1 energie a zdraví do rána)
-		for want in [tr("PRIEST_CHOICE_PRAY") if not pit_day() else "-", _prefix("PRIEST_CHOICE_GIVE") if wants_gift() else "-", tr("PRIEST_CHOICE_HEAL") if hero().c.hp < hero().c.max_hp * 0.8 else "-", _prefix("BLESS_STAT"), tr("STAT_ODL"), tr("PRIEST_CHOICE_BYE")]:
+	if main.dialog.name_label.text == tr("NPC_PRIEST"):  # kostel: dar a léčení, bez modlitby (78 minut cesty a modlitby stálo prsten nebo žílu, seedy 5 a 8 o 200 zl chudší)
+		for want in [_prefix("PRIEST_CHOICE_GIVE") if wants_gift() else "-", tr("PRIEST_CHOICE_HEAL") if hero().c.hp < hero().c.max_hp * 0.8 else "-", tr("PRIEST_CHOICE_BYE")]:
 			for i in texts.size():
 				if texts[i].begins_with(want):
 					return i
@@ -388,11 +388,11 @@ func can_repay() -> bool:
 	return vil().debt > 0 and inv().gold >= vil().debt + GOLD_KEEP
 
 
-## Ráno kostel: modlitba (požehnání Odolnosti), dar a léčení, každé jednou denně.
+## Ráno kostel: dar (jen v den bez dolu) a léčení, každé jednou denně.
 func church() -> void:
 	var ch = main.Church
 	for i in 3:
-		if (ch.done_today("pray") or pit_day()) and (ch.done_today("give") or not wants_gift() or pit_day()) and not (ch.can_heal() and hero().c.hp < hero().c.max_hp * 0.8):
+		if (ch.done_today("give") or not wants_gift() or pit_day()) and not (ch.can_heal() and hero().c.hp < hero().c.max_hp * 0.8):
 			return
 		await visit_npc(KOSTEL, "Vlasta")
 		trace("kostel: přízeň %d" % rep().favor)
@@ -401,7 +401,7 @@ func church() -> void:
 const GIFT_FROM := 100  ## dar do pokladničky jen nad 100 zl (denní dar z menšího jmění bral peníze na lekce a dřevo, úkoly se zasekly)
 
 
-## Den v dole: ranní kostel (78 minut) by stál žílu, jen léčení. Odhad podle play_day: nevyrábí a má povolení.
+## Den v dole: ranní kostel (48 minut cesty) by stál žílu, jen léčení. Odhad podle play_day: nevyrábí a má povolení.
 func pit_day() -> bool:
 	return vil().has_permit() and not craft_today() and not quest_needs().has("boar_hide")
 
