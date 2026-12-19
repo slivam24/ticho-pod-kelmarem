@@ -4,6 +4,11 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Robot kapitoly 2: prsteny navíc nad zakázku nasadí (19. 12. 2026)**
+- Seed 1 spadl z 535 na 188 zl: ráno měl energii 15 až 16 místo 19, takže v dole stihl jednu žílu místo čtyř. Prsteny Odolnosti vyráběl v době, kdy měl od kováře zakázku na prsten, a robot pak nenasadil žádný z nich, ani ty navíc; ty potom prodal jako přebytečné.
+- Claude: na zakázku se odkládá jen tolik kusů, kolik zakázky chtějí, ostatní robot nasadí.
+- Výsledek, robot s úkoly seedy 0 až 9: zlato 281 až 466 (dřív 188 až 436), starosta +97 až +100, kolapsy 1 až 2, vše splněno. Ekonomický robot 401 zl (dřív 292).
+
 **Robot kapitoly 2: do dolu jen do 15:00, z dolu v 17:00 (19. 12. 2026)**
 - Zbylé kolapsy na seedech 6 a 9: robot vyrážel do dolu i v 18:36 (cesta tam trvá skoro 3 hodiny) nebo odcházel z dolu v 19:05 a cesta lesem domů trvala skoro 4 hodiny; třetí kolaps je souboj s kancem na úkol při 6 až 8 energie.
 - Claude: do dolu vyráží nejpozději v 15:00 (GO_OUT_UNTIL), těžbu a lov končí v 17:00 místo 18:00 (LEAVE_AT). Zkoušené lovit kance jen s energií aspoň 10 zhoršilo seed 1 (jeden kanec denně, víc dní v lese místo dolu, dluh 221 a robot se z chudoby nedostal), proto vráceno: kolaps po kanci zůstává.

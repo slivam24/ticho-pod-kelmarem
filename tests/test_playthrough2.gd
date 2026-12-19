@@ -170,7 +170,8 @@ func workshop(ui) -> void:
 			if res.is_empty():
 				break
 			k2_stats.made += 1
-			var for_order: bool = root.get_node("Orders").active.keys().any(func(o): return root.get_node("Orders").ORDERS[o].items.has(id))  # na zakázku se nenasazuje
+			var orders = root.get_node("Orders")
+			var for_order: bool = root.get_node("Gear").bag_count(id) <= orders.active.keys().reduce(func(n, o): return n + orders.ORDERS[o].items.get(id, 0), 0)  # na zakázku se nenasazuje, kusy navíc ano (jinak je pak prodá)
 			for p in res.get("pieces", []):
 				if not for_order and not (id == "ring_odl" and owns("ring_odl") > RINGS_WANTED):
 					root.get_node("Gear").equip(p)
