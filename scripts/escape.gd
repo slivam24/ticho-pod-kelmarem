@@ -3,7 +3,7 @@
 ## kde hrdina kryje ústup proti Mor-Gazhovi a goblinům. Po vítězství konec kapitoly.
 
 const QUEST := "q_k2_evacuate"
-const JOIN := 30
+const JOIN := 20
 const SHAFT_ENERGY := 3  ## uvolnit zával
 ## Kdo jde přesvědčit: mluvčí -> skupina reputace (Kubát pracuje pro radnici, starostova důvěra ho přesvědčí).
 const VILLAGERS := {"NPC_SMITH": "crafters", "NPC_STONEMASON": "crafters", "NPC_HERBALIST": "crafters",

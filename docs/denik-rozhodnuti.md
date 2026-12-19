@@ -4,6 +4,9 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Práh evakuace 20 (19. 12. 2026)**
+- Rozhodl uživatel: vesničan se k útěku přidá od reputace 20 u své skupiny (dřív 30). Robot končí se skupinami mezi 14 a 28, při 30 šel skoro vždy jen Kubát. Síla posledního boje zůstává.
+
 **Robot dohraje příběh kapitoly 2 (19. 12. 2026)**
 - Robot s úkoly hraje finále ráno před prací: opál a soška (nasadí ji kvůli úkolu), očištění, 6 temných opálů, požehnání, kamení od kameníka, posvátné sošky, palisáda, přístroj, obejití vesničanů (po dvou dnech jde ke štole i bez všech) a štola, až když má energii na boj. Temné kameny kněžce neodevzdává.
 - Našel chybu hry: po talismanech a před Odhalením nabízela kněžka rozhovor o úkolu, který neměla, a hra se zasekla. Opraveno (nabídka jen u nového dostupného nebo rozdělaného úkolu), test v test_chapter2.

@@ -78,7 +78,7 @@ Bylinkářka a Alchymie (7.4), kameník a jádra (7.8), krejčí a koželuh, kos
 - **Hotovo (19. 12. 2026, část 1 finále):** Prokleté kameny: zakázka starosty, skrytý důl goblinů, Temný opál, sošky, kletba, očištění, odevzdání a Požehnání kamene (pribeh-kapitola-2). 
 - **Hotovo (19. 12. 2026, část 2 finále):** palisáda s noční bránou, Temný lovec u palisády, probuzení v kostele, nocleh u kameníka a bylinkářky, úkol kněžky Talismany do palisády. 
 - **Hotovo (19. 12. 2026, část 3 finále):** Odhalení: vize draka při 100 u starosty po talismanech, zakázaná část lesa s přístrojem, starostova zpověď, boj se strážemi, útěk starosty, zpráva kněžce. 
-- **Hotovo (19. 12. 2026, část 4 finále):** Útěk z Dolního Brodu: Valek a Dorgan v kostele, přesvědčování vesničanů podle reputace skupiny (30), zával staré štoly, boj s Mor-Gazhem, konec kapitoly se závěrečnými stránkami. Kapitola 2 má příběh dohraný od začátku do konce.
+- **Hotovo (19. 12. 2026, část 4 finále):** Útěk z Dolního Brodu: Valek a Dorgan v kostele, přesvědčování vesničanů podle reputace skupiny (20), zával staré štoly, boj s Mor-Gazhem, konec kapitoly se závěrečnými stránkami. Kapitola 2 má příběh dohraný od začátku do konce.
 - **Hotovo (11. 12. 2026):** Dorganův případ ve zkrácené verzi (spis, podpis, duch ve štole, výdřeva, +25 u starosty), pribeh-kapitola-2.
 
 Dorganův případ (9.8, začíná při 30 u starosty, dává starostovi +20 až +30), prokleté kameny a kletba (9.12), palisáda a Temný lovec (9.13), goblini a Mor-Gazh (9.14), odhalení starosty (9.11).
@@ -88,7 +88,7 @@ Dorganův případ (9.8, začíná při 30 u starosty, dává starostovi +20 až
   1. **Opál, skrytý důl a kletba (9.12):** starostova zakázka na sošku z Temného opálu, skrytý důl goblinů (jen jméno Mor-Gazh), soška v Kamenictví, kletba po nasazení, kněžka ji očistí, vysvětlí přízeň a naučí Požehnání kamene.
   2. **Palisáda a Temný lovec (9.13):** brána se večer zavírá, šelma v prstenci kolem vesnice, smrt znamená probuzení u kněžky. Úkol kněžky: 6 posvátných talismanů do palisády.
   3. **Odhalení:** po 100 u starosty skončí zkušební doba, drak ve vizi ukáže přístroj v zakázané části lesa, hrdina tam najde starostu s goblinami, odhalí ho a porazí jeho stráže. Starosta uteče a vrátí se s vojskem Hlubinné říše (goblini Mor-Gazha, posedlá zvířata, Temný lovec). Valek poprvé přijde osobně, Dorgan se vrátí do vesnice.
-  4. **Evakuace a útěk:** kněžka drží kruh, talismany koupí čas do rána. Hrdina obchází vesničany, přidá se ten, u jehož skupiny má reputaci aspoň 30 (Bořek a Hynek výrobci, Strnad a Eliška obchodníci, Klas zemědělci, Liduše a Kubát podle skupiny). Útěk vede starou zavalenou štolou v civilním dole (Dorgan a Kubát ji znají) pod Kelmarem na druhou stranu hory, v dole hrdina kryje ústup proti goblinům (nejsilnější Mor-Gazh). Na druhé straně Strnad zjistí, že ho starosta obvinil křivě. Kapitola 3 začne jako odboj uprchlíků.
+  4. **Evakuace a útěk:** kněžka drží kruh, talismany koupí čas do rána. Hrdina obchází vesničany, přidá se ten, u jehož skupiny má reputaci aspoň 20, původně 30 (Bořek a Hynek výrobci, Strnad a Eliška obchodníci, Klas zemědělci, Liduše a Kubát podle skupiny). Útěk vede starou zavalenou štolou v civilním dole (Dorgan a Kubát ji znají) pod Kelmarem na druhou stranu hory, v dole hrdina kryje ústup proti goblinům (nejsilnější Mor-Gazh). Na druhé straně Strnad zjistí, že ho starosta obvinil křivě. Kapitola 3 začne jako odboj uprchlíků.
 
 ## K2-M8 Ladění a vydání
 
