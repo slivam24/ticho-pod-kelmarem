@@ -31,7 +31,7 @@ func _ready() -> void:
 	title.add_theme_color_override("font_color", Color(1, 0.85, 0.4))
 	add_child(title)
 	canvas = Control.new()
-	canvas.set_anchors_preset(Control.PRESET_FULL_RECT)
+	canvas.size = Vector2(320, 180)  # velikost hry, ne okna (s dotykovým ovládáním v pruzích je okno širší)
 	canvas.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	canvas.draw.connect(_draw_map)
 	add_child(canvas)

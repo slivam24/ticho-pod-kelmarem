@@ -2,6 +2,7 @@ extends SceneTree
 ## Test dotykového ovládání: godot --headless --path . -s res://tests/test_touch.gd
 
 var failed := false
+var tc: CanvasLayer  ## dotykové ovládání: dotyky jdou v souřadnicích okna (vrstva je posunutá o shift)
 
 
 func check(ok: bool, msg: String) -> void:
@@ -12,16 +13,16 @@ func check(ok: bool, msg: String) -> void:
 func touch(index: int, pos: Vector2, pressed: bool) -> void:
 	var e := InputEventScreenTouch.new()
 	e.index = index
-	e.position = pos
+	e.position = pos + tc.shift
 	e.pressed = pressed
-	root.push_input(e)
+	root.push_input(e, true)
 
 
 func drag(index: int, pos: Vector2) -> void:
 	var e := InputEventScreenDrag.new()
 	e.index = index
-	e.position = pos
-	root.push_input(e)
+	e.position = pos + tc.shift
+	root.push_input(e, true)
 
 
 func frames(n := 2) -> void:
@@ -35,7 +36,10 @@ func _initialize() -> void:
 	root.add_child(main)
 	await frames()
 	var t = main.touch
+	tc = t
 	check(not t.visible, "bez dotykové obrazovky (headless) je ovládání schované")
+	root.size = Vector2i(1280, 720)  # 16:9, bez pruhů: ovládání přes hru
+	await frames()
 	t.visible = true
 	check(main.dialog.get_node("Panel").position.y == 4, "s dotykovým ovládáním je dialog nahoře")
 	var S: Script = t.get_script()
@@ -75,5 +79,25 @@ func _initialize() -> void:
 	touch(5, t.BACK, false)
 	await frames(3)
 	check(not main.game_menu.visible, "Zpět pauzu zavře")
+
+	# Displej jiného poměru: ovládání do pruhů kolem hry
+	root.size = Vector2i(2400, 1080)  # telefon 20:9, hra 6× (1920 × 1080), pruhy po 40 bodech
+	await frames()
+	check(t.shift == Vector2(40, 0) and root.content_scale_aspect == Window.CONTENT_SCALE_ASPECT_EXPAND and main.dialog.offset == t.shift, "telefon: okno roztažené, rozhraní posunuté o pruh: %s" % t.shift)
+	check(t.outside and t.STICK.x < 0 and t.OK.x > 320 and main.dialog.get_node("Panel").position.y == 124, "telefon: páčka vlevo a tlačítka vpravo mimo hru, dialog zase dole: %s %s" % [t.STICK, t.OK])
+	touch(6, t.BACK, true)
+	touch(6, t.BACK, false)
+	await frames()
+	check(main.inventory_ui.visible, "Batoh v pruhu mimo hru funguje")
+	touch(7, t.BACK, true)
+	touch(7, t.BACK, false)
+	await frames(3)
+	root.size = Vector2i(2048, 1536)  # tablet 4:3, hra 6×, pruhy nahoře a dole po 38 bodech
+	await frames()
+	check(t.outside and t.STICK.y > 180 and t.OK.y > 180, "tablet 4:3: ovládání pod hrou: %s" % t.STICK)
+	root.size = Vector2i(1280, 800)  # 16:10, pruh jen 10 bodů: přes hru
+	await frames()
+	check(t.shift == Vector2.ZERO and root.content_scale_aspect == Window.CONTENT_SCALE_ASPECT_KEEP and main.dialog.offset == Vector2.ZERO, "úzký pruh: hra zase bez posunu")
+	check(not t.outside and t.STICK == Vector2(34, 142) and main.dialog.get_node("Panel").position.y == 4, "úzký pruh: ovládání přes hru, dialog nahoře")
 
 	quit(1 if failed else 0)

@@ -24,7 +24,7 @@ var art: Control  ## ložisko s praskáním nad lištou (rozhodl uživatel 6. 12
 
 func _ready() -> void:
 	art = Control.new()
-	art.set_anchors_preset(Control.PRESET_FULL_RECT)
+	art.size = Vector2(320, 180)  # velikost hry, ne okna (s dotykovým ovládáním v pruzích je okno širší)
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	art.draw.connect(_paint)
 	add_child(art)

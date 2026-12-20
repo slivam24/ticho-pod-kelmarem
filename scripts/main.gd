@@ -249,17 +249,10 @@ func load_map(path: String, cell: Vector2i, report := true) -> void:
 		player.busy = true
 		dialog.portrait = mayor.faceset
 		dialog.start("NPC_MAYOR", PackedStringArray(["EXPOSE_1", "EXPOSE_2", "EXPOSE_3", "EXPOSE_4", "EXPOSE_5"]))
-	var r := ground.get_used_rect()
-	# Mapa menší než obrazovka (interiér) je vystředěná: meze kamery se rozšíří na velikost obrazovky.
-	var view := get_viewport().get_visible_rect().size
-	var pad := (view - Vector2(r.size * TILE)).max(Vector2.ZERO) / 2
-	camera.limit_left = int(r.position.x * TILE - pad.x)
-	camera.limit_top = int(r.position.y * TILE - pad.y)
-	camera.limit_right = int(r.end.x * TILE + pad.x)
-	camera.limit_bottom = int(r.end.y * TILE + pad.y)
-	camera.reset_smoothing()
+	fit_camera()
 	Day.zone_rate = ZONES.get(_region(map.scene_file_path), 0.0) if Village.chapter == 2 else 0.0
 	Day.changed.emit()  # HUD: napětí podle zóny
+
 	apply_light()
 	map_music()
 	intro.on_map_loaded()
@@ -270,6 +263,21 @@ func load_map(path: String, cell: Vector2i, report := true) -> void:
 			intro.on_mine_entered()
 		if map.scene_file_path.get_file() == "prison.tscn" and Day.intro >= Day.INTRO_DONE:
 			field_event.call_deferred("yard")
+
+
+## Meze kamery. Mapa menší než hra (interiér) je vystředěná: meze se rozšíří na velikost hry 320 × 180.
+## Pruhy dotykového ovládání kolem hry (touch.shift) kamera ukáže za okraj mapy, jsou zakryté.
+func fit_camera() -> void:
+	if player.map == null:
+		return
+	var r: Rect2i = player.map.get_used_rect()
+	var pad: Vector2 = (Vector2(320, 180) - Vector2(r.size * TILE)).max(Vector2.ZERO) / 2 + (touch.shift if touch else Vector2.ZERO)
+	camera.limit_left = int(r.position.x * TILE - pad.x)
+	camera.limit_top = int(r.position.y * TILE - pad.y)
+	camera.limit_right = int(r.end.x * TILE + pad.x)
+	camera.limit_bottom = int(r.end.y * TILE + pad.y)
+	camera.reset_smoothing()
+
 
 
 func apply_light() -> void:  # cíl signálu Day.changed a volání odjinud

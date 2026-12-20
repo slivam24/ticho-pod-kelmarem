@@ -3,18 +3,24 @@ extends CanvasLayer
 ## Na mapě páčka, OK, Batoh a Pauza. Jinde (menu, dialog, boj, minihry) místo páčky šipky, Batoh je Zpět a po stranách ◀ ▶ záložky.
 ## Ukáže se jen na dotykovém zařízení a schová se, když je připojený gamepad (rozhodl Claude, uživatel 20. 12. 2026).
 
-const STICK := Vector2(34, 142)  ## střed páčky / šipek (souřadnice obrazovky 320 × 180)
-const STICK_R := 22.0
-const STICK_ZONE := 38.0  ## dotyk do této vzdálenosti od středu ovládá páčku
 const DEAD := 5.0
-const OK := Vector2(292, 140)
-const BACK := Vector2(262, 160)
-const PAUSE := Vector2(306, 30)  ## pod zlaťáky v HUD
-const TAB_L := Vector2(10, 90)
-const TAB_R := Vector2(310, 90)
+const MARGIN_MIN := 30.0  ## od takového volného pruhu kolem hry jde ovládání mimo hru
 const BTN_R := 13.0
 const SMALL_R := 9.0
 const ALPHA := 0.45
+
+## Rozložení (souřadnice hry 320 × 180, pruhy kolem hry jsou záporné nebo za okrajem); nastaví layout().
+var STICK := Vector2(34, 142)  ## střed páčky / šipek
+var STICK_R := 22.0
+var STICK_ZONE := 38.0  ## dotyk do této vzdálenosti od středu ovládá páčku
+var OK := Vector2(292, 140)
+var BACK := Vector2(262, 160)
+var PAUSE := Vector2(306, 30)  ## pod zlaťáky v HUD
+var TAB_L := Vector2(10, 90)
+var TAB_R := Vector2(310, 90)
+var outside := false  ## ovládání je v pruzích mimo hru
+var shift := Vector2.ZERO  ## posun hry doprostřed okna, když jsou pruhy (všechny CanvasLayer mají tento offset)
+var _size := Vector2i.ZERO  ## velikost okna při posledním layout() (signál size_changed nechodí vždy)
 
 var main: Node
 var map_mode := true  ## páčka a Batoh, jinak šipky a Zpět
@@ -34,19 +40,76 @@ func _init(main_node: Node) -> void:
 	_draw_node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_draw_node.draw.connect(_draw_controls)
 	add_child(_draw_node)
-	for c in [[STICK, STICK_ZONE], [OK, BTN_R], [BACK, BTN_R], [PAUSE, SMALL_R], [TAB_L, SMALL_R], [TAB_R, SMALL_R]]:
+	for i in 6:
 		var block := Control.new()  # pohltí myš, kterou prohlížeč z dotyku napodobí, ať neklikne na menu pod tlačítkem
-		block.position = c[0] - Vector2(c[1], c[1])
-		block.size = Vector2(c[1], c[1]) * 2
 		block.mouse_filter = Control.MOUSE_FILTER_STOP
 		add_child(block)
-	visibility_changed.connect(func(): main.dialog.set_top(visible))
+	visibility_changed.connect(layout)
 	visible = DisplayServer.is_touchscreen_available() and Input.get_connected_joypads().is_empty()
-	main.dialog.set_top(visible)
 	Input.joy_connection_changed.connect(func(_d, _c): visible = DisplayServer.is_touchscreen_available() and Input.get_connected_joypads().is_empty())
 
 
+## Na displeji jiného poměru než 16:9 zbydou kolem hry pruhy. Když jsou dost široké,
+## ovládání jde do nich (telefon: páčka vlevo, tlačítka vpravo; tablet 4:3: vše pod hrou), jinak přes hru.
+## Godot do pruhů nekreslí, proto se okno roztáhne (aspect expand), vrstvy rozhraní se posunou o shift doprostřed
+## a pruhy začerní _draw_controls. Svět kamera vystředí sama, main.fit_camera jen rozšíří meze.
+func layout() -> void:
+	if not is_inside_tree():
+		return
+	var root := get_tree().root
+	_size = root.size
+	var asp := float(root.size.x) / maxi(root.size.y, 1)
+	var m := Vector2(maxf(0, 180 * asp - 320), maxf(0, 320 / asp - 180)) / 2  # o kolik se hra roztáhne na poměr displeje (zbytek do celého násobku dorovná Godot černě)
+	outside = visible and (m.x >= MARGIN_MIN or m.y >= MARGIN_MIN)
+	m = m.floor()  # celé body, ať pixely sedí
+	shift = m if outside else Vector2.ZERO
+	root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND if outside else Window.CONTENT_SCALE_ASPECT_KEEP
+	for l in root.find_children("*", "CanvasLayer", true, false):
+		l.offset = shift
+	main.fit_camera()
+	STICK_R = 22.0
+	if outside and m.x >= MARGIN_MIN:
+		var lx := -m.x / 2
+		var rx := 320 + m.x / 2
+		STICK_R = minf(22, m.x / 2 - 2)
+		STICK = Vector2(lx, 130)
+		TAB_L = Vector2(lx, 60)
+		PAUSE = Vector2(rx, 20)
+		TAB_R = Vector2(rx, 60)
+		OK = Vector2(rx, 118)
+		BACK = Vector2(rx, 152)
+	elif outside:
+		var y := 180 + m.y / 2
+		STICK_R = minf(22, m.y / 2 - 2)
+		STICK = Vector2(40, y)
+		TAB_L = Vector2(140, y)
+		PAUSE = Vector2(160, y)
+		TAB_R = Vector2(180, y)
+		OK = Vector2(292, y)
+		BACK = Vector2(262, y)
+	else:
+		STICK = Vector2(34, 142)
+		OK = Vector2(292, 140)
+		BACK = Vector2(262, 160)
+		PAUSE = Vector2(306, 30)
+		TAB_L = Vector2(10, 90)
+		TAB_R = Vector2(310, 90)
+	STICK_ZONE = STICK_R + 16
+	var spots := [[STICK, STICK_ZONE], [OK, BTN_R], [BACK, BTN_R], [PAUSE, SMALL_R], [TAB_L, SMALL_R], [TAB_R, SMALL_R]]
+	for i in 6:
+		get_child(i + 1).position = spots[i][0] - Vector2(spots[i][1], spots[i][1])
+		get_child(i + 1).size = Vector2(spots[i][1], spots[i][1]) * 2
+	main.dialog.set_top(visible and not outside)
+	_draw_node.queue_redraw()
+
+
+func _ready() -> void:
+	get_tree().node_added.connect(func(n): if n is CanvasLayer: n.offset = shift)  # vrstvy vzniklé později (boj, minihry)
+
+
 func _process(_delta: float) -> void:
+	if get_tree().root.size != _size:  # start, otočení displeje, změna okna
+		layout()
 	var m: bool = not main.player.blocked()
 	var tb: bool = [main.inventory_ui, main.character, main.stats_ui, main.quest_log, main.dialog_log, main.help_book].any(func(s): return s.visible)
 	if m != map_mode or tb != tabs:
@@ -85,6 +148,9 @@ static func dir_for(v: Vector2) -> String:
 func _input(event: InputEvent) -> void:
 	if not visible:
 		return
+	if event is InputEventScreenTouch or event is InputEventScreenDrag:
+		event = event.duplicate()
+		event.position -= shift  # z okna do souřadnic vrstvy
 	if event is InputEventScreenTouch:
 		if event.pressed:
 			if event.position.distance_to(STICK) <= STICK_ZONE and stick_touch == -1:
@@ -149,15 +215,21 @@ func _draw_controls() -> void:
 	var fill := Color(0, 0, 0, ALPHA)
 	var line := Color(1, 1, 1, ALPHA + 0.15)
 	var on := Color(1, 0.85, 0.4, 0.6)
+	if outside:  # pruhy kolem hry: kamera tam ukazuje kus mapy navíc a pozadí menu přesahuje
+		var w := Vector2(320, 180) + shift * 2 + Vector2(2, 2)
+		c.draw_rect(Rect2(-shift - Vector2.ONE, Vector2(shift.x + 1, w.y)), Color.BLACK)
+		c.draw_rect(Rect2(Vector2(320, -shift.y - 1), Vector2(shift.x + 1, w.y)), Color.BLACK)
+		c.draw_rect(Rect2(-shift - Vector2.ONE, Vector2(w.x, shift.y + 1)), Color.BLACK)
+		c.draw_rect(Rect2(Vector2(-shift.x - 1, 180), Vector2(w.x, shift.y + 1)), Color.BLACK)
 	c.draw_circle(STICK, STICK_R, fill)
 	c.draw_arc(STICK, STICK_R, 0, TAU, 32, line, 1.0)
 	if map_mode:
-		c.draw_circle(STICK + knob, 8, line)
+		c.draw_circle(STICK + knob, STICK_R * 0.36, line)
 	else:
 		for d in [[Vector2.UP, "ui_up"], [Vector2.DOWN, "ui_down"], [Vector2.LEFT, "ui_left"], [Vector2.RIGHT, "ui_right"]]:
-			var tip: Vector2 = STICK + d[0] * 16
+			var tip: Vector2 = STICK + d[0] * STICK_R * 0.72
 			var side: Vector2 = Vector2(-d[0].y, d[0].x) * 5
-			var base: Vector2 = STICK + d[0] * 9
+			var base: Vector2 = STICK + d[0] * STICK_R * 0.4
 			c.draw_colored_polygon(PackedVector2Array([tip, base + side, base - side]), on if stick_dir == d[1] else line)
 	for b in [[OK, "ui_accept", tr("TOUCH_OK")], [BACK, "inventory" if map_mode else "ui_cancel", tr("TOUCH_BAG" if map_mode else "TOUCH_BACK")]]:
 		c.draw_circle(b[0], BTN_R, on if b[1] in held.values() else fill)

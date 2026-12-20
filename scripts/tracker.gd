@@ -152,7 +152,7 @@ func _draw() -> void:
 		return
 	var world := Vector2(_target * 16) + Vector2(8, 0)
 	var xf := get_viewport().get_canvas_transform()
-	var view := Rect2(-xf.origin / xf.get_scale(), get_viewport_rect().size / xf.get_scale()).grow(-10)
+	var view := Rect2((main.touch.shift - xf.origin) / xf.get_scale(), Vector2(320, 180) / xf.get_scale()).grow(-10)  # jen plocha hry, ne pruhy dotykového ovládání
 	var bob := roundf(sin(Time.get_ticks_msec() / 180.0) * 2.0)
 	if view.has_point(world):
 		_arrow(world + Vector2(0, -6 + bob), Vector2.DOWN)  # nad cílem

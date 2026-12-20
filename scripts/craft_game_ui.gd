@@ -30,7 +30,7 @@ func _ready() -> void:
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 	canvas = Control.new()
-	canvas.set_anchors_preset(Control.PRESET_FULL_RECT)
+	canvas.size = Vector2(320, 180)  # velikost hry, ne okna (s dotykovým ovládáním v pruzích je okno širší)
 	canvas.draw.connect(_paint)
 	add_child(canvas)
 	hint = Label.new()

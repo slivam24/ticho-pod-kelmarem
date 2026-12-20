@@ -62,7 +62,7 @@ func start() -> void:
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	card.add_child(bg)
 	card_label = Label.new()
-	card_label.set_anchors_preset(Control.PRESET_FULL_RECT)
+	card_label.size = Vector2(320, 180)  # velikost hry, ne okna (s dotykovým ovládáním v pruzích je okno širší)
 	card_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	card_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	card_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -71,7 +71,7 @@ func start() -> void:
 	main.add_child(card)
 	# Úvodní scéna (docs: pribeh-kapitola-1, Úvod): malé světlo hrdiny a velká zlatá koule, pak probuzení
 	var orbs := Control.new()
-	orbs.set_anchors_preset(Control.PRESET_FULL_RECT)
+	orbs.size = Vector2(320, 180)  # velikost hry, ne okna (s dotykovým ovládáním v pruzích je okno širší)
 	orbs.draw.connect(func():
 		var x := orbs.size.x / 2
 		orbs.draw_circle(Vector2(x, 40), 18, Color(1, 0.8, 0.3, 0.25))
