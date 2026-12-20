@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://kmyew106fb0i"
-path="res://.godot/imported/Rock.png-995451a37935a9e6042f9a6d00b269a8.ctex"
+uid="uid://cavrjkag6ftel"
+path="res://.godot/imported/potion_healing.png-6b6946ca21385d68e4cf49be2519188d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ninja/objects/Rock.png"
-dest_files=["res://.godot/imported/Rock.png-995451a37935a9e6042f9a6d00b269a8.ctex"]
+source_file="res://assets/own/items/potion_healing.png"
+dest_files=["res://.godot/imported/potion_healing.png-6b6946ca21385d68e4cf49be2519188d.ctex"]
 
 [params]
 

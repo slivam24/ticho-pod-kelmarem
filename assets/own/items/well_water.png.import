@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://6ysqis2j1s0d"
-path="res://.godot/imported/LifePot.png-b5834b3714c08be371bab3a6e3dc9afd.ctex"
+uid="uid://dhgx15u2n031s"
+path="res://.godot/imported/well_water.png-32102be62779c538b32110688f1b2660.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ninja/objects/LifePot.png"
-dest_files=["res://.godot/imported/LifePot.png-b5834b3714c08be371bab3a6e3dc9afd.ctex"]
+source_file="res://assets/own/items/well_water.png"
+dest_files=["res://.godot/imported/well_water.png-32102be62779c538b32110688f1b2660.ctex"]
 
 [params]
 

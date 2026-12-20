@@ -5,11 +5,11 @@ class_name ItemData
 ## energy, mana: pevná obnova (rozhodnuto 4. 12. 2026, docs: Energie, den a jídlo).
 
 const ITEMS := {
-	"ore": {"name": "IT_ORE", "desc": "IT_ORE_DESC", "kind": "material", "sell": 1, "icon": "res://assets/ninja/objects/GemYellow.png"},
+	"ore": {"name": "IT_ORE", "desc": "IT_ORE_DESC", "kind": "material", "sell": 1, "icon": "res://assets/own/items/ore.png"},
 	# Potion of Healing z D&D SRD 5.2.1 (CC-BY-4.0): 2d4 + 2.
-	"potion_healing": {"name": "IT_POTION_HEALING", "desc": "IT_POTION_HEALING_DESC", "kind": "consumable", "hp": [2, 4, 2], "buy": 32, "sell": 10, "icon": "res://assets/ninja/objects/LifePot.png"},
-	"potion_energy": {"name": "IT_POTION_ENERGY", "desc": "IT_POTION_ENERGY_DESC", "kind": "consumable", "energy": 4, "buy": 21, "sell": 7, "icon": "res://assets/ninja/objects/MilkPot.png"},
-	"potion_mana": {"name": "IT_POTION_MANA", "desc": "IT_POTION_MANA_DESC", "kind": "consumable", "mana": 4, "buy": 21, "sell": 7, "icon": "res://assets/ninja/objects/WaterPot.png"},
+	"potion_healing": {"name": "IT_POTION_HEALING", "desc": "IT_POTION_HEALING_DESC", "kind": "consumable", "hp": [2, 4, 2], "buy": 32, "sell": 10, "icon": "res://assets/own/items/potion_healing.png"},
+	"potion_energy": {"name": "IT_POTION_ENERGY", "desc": "IT_POTION_ENERGY_DESC", "kind": "consumable", "energy": 4, "buy": 21, "sell": 7, "icon": "res://assets/own/items/potion_energy.png"},
+	"potion_mana": {"name": "IT_POTION_MANA", "desc": "IT_POTION_MANA_DESC", "kind": "consumable", "mana": 4, "buy": 21, "sell": 7, "icon": "res://assets/own/items/potion_mana.png"},
 	# Kořist z krys (rozhodnuto 4. 12. 2026): ocasy pro stráže za reputaci, kožichy na pozdější výrobu. Nejdou prodat.
 	"rat_tail": {"name": "IT_RAT_TAIL", "desc": "IT_RAT_TAIL_DESC", "kind": "material", "icon": "res://assets/own/rat_tail.png"},
 	"rat_pelt": {"name": "IT_RAT_PELT", "desc": "IT_RAT_PELT_DESC", "kind": "material", "icon": "res://assets/own/rat_pelt.png"},
@@ -66,9 +66,9 @@ const ITEMS := {
 	"ring_miner": {"name": "IT_RING_MINER", "desc": "IT_RING_MINER_DESC", "kind": "gear", "slot": "ring", "zone": 3, "dur": 60, "icon": "res://assets/own/items/ring_miner.png"},
 	"rag": {"name": "IT_RAG", "desc": "IT_RAG_DESC", "kind": "material", "buy": 2, "icon": "res://assets/own/rag.png"},
 	"tanned_leather": {"name": "IT_TANNED_LEATHER", "desc": "IT_TANNED_LEATHER_DESC", "kind": "material", "buy": 8, "icon": "res://assets/own/tanned_leather.png"},
-	"well_water": {"name": "IT_WELL_WATER", "desc": "IT_WELL_WATER_DESC", "kind": "quest", "icon": "res://assets/ninja/objects/WaterPot.png"},  ## úkol Hlas vody (K2-M4)
-	"healing_herb": {"name": "IT_HEALING_HERB", "desc": "IT_HEALING_HERB_DESC", "kind": "material", "sell": 1, "buy": 3, "icon": "res://assets/ninja/objects/Plant.png"},  ## Alchymie (kapitola 2), prodává bylinkářka
-	"rough_stone": {"name": "IT_ROUGH_STONE", "desc": "IT_ROUGH_STONE_DESC", "kind": "material", "sell": 1, "buy": 3, "icon": "res://assets/ninja/objects/Rock.png"},  ## Kamenictví, prodává kameník
+	"well_water": {"name": "IT_WELL_WATER", "desc": "IT_WELL_WATER_DESC", "kind": "quest", "icon": "res://assets/own/items/well_water.png"},  ## úkol Hlas vody (K2-M4)
+	"healing_herb": {"name": "IT_HEALING_HERB", "desc": "IT_HEALING_HERB_DESC", "kind": "material", "sell": 1, "buy": 3, "icon": "res://assets/own/items/healing_herb.png"},  ## Alchymie (kapitola 2), prodává bylinkářka
+	"rough_stone": {"name": "IT_ROUGH_STONE", "desc": "IT_ROUGH_STONE_DESC", "kind": "material", "sell": 1, "buy": 3, "icon": "res://assets/own/items/rough_stone.png"},  ## Kamenictví, prodává kameník
 	## Temný opál a sošky (K2-M7, docs: dalsi-plany 9.12): prokletá soška má silný bonus a kletbu, posvátná je bez ní.
 	"dark_opal": {"name": "IT_DARK_OPAL", "desc": "IT_DARK_OPAL_DESC", "kind": "material", "sell": 1, "icon": "res://assets/own/items/dark_opal.png"},
 	"blessed_opal": {"name": "IT_BLESSED_OPAL", "desc": "IT_BLESSED_OPAL_DESC", "kind": "material", "sell": 4, "icon": "res://assets/own/items/blessed_opal.png"},
@@ -85,8 +85,8 @@ const ITEMS := {
 	"copper_axe": {"name": "IT_COPPER_AXE", "desc": "IT_COPPER_AXE_DESC", "kind": "material", "sell": 8, "buy": 25, "icon": "res://assets/own/copper_axe.png"},  ## nezničitelná, stačí ji mít v batohu
 	"copper_plate": {"name": "IT_COPPER_PLATE", "desc": "IT_COPPER_PLATE_DESC", "kind": "material", "sell": 7, "buy": 14, "icon": "res://assets/own/copper_plate.png"},  ## výztuž kožených kusů (kapitola 2)
 	"copper_wire": {"name": "IT_COPPER_WIRE", "desc": "IT_COPPER_WIRE_DESC", "kind": "material", "buy": 3, "icon": "res://assets/own/copper_wire.png"},
-	"herb": {"name": "IT_HERB", "desc": "IT_HERB_DESC", "kind": "quest", "icon": "res://assets/ninja/objects/Plant.png"},
-	"package": {"name": "IT_PACKAGE", "desc": "IT_PACKAGE_DESC", "kind": "quest", "icon": "res://assets/ninja/objects/Bag.png"},
+	"herb": {"name": "IT_HERB", "desc": "IT_HERB_DESC", "kind": "quest", "icon": "res://assets/own/items/herb.png"},
+	"package": {"name": "IT_PACKAGE", "desc": "IT_PACKAGE_DESC", "kind": "quest", "icon": "res://assets/own/items/package.png"},
 }
 
 

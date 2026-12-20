@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dodn0xk85tq86"
-path="res://.godot/imported/Plant.png-079f34e9835f5eb62ea218e814e3d707.ctex"
+uid="uid://del4j5pu7cwd8"
+path="res://.godot/imported/ore.png-7f358f8d16ab009630f8274448ee50dc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ninja/objects/Plant.png"
-dest_files=["res://.godot/imported/Plant.png-079f34e9835f5eb62ea218e814e3d707.ctex"]
+source_file="res://assets/own/items/ore.png"
+dest_files=["res://.godot/imported/ore.png-7f358f8d16ab009630f8274448ee50dc.ctex"]
 
 [params]
 

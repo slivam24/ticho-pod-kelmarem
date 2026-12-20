@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cir3xpeb4w5bi"
-path="res://.godot/imported/Bag.png-98aecd9287e8676c408e267642a047b7.ctex"
+uid="uid://ddqymaxvhnogj"
+path="res://.godot/imported/herb.png-2d2474f230426785578fd106655a9836.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ninja/objects/Bag.png"
-dest_files=["res://.godot/imported/Bag.png-98aecd9287e8676c408e267642a047b7.ctex"]
+source_file="res://assets/own/items/herb.png"
+dest_files=["res://.godot/imported/herb.png-2d2474f230426785578fd106655a9836.ctex"]
 
 [params]
 

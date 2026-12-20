@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cme2skngbkewh"
-path="res://.godot/imported/MilkPot.png-51b9947630086c2e6e6208f4f96888cf.ctex"
+uid="uid://cd2myyu425you"
+path="res://.godot/imported/rough_stone.png-cafcac88b14728b558724b42e16eb8a1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ninja/objects/MilkPot.png"
-dest_files=["res://.godot/imported/MilkPot.png-51b9947630086c2e6e6208f4f96888cf.ctex"]
+source_file="res://assets/own/items/rough_stone.png"
+dest_files=["res://.godot/imported/rough_stone.png-cafcac88b14728b558724b42e16eb8a1.ctex"]
 
 [params]
 

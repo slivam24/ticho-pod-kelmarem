@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dhymi40bxr511"
-path="res://.godot/imported/GemYellow.png-e63d7dfc0f2e2e83fd4d6e6aa99ca0ff.ctex"
+uid="uid://caha2fh13hi0n"
+path="res://.godot/imported/potion_energy.png-0269ce9572c544184381bd3f3f8be6fe.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ninja/objects/GemYellow.png"
-dest_files=["res://.godot/imported/GemYellow.png-e63d7dfc0f2e2e83fd4d6e6aa99ca0ff.ctex"]
+source_file="res://assets/own/items/potion_energy.png"
+dest_files=["res://.godot/imported/potion_energy.png-0269ce9572c544184381bd3f3f8be6fe.ctex"]
 
 [params]
 
