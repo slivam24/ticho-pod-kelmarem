@@ -11,7 +11,7 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Suroviny ukazují „Na výrobu“ z receptů a schopnosti trvání štítu, kůže, meditace a zpomalení z dat. Proč: čísla ani recepty nejsou v textech dvakrát.
 - Recept ukazuje prahy kvality podle přesnosti a co která kvalita dá. Každý bonus má vysvětlení. Nad úrovní se prahy posunou (místo řádku „nejlepší X, Zmetek do Y“).
 - Opotřebení kusu se jmenuje výdrž (dřív odolnost). Proč: u Prstenu Odolnosti se pletla vlastnost s opotřebením.
-- Písmo: popisy 7, dialog, volby, zprávy HUD a nápověda miniher 8 místo 10. Názvy a seznamy zůstávají 8. Na další přání uživatele i boj a zlaťáky v horním řádku HUD 8 (čísla poškození 8, kritický zásah 10).
+- Písmo: popisy 7, dialog, volby, zprávy HUD a nápověda miniher 8 místo 10. Názvy a seznamy zůstávají 8. Na další přání uživatele i boj, zlaťáky v horním a den ve spodním řádku HUD 8 (čísla poškození 8, kritický zásah 10).
 - Nástroj tools/ui_shot.gd ukládá snímky obrazovek s textem pro kontrolu.
 
 **Revize vzhledu map a ikon (20. 12. 2026)**
