@@ -4,6 +4,9 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Testovací vydání 20. 12. 2026 d**
+- První vydání s APK (version/code 1): pre-release test-2026-12-20d (Windows, macOS, Android) a web. APK ověřené podpisem a výpisem balíčku, na zařízení nespuštěné; ovládání v pruzích ověřené v prohlížeči s emulací telefonu 20:9 a tabletu 4:3.
+
 **Android a ovládání v pruzích (20. 12. 2026)**
 - Uživatel: APK do každého vydání. Rozhodl Claude: export bez Gradle, jen arm64-v8a (33 MB), na šířku podle senzoru, celá obrazovka. Nástroje mimo repo: Java 17 a Android SDK v C:/Users/Sliva/Android (cesty v nastavení editoru Godot), podpisový klíč v C:/Users/Sliva/.android-keys, heslo se předává při exportu proměnnými GODOT_ANDROID_KEYSTORE_RELEASE_*. Proč mimo repo: repo je veřejné. Klíč se nesmí ztratit, jinak další APK nepůjde nainstalovat přes starší (jen po odinstalaci i s uloženými hrami). Při každém vydání zvýšit version/code v presetu Android. Projekt nemá vlastní ikonu, APK má zatím ikonu Godotu.
 - Uživatel: když hra nevyplní displej, ovládání mimo grafiku hry. Godot do černých pruhů nekreslí (vykresluje jen plochu hry), proto se při pruhu aspoň 30 bodů okno roztáhne (aspect expand), všechny CanvasLayer dostanou posun doprostřed, pruhy začerní dotyková vrstva a kamera má meze rozšířené o pruh (main.fit_camera). Ovládací prvky přes celou obrazovku (pozadí menu) přesahují do pruhů, ty jsou černé; vystředěný obsah (úvodní karta, mapa místa, minihry) má proto pevnou velikost 320 × 180.
