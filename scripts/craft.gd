@@ -277,7 +277,7 @@ func finish(id: String, accuracy: float, count := 1, rein := "") -> Dictionary:
 		used[item] = ins[item] * made
 		Village.take(_any(item) if item == "rat_steak" else item, used[item])
 	if used.has("dark_opal"):  # práce s temným kamenem stojí přízeň (docs: dalsi-plany 9.12)
-		Reputation.favor = clampi(Reputation.favor - DARK_CRAFT, Reputation.MIN, Reputation.MAX)
+		preload("res://scripts/church.gd").gain_favor(-DARK_CRAFT)
 	Hero.c.energy -= ENERGY
 	Day.work(ENERGY)
 	var free := Hero.has_perk("quick_start") and Hero.perk_day != Day.day  # Rychlá práce: první krok dne bez energie

@@ -7,6 +7,10 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 **Testovací vydání s celou kapitolou 2 (19. 12. 2026)**
 - Uživatel schválil vydání: pre-release test-2026-12-19 (exe pro Windows, zip pro macOS) a webová verze v gh-pages. Před vydáním prošli roboti kapitoly 1 (propuštění 22. den) a ekonomiky (seedy 0 a 3, 30 dní bez kolapsu). Exe a web ověřené spuštěním (web až po začátek kapitoly 2), verze pro Mac nespuštěná.
 
+**Oprava po auditu (20. 12. 2026)**
+- Po začátku Odhalení starosta z radnice zmizí, ale noc mu dál strhávala platbu, za dluh i zmeškané hlášení brala reputaci u starosty. Kubát (útěk při 20 u starosty) tak mohl odmítnout kvůli nepřítomnému starostovi, po konci kapitoly dluh rostl bez konce. Teď noc po začátku Odhalení nic z toho nedělá (rozhodl Claude, uživatel schválil opravu).
+- Ztráta přízně za temné kameny jde přes Church.gain_favor místo tří ručních výpočtů.
+
 **Přízeň za úkoly kněžky (20. 12. 2026)**
 - Uživatel: přízeň Svitu se vrací i za úkoly kněžky, Talismany do palisády a Odhalení po +10 (čísla navrhl Claude). Úkoly ostatních skupin přízeň nedávají, přízeň je vztah k bohu, ne k vesnici. Proč: temné kameny stáhnou přízeň na −21 a bez modlitby se z ní hráč nedostal. Odměna úkolu má nový klíč favor.
 

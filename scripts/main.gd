@@ -422,7 +422,7 @@ func _interact_at(cell: Vector2i) -> bool:
 			if node.name.begins_with("Mushroom") or node.item == "dark_opal":  # houby a opál dorostou zítra
 				Day.picked.append(Mine.mushroom_key(map, node.name))
 			if node.item == "dark_opal":  # sebrání temného kamene: přízeň −2 (docs: dalsi-plany 9.12)
-				Reputation.favor = clampi(Reputation.favor - DARK_PICK, Reputation.MIN, Reputation.MAX)
+				Church.gain_favor(-DARK_PICK)
 			node.queue_free()
 			hud.show_message(tr("PICKUP_FOUND") % tr(ItemData.ITEMS[node.item].name))
 			return true

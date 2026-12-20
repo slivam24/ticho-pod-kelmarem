@@ -125,7 +125,8 @@ func night(day: int) -> PackedStringArray:
 	var out := PackedStringArray()
 	if chapter != 2:
 		return out
-	if day >= tax_from:
+	var mayor_here: bool = Quests.status("q_k2_expose") == "new"  # po Odhalení starosta zmizel: nic se neplatí ani nehlásí
+	if mayor_here and day >= tax_from:
 		var pay := tax()
 		if Inventory.gold >= pay:  # do dluhu jen, když hrdina nemá (i s dluhem z dřívějška)
 			Inventory.gold -= pay
@@ -134,7 +135,7 @@ func night(day: int) -> PackedStringArray:
 		else:
 			debt += pay
 			out.append(tr("VILLAGE_TAX_DEBT") % [pay, debt])
-	if debt > 0:
+	if mayor_here and debt > 0:
 		out.append(tr("VILLAGE_DEBT_REP") % Reputation.add("mayor", DEBT_REP))
 	for id in glut.keys():  # trh se za den trochu vzpamatuje
 		glut[id] -= 1
@@ -143,7 +144,7 @@ func night(day: int) -> PackedStringArray:
 	if furniture.get("bed") and not Day.camping:  # pohodlná postel z prken (ne ve stanu)
 		Hero.c.energy += 1
 		out.append(tr("VILLAGE_BED_BONUS"))
-	if day >= report_by():
+	if mayor_here and day >= report_by():
 		if not reported:
 			out.append(tr("VILLAGE_REPORT_MISSED") % Reputation.add("mayor", REPORT_MISSED))
 		window_start = day + 1

@@ -115,7 +115,7 @@ func equip(uid: int) -> bool:
 		Hero.cursed = true
 		if not p.get("worn", false):
 			p.worn = true
-			Reputation.favor = clampi(Reputation.favor - CURSE_FAVOR, Reputation.MIN, Reputation.MAX)
+			preload("res://scripts/church.gd").gain_favor(-CURSE_FAVOR)
 		Quests.report("wear_figurine")
 	changed.emit()
 	return true

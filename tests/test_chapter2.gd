@@ -426,6 +426,13 @@ func _initialize() -> void:
 	lines = village.report()
 	check(village.debt == 0 and inv.gold == 44, "při hlášení se dluh splatí")
 	check(day.day == start + 8, "osm nocí")
+	q.state["q_k2_expose"] = {"status": "active", "progress": 0, "since": 0}  # starosta po Odhalení zmizel
+	inv.gold = 0
+	m0 = rep.mayor
+	for i in 4:
+		day.sleep(true)
+	check(village.debt == 0 and rep.mayor == m0, "bez starosty noc nic nestrhne a hlášení nechybí: dluh %d, starosta %d" % [village.debt, rep.mayor])
+	q.state.erase("q_k2_expose")
 
 	# Uložení a načtení: kapitola, truhla, dluh
 	village.debt = 3
