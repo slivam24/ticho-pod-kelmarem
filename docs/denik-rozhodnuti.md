@@ -4,6 +4,9 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Testovací vydání 20. 12. 2026 b**
+- Uživatel schválil nový build s novou obrazovkou boje, nápovědou, zkrášlenými mapami a ikonami, popisky a přízní za úkoly kněžky: pre-release test-2026-12-20b a web v gh-pages. Exe ověřené spuštěním, web po úvodní menu a nápovědu, boj ani verze pro Mac v buildu nespuštěné.
+
 **Nová obrazovka boje (20. 12. 2026)**
 - Uživatel: boj byl jen textový, chtěl vidět nepřátele, animace útoků a kouzel a čitelné výsledky tahu (zásah, minutí, poškození, kritický zásah, léčení, odolnost), které dřív jen problikly. Claude ukázal dvě rozvržení 320 × 180 (snímky z Godotu se skutečnými sprity), uživatel vybral B: čistá aréna jen s pruhy pod nepřáteli, dole tři okna nepřátelé | hrdina | menu. Proč B: se třemi až čtyřmi nepřáteli se jména a čísla v aréně (varianta A) tlačila.
 - Mlok a krtek dostali vlastní sprite (tools/own_art.gd). Uživatel chtěl i na mapu, ale na mapě se dnes nevyskytují (jen v přepadení), proto je vzhled v datech nepřítele (sprite, frames) a mapa i boj berou totéž.
