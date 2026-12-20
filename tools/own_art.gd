@@ -877,8 +877,44 @@ const VARIANTS := {
 }
 
 
-## Větší obrázky (šířka podle řádků): [řádky, barvy].
+## Větší obrázky a obrázky s vlastními barvami (šířka podle řádků): [řádky, barvy].
 const BIG := {
+	"newt": [[  # Potoční mlok (les, voda): z boku hlavou doleva, do boje
+		"................",
+		"................",
+		"................",
+		"................",
+		"................",
+		"................",
+		"................",
+		"................",
+		"..ooo...........",
+		".oGGGo.ooooo....",
+		"oGoyGGoGGHGGoo..",
+		"oGGGGGGGHGHGGGoo",
+		".oppGGGGGGGGGHHo",
+		"..oopppppGGoooo.",
+		"..oGo..oGGo.....",
+		"..oo...ooo......",
+	], {"G": "4a9a8a", "H": "2e6a62", "p": "f2a050", "y": "fff3a0"}],
+	"mole": [[  # Kamenný krtek (les, země): z boku hlavou doleva, kamínky v srsti, velké drápy
+		"................",
+		"................",
+		"................",
+		"................",
+		"................",
+		"................",
+		"......oooooo....",
+		"....ooDDgDDDoo..",
+		"...oDDDDDDDgDDo.",
+		"..oDoDDgDDDDDDDo",
+		".ppDDDDDDDDDgDHo",
+		"oppDDDDDDDDDDDHo",
+		".ooDHDDDDDDDDHo.",
+		".oSSoHHHHHHHSSo.",
+		"oSoSoooooooSoSo.",
+		".o.o.......o.o..",
+	], {"D": "7a6a60", "H": "55463e", "g": "b6beb0", "S": "e8dcc8", "p": "f2ad7d"}],
 	"dark_hunter": [[  # Temný lovec (K2-M7, 9.13): černá šelma z boku, bledé oko, tmavá mlha u tlapek
 		"................................",
 		"................................",

@@ -345,6 +345,19 @@ func _initialize() -> void:
 	await process_frame
 	check_fit(main.battle_ui, "boj s lesní skupinou")
 	main.battle_ui.hide()
+	var guards := [Combatant.from_enemy("mayor_guard"), Combatant.from_enemy("mayor_guard"), Combatant.from_enemy("goblin"), Combatant.from_enemy("mor_gazh")]
+	main.battle_ui.start(Battle.new([hero2.c], guards))
+	await process_frame
+	main.battle_ui.choose_ability("water_jet_3")
+	await process_frame
+	check_fit(main.battle_ui, "boj se 4 nepřáteli, výběr cíle")
+	var pops := ["crit", "crit_tag", "weak"]  # vyskakující čísla a štítky nad jedním cílem se nepřekrývají
+	for k in pops.size():
+		main.battle_ui._popup(guards[1], pops[k], 14, k, pops.size())
+	main.battle_ui._popup(hero2.c, "slow_resist", 0, 0, 1)
+	await create_timer(0.3).timeout
+	check_fit(main.battle_ui, "boj: vyskakující čísla")
+	main.battle_ui.hide()
 	for key in ["TENSION_THREAT", "LOW_ENERGY", "AMBUSH"]:
 		main.hud.show_message(tr(key))
 		await process_frame

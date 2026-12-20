@@ -2,6 +2,7 @@ class_name Combatant
 extends RefCounted
 ## Bojovník (hrdina, spojenec i nepřítel): vlastnosti a zdroje.
 
+var id := ""  ## druh nepřítele (CombatData.ENEMIES), u hrdiny prázdné
 var name_key := ""
 var side := 0  ## 0 = hrdinova strana, 1 = nepřátelé
 var mods := {}  ## modifikátory vlastností: sil, obr, odl, int, mdr, cha
@@ -59,6 +60,7 @@ func alive() -> bool:
 static func from_enemy(id: String) -> Combatant:
 	var d: Dictionary = CombatData.ENEMIES[id]
 	var c := Combatant.new()
+	c.id = id
 	c.name_key = d.name
 	c.side = 1
 	c.mods = d.mods.duplicate()

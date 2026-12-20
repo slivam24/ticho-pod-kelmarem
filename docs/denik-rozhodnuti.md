@@ -4,6 +4,13 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Nová obrazovka boje (20. 12. 2026)**
+- Uživatel: boj byl jen textový, chtěl vidět nepřátele, animace útoků a kouzel a čitelné výsledky tahu (zásah, minutí, poškození, kritický zásah, léčení, odolnost), které dřív jen problikly. Claude ukázal dvě rozvržení 320 × 180 (snímky z Godotu se skutečnými sprity), uživatel vybral B: čistá aréna jen s pruhy pod nepřáteli, dole tři okna nepřátelé | hrdina | menu. Proč B: se třemi až čtyřmi nepřáteli se jména a čísla v aréně (varianta A) tlačila.
+- Mlok a krtek dostali vlastní sprite (tools/own_art.gd). Uživatel chtěl i na mapu, ale na mapě se dnes nevyskytují (jen v přepadení), proto je vzhled v datech nepřítele (sprite, frames) a mapa i boj berou totéž.
+- Schopnosti v menu jen jménem, cena nebo čekání na řádku pod seznamem, seznam se posouvá. Proč: okno má 114 px a „Kamenná střela III E1 M4“ se nevešla. Popis schopnosti v boji není, je v Postavě a nápovědě.
+- Cíl se vybírá v okně nepřátel, ne v aréně. Proč: řádky jsou tlačítka, takže šipky, gamepad i myš fungují bez vlastní navigace, a v menu zůstane Zpět.
+- Animace jsou kreslené kódem (čáry, body, kruhy), ne obrázky. Boj s delay 0 (testy, roboti) se neanimuje. Battle hlásí výsledek signálem shown (druh a číslo pro cíl) místo dřívějšího damaged.
+
 **Nápověda pravidel v menu (20. 12. 2026)**
 - Zadání: komplexní nápověda všech mechanik obou kapitol, čísla podle kódu. Claude navrhl strukturu, uživatel vybral: záložka menu hrdiny i položka pauzy a úvodního menu, dva sloupce (témata a text), všechna témata včetně kapitoly 2 hned, 25 témat v šesti skupinách.
 - Text se skládá z šablon v texts.csv a čísel z konstant (help_book.gd, args). Proč: ručně psaná čísla by se rozešla s kódem. Kvůli tomu dostaly jména dosud zapsaná čísla: vzorce životů, energie a many a velikost výběru s drakem (hero.gd), prahy kvality (Craft.QUALITY_PCT), přízeň za sebrání opálu se přesunula z main.gd do church.gd. test_help hlídá, že každá šablona dostane tolik čísel, kolik chce; test_text_fit měří všechna témata.

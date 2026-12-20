@@ -23,6 +23,7 @@ func _ready() -> void:
 	var look: Dictionary = CombatData.ENEMIES.get(enemy_id, {})
 	if look.has("sprite"):
 		sprite = load(look.sprite)  # velká krysa a strážce mají tmavší sprite
+		frames = look.get("frames", frames)
 	if look.has("tint"):
 		$Sprite.modulate = look.tint
 	$Body.color = color

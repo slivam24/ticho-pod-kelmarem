@@ -35,8 +35,8 @@ Stav: zkráceno 7. 12. 2026. Nestvůry kapitoly 1, vzhled postav a zásoba ras a
 Čísla rozhodl Claude, zatím (hrdina kapitoly 2 má úroveň 10). Na mapě je nevidět, přepadají (napětí), takže zatím nemají sprite.
 
 - **Divočák:** 18 životů, Obrana 1, Kly 1d8 + Síla 3, 5 zk., kančí kůže vždy (vyčiní se na 2 usně), léčivá bylina 30 %. V lese stojí tři i na mapě, každý jde porazit jednou za den (mapa-vesnice, Les u potoka).
-- **Potoční mlok** (voda): 10 životů, Vodní plivanec 1d6 + Obratnost 2, odolnost proti vodě 50 %, 3 zk. Léčivá bylina 50 %, svítivka 20 %. Chodí po dvou.
-- **Kamenný krtek** (země): 14 životů, Obrana 2, Drápy 1d6 + Síla 2, Blesk ho bere napůl (4.8), surový kámen 60 %, měděná ruda 50 %, 4 zk.
+- **Potoční mlok** (voda): 10 životů, Vodní plivanec 1d6 + Obratnost 2, odolnost proti vodě 50 %, 3 zk. Léčivá bylina 50 %, svítivka 20 %. Chodí po dvou. Vzhled vlastní (tyrkysový mlok s oranžovým břichem, assets/own/newt.png).
+- **Kamenný krtek** (země): 14 životů, Obrana 2, Drápy 1d6 + Síla 2, Blesk ho bere napůl (4.8), surový kámen 60 %, měděná ruda 50 %, 4 zk. Vzhled vlastní (šedohnědý krtek s kamínky v srsti a světlými drápy, assets/own/mole.png).
 - **Krysa ze sýpky** (statek, K2-M6): čísla velké krysy (7 životů, Obrana 1, kousnutí +5, 1d4 + 3, 3 zk.), vlastní druh, aby se do úkolu Krysy v sýpce nepočítaly krysy z dolu. Tři stojí v sýpce, dokud úkol běží, každá sama (s doprovodem krysy stály tři boje robota 11 energie a 4 hodiny). Kořist kožešina a maso.
 - **Goblin** (skrytý důl, K2-M7): služebník Hlubinné říše, 14 životů, Obrana 1, Zubatý nůž 1d6 + Obratnost 3, 5 zk., surový kámen 50 %. Tři stojí v dole jako divočáci. Sprite goblina z kapitoly 1 (assets/own/pistik) do zelena. 
 - **Mor-Gazh** (velitel goblinů, 9.14): nepovinný miniboss u tábora (17,2) s goblinem po boku, stojí tam jen během úkolu Prokleté kameny. 34 životů, Obrana 2, Zubatý nůž a Drtivé kousnutí, 14 zk., vždy Temný opál. Poražený se vrátí další den (jako divočák). Ve finále velí pronásledování.

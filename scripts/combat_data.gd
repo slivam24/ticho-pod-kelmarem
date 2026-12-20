@@ -51,10 +51,10 @@ static func mana_cost(id: String) -> int:
 static func cooldown(id: String) -> int:
 	return ABILITIES[id].get("cd", 0)
 
-## Krysa je oproti SRD zesílená (4 životy, 1d3), rozhodnuto 3. 12. 2026.
+## sprite + frames (výchozí 4×4): vzhled na mapě i v boji. Krysa je oproti SRD zesílená (4 životy, 1d3), rozhodnuto 3. 12. 2026.
 const ENEMIES := {
 	"rat": {"name": "EN_RAT", "hp": 4, "defense": 0, "energy": 10, "mana": 0, "prof": 2,
-		"mods": {"obr": 0, "odl": -1}, "abilities": ["bite"], "xp": 1,
+		"mods": {"obr": 0, "odl": -1}, "abilities": ["bite"], "xp": 1, "sprite": "res://assets/ninja/actors/Mouse/SpriteSheet.png",
 		"flee_dc": 5, "drops": {"rat_tail": 0.5, "rat_pelt": 0.5, "rat_meat": 0.4}},
 	## Velká krysa podle SRD (7 životů, kousnutí +5 za 1d4 + 3, Obrana 1 = přirozená zbroj od 9. 12. 2026), bez Pack Tactics. Rozhodnuto 4. 12. 2026.
 	"big_rat": {"name": "EN_BIG_RAT", "hp": 7, "defense": 1, "energy": 12, "mana": 0, "prof": 2,
@@ -77,30 +77,36 @@ const ENEMIES := {
 	## Goblin ze skrytého dolu (K2-M7): služebník Hlubinné říše, čísla rozhodl Claude (hrdina má úroveň 10). Stráží Temný opál.
 	"goblin": {"name": "EN_GOBLIN", "hp": 14, "defense": 1, "energy": 16, "mana": 0, "prof": 3,
 		"mods": {"sil": 1, "obr": 3, "odl": 1}, "abilities": ["goblin_blade"], "xp": 5, "flee_dc": 12,
-		"sprite": "res://assets/own/pistik/SpriteSheet.png", "tint": Color(0.75, 0.9, 0.7), "drops": {"rough_stone": 0.5}},
+		"sprite": "res://assets/own/pistik/SpriteSheet.png", "frames": Vector2i(4, 7), "tint": Color(0.75, 0.9, 0.7), "drops": {"rough_stone": 0.5}},
 	## Mor-Gazh, velitel goblinů (9.14): nepovinný miniboss u tábora, stojí tam jen během úkolu Prokleté kameny, s goblinem po boku.
 	"mor_gazh": {"name": "EN_MOR_GAZH", "hp": 34, "defense": 2, "energy": 24, "mana": 6, "prof": 4,
 		"mods": {"sil": 3, "obr": 2, "odl": 3}, "abilities": ["goblin_blade", "crushing_bite"], "xp": 14, "flee_dc": 15,
-		"sprite": "res://assets/own/pistik/SpriteSheet.png", "tint": Color(0.55, 0.6, 0.5), "drops": {"dark_opal": 1.0}},
+		"sprite": "res://assets/own/pistik/SpriteSheet.png", "frames": Vector2i(4, 7), "tint": Color(0.55, 0.6, 0.5), "drops": {"dark_opal": 1.0}},
 	## Temný lovec (K2-M7, 9.13): starostova šelma, neporazitelná (čísla záměrně mimo hru), od soumraku u palisády. Prohra = probuzení u kněžky.
 	"dark_hunter": {"name": "EN_DARK_HUNTER", "hp": 999, "defense": 20, "energy": 99, "mana": 0, "prof": 10,
-		"mods": {"sil": 10, "obr": 10, "odl": 10}, "abilities": ["hunter_maw"], "xp": 0, "flee_dc": 99, "drops": {}},
+		"mods": {"sil": 10, "obr": 10, "odl": 10}, "abilities": ["hunter_maw"], "xp": 0, "flee_dc": 99, "drops": {},
+		"sprite": "res://assets/own/dark_hunter.png", "frames": Vector2i(1, 1)},
 	## Starostova stráž (K2-M7, odhalení): dva strážci a goblin u přístroje, jednou, jen během úkolu. Čísla Claude.
 	"mayor_guard": {"name": "EN_MAYOR_GUARD", "hp": 24, "defense": 2, "energy": 20, "mana": 0, "prof": 4,
-		"mods": {"sil": 3, "obr": 2, "odl": 2}, "abilities": ["guard_halberd"], "xp": 10, "flee_dc": 99, "drops": {}},
+		"mods": {"sil": 3, "obr": 2, "odl": 2}, "abilities": ["guard_halberd"], "xp": 10, "flee_dc": 99, "drops": {},
+		"sprite": "res://assets/ninja/actors/Guard/SpriteSheet.png", "frames": Vector2i(4, 7)},
 	"boar": {"name": "EN_BOAR", "hp": 18, "defense": 1, "energy": 20, "mana": 0, "prof": 3,
-		"mods": {"sil": 3, "obr": 1, "odl": 2}, "abilities": ["tusk"], "xp": 5, "flee_dc": 12, "drops": {"boar_hide": 1.0, "healing_herb": 0.3}},
+		"mods": {"sil": 3, "obr": 1, "odl": 2}, "abilities": ["tusk"], "xp": 5, "flee_dc": 12, "drops": {"boar_hide": 1.0, "healing_herb": 0.3},
+		"sprite": "res://assets/own/boar.png", "frames": Vector2i(1, 1)},
 	"newt": {"name": "EN_NEWT", "hp": 10, "defense": 0, "energy": 16, "mana": 0, "prof": 2,
 		"mods": {"obr": 2, "odl": 0}, "abilities": ["spit"], "xp": 3, "flee_dc": 8,
-		"elem": "water", "resist": {"water": 0.5}, "drops": {"healing_herb": 0.5, "glowcap": 0.2}},
+		"elem": "water", "resist": {"water": 0.5}, "drops": {"healing_herb": 0.5, "glowcap": 0.2},
+		"sprite": "res://assets/own/newt.png", "frames": Vector2i(1, 1)},
 	"mole": {"name": "EN_MOLE", "hp": 14, "defense": 2, "energy": 18, "mana": 0, "prof": 2,
 		"mods": {"sil": 2, "obr": 0, "odl": 2}, "abilities": ["mole_claw"], "xp": 4, "flee_dc": 10,
-		"elem": "earth", "resist": {"air": 0.5}, "drops": {"rough_stone": 0.6, "ore": 0.5}},
+		"elem": "earth", "resist": {"air": 0.5}, "drops": {"rough_stone": 0.6, "ore": 0.5},
+		"sprite": "res://assets/own/mole.png", "frames": Vector2i(1, 1)},
 	"stone_shadow": {"name": "EN_STONE_SHADOW", "hp": 30, "defense": 2, "energy": 30, "mana": 0, "prof": 3,
 		"mods": {"sil": 3, "obr": 0, "odl": 3}, "abilities": ["shadow_fist"], "xp": 12, "flee_dc": 30,
 		"elem": "earth", "resist": {"air": 0.5}, "sprite": "res://assets/ninja/actors/Spirit/SpriteSheet.png", "tint": Color(0.55, 0.5, 0.45)},
 	"rat_mother": {"name": "EN_RAT_MOTHER", "hp": 40, "defense": 2, "energy": 30, "mana": 6, "prof": 3,
-		"mods": {"sil": 3, "obr": 2, "odl": 2}, "abilities": ["crushing_bite", "claw"], "xp": 15, "flee_dc": 14},
+		"mods": {"sil": 3, "obr": 2, "odl": 2}, "abilities": ["crushing_bite", "claw"], "xp": 15, "flee_dc": 14,
+		"sprite": "res://assets/ninja/actors/GiantRacoon/RatMother.png", "frames": Vector2i(1, 1)},
 }
 
 

@@ -43,7 +43,6 @@ MENU_ITEM,Předmět
 MENU_FLEE,Útěk
 MENU_BACK,Zpět
 MENU_NO_ITEMS,Nemáš žádné předměty.
-STATS,Úr. %d   Život %d/%d   Energie %d/%d   Mana %d/%d
 LOG_START,Útočí na tebe: %s!
 LOG_USES,%s: %s
 LOG_HIT,%s dostane %d poškození.
@@ -1671,6 +1670,30 @@ HELP_CLEANSE,"Od úrovně %d zruší i otravu"
 CRAFT_TIER_EAT_PLUS,"+%d energie"
 CRAFT_TIER_EAT_MINUS,"ráno −%d energie"
 CRAFT_TIER_EAT_ZERO,"jen nasytí"
+POP_MISS,vedle
+POP_DODGE,uhne
+POP_CRIT,KRITICKÝ
+POP_RESIST,odolá
+POP_WEAK,slabina!
+POP_MANA,"+%d many"
+POP_ENERGY,"+%d energie"
+POP_WARD,štít
+POP_GUARD,"Obrana +%d"
+POP_BLESS,posila
+POP_CLEANSE,očištěn
+POP_SLOWED,uvízne
+POP_SLOW_RESIST,vyprostí se
+POP_SKIP,ztrácí tah
+POP_FLEE_FAIL,nepovedlo se
+BATTLE_HERO,"%s  úr. %d"
+BATTLE_HP,Ž
+BATTLE_EN,E
+BATTLE_MP,M
+BATTLE_COST,"Energie %d  Mana %d"
+BATTLE_COOLDOWN,"Nabíjí se, ještě %d"
+BATTLE_NEEDS,Chybí druhý živel
+BATTLE_ITEM_COST,Zabere tah
+BATTLE_TARGET,Vyber cíl
 TAB_HELP,Nápověda
 MENU_HELP,Nápověda
 HB_HINT_LIST,"Nahoru a dolů: téma   Vpravo: číst   Esc: zavřít"

@@ -10,7 +10,11 @@ var outcome := ""  ## "" = boj běží, "won", "lost" (0 života), "asleep" (0 e
 var xp_gain := 0
 var rng: RandomNumberGenerator
 
-signal damaged(target: Combatant, amount: int, crit: bool)  ## pro obrazovku boje (čísla, probliknutí, třesení)
+## Pro obrazovku boje (vyskakující čísla a štítky nad cílem): kind hit, crit, miss, dodge, resist, weak, down, heal,
+## mana, energy, ward, guard, bless, cleanse, slowed, slow_resist, skip.
+signal shown(target: Combatant, kind: String, amount: int)
+var last_user: Combatant  ## kdo naposledy jednal a čím (schopnost, předmět, "flee", "" = čekal), pro animaci
+var last_used := ""
 
 
 var spent := 0  ## energie, kterou hrdinové v boji utratili (čas kapitoly 2: 20 minut za energii)
@@ -64,6 +68,8 @@ func use(id: String, target: Combatant = null) -> PackedStringArray:
 	var out := PackedStringArray()
 	if outcome != "" or not id in u.abilities or not can_use(u, id):
 		return out
+	last_user = u
+	last_used = id
 	var ab: Dictionary = CombatData.ABILITIES[id]
 	u.energy -= CombatData.energy_cost(id)
 	if u.side == 0:
@@ -89,8 +95,10 @@ func use(id: String, target: Combatant = null) -> PackedStringArray:
 				var acc: int = u.mod(ab.get("acc", ab.stat)) + u.prof + ab.get("hit", 0) + bonus
 				if r == 1 or (r != 20 and r + acc < CombatData.HIT_BASE + t.mod("obr")):
 					out.append(tr("LOG_MISS") % tr(u.name_key))
+					shown.emit(t, "miss", 0)
 				elif r != 20 and roll(20) >= CombatData.dodge_need(u.mod("obr"), t.mod("obr")):
 					out.append(tr("LOG_DODGE") % tr(t.name_key))
+					shown.emit(t, "dodge", 0)
 				else:
 					var dice: Array = ab.upgrade[1] if ab.has("upgrade") and u.level >= ab.upgrade[0] else ab.dice
 					var dice_count: int = dice[0] * (2 if r == 20 else 1)
@@ -108,10 +116,12 @@ func use(id: String, target: Combatant = null) -> PackedStringArray:
 				if ab.has("slow") and not saved and t.alive():  # Zemětřesení: kdo se neubrání, ztratí tah
 					t.statuses["slow"] = ab.slow
 					out.append(tr("LOG_SLOWED") % tr(t.name_key))
+					shown.emit(t, "slowed", 0)
 			"heal":
 				var amount: int = roll(ab.dice[1], ab.dice[0]) + u.mod(ab.stat)
 				t.hp = mini(t.max_hp, t.hp + amount)
 				out.append(tr("LOG_HEAL") % [tr(t.name_key), amount])
+				shown.emit(t, "heal", amount)
 				if u.level >= ab.get("cleanse_from", 99):
 					t.statuses.clear()
 			"meditate":
@@ -122,25 +132,34 @@ func use(id: String, target: Combatant = null) -> PackedStringArray:
 					gain = ab.energy_gain
 					t.energy += gain  # i nad maximum do spánku, jako snídaně a jídlo
 				out.append(tr("LOG_MEDITATE") % [tr(t.name_key), ab.mana_gain, gain])
+				shown.emit(t, "mana", ab.mana_gain)
+				if gain > 0:
+					shown.emit(t, "energy", gain)
 			"ward":
 				t.ward = ab.turns
 				out.append(tr("LOG_WARD") % tr(t.name_key))
+				shown.emit(t, "ward", 0)
 			"guard":
 				t.guard = ab.turns
 				t.guard_def = ab.def
 				out.append(tr("LOG_GUARD") % [tr(t.name_key), ab.def])
+				shown.emit(t, "guard", ab.def)
 			"slow":
 				if roll(20) + t.mod(ab.save) >= 8 + u.mod(ab.stat) + u.prof:
 					out.append(tr("LOG_SLOW_RESIST") % tr(t.name_key))
+					shown.emit(t, "slow_resist", 0)
 				else:
 					t.statuses["slow"] = ab.turns
 					out.append(tr("LOG_SLOWED") % tr(t.name_key))
+					shown.emit(t, "slowed", 0)
 			"cleanse":
 				t.statuses.clear()
 				out.append(tr("LOG_CLEANSE") % tr(t.name_key))
+				shown.emit(t, "cleanse", 0)
 			"bless":
 				t.bless = ab.turns
 				out.append(tr("LOG_BLESS") % tr(t.name_key))
+				shown.emit(t, "bless", 0)
 	_end_turn(u, id, out)
 	return out
 
@@ -159,6 +178,8 @@ func flee() -> PackedStringArray:
 	var out := PackedStringArray()
 	if outcome != "":
 		return out
+	last_user = u
+	last_used = "flee"
 	if roll(20) + u.mod("obr") >= flee_dc(u):
 		outcome = "fled"
 		out.append(tr("LOG_FLEE_OK"))
@@ -172,6 +193,9 @@ func flee() -> PackedStringArray:
 func enemy_turn() -> PackedStringArray:
 	var u := current()
 	if u.statuses.get("slow", 0) > 0:  # zpomalený (Bahno, Zemětřesení) ztratí tah
+		last_user = u
+		last_used = ""
+		shown.emit(u, "skip", 0)
 		u.statuses.slow -= 1
 		if u.statuses.slow <= 0:
 			u.statuses.erase("slow")
@@ -182,6 +206,8 @@ func enemy_turn() -> PackedStringArray:
 		if can_use(u, id):
 			var targets := foes(u)
 			return use(id, targets[rng.randi() % targets.size()])
+	last_user = u
+	last_used = ""
 	var out := PackedStringArray([tr("LOG_WAIT") % tr(u.name_key)])
 	_end_turn(u, "", out)
 	return out
@@ -192,18 +218,21 @@ func _elem(ab: Dictionary, t: Combatant, dmg: int, out: PackedStringArray) -> in
 	var mult := CombatData.elem_mult(ab.get("elem", ""), t)
 	if mult < 1.0:
 		out.append(tr("LOG_RESIST") % tr(t.name_key))
+		shown.emit(t, "resist", 0)
 	elif mult > 1.0:
 		out.append(tr("LOG_WEAK") % tr(t.name_key))
+		shown.emit(t, "weak", 0)
 	return roundi(dmg * mult)
 
 
 func _damage(t: Combatant, dmg: int, out: PackedStringArray, crit: bool) -> void:
 	t.hits_taken += 1
 	t.hp = maxi(0, t.hp - dmg)
-	damaged.emit(t, dmg, crit)
+	shown.emit(t, "crit" if crit else "hit", dmg)
 	out.append(tr("LOG_CRIT" if crit else "LOG_HIT") % [tr(t.name_key), dmg])
 	if not t.alive():
 		out.append(tr("LOG_DOWN") % tr(t.name_key))
+		shown.emit(t, "down", 0)
 
 
 func _end_turn(u: Combatant, used: String, out: PackedStringArray) -> void:
@@ -243,6 +272,12 @@ func use_item(id: String, inventory: Node) -> PackedStringArray:
 	if outcome != "" or not ItemData.usable(id) or not inventory.remove(id):
 		return out
 	out.append(tr("LOG_USES") % [tr(u.name_key), tr(ItemData.ITEMS[id].name)])
+	last_user = u
+	last_used = id
+	var before := [u.hp, u.energy, u.mana]
 	out.append_array(ItemData.apply(id, u, rng))
+	for i in 3:
+		if [u.hp, u.energy, u.mana][i] > before[i]:
+			shown.emit(u, ["heal", "energy", "mana"][i], [u.hp, u.energy, u.mana][i] - before[i])
 	_end_turn(u, "", out)
 	return out
