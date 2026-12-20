@@ -4,6 +4,16 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Jednotné popisky předmětů a schopností (20. 12. 2026)**
+- Uživatel: text bývá zbytečně velký a nevejde se, popisky nemají stejnou formu a u předmětů chybí, k čemu jsou. Při výrobě prstenu hráč viděl šanci, ale nevěděl, k čemu prsten je ani co šance znamená. Claude navrhl formu na snímcích a uživatel ji schválil i se třemi návrhy níže.
+- Forma: řádek k čemu to je, pak body s čísly z dat (účinky, kvalita, výdrž, porovnání s nasazeným). Nahrazuje pořadí z 6. 12. (Účinek nahoře, krátký popis dole). Proč: hráč se nejdřív potřebuje dozvědět, k čemu věc je, čísla pak čte po bodech.
+- Atmosférické věty u předmětů zmizely, nahradil je řádek k čemu věc je. U úkolových věcí zůstaly, protože nesou příběh. Jídla a prsteny vlastností mají společný řádek, čísla se liší jen v bodech.
+- Suroviny ukazují „Na výrobu“ z receptů a schopnosti trvání štítu, kůže, meditace a zpomalení z dat. Proč: čísla ani recepty nejsou v textech dvakrát.
+- Recept ukazuje prahy kvality podle přesnosti a co která kvalita dá. Každý bonus má vysvětlení. Nad úrovní se prahy posunou (místo řádku „nejlepší X, Zmetek do Y“).
+- Opotřebení kusu se jmenuje výdrž (dřív odolnost). Proč: u Prstenu Odolnosti se pletla vlastnost s opotřebením.
+- Písmo: popisy 7, dialog, volby, zprávy HUD a nápověda miniher 8 místo 10. Názvy a seznamy zůstávají 8.
+- Nástroj tools/ui_shot.gd ukládá snímky obrazovek s textem pro kontrolu.
+
 **Revize vzhledu map a ikon (20. 12. 2026)**
 - Uživatel: lokace nemají vypadat jako vygenerované počítačem a ikony mají být jednotné. Claude zvolil obecné řešení v generátoru místo ručního kreslení každé mapy: okrajové dlaždice mezi podlahami (prolnutí venku, skála v dolech, stín u zdí uvnitř), vlastní cesta, podlaha a skála v dolech, víc variant trávy a dvora, barevné květiny, čtyři podoby stromů a posun lichých řad lesa. Proč: platí pro všechny mapy najednou a nové mapy to dostanou zadarmo. Rozmístění budov a cest zůstalo (testy, robot a polohy postav na něm stojí), přibyla jen výzdoba (květiny, tráva, pár keřů a kamenů mimo cesty).
 - Oprava: varianty dlaždic jednoho jména teď mají pořadí podle atlasu. Dřív mohly díly jednoho stromu vzít různé varianty a hlavní dlaždice nebyla vždy ta první přidaná.

@@ -16,17 +16,17 @@ const ITEMS := {
 	"boar_hide": {"name": "IT_BOAR_HIDE", "desc": "IT_BOAR_HIDE_DESC", "kind": "material", "buy": 10, "sell": 3, "icon": "res://assets/own/items/boar_hide.png"},
 	"rat_meat": {"name": "IT_RAT_MEAT", "desc": "IT_RAT_MEAT_DESC", "kind": "material", "icon": "res://assets/own/rat_meat.png"},
 	# Druhé jídlo dne (docs: Jídlo a hlad): nasytí a dá energii do spánku (i nad maximum), dušené maso navíc +1 vlastnost. Steak podle kvality: Zmetek −3, Špatná −1 (Těžký žaludek), Slabá 0, Normální +3.
-	"rat_steak_1": {"name": "IT_RAT_STEAK_1", "desc": "IT_RAT_STEAK_1_DESC", "kind": "food", "energy": -3, "icon": "res://assets/own/items/rat_steak_1.png"},
-	"rat_steak_2": {"name": "IT_RAT_STEAK_2", "desc": "IT_RAT_STEAK_2_DESC", "kind": "food", "energy": -1, "icon": "res://assets/own/items/rat_steak_2.png"},
-	"rat_steak_3": {"name": "IT_RAT_STEAK_3", "desc": "IT_RAT_STEAK_3_DESC", "kind": "food", "energy": 0, "icon": "res://assets/own/items/rat_steak_3.png"},
-	"rat_steak_4": {"name": "IT_RAT_STEAK_4", "desc": "IT_RAT_STEAK_4_DESC", "kind": "food", "energy": 3, "icon": "res://assets/own/items/rat_steak_4.png"},
-	"mushroom_steak": {"name": "IT_MUSHROOM_STEAK", "desc": "IT_MUSHROOM_STEAK_DESC", "kind": "food", "energy": 3, "icon": "res://assets/own/items/mushroom_steak.png"},  # steak + hřib, Těžký žaludek nikdy (další plány 3)
-	"bread_cheese": {"name": "IT_BREAD_CHEESE", "desc": "IT_BREAD_CHEESE_DESC", "kind": "food", "energy": 3, "buy": 3, "icon": "res://assets/own/items/bread_cheese.png"},
-	"stew": {"name": "IT_STEW", "desc": "IT_STEW_DESC", "kind": "food", "energy": 2, "temp": "sil", "buy": 8, "icon": "res://assets/own/items/stew.png"},
+	"rat_steak_1": {"name": "IT_RAT_STEAK_1", "desc": "IT_FOOD_DESC", "kind": "food", "energy": -3, "icon": "res://assets/own/items/rat_steak_1.png"},
+	"rat_steak_2": {"name": "IT_RAT_STEAK_2", "desc": "IT_FOOD_DESC", "kind": "food", "energy": -1, "icon": "res://assets/own/items/rat_steak_2.png"},
+	"rat_steak_3": {"name": "IT_RAT_STEAK_3", "desc": "IT_FOOD_DESC", "kind": "food", "energy": 0, "icon": "res://assets/own/items/rat_steak_3.png"},
+	"rat_steak_4": {"name": "IT_RAT_STEAK_4", "desc": "IT_FOOD_DESC", "kind": "food", "energy": 3, "icon": "res://assets/own/items/rat_steak_4.png"},
+	"mushroom_steak": {"name": "IT_MUSHROOM_STEAK", "desc": "IT_FOOD_DESC", "kind": "food", "energy": 3, "icon": "res://assets/own/items/mushroom_steak.png"},  # steak + hřib, Těžký žaludek nikdy (další plány 3)
+	"bread_cheese": {"name": "IT_BREAD_CHEESE", "desc": "IT_FOOD_DESC", "kind": "food", "energy": 3, "buy": 3, "icon": "res://assets/own/items/bread_cheese.png"},
+	"stew": {"name": "IT_STEW", "desc": "IT_FOOD_DESC", "kind": "food", "energy": 2, "temp": "sil", "buy": 8, "icon": "res://assets/own/items/stew.png"},
 	# Houby z dolů (docs: další plány 4): hřib na vaření, svítivka zvětší světlo v tmavé oblasti (light = px navíc, do odchodu z oblasti).
 	"cave_bolete": {"name": "IT_CAVE_BOLETE", "desc": "IT_CAVE_BOLETE_DESC", "kind": "material", "sell": 1, "icon": "res://assets/own/items/cave_bolete.png"},
 	"glowcap": {"name": "IT_GLOWCAP", "desc": "IT_GLOWCAP_DESC", "kind": "material", "sell": 2, "light": 30, "icon": "res://assets/own/items/glowcap.png"},
-	"mushroom_soup": {"name": "IT_MUSHROOM_SOUP", "desc": "IT_MUSHROOM_SOUP_DESC", "kind": "food", "energy": 2, "heal": 4, "icon": "res://assets/own/items/mushroom_soup.png"},
+	"mushroom_soup": {"name": "IT_MUSHROOM_SOUP", "desc": "IT_FOOD_DESC", "kind": "food", "energy": 2, "heal": 4, "icon": "res://assets/own/items/mushroom_soup.png"},
 	"mushroom_brew": {"name": "IT_MUSHROOM_BREW", "desc": "IT_MUSHROOM_BREW_DESC", "kind": "consumable", "hp": [1, 4, 1], "icon": "res://assets/own/items/mushroom_brew.png"},
 	"glow_tonic": {"name": "IT_GLOW_TONIC", "desc": "IT_GLOW_TONIC_DESC", "kind": "consumable", "mana": 4, "icon": "res://assets/own/items/glow_tonic.png"},
 	# Úkolové předměty: nejdou prodat ani použít.

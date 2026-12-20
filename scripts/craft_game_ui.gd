@@ -37,7 +37,7 @@ func _ready() -> void:
 	hint.position = Vector2(8, 4)
 	hint.size = Vector2(304, 30)
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hint.add_theme_font_size_override("font_size", 10)
+	hint.add_theme_font_size_override("font_size", 8)
 	add_child(hint)
 	hide()
 	set_process(false)

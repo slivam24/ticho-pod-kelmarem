@@ -7,8 +7,10 @@ Stav: zkráceno 7. 12. 2026 na platný stav hry. Čísla jsou první odhad k lad
 - **HUD:** život, energie a mana s čísly, zlaťáky, den a část dne, ruda vytěženo / norma, stavy (Hladový). Při energii pod 3 pruh bliká. V dialogu a v menu se schová.
 - **Hráč nic nepočítá z hlavy** (uživatel): hra ukazuje konkrétní čísla pro aktuální postavu.
   - Vlastnosti (Postava, Staty, nová úroveň): co ovlivňují a o kolik, při výběru bodu změna čísel („Moudrost 3 → 4: mana 7 → 8“).
-  - Vybavení: řádek „Zlepšuje“ s dopadem („Obrana 0 → 2“), odolnost a co ji ubírá, porovnání s nasazeným.
-  - Schopnosti: velký popis s cenou, šancí zásahu na jednotlivé nepřátele, poškozením a průměrem, „Roste s“. V boji krátký popis na řádek.
+  - Vybavení a předměty: jednotná forma (uživatel 20. 12. 2026). První řádek říká, k čemu věc je (bez čísel, texts.csv). Pod ním body z dat: účinky, u surovin „Na výrobu“ z receptů, u úkolových věcí, že nejdou prodat, u kusu kvalita a výdrž s tím, co ji ubírá. Na konci „Po nasazení“ s dopadem („Obrana 0 » 2“). Jídla mají společný první řádek, prsteny vlastností taky.
+  - Recept ve výrobě: stejná forma pro výrobek, pak suroviny a dávka. Kusy a krysí steak ukazují „Kvalita podle přesnosti v minihře“ s prahy (od 80 % Normální, od 55 % Slabá, od 30 % Špatná, méně Zmetek) a co kvalita dá (výdrž, u steaku energie). U zpracování platí „od 80 % celá dávka, méně jen část“. Každá šance bonusu má vysvětlení („Mistrovské dílo 10 %: kvalita Dobrá, jen při přesnosti od 95 %“). Nad úrovní se prahy posunou a text řekne o kolik.
+  - Schopnosti: název a zdroj, věta co dělá, pak body: cena (jen co opravdu stojí, pauza v tazích), šance zásahu nebo ubránění na jednotlivé nepřátele, poškození a průměr, trvání štítu a kůže, „Roste s“. V boji krátký popis na řádek.
+  - Písmo: popisy v batohu, obchodě, dílně a na Postavě velikostí 7, názvy, seznamy a nadpisy 8. Dialog, volby, zprávy HUD a nápověda miniher 8 (dřív 10).
   - Valek v Š1 vysvětlí vlastnosti jednou větou na každou.
 
 ## Inventář a sloty
@@ -27,9 +29,9 @@ Stav: zkráceno 7. 12. 2026 na platný stav hry. Čísla jsou první odhad k lad
 
 ## Vybavení kapitoly 1
 
-Odolnost platí pro kvalitu Normální.
+Výdrž platí pro kvalitu Normální.
 
-| Slot | Kus | Efekt | Jak získat | Odolnost |
+| Slot | Kus | Efekt | Jak získat | Výdrž |
 |---|---|---|---|---|
 | Hlava | Látková čapka | Obrana +1 | šití z hadrů, Výroba 1 | 20 |
 | Hlava | Kožená přilba | Obrana +2 | 3 kůže, Výroba 3 | 30 |
@@ -56,7 +58,7 @@ Odolnost platí pro kvalitu Normální.
 
 Deset stupňů, aby bylo kam růst v dalších kapitolách (uživatel). V kapitole 1 se vyrobí nejvýš Normální, Dobrá jen z bonusu Mistrovské dílo.
 
-| Stupeň | Odolnost | | Stupeň | Odolnost a efekt |
+| Stupeň | Výdrž | | Stupeň | Výdrž a efekt |
 |---|---|---|---|---|
 | Zmetek | 40 % | | Výborná | 150 %, efekt +1 |
 | Špatná | 60 % | | Mistrovská | 180 %, +1 |
@@ -64,13 +66,13 @@ Deset stupňů, aby bylo kam růst v dalších kapitolách (uživatel). V kapito
 | Normální | 100 % | | Legendární | 250 %, +2 |
 | Dobrá | 125 % | | Mýtická | 300 %, +3 |
 
-- Špatná kvalita snižuje jen odolnost, efekt zůstává (uživatel: špatná výroba = nízká odolnost). Proč: špatný kus má pořád k něčemu být.
+- Špatná kvalita snižuje jen výdrž, efekt zůstává (uživatel: špatná výroba = nízká výdrž). Proč: špatný kus má pořád k něčemu být.
 - Kupovaný kus je Normální. Přesnost minihry: do 29 % Zmetek, do 54 % Špatná, do 79 % Slabá, od 80 % Normální.
 
-## Odolnost a oprava
+## Výdrž a oprava
 
-- **Opotřebení:** každý přijatý zásah ubere 1 jednomu náhodnému kusu oděvu, který ještě drží (dřív všem čtyřem; odolnost všech kusů je od 11. 12. 2026 dvojnásobná, uživatel), rukavice −1 za ložisko, prsteny −1 za noc. Krumpáče jsou nezničitelné (uživatel 10. 12. 2026), neopotřebí se ani neopravují. Rozbitý kus nemizí, jde opravit.
-- **Vlastní oprava** u pracovního stolu: jedno kolo minihry materiálu, 1 materiál a 1 energie, odolnost podle přesnosti vůči hranici plné opravy: úroveň řemesla kusu (kapitola 2 Šití, Kování; kapitola 1 Výroba) 1 potřebuje 94 %, každá další o 6 bodů méně, úroveň 10 jen 40 % (uživatel 11. 12. 2026), maximum −10 % (po V3 −5 %). Proč: kus nemá žít věčně a hráč má důvod vyrábět nové.
+- **Opotřebení:** každý přijatý zásah ubere 1 jednomu náhodnému kusu oděvu, který ještě drží (dřív všem čtyřem; výdrž všech kusů je od 11. 12. 2026 dvojnásobná, uživatel), rukavice −1 za ložisko, prsteny −1 za noc. Krumpáče jsou nezničitelné (uživatel 10. 12. 2026), neopotřebí se ani neopravují. Rozbitý kus nemizí, jde opravit.
+- **Vlastní oprava** u pracovního stolu: jedno kolo minihry materiálu, 1 materiál a 1 energie, výdrž podle přesnosti vůči hranici plné opravy: úroveň řemesla kusu (kapitola 2 Šití, Kování; kapitola 1 Výroba) 1 potřebuje 94 %, každá další o 6 bodů méně, úroveň 10 jen 40 % (uživatel 11. 12. 2026), maximum −10 % (po V3 −5 %). Proč: kus nemá žít věčně a hráč má důvod vyrábět nové.
 - **Oprava u Lubora:** úplná, 1 zl za bod (po V5 za 2 body), maximum také −10 %. Proč: zlaťáky nahrazují energii pro toho, kdo nechce minihru.
 
 ## Rozebírání
@@ -86,8 +88,8 @@ Zadal uživatel 7. 12. 2026, pravidla Claude. Hlavní zásada (uživatel): rozeb
 
 Zadal uživatel 7. 12. 2026, rozvržení Claude. Po výrobě, opravě (u stolu i u Lubora) a rozebrání se místo seznamu ukáže okno a čeká na Enter. Dávka = jedno okno.
 
-- **Výroba:** co a kolik, kvalita a přesnost (u zpracování kolik z dávky se povedlo), účinky kusu a odolnost, spotřebované suroviny a energie, bonusy, zkušenosti Výroby a nová úroveň.
-- **Oprava:** kus a kvalita, odolnost před a po, nové maximum, co to stálo (materiál, energie, přesnost, nebo zlaťáky).
+- **Výroba:** co a kolik, kvalita a přesnost (u zpracování kolik z dávky se povedlo), účinky kusu a výdrž, spotřebované suroviny a energie, bonusy, zkušenosti Výroby a nová úroveň.
+- **Oprava:** kus a kvalita, výdrž před a po, nové maximum, co to stálo (materiál, energie, přesnost, nebo zlaťáky).
 - **Rozebrání:** kusy s kvalitou a stavem, vloženo, získáno, ztraceno, energie.
 - **Nastavení:** plné okno (výchozí), nebo zkrácené, jen řádek v panelu vpravo bez čekání (uživatel). Proč: dlouhá série dávek by jinak otravovala.
 

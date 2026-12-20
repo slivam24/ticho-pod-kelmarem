@@ -31,7 +31,7 @@ func _initialize() -> void:
 	var gear = root.get_node("Gear")
 	gear.add_piece("leather_vest", 4)
 	var vest: Dictionary = gear.bag()[0]
-	check(help.item_text(vest.id, vest).begins_with("Účinek: Obrana +2") and help.item_text(vest.id, vest).contains("zásahu v boji"), "vesta: " + help.item_text(vest.id, vest))
+	check(help.item_text(vest.id, vest).begins_with("Zbroj na tělo") and help.item_text(vest.id, vest).contains("\n• Obrana +2\n• Kvalita Normální\n• Výdrž") and help.item_text(vest.id, vest).contains("zásahu v boji"), "vesta: " + help.item_text(vest.id, vest))
 	var before: int = hero.mod("odl")
 	gear.add_piece("ring_odl", 4)
 	gear.equip(gear.bag().filter(func(p): return p.id == "ring_odl")[0].uid)
@@ -49,6 +49,12 @@ func _initialize() -> void:
 	await process_frame
 	await process_frame
 	check(main.hud.gold.text == "%d zl" % root.get_node("Inventory").gold and main.hud.day_label.text.begins_with("Den 1"), "HUD: zlaťáky a den")
+	# Jednotná forma popisků (20. 12. 2026): k čemu to je, body z dat, výroba vysvětluje kvalitu a šance
+	check(help.used_for("copper_wire").has("Prsteny") and help.item_text("ore").contains("• Na výrobu: Měděná cihla"), "surovina řekne, co se z ní vyrobí: " + help.item_text("ore"))
+	check(help.ability_text("cure").contains("• Stojí: 1 energie, 2 many, pauza 1 tah") and help.avg_text([2, 8], 2) == "11" and help.avg_text([1, 4], 0) == "2,5", "schopnost: cena v bodech, průměr bez ,0: " + help.ability_text("cure"))
+	var how: String = main.workshop_ui._how_text("ring_odl")
+	check(how.contains("• od 80 %: Normální, výdrž 60") and how.contains("• méně: Zmetek, výdrž 24") and how.contains("Mistrovské dílo 10 %: kvalita Dobrá, jen při přesnosti od 95\u00a0%"), "recept prstenu: prahy kvality a šance: " + how)
+	check(main.workshop_ui._how_text("steak").contains("• od 80 %: Normální, +3 energie") and main.workshop_ui._how_text("smelt").contains("Přesnost od 80 %: celá dávka"), "steak a zpracování: co dělá přesnost")
 	root.get_node("Orders").accept("o1")
 	root.get_node("Quests").state["q_pickaxe"] = {"status": "active", "progress": 0, "since": 1, "alt": false}
 	root.get_node("Quests").changed.emit()

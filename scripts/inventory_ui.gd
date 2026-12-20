@@ -158,12 +158,3 @@ func _show_gear(p: Dictionary) -> void:
 	if Craft.can_salvage(p.id):  # kde se dá rozebrat (docs: Rozebírání)
 		where = "\n" + tr("INV_SALVAGE") % ", ".join(Craft.salvage_stations(p.id).map(func(st): return tr("STATION_" + st.to_upper())))
 	detail.text = Help.item_text(p.id, p) + where + "\n" + tr("INV_ENTER_EQUIP")
-
-
-func _gear_button(text: String, p: Dictionary, callback: Callable) -> void:
-	var b := Button.new()
-	b.text = text
-	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	b.icon = ItemData.icon(p.id)
-	b.add_theme_font_size_override("font_size", 10)
-	b.add_theme_color_override("font_color", QUALITY_COLORS[clampi(p.q - 1, 0, 9)])

@@ -333,8 +333,7 @@ func _recipes() -> void:
 			for item in real:  # suroviny na celou dávku
 				ins.append("%d× %s (%d)" % [real[item] * n, tr("ANY_STEAK") if item.begins_with("rat_steak") and r["in"].has("rat_steak") else tr(ItemData.ITEMS[item].name), Craft.have("rat_steak" if item.begins_with("rat_steak") and r["in"].has("rat_steak") else item)])
 			var nm: String = tr(ItemData.ITEMS[r.piece].name) if r.has("piece") else tr(id.to_upper() + "_NAME")
-			var info: String = tr("CRAFT_NEEDS") % ", ".join(ins) + "
-" + (tr(Craft.missing(id)) if Craft.missing(id) != "" else _batch_text(id, n)) + gap_text(id)
+			var info: String = _purpose(id) + tr("CRAFT_NEEDS") % ", ".join(ins) + "\n" + (tr(Craft.missing(id)) if Craft.missing(id) != "" else _batch_text(id, n)) + _how_text(id)
 			var b := _add(nm + (" ×%d" % n if n > 1 else ""), craft.bind(id), info, _output(id), Craft.missing(id) != "")
 			b.set_meta("recipe", id)
 			for rein in Craft.reins(id):  # druhý slot materiálu: varianta s výztuží (kapitola 2)
@@ -346,9 +345,7 @@ func _recipes() -> void:
 					else:
 						fx.append(tr("GEAR_" + key.to_upper()) % Gear.REIN[rein][key])
 				var why := Craft.missing(id, 1, rein)
-				var rinfo: String = tr("CRAFT_NEEDS") % (", ".join(ins) + ", 1× %s (%d)" % [tr(ItemData.ITEMS[rein].name), Craft.have(rein)]) + "
-" + tr("CRAFT_REIN_FX") % ", ".join(fx) + "
-" + (tr(why) if why != "" else _batch_text(id, n)) + gap_text(id)
+				var rinfo: String = _purpose(id) + tr("CRAFT_NEEDS") % (", ".join(ins) + ", 1× %s (%d)" % [tr(ItemData.ITEMS[rein].name), Craft.have(rein)]) + "\n" + tr("CRAFT_REIN_FX") % ", ".join(fx) + "\n" + (tr(why) if why != "" else _batch_text(id, n)) + _how_text(id)
 				var rb := _add(tr("CRAFT_REIN") % [nm, tr(ItemData.ITEMS[rein].name)] + (" ×%d" % n if n > 1 else ""), craft.bind(id, rein), rinfo, _output(id), why != "")
 				rb.set_meta("recipe", id)
 
@@ -359,31 +356,54 @@ func _lesson() -> void:
 		_add(tr("WORKSHOP_LESSON") % [LESSON_PRICE, lesson_xp()], lesson, tr(lesson_missing()) if lesson_missing() != "" else tr("WORKSHOP_LESSON_DESC") % lesson_cap(), "")
 
 
-## Řádek obtížnosti u receptu nad úrovní (kapitola 2, docs: inventar-a-vyroba): nejlepší dosažitelná kvalita a hranice Zmetku.
-func gap_text(id: String) -> String:
-	var g := Craft.gap(id)
-	if g == 0:
+## K čemu výrobek je a co umí (stejná forma jako v inventáři, kus v kvalitě Normální). Nábytek má vlastní text v názvu.
+func _purpose(id: String) -> String:
+	var r: Dictionary = Craft.RECIPES[id]
+	if r.has("furniture"):
 		return ""
-	var best := Gear.NORMAL if 80.0 + Craft.gap_step() * g <= 100.0 else 3
-	var line := "
-" + tr("CRAFT_GAP") % [g, tr(Gear.QUALITY[best - 1].name), roundi(29 + Craft.gap_step() * g)]
-	return line + (" " + tr("CRAFT_GAP_RUIN") if g >= Craft.gap_ruin() else "")
+	var out: String = "rat_steak_4" if r.has("food") and not r.has("food_out") else _output(id)
+	var lines := PackedStringArray([tr(ItemData.ITEMS[out].desc)])
+	for f in Help.effects(out):
+		lines.append(Help.BULLET + f)
+	return "\n".join(lines) + "\n"
 
 
-## Náhled dávky a šance bonusů: "Dávka 2 z 3 (←/→): 2× Kůže, 1 energie".
+## Jak přesnost minihry ovlivní výsledek, šance bonusů a obtížnost nad úrovní (uživatel 20. 12. 2026: hráč musí vědět, co šance znamená).
+func _how_text(id: String) -> String:
+	var r: Dictionary = Craft.RECIPES[id]
+	var g := Craft.gap(id)
+	var shift := Craft.gap_step() * g  # recept nad úrovní posune prahy kvality
+	var lines := PackedStringArray()
+	if r.has("piece") or (r.has("food") and not r.has("food_out")):
+		lines.append(tr("CRAFT_TIERS"))
+		var base: int = ItemData.ITEMS[r.piece].get("dur", -1) if r.has("piece") else 0
+		for t in [[80, 4], [55, 3], [30, 2], [0, 1]]:
+			var from: float = t[0] + shift
+			if from > 100.0:
+				continue
+			var what: String = tr(Gear.QUALITY[t[1] - 1].name)
+			if r.has("food"):
+				var e: int = ItemData.ITEMS["rat_steak_%d" % t[1]].energy
+				what += ", " + (tr("CRAFT_TIER_EAT_PLUS") % e if e > 0 else (tr("CRAFT_TIER_EAT_MINUS") % -e if e < 0 else tr("CRAFT_TIER_EAT_ZERO")))
+			elif base > 0:
+				what += ", " + tr("CRAFT_TIER_DUR") % maxi(1, roundi(base * Gear.QUALITY[t[1] - 1].dur / 100.0))
+			lines.append(Help.BULLET + (tr("CRAFT_TIER_FROM") % roundi(from) if t[0] > 0 else tr("CRAFT_TIER_LESS")) + ": " + what)
+	elif Craft.is_process(id):
+		lines.append(tr("CRAFT_PROCESS_ACC") % roundi(Craft.FULL_BATCH * 100))
+	for b in Craft.bonuses(id):
+		if b[1] > 0.0:
+			lines.append(Help.BULLET + (tr(b[0] + "_FX") % [roundi(b[1] * 100), roundi(Craft.master_acc() * 100)] if b[0] == "CRAFT_BONUS_MASTER" else tr(b[0] + "_FX") % roundi(b[1] * 100)))
+	if g > 0:
+		lines.append(tr("CRAFT_GAP") % [g, roundi(shift)] + (" " + tr("CRAFT_GAP_RUIN") if g >= Craft.gap_ruin() else ""))
+	return "\n" + "\n".join(lines)
+
+
+## Náhled dávky: "Dávka 2 z 3 (šipky): 2× Kůže, 1 energie".
 func _batch_text(id: String, n: int) -> String:
 	var r: Dictionary = Craft.RECIPES[id]
 	var out: String = _output(id)
 	var made: int = n * (r.out[out] if r.has("out") else 1)
-	var lines := PackedStringArray([tr("CRAFT_BATCH") % [n, Craft.batch_max(id), made, tr(ItemData.ITEMS[out].name)]])
-	var parts := PackedStringArray()
-	for b in Craft.bonuses(id):
-		if b[1] > 0.0:
-			parts.append("%s %d %%" % [tr(b[0]), roundi(b[1] * 100)])
-	if not parts.is_empty():
-		lines.append(", ".join(parts))
-	return "
-".join(lines)
+	return tr("CRAFT_BATCH") % [n, Craft.batch_max(id), made, tr(ItemData.ITEMS[out].name)]
 
 
 ## Předmět, který recept vyrobí (kus vybavení nebo první výstup).

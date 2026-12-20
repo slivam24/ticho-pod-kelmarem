@@ -50,7 +50,7 @@ func advance() -> void:
 			b.text = tr(choice_keys[i])
 			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # dlouhá volba se zalomí, místo aby se rozšířila pod portrét
-			b.add_theme_font_size_override("font_size", 10)
+			b.add_theme_font_size_override("font_size", 8)
 			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			b.pressed.connect(choose.bind(i))
 			choice_box.add_child(b)

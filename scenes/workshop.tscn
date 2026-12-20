@@ -59,7 +59,7 @@ offset_right = 312.0
 offset_bottom = 162.0
 theme_override_colors/font_color = Color(0.85, 0.85, 0.85, 1)
 theme_override_constants/line_spacing = -3
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/font_size = 7
 autowrap_mode = 3
 
 [node name="Hint" type="Label" parent="."]

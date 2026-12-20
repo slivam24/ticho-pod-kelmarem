@@ -84,11 +84,11 @@ HELP_SRC_STONE_SKIN,zemní elementál
 HELP_SRC_TIDAL_WAVE,vodní elementál a Moudrost
 HELP_SRC_QUAKE,zemní elementál a Moudrost
 HELP_SRC_MUD,voda a země spolu
-HELP_AB_WATER_WARD,"Vodní štít na 3 tahy: odolnost 50 % proti všem živlům. Proti kouzlům, ne proti zubům."
-HELP_AB_STONE_SKIN,"Kamenná kůže na 3 tahy: Obrana +3. Proti ranám a kousnutí."
-HELP_AB_TIDAL_WAVE,"Příval zasáhne všechny nepřátele vodou. Kdo se ubrání (d20 + Obratnost), dostane polovinu."
-HELP_AB_QUAKE,"Zemětřesení zasáhne všechny nepřátele. Kdo se neubrání (d20 + Obratnost), ztratí i další tah."
-HELP_AB_MUD,"Bahno: nepřátelé, kteří se neubrání (d20 + Obratnost), ztratí další tah. V boji musí být nasazená schopnost vody i země."
+HELP_AB_WATER_WARD,"Vodní štít: chrání před kouzly a živly, ne před zuby."
+HELP_AB_STONE_SKIN,"Kamenná kůže: chrání před ranami a kousnutím."
+HELP_AB_TIDAL_WAVE,"Příval vody zasáhne všechny nepřátele. Kdo se ubrání, dostane polovinu."
+HELP_AB_QUAKE,"Zemětřesení zasáhne všechny nepřátele a kdo se neubrání, ztratí tah."
+HELP_AB_MUD,"Bahno: kdo se neubrání, ztratí tah. V boji musíš mít schopnost vody i země."
 LOG_WARD,"%s se zahalí vodním štítem."
 LOG_GUARD,"%s ztvrdne jako kámen (Obrana +%d)."
 LOG_SLOWED,"%s uvízne a ztratí další tah."
@@ -100,13 +100,13 @@ HELP_SRC_WATER_JET_3,vodní elementál a Moudrost
 HELP_SRC_STONE_SHOT_1,zemní elementál a Moudrost
 HELP_SRC_STONE_SHOT_2,zemní elementál a Moudrost
 HELP_SRC_STONE_SHOT_3,zemní elementál a Moudrost
-HELP_AB_WATER_JET_1,"Proud vody do jednoho nepřítele. Posílí se u Valka body ze stromu."
+HELP_AB_WATER_JET_1,"Proud vody do jednoho nepřítele. U Valka ho posílíš body ze stromu."
 HELP_AB_WATER_JET_2,"Silnější proud vody do jednoho nepřítele."
 HELP_AB_WATER_JET_3,"Plný proud vody do jednoho nepřítele."
-HELP_AB_STONE_SHOT_1,"Kamenná střela do jednoho nepřítele. Posílí se u Valka body ze stromu."
+HELP_AB_STONE_SHOT_1,"Kamenná střela do jednoho nepřítele. U Valka ji posílíš body ze stromu."
 HELP_AB_STONE_SHOT_2,"Těžší kamenná střela do jednoho nepřítele."
 HELP_AB_STONE_SHOT_3,"Balvan do jednoho nepřítele."
-HELP_RESIST,"Dokud je nasazená: odolnost proti živlu %s %d %%."
+HELP_RESIST,"Dokud ji máš do boje: odolnost proti živlu %s %d %%"
 EN_STONE_SHADOW,Kamenný stín
 LOG_RESIST,"%s odolává."
 LOG_WEAK,"%s je proti tomu slabý."
@@ -193,9 +193,9 @@ CHAR_HINT,"Enter: sundat / vybrat   Esc: zavřít"
 ABIL_HINT,"Enter: vzít do boje / odebrat (nejvýš 4)   Esc: zavřít"
 CHAR_LEARNED,Nová schopnost: %s
 IT_ORE,Ruda
-IT_ORE_DESC,"Ruda z dolů. Odevzdává se jako denní norma, přebytek jde prodat."
+IT_ORE_DESC,"Surovina z dolů. Odevzdáváš ji jako denní normu, přebytek prodáš."
 IT_POTION_HEALING,Léčivý lektvar
-IT_POTION_HEALING_DESC,Červený lektvar. Použij Enterem nebo klávesou 1.
+IT_POTION_HEALING_DESC,"Lektvar na zranění, v boji i mimo něj (klávesa 1)."
 INV_TITLE,Inventář
 INV_EMPTY,Inventář je prázdný.
 INV_HINT,"Enter: použít / nasadit   Esc: zavřít"
@@ -203,12 +203,11 @@ INV_HEADER,"Batoh     Zlaťáky: %d     Místa: %d/%d"
 INV_CANT_USE,Teď se nedá použít.
 INV_EQUIPPED,Nasazeno. Sundat jde na záložce Postava (E).
 INV_COUNT,Počet: %d
-ITEM_EFFECT,Účinek:
 ITEM_NO_EFFECT,žádný
 ITEM_HP,Životy +%dd%d + %d
 ITEM_ENERGY,Energie +%d
 ITEM_MANA,Mana +%d
-ITEM_JUST_FOOD,jen nasytí
+ITEM_JUST_FOOD,"jen nasytí, energii nepřidá"
 INV_ENTER_USE,Enter: použít.
 INV_ENTER_EQUIP,Enter: nasadit.
 QUEST_REWARD,Odměna: %s
@@ -287,9 +286,9 @@ REP_EV_POISON,Někdo ti otrávil jídlo! Ztrácíš 3 životy.
 REP_EV_SPOILED,Jídlo bylo pokažené: %s −1 do rána.
 REP_EV_FRIEND,Kamarád ti přilepšil: %s +1 do rána.
 IT_POTION_ENERGY,Lektvar energie
-IT_POTION_ENERGY_DESC,Hořký nápoj z kořínků. Použij Enterem nebo klávesou 2.
+IT_POTION_ENERGY_DESC,"Lektvar, když ti dochází energie, v boji i mimo něj (klávesa 2)."
 IT_POTION_MANA,Lektvar many
-IT_POTION_MANA_DESC,Modrá voda s chutí kovu. Použij Enterem nebo klávesou 3.
+IT_POTION_MANA_DESC,"Lektvar pro kouzla, v boji i mimo něj (klávesa 3)."
 LOG_ENERGY,%s získá %d energie.
 LOG_MANA,%s získá %d many.
 DAY_MEDITATED,Meditace: mana +%d  energie +%d
@@ -355,7 +354,7 @@ Q4_TURN_IN,"Dobrá práce. Tady máš za námahu. Kdybys měl rudu navíc, vykou
 Q4_CAUGHT,"Stráž si všimla, jak si něco předáváte. Bude si tě pamatovat."
 Q4_DONE,(Pištík se tváří nenápadně.)
 IT_OLD_PICKAXE,Starý krumpáč
-IT_OLD_PICKAXE_DESC,"Dorganův krumpáč s omotanou násadou. Patří jemu."
+IT_OLD_PICKAXE_DESC,"Dorganův krumpáč s omotanou násadou. Patří jemu, vrať mu ho."
 IT_HERB,Léčivá bylinka
 IT_HERB_DESC,"Bylinka s modrými lístky. Hanuš ji potřebuje proti horečce."
 IT_PACKAGE,Balík
@@ -424,11 +423,11 @@ END_NEXT,Dál
 END_CONTINUE,Hrát dál
 END_QUIT,Ukončit hru
 IT_RAT_TAIL,Krysí ocas
-IT_RAT_TAIL_DESC,"Důkaz, že v dolech ubyla jedna krysa. Stráže za něj ocení snahu."
+IT_RAT_TAIL_DESC,"Důkaz o zabité kryse. Stráže za něj zvednou reputaci."
 IT_RAT_PELT,Krysí kožich
-IT_RAT_PELT_DESC,"Kus kůže se srstí. Jednou se z něj dá něco vyrobit."
+IT_RAT_PELT_DESC,"Surovina: u kádě z něj vyčiníš useň."
 IT_BOAR_HIDE,Kančí kůže
-IT_BOAR_HIDE_DESC,"Tuhá štětinatá kůže z divočáka. Vyčiněná dá dva kusy usně."
+IT_BOAR_HIDE_DESC,"Surovina: u kádě z ní vyčiníš useň."
 LOOT,Kořist: %s
 TAILS_GIVEN,"Krysí ocasy? Dobře. Čím méně havěti v dolech, tím líp se tam pracuje."
 TAILS_REP,Reputace u stráží %+d
@@ -471,7 +470,7 @@ AB_MEDITATE,Meditace
 AB_THUNDERSTORM,Bouře
 LOG_MEDITATE,"%s medituje: mana +%d, energie +%d."
 IT_RAT_MEAT,Krysí maso
-IT_RAT_MEAT_DESC,"Syrové a žilnaté. V dílně z něj usmažíš steak (Výroba 2)."
+IT_RAT_MEAT_DESC,"Surovina: v peci z něj usmažíš steak."
 EN_RAT_GUARDIAN,Krysí strážce
 QUEST_PAID,Zaplaceno %d zlaťáků.
 QUEST_NEW,Nový úkol: %s
@@ -590,13 +589,13 @@ S5_TRIAL_1,"Položíš Tichý kámen k Hřmotnému kameni. Vzduch těžkne."
 S5_TRIAL_2,"Blesk dopadne do kamene a ty stojíš. Nemáš kam utéct, a ani nechceš."
 S5_TRIAL_3,"Valek ve tmě tiše vypráví konec Orinova příběhu. Rozumíš mu."
 IT_BIG_RAT_TAIL,Ocas velké krysy
-IT_BIG_RAT_TAIL_DESC,"Tlustý, svalnatý ocas. Grim je počítá do hlášení o škůdcích a strážím se hodí."
+IT_BIG_RAT_TAIL_DESC,"Důkaz o zabité velké kryse. Grim ho počítá do hlášení o škůdcích."
 IT_COPPER_BRICK,Měděná cihla
-IT_COPPER_BRICK_DESC,"Přetavená měď, těžká jako kámen. Takové se dávají pod podpěry štol."
+IT_COPPER_BRICK_DESC,"Surovina: u kovadliny z ní natáhneš drát."
 IT_SEAL_FRAGMENT,Zlomek pečeti
 IT_SEAL_FRAGMENT_DESC,"Kus vosku s polovinou znaku. Znak jsi už někde viděl, na složce od Valeka."
 IT_PAST_PICKAXE,Pevný krumpáč
-IT_PAST_PICKAXE_DESC,"Starý, ale vyrobený na jisto. Patřil člověku, jehož tělo teď neseš ty."
+IT_PAST_PICKAXE_DESC,"Krumpáč muže, jehož tělo teď neseš. Těžíš s ním rudu a bojuješ Úderem."
 HINT_Q6,"Valek si v dole prohlížel podpěry a netvářil se spokojeně."
 HINT_Q7,"U Valeka na stole přibyl list papíru s čárkami. Asi počty krys."
 HINT_Q8,"Dorgan se na tebe zadíval, jako by chtěl něco říct o tvé minulosti."
@@ -665,10 +664,10 @@ Q_MASTER,Mistrovská
 Q_SUPERB,Vynikající
 Q_LEGEND,Legendární
 Q_MYTHIC,Mýtická
-GEAR_QUALITY,Kvalita: %s
-GEAR_DURABILITY,Odolnost: %d / %d
-GEAR_DURABILITY_INF,Odolnost: nezničitelné
-GEAR_BROKEN,Rozbité: nedává žádný účinek. Dá se opravit.
+GEAR_QUALITY,Kvalita %s
+GEAR_DURABILITY,Výdrž %d/%d
+GEAR_DURABILITY_INF,Výdrž: nezničitelný
+GEAR_BROKEN,"Rozbitý: nic nedává, dá se opravit"
 GEAR_DEF,Obrana %+d
 GEAR_ZONE,Zóna těžby %+d %%
 GEAR_MINING,Těžba %+d
@@ -678,45 +677,45 @@ GEAR_MANA,Mana max %+d
 GEAR_POINT,%s %+d
 GEAR_REIN,výztuž: %s
 IT_COPPER_PLATE,Měděný plát
-IT_COPPER_PLATE_DESC,"Plát vykovaný ze dvou cihel. Výztuž kožené zbroje: víc Obrany, ale těžší."
+IT_COPPER_PLATE_DESC,"Výztuž kožené zbroje: přidá Obranu, ale je těžká."
 PLATE_NAME,Vykovat plát
 CRAFT_REIN,"%s + %s"
 CRAFT_REIN_FX,"Výztuž: %s."
 GEAR_SUMMARY,"Obrana %d, zelená zóna +%d %%, maximum energie %d"
 GEAR_CANT,"Nejde nasadit nebo sundat (není místo, plné prsteny, nejvýš 2 prsteny vytrvalosti)."
 IT_PRISON_SHIRT,Vězeňská košile
-IT_PRISON_SHIRT_DESC,Hrubé plátno s číslem.
+IT_PRISON_SHIRT_DESC,"Oblečení s vězeňským číslem. Nechrání, lepší zbroj si ušiješ z kůže."
 IT_LEATHER_VEST,Kožená vesta
-IT_LEATHER_VEST_DESC,"Pevná kůže přešitá na míru. Slušná ochrana před zuby."
+IT_LEATHER_VEST_DESC,"Zbroj na tělo: chrání v boji."
 IT_STURDY_VEST,Pevná vesta
-IT_STURDY_VEST_DESC,Kůže zpevněná měděným drátem.
+IT_STURDY_VEST_DESC,"Zbroj na tělo: chrání v boji a přidá Sílu."
 IT_WOODEN_CLOGS,Dřevěné cokle
-IT_WOODEN_CLOGS_DESC,"Dřevo na nohou, tlačí."
+IT_WOODEN_CLOGS_DESC,"Dřeváky. Nechrání, lepší boty si ušiješ z kůže."
 IT_LEATHER_BOOTS,Kožené boty
-IT_LEATHER_BOOTS_DESC,"Boty z vyčiněné kůže. Chrání nohy před kousnutím."
+IT_LEATHER_BOOTS_DESC,"Boty: chrání nohy v boji."
 IT_CLOTH_CAP,Látková čapka
-IT_CLOTH_CAP_DESC,"Čapka ze zbytků hadrů. Aspoň něco."
+IT_CLOTH_CAP_DESC,"Čapka: trochu chrání hlavu v boji."
 IT_LEATHER_HELMET,Kožená přilba
-IT_LEATHER_HELMET_DESC,"Vyztužená kůže na hlavě. Chrání před padajícími kamínky i zuby."
+IT_LEATHER_HELMET_DESC,"Přilba: chrání hlavu v boji."
 IT_MINE_HELMET,Důlní přilba
-IT_MINE_HELMET_DESC,"Železná přilba, jaké nosí zaměstnanci v dolech."
+IT_MINE_HELMET_DESC,"Železná přilba: chrání hlavu v boji a dlouho vydrží."
 IT_RAG_GLOVES,Hadrové rukavice
-IT_RAG_GLOVES_DESC,"Hadry kolem dlaní, krumpáč se drží líp."
+IT_RAG_GLOVES_DESC,"Rukavice: krumpáč se drží líp, zelená zóna těžby je širší."
 IT_LEATHER_GLOVES,Kožené rukavice
-IT_LEATHER_GLOVES_DESC,"Kůže na rukou. Lepší úchop a trochu ochrany."
+IT_LEATHER_GLOVES_DESC,"Rukavice: širší zelená zóna těžby a trochu ochrany v boji."
 IT_PRISON_PICKAXE,Věznický krumpáč
-IT_PRISON_PICKAXE_DESC,Zapůjčený krumpáč. Nedá se zničit ani vylepšit.
+IT_PRISON_PICKAXE_DESC,"Zapůjčený krumpáč: těžíš s ním rudu a bojuješ Úderem. Nejde zničit ani vylepšit."
 IT_STURDY_PICKAXE,Pevný krumpáč
-IT_STURDY_PICKAXE_DESC,Vyvážený krumpáč s pevnou násadou.
+IT_STURDY_PICKAXE_DESC,"Krumpáč: těžíš s ním rudu a bojuješ Úderem."
 IT_MASTER_PICKAXE,Mistrovský krumpáč
-IT_MASTER_PICKAXE_DESC,"Nejlepší krumpáč, jaký se dá koupit."
+IT_MASTER_PICKAXE_DESC,"Nejlepší krumpáč na prodej: těžíš s ním rudu a bojuješ Úderem."
 IT_STONE_AMULET,Kamenný amulet
-IT_STONE_AMULET_DESC,"Hladký kámen na šňůrce. Slyšíš, kdo mluví za kamenem."
+IT_STONE_AMULET_DESC,"Talisman: zostří mysl a slyšíš s ním, kdo mluví za kamenem."
 IT_SHAMAN_CLOAK,Šamanský plášť
-IT_SHAMAN_CLOAK_DESC,"Zelený plášť s kožešinovým límcem od Valeka. Duchové v něm šamana poznají."
+IT_SHAMAN_CLOAK_DESC,"Plášť od Valeka: duchové v něm šamana poznají."
 IT_RAT_TOOTH,Zub velké krysy
-IT_RAT_TOOTH_DESC,"Žlutý zub jako talisman. Prý odrazí jedno kousnutí."
-IT_RING_DESC,Měděný prsten ze stočeného drátu.
+IT_RAT_TOOTH_DESC,"Talisman: chrání před kousnutím."
+IT_RING_DESC,"Prsten: přidá bod vlastnosti, dokud ho nosíš (až 5 prstenů)."
 IT_RING_SIL,Prsten Síly
 IT_RING_OBR,Prsten Obratnosti
 IT_RING_ODL,Prsten Odolnosti
@@ -724,18 +723,18 @@ IT_RING_INT,Prsten Inteligence
 IT_RING_MDR,Prsten Moudrosti
 IT_RING_CHA,Prsten Charismy
 IT_RING_ENDURANCE,Prsten vytrvalosti
-IT_RING_ENDURANCE_DESC,Měděný prsten se žlutým kamínkem. Na sobě nejvýš dva.
+IT_RING_ENDURANCE_DESC,"Prsten: víc energie, dokud ho nosíš (nejvýš 2 takové)."
 IT_RING_MANA,Prsten many
-IT_RING_MANA_DESC,Měděný prsten s modrým kamínkem.
+IT_RING_MANA_DESC,"Prsten: víc many, dokud ho nosíš."
 IT_RING_GUARD,Prsten ochrany
-IT_RING_GUARD_DESC,Prsten z hustě stočeného drátu.
+IT_RING_GUARD_DESC,"Prsten: chrání v boji, dokud ho nosíš."
 IT_RING_MINER,Havířský prsten
-IT_RING_MINER_DESC,Prsten s kouskem uhlí.
+IT_RING_MINER_DESC,"Prsten: širší zelená zóna těžby, dokud ho nosíš."
 NPC_LUBOR,Lubor Šik
 LUBOR_1,"Kus je hotový, až drží. Dílna je otevřená celý den a každé řemeslo má svoje místo: výheň, pec, kovadlina, šicí stůl."
 LUBOR_2,"Opravuju vybavení za zlaťáky a učím, kdo má zájem a trochu mincí."
 IT_RAG,Hadry
-IT_RAG_DESC,"Zbytky látky. Na šití jednoduchých věcí."
+IT_RAG_DESC,"Surovina: na šití hadrových věcí a opravy."
 REWARD_CRAFT_XP,Výroba +%d
 HINT_V1,"Lubor v dílně něco chystá. Prý má pro tebe první kus."
 HINT_V2,"Lubor se na tebe dívá, jestli už umíš zacházet s ohněm."
@@ -781,7 +780,7 @@ WORKSHOP_H_MAKE,%s:
 WORKSHOP_H_TABLE,Oprava na stole:
 WORKSHOP_H_LESSON,Lekce:
 CRAFT_NEEDS,Potřeba: %s
-STATION_LUBOR_WELCOME,"Opravím ti cokoli za 1 zlaťák za chybějící bod, maximum odolnosti ale klesne o 10 %. A když budeš chtít, něco tě naučím."
+STATION_LUBOR_WELCOME,"Opravím ti cokoli za 1 zlaťák za chybějící bod, maximum výdrže ale klesne o 10 %. A když budeš chtít, něco tě naučím."
 STATION_LUBOR_NOTHING,"Nic k opravě a lekce zatím nejsou."
 STATION_TANNING,Káď a rám na kůži
 STATION_TANNING_WELCOME,"Tady se vydělávají kožichy na kůži."
@@ -812,7 +811,7 @@ ARROW_CRAFT,"Šipka k dalšímu kroku výroby: %s"
 ARROW_ON,zapnutá
 ARROW_OFF,vypnutá
 WORKSHOP_REPAIR,"Opravit: %s (%d/%d) za %d zl"
-WORKSHOP_REPAIR_DESC,"Obnoví odolnost na maximum. Maximum se tím sníží o 10 %."
+WORKSHOP_REPAIR_DESC,"Obnoví výdrž na maximum. Maximum se tím sníží o 10 %."
 WORKSHOP_REPAIRED,"%s opraveno za %d zl."
 WORKSHOP_LESSON,"Lekce Výroby (%d zl, +%d zk)"
 WORKSHOP_LESSON_DESC,"Jednou za den. Lubor učí do úrovně Výroby %d."
@@ -823,12 +822,12 @@ WORKSHOP_LESSON_TODAY,"Dnes už lekce byla."
 WORKSHOP_LESSON_CAP,"Víc tě zatím Lubor nenaučí. Dokonči jeho další úkol."
 WORKSHOP_NO_GOLD,"Na lekci nemáš dost zlaťáků."
 IT_TANNED_LEATHER,Vyčiněná kůže
-IT_TANNED_LEATHER_DESC,"Kůže vydělaná z krysího kožichu. Z ní se šije zbroj."
+IT_TANNED_LEATHER_DESC,"Surovina: z usně se šije kožená zbroj."
 IT_COPPER_WIRE,Měděný drát
-IT_COPPER_WIRE_DESC,"Tenký měděný drát natažený z cihly. Na prsteny a zpevnění."
+IT_COPPER_WIRE_DESC,"Surovina: na prsteny a zpevnění zbroje."
 CRAFT_NEED_LEVEL,"Na tohle máš malou Výrobu."
 CRAFT_TOO_HARD,"Na tohle máš moc nízkou úroveň, víc než 6 pod receptem."
-CRAFT_GAP,"Obtížnost: o %d nad tvou úrovní, nejlepší %s, Zmetek do %d %%."
+CRAFT_GAP,"Obtížnost o %d nad tvou úrovní: prahy výš o %d %%."
 CRAFT_GAP_RUIN,"Slabá a horší zničí suroviny."
 CRAFT_RUINED,"Nepovedlo se: na tohle ještě nemáš. Suroviny přišly vniveč, %s +1 zk."
 RES_TITLE_RUINED,Zkaženo
@@ -845,11 +844,11 @@ CRAFT_GAME_chop,"Kácení: držením Enteru napřáhneš sekyru. Pusť, až je s
 CRAFT_GAME_drops,"Kapky: zapamatuj si pořadí přísad (šipky) a pak je zopakuj."
 CRAFT_GAME_split,"Štěpení: když se kruh stáhne, udeř do kamene (Enter)."
 IT_WOOD,Dřevo
-IT_WOOD_DESC,"Obyčejné dřevo z lesa. Palivo (3 kusy zaplatí vstup do dílny) a surovina pro Truhlařství."
+IT_WOOD_DESC,"Surovina pro Truhlařství. Tři kusy zaplatí vstup do dílny."
 IT_PLANK,Prkno
-IT_PLANK_DESC,"Opracované prkno. Na nábytek do hájovny."
+IT_PLANK_DESC,"Surovina: na nábytek do hájovny a na stan."
 IT_COPPER_AXE,Měděná sekyra
-IT_COPPER_AXE_DESC,"Ke kácení stromů. Stačí ji mít v batohu, nezničí se."
+IT_COPPER_AXE_DESC,"Nástroj na kácení stromů. Stačí ji mít v batohu, nezničí se."
 AXE_NAME,Vykovat sekyru
 PLANKS_NAME,Nařezat prkna
 COMFY_BED_NAME,Pohodlná postel
@@ -882,11 +881,11 @@ STATION_CAULDRON,Kotlík
 STATION_CAULDRON_WELCOME,"Kotlík bylinkářky: lektvary a odvary."
 STATION_CAULDRON_NOTHING,"Alchymii tě naučí Liduše."
 IT_HEALING_HERB,Léčivé byliny
-IT_HEALING_HERB_DESC,"Svazek bylin od Liduše. Na lektvary u kotlíku."
+IT_HEALING_HERB_DESC,"Surovina: z bylin se u kotlíku vaří lektvary."
 IT_ROUGH_STONE,Měkký kámen
-IT_ROUGH_STONE_DESC,"Kus měkkého kamene od kameníka. Na Kamenictví."
+IT_ROUGH_STONE_DESC,"Surovina pro Kamenictví."
 IT_CUT_STONE,Opracovaný kámen
-IT_CUT_STONE_DESC,"Hladký kvádr. Dá se prodat nebo použít na amulet."
+IT_CUT_STONE_DESC,"Surovina na amulet, nebo ho prodej."
 HEALING_POTION_NAME,Uvařit léčivý lektvar
 ENERGY_POTION_NAME,Uvařit lektvar energie
 CUT_STONE_NAME,Opracovat kámen
@@ -896,9 +895,9 @@ CRAFT_NEED_ENERGY,"Nemáš dost energie. Výroba nezačne, kdyby tě měla doraz
 CRAFT_NEED_SPACE,"V inventáři není místo."
 CRAFT_RECIPE,"Vyrobit: %s (%s)"
 CRAFT_REPAIR,"Opravit u stolu: %s (%d/%d)"
-CRAFT_REPAIR_DESC,"Spotřebuje 1 %s a 1 energii. Odolnost se obnoví podle přesnosti, maximum klesne."
+CRAFT_REPAIR_DESC,"Spotřebuje 1 %s a 1 energii. Výdrž se obnoví podle přesnosti, maximum klesne."
 CRAFT_DONE,"Hotovo: %d× %s, kvalita %s. %s +%d zk."
-CRAFT_REPAIRED,"Opraveno: %s, odolnost %d/%d."
+CRAFT_REPAIRED,"Opraveno: %s, výdrž %d/%d."
 CRAFT_GAME_drum,"Vydělávání: když se kruh stáhne, udeř paličkou (Enter)."
 CRAFT_GAME_heat,"Tavení: Enter fouká měchem. Udržuj žár v zeleném pásmu."
 CRAFT_GAME_heat_steak,"Vaření: Enter přikládá do ohně. Udržuj žár v zeleném pásmu, jinak se maso spálí."
@@ -913,17 +912,11 @@ SMELT_NAME,Vytavit cihlu
 DRAW_NAME,Natáhnout drát
 STEAK_NAME,Usmažit krysí steak
 IT_RAT_STEAK_1,Krysí steak (Zmetek)
-IT_RAT_STEAK_1_DESC,Spálený na uhel.
 IT_RAT_STEAK_2,Krysí steak (Špatná)
-IT_RAT_STEAK_2_DESC,Přepečený a tuhý.
 IT_RAT_STEAK_3,Krysí steak (Slabá)
-IT_RAT_STEAK_3_DESC,Jde to snít.
 IT_RAT_STEAK_4,Krysí steak (Normální)
-IT_RAT_STEAK_4_DESC,Docela dobrý steak.
 IT_BREAD_CHEESE,Chléb se sýrem
-IT_BREAD_CHEESE_DESC,Obyčejné jídlo z výdejny.
 IT_STEW,Dušené maso
-IT_STEW_DESC,Teplý a sytý guláš.
 FOOD_ENERGY,Energie +%d do spánku
 FOOD_TEMP,%s +1 do rána
 HUD_HUNGRY,Hladový
@@ -971,17 +964,17 @@ HELP_WEAR_HANDS,ubývá v boji a při těžbě
 HELP_WEAR_TOOL,ubývá Úderem a při těžbě
 HELP_WEAR_RING,ubývá každou noc
 HELP_WEAR_AMULET,ubývá každou noc
-HELP_COST,"Energie %d, mana %d, cooldown %d"
+HELP_COST,Stojí: %s
 HELP_SRC_STRIKE,krumpáč a Síla
 HELP_SRC_CURE,duch a Moudrost
 HELP_SRC_LIGHTNING_BOLT,duch a Moudrost
 HELP_SRC_MEDITATE,"jen v boji a u podložky"
 HELP_SRC_THUNDERSTORM,duch a Moudrost
-HELP_AB_STRIKE,"Rána krumpáčem do jednoho nepřítele. Hod d20 + Síla + dovednost − 5 proti jeho Obraně."
-HELP_AB_CURE,"Duch zahojí rány. Léčí hrdinu, od úrovně 3 zruší i otravu."
-HELP_AB_LIGHTNING_BOLT,"Blesk do jednoho nepřítele. Hod d20 + Moudrost + dovednost proti Obraně."
-HELP_AB_MEDITATE,"Ztišení: +4 many, poprvé za den i +2 energie. Mimo boj u podložky jednou denně."
-HELP_AB_THUNDERSTORM,"Bouře zasáhne všechny nepřátele. Kdo se ubrání (d20 + Obratnost), dostane polovinu."
+HELP_AB_STRIKE,"Rána krumpáčem do jednoho nepřítele."
+HELP_AB_CURE,"Duch tě zahojí a od vyšší úrovně zruší i otravu."
+HELP_AB_LIGHTNING_BOLT,"Blesk do jednoho nepřítele."
+HELP_AB_MEDITATE,"Ztišení doplní manu. Mimo boj jednou denně u podložky."
+HELP_AB_THUNDERSTORM,"Bouře zasáhne všechny nepřátele. Kdo se ubrání, dostane polovinu."
 HELP_HIT,Zásah:
 HELP_SAVE,Ubrání se:
 HELP_DMG,"Poškození %dd%d %+d, průměr %s"
@@ -1036,7 +1029,7 @@ PERK_APPRENTICE_DESC,"Recepty nad úrovní zpřísní prahy jen o 3 % za úrove�
 PERK_WORKSHOP_MASTER,Mistr dílny
 PERK_WORKSHOP_MASTER_DESC,"Kvalita Dobrá už od úrovně řemesla 4."
 PERK_MENDER,Opravář
-PERK_MENDER_DESC,"Oprava u stolu nesníží maximum odolnosti."
+PERK_MENDER_DESC,"Oprava u stolu nesníží maximum výdrže."
 STATS_DO_CRAFT_K2,"Okno miniher a velikost dávek. Roste o polovinu zkušeností z každého řemesla."
 STATS_DO_SUB,"Recepty tohoto řemesla: jak těžké jsou a jakou nejlepší kvalitu dají (Dobrá od 6)."
 STATS_REP_STAFF,Stráže %+d
@@ -1202,15 +1195,14 @@ CRAFT_BONUS_NO_WASTE_DONE,"Bez odpadu: zbyl ti 1× %s."
 CRAFT_BONUS_SPIRIT_DONE,"Dar ducha: jeden kus navíc!"
 CRAFT_BONUS_MASTER_DONE,"Mistrovské dílo: kvalita Dobrá!"
 IT_CAVE_BOLETE,Jeskynní hřib
-IT_CAVE_BOLETE_DESC,"Masitá houba z prvních pater dolů. Syrová nechutná, uvařená zasytí."
+IT_CAVE_BOLETE_DESC,"Surovina: v peci z hřibů uvaříš jídlo nebo odvar."
 IT_GLOWCAP,Svítivka
-IT_GLOWCAP_DESC,"Houba z hlubších pater, klobouk modravě svítí. Dá se použít jako světlo, nebo uvařit na nálev."
+IT_GLOWCAP_DESC,"Houba: v tmavém dole posvítí (Enter), nebo z ní uvaříš nálev."
 IT_MUSHROOM_SOUP,Houbová polévka
-IT_MUSHROOM_SOUP_DESC,"Hustá polévka z jeskynních hřibů. Lepší než jídelní břečka."
 IT_MUSHROOM_BREW,Houbový odvar
-IT_MUSHROOM_BREW_DESC,"Hořký odvar z hřibů. Tlumí horečku a hojí drobná zranění."
+IT_MUSHROOM_BREW_DESC,"Odvar: zahojí drobná zranění a tlumí horečku."
 IT_GLOW_TONIC,Svítivkový nálev
-IT_GLOW_TONIC_DESC,"Modravý nálev ze svítivek. Po doušku se myšlenky vyjasní."
+IT_GLOW_TONIC_DESC,"Nálev: doplní manu."
 MUSHROOM_SOUP_NAME,Uvařit houbovou polévku
 MUSHROOM_BREW_NAME,Uvařit houbový odvar
 GLOW_TONIC_NAME,Uvařit svítivkový nálev
@@ -1237,12 +1229,12 @@ RES_TITLE_SALVAGE,Rozebráno
 RES_QUALITY,"Kvalita: %s, přesnost %d %%"
 RES_PART,"Povedlo se %d z %d, přesnost %d %%. Zbylé suroviny ti zůstaly."
 RES_ACC,"přesnost %d %%"
-RES_STATS,"%s, odolnost %d/%d"
+RES_STATS,"%s, výdrž %d/%d"
 RES_USED,"Spotřebováno: %s"
 RES_ENERGY,"%d energie"
 RES_XP,"%s +%d zk."
 RES_LEVEL,"Úroveň %d!"
-RES_DUR,"Odolnost: %d » %d z %d (maximum %d » %d)"
+RES_DUR,"Výdrž: %d » %d z %d (maximum %d » %d)"
 RES_GOLD,"%d zl"
 RES_PUT,"Vloženo při výrobě: %s"
 RES_GOT,"Získáno: %s"
@@ -1265,7 +1257,6 @@ INV_SALVAGE,"Rozebrat jde u: %s"
 ANY_STEAK,Krysí steak (jakýkoli)
 MUSHROOM_STEAK_NAME,Opéct steak s hřibem
 IT_MUSHROOM_STEAK,Houbový steak
-IT_MUSHROOM_STEAK_DESC,"Krysí steak s hřibem. Zasytí a žaludek po něm netíží, ať byl steak jakýkoli."
 BLACK_H_TAILS,Pod pultem:
 BLACK_TAIL,"Ocas velké krysy  (%d zl)"
 BLACK_TAIL_BOUGHT,"Pištík ti strčí ocas do kapsy. Velkých ocasů máš %d, Grim je započítá."
@@ -1320,13 +1311,13 @@ MINE_TITHE_TAKEN,"Správce si vzal odvod: %d rudy."
 MAYOR_CHOICE_PERMIT,Těžební povolení
 MAYOR_PERMIT_GIVEN,"Dobře. Zapíšu tě. Správce Kubát tě pustí do dolu, ale platí se, nebo se odvádí. Žádné krádeže, jinak povolení ztratíš."
 IT_GARNET,Granát
-IT_GARNET_DESC,"Tmavě rudý drahý kámen z civilního dolu. Velmi vzácný, hodí se ke Kamenictví a jádrům."
+IT_GARNET_DESC,"Vzácný drahý kámen pro Kamenictví, nebo ho draze prodej."
 IT_EARTH_CRYSTAL,Zemní krystal
-IT_EARTH_CRYSTAL_DESC,"Krystal, ve kterém dřímá síla země. Najde se jen výjimečně."
+IT_EARTH_CRYSTAL_DESC,"Vzácný krystal se silou země. Zatím ho jen prodáš."
 IT_TENT_FRAME,Rám stanu
-IT_TENT_FRAME_DESC,"Tyče a kolíky z prken. Na plachtu ho dá švec nebo kdokoli, kdo umí šít."
+IT_TENT_FRAME_DESC,"Surovina: kostra stanu, plachtu na ni ušiješ."
 IT_TENT,Stan
-IT_TENT_DESC,"Na tábořišti v něm přespíš. Doplní spánek podle kvality (Normální 70 %, nejvýš 90 %)."
+IT_TENT_DESC,"Na tábořišti v něm přespíš. Spánek doplní 70 až 90 % podle kvality stanu."
 CAMP_NO_TENT,"Tábořiště. Bez stanu se tu spát nedá."
 CAMP_ASK,"Tábořiště. Postavit stan a přespat? Stavba stojí 1 energii, spánek doplní %d %%."
 CAMP_SLEEP,Postavit stan a spát
@@ -1547,13 +1538,13 @@ K2F2_DONE,"„Plot stojí a pole je celé. Na statku jsi vítaný kdykoli.“"
 STATS_REP_FARMERS,Zemědělci %+d
 STATS_DO_FARMERS,"Pomoc na poli u Klase +1 (jednou denně) a úkoly statku. Zlevňuje zboží u Klase."
 IT_DARK_OPAL,Temný opál
-IT_DARK_OPAL_DESC,"Tmavý kámen s tyrkysovými žilkami. Neobvykle těžký a chladný, i když ho držíš v dlani."
+IT_DARK_OPAL_DESC,"Surovina na prokletou sošku. Kněžka ho umí posvětit."
 IT_BLESSED_OPAL,Posvěcený opál
-IT_BLESSED_OPAL_DESC,"Opál po požehnání kněžky. Žilky zbledly a kámen je teplý. Kamenictví z něj udělá posvátnou sošku."
+IT_BLESSED_OPAL_DESC,"Surovina: Kamenictví z něj udělá posvátnou sošku."
 IT_OPAL_FIGURINE,Opálová soška
-IT_OPAL_FIGURINE_DESC,"Talisman z Temného opálu. Prokletý: po nasazení přijde Kletba (max. energie −2, Moudrost −1, ráno −1 energie) a zůstane i po sundání, dokud ji neočistí kněžka."
+IT_OPAL_FIGURINE_DESC,"Silný, ale prokletý talisman. Po nasazení přijde Kletba a zůstane i po sundání, dokud ji neočistí kněžka."
 IT_HOLY_FIGURINE,Posvátná soška
-IT_HOLY_FIGURINE_DESC,"Talisman z posvěceného opálu. Chrání a zostřuje mysl, kletba na ní neulpí."
+IT_HOLY_FIGURINE_DESC,"Talisman z posvěceného opálu: chrání a zostří mysl, kletba na něm neulpí."
 IT_GOBLIN_ORDER,Rozkaz goblinů
 IT_GOBLIN_ORDER_DESC,"Svitek s rudou pečetí. Hrubé písmo, rozumíš jen pár slov: opál, vesnice a podpis Mor-Gazh."
 EN_GOBLIN,Goblin
@@ -1654,3 +1645,29 @@ END2_CREDITS,"Ticho pod Kelmarem, kapitoly 1 a 2
 Hra v Godot Engine (licence MIT). Grafika: Ninja Adventure od Pixel-boy (CC0) a vlastní kresby projektu.
 
 This work includes material from the System Reference Document 5.2.1 (""SRD 5.2.1"") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode."
+HELP_COST_ENERGY,%d energie
+HELP_COST_MANA,%d many
+HELP_COST_CD,"pauza %d tahy"
+HELP_COST_CD1,pauza 1 tah
+HELP_COST_FREE,nic
+CRAFT_TIERS,"Kvalita podle přesnosti v minihře:"
+CRAFT_TIER_FROM,od %d %%
+CRAFT_TIER_LESS,méně
+CRAFT_TIER_DUR,výdrž %d
+CRAFT_PROCESS_ACC,"Přesnost od %d %%: celá dávka, méně: jen část."
+CRAFT_BONUS_SMOOTH_FX,"Hladký krok %d %%: krok nestojí energii"
+CRAFT_BONUS_NO_WASTE_FX,"Bez odpadu %d %%: 1 surovina se vrátí"
+CRAFT_BONUS_SPIRIT_FX,"Dar ducha %d %%: jeden kus navíc"
+CRAFT_BONUS_MASTER_FX,"Mistrovské dílo %d %%: kvalita Dobrá, jen při přesnosti od %d %%"
+IT_FOOD_DESC,"Jídlo: sníš ho jako druhé jídlo dne (první je snídaně)."
+ITEM_USED_FOR,"Na výrobu: %s"
+ITEM_QUEST,"úkolový předmět, nejde prodat"
+ITEM_STEAK,Krysí steak
+HELP_WARD,"Odolnost proti živlům %d %%, %d tahy"
+HELP_GUARD,"Obrana +%d na %d tahy"
+HELP_MEDITATE_FX,"Mana +%d, poprvé za den i energie +%d"
+HELP_SLOW,"Kdo se neubrání, ztratí %d tah"
+HELP_CLEANSE,"Od úrovně %d zruší i otravu"
+CRAFT_TIER_EAT_PLUS,"+%d energie"
+CRAFT_TIER_EAT_MINUS,"ráno −%d energie"
+CRAFT_TIER_EAT_ZERO,"jen nasytí"
