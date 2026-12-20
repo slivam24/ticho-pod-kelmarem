@@ -114,7 +114,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _add_button(text: String, callback: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
-	b.add_theme_font_size_override("font_size", 10)
+	b.add_theme_font_size_override("font_size", 8)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.pressed.connect(callback)
 	menu.add_child(b)
@@ -180,7 +180,7 @@ func _on_damaged(target: Combatant, amount: int, crit: bool) -> void:
 	var l := Label.new()
 	l.text = ("-%d!" if crit else "-%d") % amount
 	l.position = pos
-	l.add_theme_font_size_override("font_size", 12 if crit else 10)
+	l.add_theme_font_size_override("font_size", 10 if crit else 8)
 	l.add_theme_color_override("font_color", Color(1, 0.35, 0.3) if target.side == 0 else (Color(1, 0.85, 0.2) if crit else Color.WHITE))
 	l.add_theme_color_override("font_outline_color", Color.BLACK)
 	l.add_theme_constant_override("outline_size", 3)

@@ -10,7 +10,7 @@ Stav: zkráceno 7. 12. 2026 na platný stav hry. Čísla jsou první odhad k lad
   - Vybavení a předměty: jednotná forma (uživatel 20. 12. 2026). První řádek říká, k čemu věc je (bez čísel, texts.csv). Pod ním body z dat: účinky, u surovin „Na výrobu“ z receptů, u úkolových věcí, že nejdou prodat, u kusu kvalita a výdrž s tím, co ji ubírá. Na konci „Po nasazení“ s dopadem („Obrana 0 » 2“). Jídla mají společný první řádek, prsteny vlastností taky.
   - Recept ve výrobě: stejná forma pro výrobek, pak suroviny a dávka. Kusy a krysí steak ukazují „Kvalita podle přesnosti v minihře“ s prahy (od 80 % Normální, od 55 % Slabá, od 30 % Špatná, méně Zmetek) a co kvalita dá (výdrž, u steaku energie). U zpracování platí „od 80 % celá dávka, méně jen část“. Každá šance bonusu má vysvětlení („Mistrovské dílo 10 %: kvalita Dobrá, jen při přesnosti od 95 %“). Nad úrovní se prahy posunou a text řekne o kolik.
   - Schopnosti: název a zdroj, věta co dělá, pak body: cena (jen co opravdu stojí, pauza v tazích), šance zásahu nebo ubránění na jednotlivé nepřátele, poškození a průměr, trvání štítu a kůže, „Roste s“. V boji krátký popis na řádek.
-  - Písmo: popisy v batohu, obchodě, dílně a na Postavě velikostí 7, názvy, seznamy a nadpisy 8. Dialog, volby, zprávy HUD a nápověda miniher 8 (dřív 10).
+  - Písmo: popisy v batohu, obchodě, dílně a na Postavě velikostí 7, názvy, seznamy a nadpisy 8. Dialog, volby, zprávy HUD, zlaťáky v HUD, boj (tlačítka a záznam) a nápověda miniher 8 (dřív 10), čísla poškození v boji 8, kritický zásah 10.
   - Valek v Š1 vysvětlí vlastnosti jednou větou na každou.
 
 ## Inventář a sloty
