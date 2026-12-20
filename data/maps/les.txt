@@ -4,13 +4,13 @@ scene: res://scenes/maps/les.tscn
 tileset: res://assets/ninja/tiles/prison.tres
 legend:
 . tile 1 look=meadow detail=35
-: tile 3 look=floor
-+ tile 3 look=floor
+: tile 3 look=path detail=60
++ tile 3 look=path detail=60
 ~ tile 1 look=creek detail=60
 h deco bush
 t deco tree
 g deco grass
-f deco flowers
+f deco flowers mix
 l deco logs
 Y building 3
 at:
@@ -35,21 +35,21 @@ h.tttttttttttttttttttt:g~~g..gtttttttt:h
 h.tttttttttttttttttttt:g~~...gtttttttt:h
 h.tttttttttttttttttttt:.~~g...tttttttt:h
 h.tttttttttttttttttttt:..~~g..tttttttt:h
-h.tt.h...gtttttttttttt:..~~g......tt.f:h
+h.tt.h...gtttttttttttt:..~~gg.....ttgf:h
 hgttf..g..tttttttttttt:..~~.......ttfg:h
-h.....tt.f......g.h...:..~~g..ll....h.:h
-h...g.tt..g.g...g...g.:..~~g.......g..:h
+h.....tt.f......g.hg..:..~~g..ll.f..hg:h
+h.f.g.tt..g.gf..g...g.:..~~g.g.....g..:h
 h.....g.....g.g.gg....:.f~~.......g..g:h
 :::::::::::::::::::::::::++:::::::::::::
-h...gf..:....g...g...g..g~~g....g..fg..h
-h.....f.:YYYYY...........~~g..g...g....h
+h..ggf..:....g.f.g...g..g~~g...fg..fg..h
+h.....f.:YYYYY........g..~~g..g...g....h
 hhttttg.:YYYYY..tttttt..g~~g..tt.tt.tt.h
 h.tttt.f:YY+YY..ttttttg.g~~g..tt.ttgtt.h
 hgtttt..::::....tttttt...g~~..tt.gg.tt.h
-h.tttt..g...g.f.tttttt...f~~g.tt....tt.h
+h.tttt.gg...g.f.tttttt...f~~g.tt....tt.h
 h.tttttttttttttttttttt.g..~~ggtttttt...h
-hhtttttttttttttttttttt...f~~..tttttt...h
+hhtttttttttttttttttttt...f~~..ttttttg..h
 h.tttttttttttttttttttt...g~~..ttttttg..h
-h.tttttttttttttttttttt...f~~g.tttttt...h
-h........g.....f........gg~~g.....h.h..h
+h.tttttttttttttttttttt.f.f~~g.tttttt...h
+h....f...g...g.f........gg~~g..g..h.h..h
 hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh

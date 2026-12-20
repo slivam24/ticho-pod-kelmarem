@@ -3,15 +3,15 @@ scene: res://scenes/maps/vesnice_statek.tscn
 tileset: res://assets/ninja/tiles/prison.tres
 legend:
 . tile 1 look=meadow detail=35
-: tile 3 look=floor
-+ tile 3 look=floor
+: tile 3 look=path detail=60
++ tile 3 look=path detail=60
 F tile 1 look=field
 U building 3
 S building 0
 h deco bush
 t deco tree
 g deco grass
-f deco flowers
+f deco flowers mix
 x deco hay
 s deco sack
 b deco barrel
@@ -22,22 +22,22 @@ at:
 7,7 node Klas
 map:
 hhhhhhhhhh:hhhhhhhhhhhhhhhhhhh
-h.........:..........g.....tth
+h....f....:...g......g.f...tth
 h..UUUUUU.:.....SSSSSS.....tth
 h..UUUUUU.:.....SSSSSS..x....h
 h..UUUUUU.:.....SSSSSS..xx...h
 h..UUUUUU.:.....SSSSSS...b...h
 h.b.l..s..:.....SS+SSS.......h
 h::::::::::::::::::::........h
-h.........:..........g.......h
+h..g......:..........g...f...h
 h.FFFFFFFF:FFFFFFFFFFFFFF.x..h
 h.FFFFFFFF:FFFFFFFFFFFFFF....h
 h.FFFFFFFF:FFFFFFFFFFFFFF.f..h
-h.FFFFFFFF:FFFFFFFFFFFFFF....h
-h.........:..........g.......h
+h.FFFFFFFF:FFFFFFFFFFFFFF..g.h
+h.f.....g.:..........g.......h
 h.FFFFFFFF:FFFFFFFFFFFFFF..x.h
 h.FFFFFFFF:FFFFFFFFFFFFFF....h
 h.FFFFFFFF:FFFFFFFFFFFFFF.g..h
 h.FFFFFFFF:FFFFFFFFFFFFFF....h
-h..g......:.......f..........h
+h..g......:.g.....f.g........h
 hhhhhhhhhhhhhhhhhhhhhhhhhhhhhh

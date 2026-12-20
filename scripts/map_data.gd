@@ -197,7 +197,9 @@ static func build(d: Dictionary, root: Node2D) -> void:
 			elif g.has("look") and names.has(g.look):
 				var below := _ground(d, cell + Vector2i.DOWN) if y + 1 < d.size.y else g
 				var nm: String = g.look + "_face" if names.has(g.look + "_face") and below.get("tile", -1) != g.tile else g.look
-				ground.set_cell(cell, 0, _pick(names[nm], cell, false, g.get("detail", DETAIL) if nm == g.look else DETAIL))
+				var at := _pick(names[nm], cell, false, g.get("detail", DETAIL) if nm == g.look else DETAIL)
+				var edge := _edge(d, cell, g.look, names) if nm == g.look else ""
+				ground.set_cell(cell, 0, _pick(names[edge], cell, true) if edge != "" else at)
 			else:
 				ground.set_cell(cell, 0, Vector2i(g.tile, 0))
 			if e.kind == "deco":
@@ -234,6 +236,8 @@ static func tile_names(ts: TileSet) -> Dictionary:
 			if not out.has(nm):
 				out[nm] = []
 			out[nm].append(c)
+	for nm in out:  # pořadí přidání (řádky atlasu), ať díly jednoho předmětu mají varianty ve stejném pořadí
+		out[nm].sort_custom(func(p: Vector2i, q: Vector2i): return p.y < q.y or (p.y == q.y and p.x < q.x))
 	_names_cache[ts] = out
 	return out
 
@@ -260,6 +264,33 @@ static func _pick(list: Array, cell: Vector2i, mix := false, pct := DETAIL) -> V
 	return list[0]
 
 
+## Okraj podlahy u jiné podlahy (dlaždice "look~soused.<maska>" nebo vnitřní roh ".c<roh>" z build_tiles), jinak "".
+static func _edge(d: Dictionary, cell: Vector2i, look: String, names: Dictionary) -> String:
+	var under := ""
+	var mask := 0
+	for i in 4:
+		var nb := _look(d, cell + [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT][i])
+		if nb == "" or nb == look:
+			continue
+		if under == "" and names.has("%s~%s.%d" % [look, nb, 1 << i]):
+			under = nb
+		if nb == under:
+			mask |= 1 << i
+	if mask:
+		return "%s~%s.%d" % [look, under, mask]
+	for i in 4:
+		var nb := _look(d, cell + [Vector2i(1, -1), Vector2i(1, 1), Vector2i(-1, 1), Vector2i(-1, -1)][i])
+		if nb != "" and nb != look and names.has("%s~%s.c%d" % [look, nb, i]):
+			return "%s~%s.c%d" % [look, nb, i]
+	return ""
+
+
+static func _look(d: Dictionary, c: Vector2i) -> String:
+	if c.x < 0 or c.y < 0 or c.y >= d.size.y or c.x >= d.size.x:
+		return ""
+	return _ground(d, c).get("look", "")
+
+
 static func _same(d: Dictionary, cell: Vector2i, ch: String) -> bool:
 	return cell.x >= 0 and cell.y >= 0 and cell.y < d.size.y and cell.x < d.size.x and d.rows[cell.y][cell.x] == ch
 
@@ -267,6 +298,8 @@ static func _same(d: Dictionary, cell: Vector2i, ch: String) -> bool:
 static func _deco(d: Dictionary, deco: TileMapLayer, names: Dictionary, cell: Vector2i, e: Dictionary) -> void:
 	var nm: String = e.arg
 	var ch: String = d.rows[cell.y][cell.x]
+	var cell_pick := cell
+	var mix: bool = e.get("mix", false)
 	var is_rail := func(c: Vector2i) -> bool:
 		if c.x < 0 or c.y < 0 or c.y >= d.size.y or c.x >= d.size.x:
 			return false
@@ -289,15 +322,30 @@ static func _deco(d: Dictionary, deco: TileMapLayer, names: Dictionary, cell: Ve
 		var h := 1
 		while names.has("%s.0.%d" % [nm, h]):
 			h += 1
-		var dx := 0
-		while _same(d, cell + Vector2i(-dx - 1, 0), ch):
-			dx += 1
 		var dy := 0
 		while _same(d, cell + Vector2i(0, -dy - 1), ch):
 			dy += 1
-		nm = "%s.%d.%d" % [nm, dx % w, dy % h]
+		var top := cell - Vector2i(0, dy % h)
+		var dx := 0
+		while _same(d, top + Vector2i(-dx - 1, 0), ch):
+			dx += 1
+		# s dílem "jméno.fill" (stromy) jsou liché řady posunuté o buňku a kam se celý předmět nevejde, přijde výplň (keř)
+		var stagger := names.has(nm + ".fill")
+		if stagger and (dy / h) % 2 == 1:
+			dx -= 1
+		var origin := top - Vector2i(posmod(dx, w), 0)
+		var whole := dx >= 0
+		for ix in w:
+			for iy in h:
+				whole = whole and _same(d, origin + Vector2i(ix, iy), ch)
+		if stagger and not whole:
+			nm += ".fill"
+		else:
+			nm = "%s.%d.%d" % [nm, posmod(dx, w), dy % h]
+			cell_pick = origin  # varianta (druh stromu) stejná pro všechny díly jednoho předmětu
+			mix = true
 	if names.has(nm):
-		deco.set_cell(cell, 0, _pick(names[nm], cell, e.get("mix", false)))
+		deco.set_cell(cell, 0, _pick(names[nm], cell_pick, mix))
 	else:
 		push_warning("MapData: tileset nemá dlaždici " + nm)
 

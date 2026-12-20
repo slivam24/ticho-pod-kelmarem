@@ -3,8 +3,8 @@
 scene: res://scenes/maps/opal.tscn
 tileset: res://assets/ninja/tiles/mine.tres
 legend:
-# tile 4 look=wall
-. tile 3 look=floor detail=3
+# tile 4 look=wall detail=60
+. tile 3 look=floor detail=20
 @ warp res://scenes/maps/les.tscn 22,1
 c deco crystal
 b deco barrel

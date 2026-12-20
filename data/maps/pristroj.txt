@@ -4,10 +4,12 @@ scene: res://scenes/maps/pristroj.tscn
 tileset: res://assets/ninja/tiles/prison.tres
 legend:
 . tile 1 look=meadow detail=20
-: tile 3 look=floor
+: tile 3 look=path detail=60
 h deco bush
 t deco tree
 g deco grass
+f deco flowers mix
+r deco rock
 D deco device
 @ warp res://scenes/maps/les.tscn 38,1
 at:
@@ -18,13 +20,13 @@ hhhhhhhhhhhhhhhhhhhhhhhhhhhhhh
 h.tttttttttttt..tttttttttttt.h
 h.tttttttttttt..tttttttttttt.h
 h.tttt..................tttt.h
-h.tttt...g..........g...tttt.h
-h.tt...........D..........tt.h
+h.ttttg..g..........g...tttt.h
+h.tt....r......D.......f..tt.h
 h.tt.......g........g.....tt.h
-h.tt......................tt.h
+h.tt.f...............r....tt.h
 h.tt...g.......:......g...tt.h
-h.tttt.........:........tttt.h
-h.tttt.........:........tttt.h
+h.tttt......f..:........tttt.h
+h.tttt.........:..g.....tttt.h
 h.tttttttt.....:....tttttttt.h
 h.tttttttt.....:....tttttttt.h
 h.tttttttttt...:..tttttttttt.h

@@ -318,6 +318,18 @@ func meadow(v: int) -> Image:
 	if v == 2:
 		px(img, 4, 11, Color("e8d26a"))  # drobný kvítek
 		px(img, 11, 4, Color("f2f2f2"))
+	elif v == 3:  # kamínky
+		for p in [[3, 5], [12, 10], [7, 13]]:
+			rect(img, p[0], p[1], 2, 1, Color("9aa08a"))
+			px(img, p[0], p[1] + 1, Color("4b5a3a"))
+	elif v == 4:  # trs jetele
+		for p in [[9, 7], [10, 6], [11, 7], [10, 8], [4, 3], [5, 2]]:
+			px(img, p[0], p[1], Color("3f6a2a"))
+		px(img, 10, 7, Color("8ab85a"))
+	elif v == 5:  # modré a bílé kvítky
+		px(img, 3, 9, Color("7ab0e8"))
+		px(img, 12, 13, Color("f2f2f2"))
+		px(img, 8, 3, Color("7ab0e8"))
 	return img
 
 
@@ -626,6 +638,22 @@ func prison() -> void:
 		add("field", field(v))  # pole na statku (K2-M6), na konci kvůli pozicím v atlasu
 	add("palisade", palisade(), true)  # palisáda kolem vesnice (K2-M7), na konci kvůli pozicím v atlasu
 	add("device", device(), true)  # přístroj Hlubinné říše v zakázané části lesa (K2-M7)
+	# Revize vzhledu 20. 12. 2026 (na konci kvůli pozicím v atlasu): rozeklané okraje mezi podlahami, víc druhů trávy a stromů
+	for v in [3, 4, 5]:
+		add("meadow", meadow(v))
+	for v in 4:
+		add("path", path(v))  # vyšlapaná cesta (vlastní) místo pravidelné dlažby
+	for v in 4:
+		add("yard", over(first("yard"), yard_detail(v)))
+	for c in [["e0504a", 1], ["f6c453", 2], ["f2f2f2", 3], ["7ab0e8", 4]]:
+		add("flowers", flower_patch(Color(c[0]), c[1]))
+	edge_tiles("path", "meadow", "blend", Color("6b8a3a"))
+	edge_tiles("path", "yard", "blend", Color("5e6a3a"))
+	edge_tiles("creek", "meadow", "blend", Color("b8a478"))
+	edge_tiles("creek", "path", "blend", Color("b8a478"))
+	edge_tiles("field", "meadow", "blend", Color("4b7631"))
+	edge_tiles("yard", "wall", "shade")
+	trees()
 	save("prison")
 
 
@@ -713,9 +741,9 @@ func mine() -> void:
 	tiles.clear()
 	base_row("base_mine")
 	var b := sheet("base_mine")
-	var floor := b.get_region(Rect2i(48, 0, 16, 16))
-	variants("floor", floor, [gray(cut("TilesetFloorDetail", 15, 0))])
-	var wall := b.get_region(Rect2i(64, 0, 16, 16))
+	var floor := cave_floor(b.get_region(Rect2i(48, 0, 16, 16)), 0)  # vlastní zrnitá hlína místo vzorku, který se opakoval v mřížce
+	variants("floor", floor, [cave_detail(0)])  # dřív velký šedý kámen, který v mřížce působil jako překážka
+	var wall := rock_top(b.get_region(Rect2i(64, 0, 16, 16)), 1)  # vlastní nepravidelné kameny místo pravidelné dlažby
 	add("wall", wall, true)
 	for i in 4:
 		add("wall_face", rock_face(Color("6a5d5c"), 10 + i), true)
@@ -743,7 +771,245 @@ func mine() -> void:
 	add("pickaxe", cut("Pickaxe", 0, 0))
 	add("spikes", cut("TilesetDungeon", 4, 1))
 	add("stairs", stairs())  # na konci, ať se neposunou souřadnice ostatních dlaždic v mapách
+	# Revize vzhledu 20. 12. 2026: skála nepravidelně zasahuje do štoly, pod čelem stín; dungeon jen stín
+	for v in 4:
+		add("floor", over(cave_floor(b.get_region(Rect2i(48, 0, 16, 16)), v + 1), cave_detail(v)))
+	for v in 3:
+		add("wall", rock_top(b.get_region(Rect2i(64, 0, 16, 16)), v + 2), true)
+	edge_tiles("floor", "wall", "cave", Color("3a3032"))
+	edge_tiles("dfloor", "dwall", "shade")
 	save("mine")
+
+
+## První dlaždice daného jména (obrázek), pro okraje.
+func first(name: String) -> Image:
+	for t in tiles:
+		if t[0] == name:
+			return t[1]
+	push_error("chybí dlaždice " + name)
+	return blank()
+
+
+## Okraje podlahy "top" u sousední podlahy "under" (MapData je kreslí místo top): "top~under.<maska>" (N=1, E=2, S=4, W=8)
+## a vnitřní rohy "top~under.c<roh>" (0 SV, 1 JV, 2 JZ, 3 SZ). Režim blend: sousední podlaha zasahuje nepravidelně dovnitř
+## s lemem "rim"; shade: jen stín u zdi; cave: skála zasahuje z boků a zdola, pod čelem (sever) stín. Dvě varianty každého.
+## Hloubka okraje se vlní sinusovkami s nulou na krajích dlaždice, takže okraje sousedních dlaždic na sebe navazují.
+func edge_tiles(top: String, under: String, mode: String, rim := Color(0, 0, 0, 0)) -> void:
+	var t_img := first(top)
+	var u_img := first(under)
+	for v in 2:
+		for mask in range(1, 16):
+			add("%s~%s.%d" % [top, under, mask], edge_img(t_img, u_img, mask, -1, v, mode, rim), tiles.any(func(t): return t[0] == top and t[2]))
+		if mode != "shade":
+			for c in 4:
+				add("%s~%s.c%d" % [top, under, c], edge_img(t_img, u_img, 0, c, v, mode, rim), tiles.any(func(t): return t[0] == top and t[2]))
+
+
+func edge_img(top: Image, under: Image, mask: int, corner: int, v: int, mode: String, rim: Color) -> Image:
+	var out := top.duplicate()
+	for y in 16:
+		for x in 16:
+			var inside := 99.0  # záporné: pixel patří sousední podlaze
+			var shade := 0.0
+			for s in 4:
+				if mask & (1 << s) == 0:
+					continue
+				var dist: float = [y, 15 - x, 15 - y, x][s] + 0.5
+				var t: float = [x, y, x, y][s] + 0.5
+				var depth := 1.3 + 0.7 * sin(PI * t * (1 + (v + s) % 3) / 16.0) + 0.5 * sin(PI * t * (2 + (v * 3 + s) % 3) / 16.0)
+				if mode == "shade" or (mode == "cave" and s == 0):
+					var sd: float = [6.0, 2.5, 1.5, 2.5][s] + depth * 0.4
+					if dist < sd:
+						shade = maxf(shade, (1.0 - dist / sd) * [0.55, 0.3, 0.2, 0.3][s])
+				else:
+					var a := dist - depth
+					var k := 3.0  # hladké sjednocení: kulaté rohy tam, kde se potkají dva okraje
+					var hh := maxf(k - absf(a - inside), 0.0) / k
+					inside = minf(inside, a) - hh * hh * k / 4.0
+			if corner >= 0:
+				var cp: Vector2 = [Vector2(16, 0), Vector2(16, 16), Vector2(0, 16), Vector2(0, 0)][corner]
+				inside = minf(inside, Vector2(x + 0.5, y + 0.5).distance_to(cp) - 2.6 - 0.8 * v)
+			if inside < 0.0:
+				out.set_pixel(x, y, under.get_pixel(x, y))
+			elif inside < 1.0:
+				out.set_pixel(x, y, rim if rim.a > 0 else top.get_pixel(x, y).darkened(0.18))
+			if shade > 0.0:
+				out.set_pixel(x, y, out.get_pixel(x, y).darkened(shade))
+	return out
+
+
+## Stromy (díly tree.x.y): původní, zrcadlený, tmavší a zrcadlený tmavší, vlastní smrk. tree.fill je keř na místo, kam se
+## celý strom nevejde (MapData posouvá liché řady stromů v lese, ať nestojí v mřížce).
+func trees() -> void:
+	var base := cut("TilesetNature", 6, 8, 2, 2)
+	var dark := hue(base, 0.05, 0.82)
+	for img in [flipped(base), dark, flipped(dark), pine()]:
+		add_parts("tree", img)
+	add("tree.fill", cut("TilesetNature", 0, 10), true)
+	add("tree.fill", cut("TilesetNature", 1, 10), true)
+
+
+func flipped(img: Image) -> Image:
+	var out: Image = img.duplicate()
+	out.flip_x()
+	return out
+
+
+## Zelené pixely posune v odstínu a ztmaví (jiný druh listnáče).
+func hue(img: Image, shift: float, val: float) -> Image:
+	var out: Image = img.duplicate()
+	for y in out.get_height():
+		for x in out.get_width():
+			var c := out.get_pixel(x, y)
+			if c.a > 0.5 and c.h > 0.15 and c.h < 0.45 and c.s > 0.2:
+				c.h += shift
+				c.v *= val
+				out.set_pixel(x, y, c)
+	return out
+
+
+## Trs kvítků (vlastní): čtyři kvítky jedné barvy se žlutým středem a lístky.
+func flower_patch(petal: Color, seed_: int) -> Image:
+	rng.seed = seed_ * 31
+	var img := blank()
+	for i in 4:
+		var cx := rng.randi_range(3, 12)
+		var cy := rng.randi_range(3, 12)
+		px(img, cx - 1, cy + 2, Color("4b7631"))
+		px(img, cx + 1, cy + 2, Color("6b9a43"))
+		px(img, cx, cy + 2, Color("3f6a2a"))
+		for d in [Vector2i(0, -1), Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, 1)]:
+			px(img, cx + d.x, cy + d.y, petal)
+		px(img, cx, cy, Color("f6c453") if petal != Color("f6c453") else Color("e8742c"))
+	return img
+
+
+## Vyšlapaná cesta (vlastní): písčitá hlína, zrnitost a podle varianty kamínky.
+func path(v: int) -> Image:
+	var img := blank()
+	img.fill(Color("c8a46c"))
+	for y in 16:
+		for x in 16:
+			var h := (x * 37 + y * 61 + v * 53 + x * y * 7) % 29
+			if h < 3:
+				px(img, x, y, Color("b38e5c"))
+			elif h == 7:
+				px(img, x, y, Color("d9b981"))
+	for p in [[], [[3, 4], [11, 12]], [[8, 7]], [[5, 11], [12, 3], [2, 14]]][v]:
+		rect(img, p[0], p[1], 2, 1, Color("ddd4c2"))
+		rect(img, p[0], p[1] + 1, 2, 1, Color("9a7a50"))
+	return img
+
+
+## Drobnosti na hlíně vesnice: stébla a kamínek (přes původní dlaždici).
+func yard_detail(v: int) -> Image:
+	var img := blank()
+	for p in [[[4, 6], [10, 12]], [[12, 4]], [[7, 9]], [[3, 13], [13, 3], [9, 6]]][v]:
+		px(img, p[0], p[1], Color("7a8a40"))
+		px(img, p[0] + 1, p[1] - 1, Color("8a9a48"))
+		px(img, p[0] - 1, p[1] - 1, Color("6a7a38"))
+	if v % 2 == 1:
+		rect(img, 5, 10, 2, 1, Color("a8a898"))
+		px(img, 5, 11, Color("4e4a3a"))
+	return img
+
+
+## Podlaha štoly (vlastní): průměrná barva původní dlaždice, zrnitost podle varianty.
+func cave_floor(src: Image, v: int) -> Image:
+	var sum := Color(0, 0, 0, 0)
+	for y in 16:
+		for x in 16:
+			sum += src.get_pixel(x, y) / 256.0
+	var c := Color(sum.r, sum.g, sum.b)
+	var img := blank()
+	img.fill(c)
+	for y in 16:
+		for x in 16:
+			var h := (x * 41 + y * 67 + v * 29 + x * y * 5) % 31
+			if h < 3:
+				px(img, x, y, c.darkened(0.12))
+			elif h == 9:
+				px(img, x, y, c.lightened(0.1))
+			elif h == 17:
+				px(img, x, y, c.darkened(0.22))
+	return img
+
+
+## Drobnosti na podlaze štoly: kamínky, prasklina, tmavá skvrna.
+func cave_detail(v: int) -> Image:
+	var img := blank()
+	match v:
+		0:
+			for p in [[3, 4], [11, 9], [6, 13]]:
+				rect(img, p[0], p[1], 2, 1, Color("8a7a6a"))
+				px(img, p[0], p[1] + 1, Color("4a3e3a"))
+		1:
+			for p in [[2, 7], [3, 7], [4, 8], [5, 8], [6, 9], [7, 9], [8, 8], [9, 10], [10, 10]]:
+				px(img, p[0], p[1], Color("5a4a42"))
+		2:
+			for y in range(5, 11):
+				for x in range(4, 12):
+					if (x - 8) * (x - 8) + (y - 8) * (y - 8) * 2 < 14:
+						px(img, x, y, Color(0.2, 0.15, 0.12, 0.25))
+		3:
+			rect(img, 9, 3, 1, 1, Color("8a7a6a"))
+			rect(img, 4, 11, 3, 1, Color("7a6a5a"))
+			px(img, 5, 12, Color("4a3e3a"))
+	return img
+
+
+## Temeno skály (vlastní): kameny různé velikosti v barvě původní dlaždice, světlo nahoře vlevo, stín dole vpravo.
+## Kameny nesahají na kraj dlaždice, takže spáry navazují.
+func rock_top(src: Image, seed_: int) -> Image:
+	var sum := Color(0, 0, 0, 0)
+	for y in 16:
+		for x in 16:
+			sum += src.get_pixel(x, y) / 256.0
+	var c := Color(sum.r, sum.g, sum.b)
+	rng.seed = seed_ * 7919
+	var img := blank()
+	img.fill(c.darkened(0.3))
+	var used := {}
+	for i in 30:
+		var cx := rng.randf_range(2.0, 14.0)
+		var cy := rng.randf_range(2.0, 14.0)
+		var rx := rng.randf_range(1.8, 3.8)
+		var ry := rng.randf_range(1.4, 2.8)
+		var cells := []
+		var free := true
+		for y in range(1, 15):
+			for x in range(1, 15):
+				if pow((x + 0.5 - cx) / rx, 2) + pow((y + 0.5 - cy) / ry, 2) <= 1.0:
+					cells.append(Vector2i(x, y))
+					for d in [Vector2i.ZERO, Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+						free = free and not used.has(Vector2i(x, y) + d)
+		if not free or cells.size() < 4:
+			continue
+		var tone := c.lightened(rng.randf_range(-0.05, 0.1))
+		for p in cells:
+			used[p] = true
+			var nx: float = (p.x + 0.5 - cx) / rx
+			var ny: float = (p.y + 0.5 - cy) / ry
+			img.set_pixelv(p, tone.lightened(0.18) if nx + ny < -0.9 else (tone.darkened(0.25) if nx + ny > 0.9 else tone))
+	return img
+
+
+## Smrk 2×2 (vlastní): tři patra větví, světlo zleva, kmen.
+func pine() -> Image:
+	var img := blank(32, 32)
+	rect(img, 14, 24, 4, 7, Color("6e3b2c"))
+	rect(img, 14, 24, 1, 7, Color("965340"))
+	for tier in 3:
+		var top := 1 + tier * 7
+		var hw := 6 + tier * 3
+		for r in 10:
+			var w := int(round(hw * (r + 1) / 10.0))
+			rect(img, 16 - w, top + r, 2 * w, 1, Color("3f7a45"))
+			rect(img, 16 - w, top + r, maxi(1, w / 2), 1, Color("5a9a55"))
+			rect(img, 16 + w / 2, top + r, w - w / 2, 1, Color("2f5a35"))
+		for x in range(17 - hw, 16 + hw, 3):
+			px(img, x, top + 10, Color("2f5a35"))
+	return outline(img)
 
 
 ## Rozloží dlaždice do atlasu (řada 0 základ, pak běžné, nakonec vysoké po dvou řadách) a uloží PNG a TileSet.
@@ -1559,4 +1825,7 @@ func interior() -> void:
 	window_(win, 4, 4)
 	add("window", win, true)
 	add_parts("altar", altar())  # kostel Svitu (K2-M6), na konci kvůli pozicím v atlasu
+	# Revize vzhledu 20. 12. 2026: stín podél zdí (pod čelem nejhlubší)
+	for pair in [["wood", "pwall"], ["wood", "lwall"], ["pine", "pwall"], ["flag", "swall"], ["dirt", "lwall"]]:
+		edge_tiles(pair[0], pair[1], "shade")
 	save("interior")

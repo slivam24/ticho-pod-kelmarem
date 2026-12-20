@@ -3,9 +3,9 @@
 scene: res://scenes/maps/vesnice.tscn
 tileset: res://assets/ninja/tiles/prison.tres
 legend:
-. tile 1 look=yard detail=10
-: tile 3 look=floor
-+ tile 3 look=floor
+. tile 1 look=yard detail=20
+: tile 3 look=path detail=60
++ tile 3 look=path detail=60
 // budovy (styl střechy): obchod a koželužna červená, radnice břidlice, hostinec mech, hájovna došky, kovárna tmavá, kostel Svitu bílý se zelenomodrou střechou (K2-M6), hřbitov pod ním
 O building 0
 K building 1
@@ -27,7 +27,7 @@ s deco sack
 b deco barrel
 l deco logs
 x deco hay
-f deco flowers
+f deco flowers mix
 g deco grass
 i deco sign
 at:
@@ -45,27 +45,27 @@ at:
 36,20 station tree 2,2
 map:
 PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP
-P......................................P
-P...OOOOOOO.....KKKKKKKK....JJJJJJJJ...P
+Phh...g......g...........g.......g...hhP
+P...OOOOOOO.....KKKKKKKK....JJJJJJJJ..hP
 P.x.OOOOOOO.....KKKKKKKK....JJJJJJJJ...P
 P...OOOOOOO.....KKKKKKKK....JJJJJJJJ...P
 P...OOOOOOO.....KKKKKKKK....JJJJJJJJ...P
 P...OOO+OOO.....KKK+KKKK....JJJ+JJJJ...P
-P......:...ans.....:.......b...:....b..P
-P......:.....tt....:...........:.......P
-P......:.....tt....:..WWL......:.......P
-P......:...........:.LWW.......:.......P
+P....f.:.f.ans...f.:.f.....b.f.:..f.b..P
+P......:.....tt....:...........:....f..P
+P..g...:.....tt....:..WWL..g...:...g...P
+P......:........g..:.LWW.......:.......P
 Pi.....:...........:...........:......iP
 ::::::::::::::::::::::::::::::::::::::::
-P.........:..........:...........:CCCCCP
-P.........:.eee......:...........:CCCCCP
+P.........:......f...:......g....:CCCCCP
+P......g..:.eee......:...........:CCCCCP
 P.f.......:..........:...DDDDDDD.:CCCCCP
 P..UUUUUU.:...ZZZZZZ.:...DDDDDDD.:CC+CCP
 P..UUUUUUf:...ZZZZZZ.:f..DDDDDDD.:::...P
 P..UUUUUU.:...ZZZZZZ.:...DDD+DDD.:f...fP
-P..UU+UUU.:...ZZ+ZZZ.:....ll::::::.....P
-P....::::::....g::::::............G.tt.P
-Pg........:.........................ttGP
-P.........:............g..........G...fP
-P.........:........................G.G.P
+P..UU+UUU.:...ZZ+ZZZ.:..f.ll::::::.....P
+P..f.::::::.fg.g::::::............G.tt.P
+Pg........:.................g.......ttGP
+P....g....:...g........g.f........G...fP
+Phh.......:........f..........g....G.G.P
 PPPPPPPPPP:PPPPPPPPPPPPPPPPPPPPPPPPPPPPP
