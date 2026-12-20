@@ -4,6 +4,9 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Dotykové ovládání (20. 12. 2026)**
+- Uživatel: ovládání pro dotykovou obrazovku, páčka pro pohyb, která se mimo mapu mění na šipky, OK, tlačítko do batohu, záložky a pauza. Rozhodl Claude: rozložení (páčka vlevo dole, OK a Batoh/Zpět vpravo dole, pauza pod zlaťáky, ◀ ▶ jen v menu se záložkami), páčka 4směrná s mrtvou zónou, šipky mimo mapu reagují na klepnutí (bez opakování při držení), ovládání se schová při připojeném gamepadu, dialog jde na dotykovém zařízení nahoru, protože ho páčka a tlačítka zakrývala. Proč dotyky jako akce: menu, boj i minihry fungují bez úprav, držení tlačítka funguje i v minihrách.
+
 **Testovací vydání 20. 12. 2026 b**
 - Uživatel schválil nový build s novou obrazovkou boje, nápovědou, zkrášlenými mapami a ikonami, popisky a přízní za úkoly kněžky: pre-release test-2026-12-20b a web v gh-pages. Exe ověřené spuštěním, web po úvodní menu a nápovědu, boj ani verze pro Mac v buildu nespuštěné.
 

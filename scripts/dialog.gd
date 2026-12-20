@@ -23,6 +23,17 @@ func _ready() -> void:
 	hide()
 
 
+## Dotykové ovládání: okno nahoře a volby pod ním, ať páčka a tlačítka dole nezakryjí text.
+func set_top(top: bool) -> void:
+	$Panel.position.y = 4 if top else 124
+	choice_box.grow_vertical = Control.GROW_DIRECTION_END if top else Control.GROW_DIRECTION_BEGIN
+	choice_box.position.y = 60
+	choice_box.size.y = 0 if top else 62
+	if not top:
+		choice_box.offset_bottom = 122
+	$Portrait.position.y = 60 if top else 84
+
+
 func start(speaker: String, keys: PackedStringArray, choices := PackedStringArray()) -> void:
 	lines = _pages(keys)
 	choice_keys = choices

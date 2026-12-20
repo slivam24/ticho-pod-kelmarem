@@ -378,5 +378,13 @@ func _initialize() -> void:
 			main.ending.next()
 		main.ending.hide()
 
+	# Dotykové ovládání: popisky kreslí draw_string do kruhu tlačítka
+	var tfont := ThemeDB.fallback_font
+	for k in ["TOUCH_OK", "TOUCH_BAG", "TOUCH_BACK"]:
+		var tw := tfont.get_string_size(tr(k), HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
+		if tw > main.touch.BTN_R * 2 - 2:
+			failed = true
+			print("FAIL dotykové tlačítko %s: široký %d px, místo %d px" % [k, tw, main.touch.BTN_R * 2 - 2])
+
 	print("hotovo, %s" % ("texty se nevejdou" if failed else "vše se vejde"))
 	quit(1 if failed else 0)

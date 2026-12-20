@@ -55,6 +55,7 @@ var tracker: Node2D  ## šipka k cíli sledovaného úkolu (scripts/tracker.gd)
 var craft_next := ""  ## pracoviště, kde řetězec výroby pokračuje (šipka po hotovém kroku), "" = žádné
 var map_view: CanvasLayer  ## mapa na M (scripts/map_view.gd)
 var chest_ui: CanvasLayer  ## truhla v hájovně (scripts/chest_ui.gd)
+var touch: CanvasLayer  ## dotykové ovládání (tablet), viditelné jen na dotykovém zařízení bez gamepadu
 var autosave := false  ## ranní automatické uložení; v testech vypnuté, ať nepřepíšou hráčovu hru
 var field_events := false  ## náhodné události přes den (FieldEvents); testy bez okna je mají vypnuté, robot zapnuté
 
@@ -93,6 +94,8 @@ func _ready() -> void:
 	add_child(game_menu)
 	chest_ui = preload("res://scripts/chest_ui.gd").new()
 	add_child(chest_ui)
+	touch = preload("res://scripts/touch_controls.gd").new(self)
+	add_child(touch)
 	load_map(start_map, start_cell)
 	if DisplayServer.get_name() != "headless":  # testy menu i úvod přeskočí, hraje je test_menu a test_intro
 		autosave = true
