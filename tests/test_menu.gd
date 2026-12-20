@@ -29,7 +29,7 @@ func _initialize() -> void:
 	check(menu.latest_slot() == -1 and menu.slot_text(1) == "Pozice 1: prázdná", "bez uložených her")
 	menu.run("title")
 	var labels: Array = menu.list.get_children().map(func(b): return b.text)
-	check(labels == ["Nová hra", "Načíst hru", "Nastavení", "Konec"], "úvod bez uložené hry: " + str(labels))
+	check(labels == ["Nová hra", "Načíst hru", "Nápověda", "Nastavení", "Konec"], "úvod bez uložené hry: " + str(labels))
 	check(main.player.blocked(), "hrdina se za menu nehýbe")
 	menu.list.get_child(0).pressed.emit()
 	labels = menu.list.get_children().filter(func(n): return not n.is_queued_for_deletion()).map(func(n): return n.text)
@@ -50,7 +50,25 @@ func _initialize() -> void:
 	# Pauza: uložit jen v ubikaci
 	menu.run("pause", false)
 	check(menu.list.get_child(1).disabled and menu.note.text.contains("ubikaci"), "mimo ubikaci uložit nejde")
+	# Nápověda z pauzy: bez záložek, Esc vrátí do pauzy na položku Nápověda
+	menu.list.get_child(3).pressed.emit()
+	var book = main.help_book
+	check(book.visible and not menu.visible and not book.bar.visible and book.body.text.contains("WASD"), "pauza otevře nápovědu (Ovládání)")
+	var key := InputEventAction.new()
+	key.action = "ui_down"
+	key.pressed = true
+	book._unhandled_input(key)
+	check(book.head.text == "Energie" and book.body.text.contains("Maximum 10 + Odolnost"), "šipka dolů: další téma " + book.head.text)
+	key.action = "ui_cancel"
+	book._unhandled_input(key)
+	await process_frame
+	check(not book.visible and menu.visible and menu.get_viewport().gui_get_focus_owner().text == "Nápověda", "Esc zpět do pauzy")
 	menu.picked.emit(["resume", -1])
+	# Nápověda jako záložka menu hrdiny: Q z ní přepne na Deník
+	book.open(true)
+	key.action = "tab_prev"
+	book._unhandled_input(key)
+	check(not book.visible and book.switch == -1 and book.bar.visible, "záložka Nápověda: Q přepne zpět")
 	await process_frame
 
 	# Nová hra vše vynuluje

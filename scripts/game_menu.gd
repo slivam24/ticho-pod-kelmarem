@@ -32,7 +32,7 @@ func _ready() -> void:
 	title = _label(Vector2(0, 24), 16, Color(1, 0.85, 0.4))
 	subtitle = _label(Vector2(0, 46), 8, Color(0.7, 0.7, 0.75))
 	list = VBoxContainer.new()
-	list.position = Vector2(50, 66)
+	list.position = Vector2(50, 58)
 	list.size = Vector2(220, 90)
 	list.add_theme_constant_override("separation", 2)
 	add_child(list)
@@ -100,6 +100,7 @@ func _main_page() -> void:
 			_button(tr("MENU_CONTINUE"), func(): picked.emit(["continue", latest_slot()]))
 		_button(tr("MENU_NEW"), _new_page)
 		_button(tr("MENU_LOAD"), _slots_page.bind("load"))
+		_button(tr("MENU_HELP"), _help)
 		_button(tr("MENU_VOLUME"), _volume_page)
 		if not OS.has_feature("web"):
 			_button(tr("MENU_QUIT"), func(): picked.emit(["quit", -1]))
@@ -108,6 +109,7 @@ func _main_page() -> void:
 		var save := _button(tr("MENU_SAVE"), _slots_page.bind("save"))
 		save.disabled = not can_save
 		_button(tr("MENU_LOAD"), _slots_page.bind("load"))
+		_button(tr("MENU_HELP"), _help)
 		_button(tr("MENU_VOLUME"), _volume_page)
 		_button(tr("MENU_TO_TITLE"), func(): picked.emit(["title", -1]))
 	_focus_first()
@@ -220,6 +222,8 @@ func _button(text: String, on_press: Callable) -> Button:
 		style.border_color = Color(1, 0.85, 0.4) if state == "focus" else Color(0.3, 0.28, 0.35)
 		style.set_border_width_all(1)
 		style.set_content_margin_all(3)
+		style.content_margin_top = 2  # šest položek pauzy (s Nápovědou) se musí vejít nad poznámku
+		style.content_margin_bottom = 2
 		b.add_theme_stylebox_override(state, style)
 	b.pressed.connect(on_press)
 	list.add_child(b)
@@ -235,3 +239,14 @@ func _label(pos: Vector2, font_size: int, color: Color) -> Label:
 	l.add_theme_color_override("font_color", color)
 	add_child(l)
 	return l
+
+
+## Nápověda z úvodního menu i z pauzy (bez záložek menu hrdiny), po zavření zpět na hlavní stránku.
+func _help() -> void:
+	var book: Node = get_parent().help_book
+	hide()
+	book.open(false)
+	await book.closed
+	show()
+	_main_page()
+	list.get_child(list.get_children().find_custom(func(b): return b.text == tr("MENU_HELP"))).grab_focus()

@@ -10,6 +10,7 @@ const KINDS := ["stat", "earth", "xp"]
 ## Odevzdání Temného opálu +3 přízně za kus, nejvýš HANDIN_MAX denně. Požehnání kamene (naučí po očištění):
 ## 1 energie, až STONE_MAX opálů denně se změní na posvěcené.
 const CLEANSE_GOLD := 10
+const DARK_PICK := 2  ## sebrání Temného opálu: přízeň −2
 const HANDIN_FAVOR := 3
 const HANDIN_MAX := 3
 const STONE_MAX := 3

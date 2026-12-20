@@ -7,6 +7,12 @@ const XP_TABLE := [0, 5, 15, 30, 50, 75, 105, 140, 180, 225]
 const BASE_MODS := {"sil": 1, "obr": 2, "odl": 2, "int": 0, "mdr": 3, "cha": 0}
 ## Schopnosti hrdiny v pořadí nabídky. Hrdina začíná jen s Úderem, ostatní se odemykají (docs: Schopnosti hrdiny).
 const ABILITY_ORDER := ["strike", "cure", "meditate", "lightning_bolt", "thunderstorm", "water_jet_1", "water_jet_2", "water_jet_3", "water_ward", "tidal_wave", "stone_shot_1", "stone_shot_2", "stone_shot_3", "stone_skin", "quake", "mud"]
+const DRAGON_LOADOUT := 6  ## schopností do boje po šamanské zkoušce
+const BASE_HP := 8  ## životy: 8 + Odolnost + 7 za každou další úroveň
+const HP_PER_LEVEL := 7
+const BASE_ENERGY := 10  ## energie: 10 + Odolnost, s úrovní neroste
+const BASE_MANA := 2  ## mana: 2 + 2 × úroveň + Moudrost
+const MANA_PER_LEVEL := 2
 const LOADOUT_SIZE := 4  ## do boje se berou nejvýš 4 schopnosti, po šamanské zkoušce 6 (loadout_size)
 
 ## Šamanský strom (kapitola 2, docs: dalsi-plany 4): větev se otevře setkáním s elementálem u Valka, stupně 1 až 3.
@@ -20,7 +26,7 @@ var dragon := false  ## po šamanské zkoušce: drak a 6 slotů
 
 
 func loadout_size() -> int:
-	return 6 if dragon else LOADOUT_SIZE
+	return DRAGON_LOADOUT if dragon else LOADOUT_SIZE
 
 
 func tree_spent() -> int:
@@ -189,9 +195,9 @@ func _recompute() -> void:
 	c.resist = {"earth": BLESS_EARTH * int(blessing.n)} if blessing.get("kind") == "earth" else {}
 	c.defense = Gear.defense()  # Obrana jen z výbavy, snižuje poškození (Obratnost dává úhyb)
 	c.strike_sil = Gear.strike_bonus()
-	c.max_hp = 8 + c.mod("odl") + (lvl - 1) * 7  # Odolnost jen jednou (rozhodl uživatel 6. 12. 2026), 7 za úroveň jako dřív s Odolností +2
-	c.max_energy = maxi(1, 10 + c.mod("odl") + Gear.energy_bonus() - (CURSE_ENERGY if cursed else 0))
-	c.max_mana = 2 + 2 * lvl + c.mod("mdr") + Gear.mana_bonus()
+	c.max_hp = BASE_HP + c.mod("odl") + (lvl - 1) * HP_PER_LEVEL  # Odolnost jen jednou (rozhodl uživatel 6. 12. 2026), 7 za úroveň jako dřív s Odolností +2
+	c.max_energy = maxi(1, BASE_ENERGY + c.mod("odl") + Gear.energy_bonus() - (CURSE_ENERGY if cursed else 0))
+	c.max_mana = BASE_MANA + MANA_PER_LEVEL * lvl + c.mod("mdr") + Gear.mana_bonus()
 	c.hp = clampi(c.hp + maxi(0, c.max_hp - old[0]), 0, c.max_hp)
 	var over := maxi(0, c.energy - old[1])  # energie nad maximum (snídaně, jídlo, meditace) zůstane do spánku
 	c.energy = clampi(c.energy - over + maxi(0, c.max_energy - old[1]), 0, c.max_energy) + over

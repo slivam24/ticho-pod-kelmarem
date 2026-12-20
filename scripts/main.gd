@@ -49,6 +49,7 @@ var hunger_warned := 0  ## den, kdy Jirka naposledy upozornil na jídlo
 var intro: Node  ## Intro (scripts/intro.gd)
 var game_menu: Node  ## úvodní menu a pauza (scripts/game_menu.gd)
 var dialog_log: Node  ## záložka Deník (scripts/dialog_log.gd)
+var help_book: Node  ## záložka Nápověda, i z pauzy (scripts/help_book.gd)
 var stats_ui: Node  ## záložka Staty (scripts/stats_ui.gd)
 var tracker: Node2D  ## šipka k cíli sledovaného úkolu (scripts/tracker.gd)
 var craft_next := ""  ## pracoviště, kde řetězec výroby pokračuje (šipka po hotovém kroku), "" = žádné
@@ -60,7 +61,6 @@ var field_events := false  ## náhodné události přes den (FieldEvents); testy
 const OUTDOOR := ["vesnice", "les", "dul", "opal"]  ## venkovní mapy kapitoly 2: chůze stojí čas, přechod mezi nimi hodinu a energii
 const ZONES := {"les": 0.0001, "dul": 0.00006}  ## nebezpečné zóny: přírůstek šance přepadení za krok, čtvrtina původní (uživatel 10. 12. 2026)
 const REGION_HOURS := 60
-const DARK_PICK := 2  ## sebrání Temného opálu: přízeň −2
 var last_outcome := ""  ## výsledek posledního boje (přepadení: po útěku napětí klesne na polovinu)
 var dragon_pet: DragonPet  ## vyvolaný drak (shaman.gd), null = v odrazu
 var shade := CanvasModulate.new()
@@ -85,6 +85,8 @@ func _ready() -> void:
 	add_child(map_view)
 	dialog_log = preload("res://scripts/dialog_log.gd").new()
 	add_child(dialog_log)
+	help_book = preload("res://scripts/help_book.gd").new()
+	add_child(help_book)
 	stats_ui = preload("res://scripts/stats_ui.gd").new()
 	add_child(stats_ui)
 	game_menu = preload("res://scripts/game_menu.gd").new()
@@ -422,7 +424,7 @@ func _interact_at(cell: Vector2i) -> bool:
 			if node.name.begins_with("Mushroom") or node.item == "dark_opal":  # houby a opál dorostou zítra
 				Day.picked.append(Mine.mushroom_key(map, node.name))
 			if node.item == "dark_opal":  # sebrání temného kamene: přízeň −2 (docs: dalsi-plany 9.12)
-				Church.gain_favor(-DARK_PICK)
+				Church.gain_favor(-Church.DARK_PICK)
 			node.queue_free()
 			hud.show_message(tr("PICKUP_FOUND") % tr(ItemData.ITEMS[node.item].name))
 			return true

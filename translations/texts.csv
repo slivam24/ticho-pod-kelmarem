@@ -1062,7 +1062,7 @@ MAP_HINT,"Žlutý kosočtverec: cíl sledovaného úkolu · modrá: přechody   
 TALK_HINT,"Šipky nahoru a dolů: posun   Esc: zavřít"
 TALK_EMPTY,Zatím jsi s nikým nemluvil.
 LOG_YOU,Ty
-TAB_HINT,"   Q / E: přepnout"
+TAB_HINT,"  Q / E"
 QL_ACTIVE,Rozpracované:
 QL_ORDERS,Zakázky:
 QL_DONE,Splněné:
@@ -1671,3 +1671,63 @@ HELP_CLEANSE,"Od úrovně %d zruší i otravu"
 CRAFT_TIER_EAT_PLUS,"+%d energie"
 CRAFT_TIER_EAT_MINUS,"ráno −%d energie"
 CRAFT_TIER_EAT_ZERO,"jen nasytí"
+TAB_HELP,Nápověda
+MENU_HELP,Nápověda
+HB_HINT_LIST,"Nahoru a dolů: téma   Vpravo: číst   Esc: zavřít"
+HB_HINT_TEXT,"Nahoru a dolů: posun   Vlevo: témata   Esc: zavřít"
+HB_G_BASICS,ZÁKLADY
+HB_G_WORK,PRÁCE
+HB_G_HERO,POSTAVA
+HB_G_FIGHT,BOJ
+HB_G_WORLD,SVĚT
+HB_G_CH2,KAPITOLA 2
+HB_T_CONTROLS,Ovládání
+HB_T_ENERGY,Energie
+HB_T_DAY,Den a spánek
+HB_T_FOOD,Jídlo
+HB_T_MINING,Těžba
+HB_T_CRAFT,Výroba a řemesla
+HB_T_QUALITY,Kvalita a opravy
+HB_T_GEAR,Vybavení a výdrž
+HB_T_STATS,Vlastnosti
+HB_T_LEVELS,Úrovně
+HB_T_ATTACK,Útok a obrana
+HB_T_ABILITIES,Schopnosti
+HB_T_ELEMENTS,Živly a odolnosti
+HB_T_FLEE,Útěk a prohra
+HB_T_SHAMAN,Šamanská cesta
+HB_T_REPUTATION,Reputace a skupiny
+HB_T_SHOP,Obchod a zakázky
+HB_T_QUESTS,Úkoly a alternativy
+HB_T_PROBATION,Zkušební doba
+HB_T_HOME,Hájovna a truhla
+HB_T_CIVIL_MINE,Civilní důl
+HB_T_FOREST,Les a napětí
+HB_T_CHURCH,Kostel a přízeň
+HB_T_CURSE,Kletba
+HB_T_PALISADE,Palisáda a noc
+HB_CONTROLS,"Klávesnice, v závorce gamepad.\n• Pohyb: šipky nebo WASD (kříž)\n• Enter nebo mezerník (A): mluvit, použít, potvrdit. Co jde použít, má žlutý obrys\n• Esc (Start): pauza, uložit, načíst, nápověda\n• I (X): batoh, Tab (Y): postava\n• Q / E (LB / RB): záložky menu\n• J: seznam úkolů v HUD\n• M (Back): mapa místa\n• 1, 2, 3 (L3, R3): lektvar života, energie, many\n• F11: celá obrazovka\n• Hra se sama ukládá každé ráno. Ručně se ukládá v pauze, v kapitole 1 v ubikaci, v kapitole 2 v hájovně."
+HB_ENERGY,"Energie je hlavní zdroj. Stihneš tolik, na kolik ti stačí.\n• Maximum %d + Odolnost, Prsten vytrvalosti +1 (nejvýš %d prsteny)\n• Stojí: úder do ložiska %d, krok výroby %d, schopnosti v boji podle své ceny\n• Zdarma: chůze ve vesnici a táboře, rozhovory, obchod, jídlo, spánek, oprava a lekce za zlaťáky\n• Výroba nezačne na poslední bod energie\n• Při %d energiích HUD varuje\n• Kolaps (0 energie mimo boj): usneš na místě a ráno máš vše nejvýš na polovinu\n• V lese bere energii i chůze: 1 za %d kroků"
+HB_DAY,"Kapitola 1: den má části ráno, těžba a večer.\n• Ráno od probuzení, těžba od vstupu do dolů, večer od odevzdání normy\n• Spánek v posteli doplní vše a začne nový den\nKapitola 2: den má hodiny %s až %s.\n• %d kroků venku je %d hodina, v domech čas neběží\n• 1 energie práce je %d minut, jídlo %d minut, meditace %d minut\n• V %s se stmívá, ve %s začíná noc, ve %s odpadneš jako při kolapsu\n• Přechod mezi vesnicí a lesem stojí hodinu\n• Spánek v posteli posune čas na %s"
+HB_FOOD,"Jíš dvakrát denně: snídani a nejvýš jedno další jídlo z batohu.\n• Snídaně ráno v jídelně zdarma: +%d energie i nad maximum, +%d životy\n• V kapitole 2 se jí v hostinci za %d zl jednou denně\n• Kdo za den nejí, je Hladový: ráno má jen polovinu energie, dokud se nenají\n• Další jídlo dá energii nebo životy, některá i +1 k vlastnosti do rána\n• Spálený krysí steak ráno ubere energii (Těžký žaludek)\n• Kamarád Jirka ve vězení připomene hlad a prodá steak"
+HB_MINING,"Ukazatel běží po liště. Stiskni ho v zelené zóně. Na čas se nehraje.\n• Zóna %d %% (těžba 1) až %d %% (těžba 10), Inteligence +%d %% za bod\n• Ukazatel přejede lištu za %s až %s s, Obratnost ho zpomalí o %d %% za bod\n• Ložisko má odolnost. Zásah ubere těžbu + 2, těsně vedle těžbu, mimo polovinu těžby\n• Síla přidá +1 za každý bod nad +%d, krumpáč přidá těžbu\n• Každý úder stojí %d energii\n• Bohaté ložisko dá kus navíc, zdálky ho poznáš od Inteligence +%d\n• Po ložisku může přiběhnout krysa: %d %% v první oblasti, hlouběji víc, +%d %% za každý úder mimo (nejvýš %d %%)\n• Norma kapitoly 1: %d × úroveň těžby, odevzdává se celá Grimovi\n• Úroveň těžby roste o 1 zkušenost za kus rudy, hlubší oblasti od těžby %d a %d"
+HB_CRAFT,"Vyrábí se u pracovišť po krocích, každý krok je minihra.\n• Krok stojí %d energii\n• Minihra podle pracoviště: Buben (Moudrost), Steh (Obratnost), Žár (Odolnost), Napětí (Síla), Kroužek (Inteligence), v kapitole 2 i Řezba (Obratnost), Kapky (Inteligence), Štěpení (Moudrost) a Kácení (Síla)\n• Okno minihry roste s úrovní Výroby a o %d %% za bod vlastnosti\n• Dávky šipkami vlevo a vpravo: zpracování až %d kusů, hotové kusy až %d, podle Výroby\n• Bonusy po kroku %d %% za bod vlastnosti, nejvýš %d %%: Hladký krok, Bez odpadu, Dar ducha, Mistrovské dílo\n• Kapitola 2: řemesla Činění, Šití, Kování a Vaření mají vlastní úroveň, Truhlařství, Alchymie a Kamenictví naučí učitelé\n• Recept jde zkusit až %d úrovní nad řemeslem. Za každou úroveň nad jsou prahy kvality o %d %% přísnější, od %d nad zkazí Slabá a horší suroviny\n• Na Výrobě %s si vybereš jednu ze dvou schopností\n• Recept v dílně ukáže prahy, šance bonusů a obtížnost"
+HB_QUALITY,"Kvalita kusu podle přesnosti v minihře:\n• od %d %% Normální, od %d %% Slabá, od %d %% Špatná, méně Zmetek\n• Mistrovské dílo udělá z Normální Dobrou, jen od přesnosti %d %% (v kapitole 2 od úrovně řemesla %d)\n• Výdrž podle kvality: Zmetek %d %%, Špatná %d %%, Slabá %d %%, Normální %d %%, Dobrá %d %%\n• Kapitola 2: Špatná −1 a Zmetek −2 ke všem číslům kusu\n• Oprava u pracovního stolu: 1 materiál a %d energie, minihra. Maximum výdrže při ní klesne\n• Oprava u Lubora je úplná a platí se zlaťáky\n• Rozebrání u pracoviště materiálu: %d energie, vrátí polovinu vložených surovin, nic navíc\n• Jediný krumpáč a plášť rozebrat nejde, talismany vůbec"
+HB_GEAR,"Sloty: hlava, tělo, plášť, nohy, ruce, nástroj, talisman a %d prstenů.\n• Obrana je jen z vybavení: ubere 1 poškození za bod, nejvýš polovinu zásahu\n• Výdrž: každý přijatý zásah ubere 1 jednomu náhodnému kusu oděvu, rukavice ztratí 1 za ložisko, prsteny 1 za noc\n• Rozbitý kus nedává nic, ale nemizí a jde opravit\n• Krumpáče, talismany a začáteční oblečení jsou nezničitelné\n• Krumpáč přidává zónu, těžbu a Sílu Úderu\n• Batoh: %d míst a +1 za %d body Síly, suroviny po %d na místo\n• Popis kusu v batohu ukáže, co se po nasazení změní"
+HB_STATS,"Šest vlastností, každá dává jiný užitek. Čísla pro tvého hrdinu ukazuje záložka Postava.\n• Síla: Úder, minihra Napětí, údery do ložiska, místa v batohu\n• Obratnost: úhyb, iniciativa, útěk, pomalejší ukazatel těžby, plížení, minihra Steh\n• Odolnost: životy, energie, minihra Žár\n• Moudrost: mana a kouzla, minihra Buben, energie z první meditace dne\n• Inteligence: zásah Úderem a kouzly, zelená zóna těžby, minihra Kroužek, bohaté žíly\n• Charisma: kladný zisk reputace +%d %% za bod, výkup kusů a zakázky +%d %%, cena rudy +%d %% za bod\n• Kontroly v rozhovoru: d20 + vlastnost proti obtížnosti, volba ukáže šanci. Neúspěch něco stojí a znovu jde až další den"
+HB_LEVELS,"Zkušenosti dávají boj, úkoly a události.\n• Úroveň 2 až 10 při součtu %s\n• Každá úroveň dá 1 bod do vlastnosti, hned +1\n• Životy %d + Odolnost a +%d za každou další úroveň\n• Mana %d + %d × úroveň + Moudrost\n• Bonus dovednosti +2, od úrovně 5 +3, od úrovně 9 +4\n• Těžba a Výroba mají vlastní úrovně: těžba roste rudou, Výroba kroky výroby\n• Staty ukazují všechny hodnoty a z čeho se skládají"
+HB_ATTACK,"Boj je tahový. V tahu volíš schopnost, předmět, nebo útěk.\n• Zásah: d20 + Inteligence + bonus dovednosti ≥ %d + Obratnost cíle\n• 20 je kritický zásah (kostky dvakrát), 1 vždy mine\n• Úhyb: 5 %% při stejné Obratnosti, +5 %% za bod rozdílu, nejvýš %d %%. Kritickému zásahu uhnout nejde\n• Obrana ubere 1 poškození za bod, nejvýš polovinu\n• Iniciativa: d20 + Obratnost na začátku boje\n• Skupiny stojí na mapě a nehoní tě, boj začne dotykem. S vyšší Obratností si tě všimnou z menší dálky"
+HB_ABILITIES,"Schopnost stojí energii, manu a pauzu v tazích.\n• Do boje bereš %d schopnosti, po šamanské zkoušce %d. Měnit je jde jen mimo boj\n• Úder: silný, ale špatně trefuje, stojí %d energie\n• Meditace: dá manu, první za den i energii (boj i podložka sdílí limit)\n• Kouzla rostou s Moudrostí, Úder se Silou\n• Záložka Schopnosti ukáže u každé šanci zásahu, poškození a jak se ji naučit"
+HB_ELEMENTS,"Od kapitoly 2 mají schopnosti a nepřátelé živel: vzduch, vodu nebo zemi.\n• Odolnost ubere podíl poškození svého živlu\n• Nepřítel má vlastní odolnost, hrdina jen od nasazené schopnosti elementála: %d, %d a %d %% podle stupně, platí nejvyšší\n• Protilehlý živel cíle (voda a oheň, země a vzduch) přidá %d %%\n• Vodní štít: odolnost %d %% proti živlům, Kamenná kůže: Obrana +%d, obojí na %d tahy\n• Zpomalení (Bahno, Zemětřesení): nepřítel ztratí další tah\n• Požehnání kněžky může dát odolnost proti zemi %d %%"
+HB_FLEE,"Útěk: d20 + Obratnost ≥ obtížnost nejsilnějšího nepřítele.\n• Krysa %d, velká krysa %d, Krysí strážce %d, Krysí matka %d\n• Neúspěch stojí tah. Po útěku skupina zmizí do dalšího vstupu\n• Před některými nepřáteli utéct nejde\n• Prohra (0 životů nebo 0 energie): usneš, krysa ukradne polovinu nesené rudy\n• Z dolů kapitoly 1 tě stráže odnesou do ubikace"
+HB_SHAMAN,"Šamanem tě udělá předák Valek úkoly Š1 až Š5: Léčení, Meditace, Blesk, plášť a Bouře.\n• Bouři dostane jen ten, kdo používal Blesk (%d Blesků)\n• Podložka: meditace i mimo boj\n• Kapitola 2: Valka zavoláš na podložce v hájovně\n• Hlas vody a Hlas země otevřou větve stromu elementů, každá má 3 stupně. Stupeň zesílí střelu a přidá štít a hromadný útok\n• Šamanská zkouška je boj ve vizi. Prohra stojí %d energie a jde znovu\n• Po zkoušce máš draka a %d schopností do boje. Drak se volá na podložce, v dole svítí a ukáže bohaté žíly"
+HB_REPUTATION,"Reputace má rozsah −%d až %d, stupeň je reputace děleno 10.\n• Kapitola 1: stráže a vězni. Stráže mění ceny o %d %% za 10 bodů, nejvýš %d %%\n• Propuštění chce u stráží %d a úkoly 1 až 5 a Š1 až Š5\n• Vězni: hlavně ranní události (%d %% po spánku v posteli)\n• Kapitola 2: starosta, výrobci, obchodníci, kněžka a zemědělci\n• Obchodníci: +1 za každých %d zl obratu, nejvýš +%d denně\n• Výrobci: nižší platba za vybavení, pod nulou zavřené dílny\n• Zemědělci: pomoc na poli jednou denně (%d energie, %d zl, +%d)\n• Charisma zvětšuje kladné zisky o %d %% za bod, ztráty ne\n• Při útěku z Dolního Brodu se vesničan přidá od reputace %d u své skupiny"
+HB_SHOP,"Obchodníci mají neomezené zásoby.\n• Ruda: reputace a Charisma zvednou výkup, nejvýš na %d zl za kus\n• Pištík (černý trh) vykupuje rudu vždy za %d zl, při návštěvě je %d %% riziko, že stráže něco zahlédnou\n• Hotové kusy: kapitola 1 polovina hodnoty, kapitola 2 celá, vždy podle kvality a výdrže\n• Kapitola 2: každý prodaný kus stejného druhu srazí cenu o %d %%, za noc se trh vzpamatuje\n• Koupit a prodat dokola se nevyplatí: výkup je nejvýš polovina prodejní ceny\n• Zakázky: nejvýš %d najednou (od Charismy +%d tři), nový nenošený kus v limitu. Splnění dá reputaci, nesplnění ji vezme\n• Opakované zakázky kapitoly 2 platí %d× hodnotu kusu"
+HB_QUESTS,"Úkoly zadávají postavy s vykřičníkem.\n• J ukáže seznam, záložka Úkoly podmínky. Sledovaný úkol má šipku k cíli\n• Postava dá další úkol, až splníš rozpracovaný\n• Alternativy nabízí zadavatel u rozpracovaného úkolu\n• Za zlaťáky: zlato nahradí energii a čas, odměna je o trochu menší\n• Přes vlastnost: d20 + vlastnost proti obtížnosti. Neúspěch něco stojí a znovu jde až další den\n• Úrovně postavy a těžby alternativu nemají\n• Úkolové věci nejdou prodat ani zahodit a nezabírají místo"
+HB_PROBATION,"V kapitole 2 místo normy platíš a hlásíš se starostovi.\n• Platba každou noc: nájem %d zl a vybavení dílen %d zl\n• Vybavení je o 1 zl levnější za každých 10 u výrobců, od %d zdarma\n• Prvních %d dní se neplatí\n• Kdo nemá na platbu, má dluh: −%d u starosty za každý den s dluhem. Splatíš ho u starosty\n• Hlášení jednou za %d dny: včas +%d, zameškané −%d\n• Těžební povolení dá starosta od reputace %d\n• Po začátku Odhalení se nic neplatí ani nehlásí"
+HB_HOME,"Hájovna je tvůj domov ve vesnici.\n• Postel: spánek doplní vše a posune čas na %s. Pohodlná postel z prken přidá ráno +1 energii\n• Truhla na %d míst: materiály z ní platí na všech pracovištích a pro úkoly, nejdřív se bere z batohu\n• Pracovní stůl: opravy, zakázky a s nářadím truhlařina a kamenictví\n• Krb: jednoduchá jídla\n• Podložka: meditace, Valek a drak\n• Ručně se ukládá jen tady"
+HB_CIVIL_MINE,"Důl patří vesnici, vstup hlídá správce Kubát.\n• Potřebuješ těžební povolení od starosty (reputace %d)\n• Při prvním vstupu za den volíš: poplatek %d %% očekávaného výnosu, nebo odvod %d %% rudy při odchodu\n• Obojí zlevní reputace u starosty\n• Oblasti od úrovně těžby %d, %d a %d\n• Kameny a nálezy jsou bez odvodu: surový kámen %d %%, granát %d %%, zemní krystal %d %% na žílu\n• V dole běží čas a jsou tam krysy, kroky energii neberou\n• Kolaps v dole: probudíš se na místě"
+HB_FOREST,"Les je nebezpečný.\n• Každých %d kroků v lese ubere 1 energii\n• Napětí roste s kroky od posledního boje, po ochranné lhůtě %d kroků, v noci dvakrát rychleji\n• HUD ukazuje Klidno, Napjato nebo Hrozba\n• Po boji a spánku napětí klesne na nulu, po útěku na polovinu\n• Tábořiště: se stanem v batohu přespíš. Stavba stojí 1 energii a %d minut, spánek doplní část podle kvality stanu\n• Stromy pokácíš měděnou sekyrou, dorostou další den"
+HB_CHURCH,"Přízeň Svitu je vlastní osa od −%d do %d, není to skupina vesnice.\n• Modlitba jednou denně: %d minut, přízeň +1 a požehnání do rána: +1 k vlastnosti, odolnost proti zemi %d %%, nebo zkušenosti +%d %%\n• Od přízně %d je požehnání dvojnásobné\n• Dar do pokladničky %d zl jednou denně: přízeň +1, kněžka +1\n• Od přízně %d tě kněžka jednou denně zdarma doléčí\n• Přízeň berou temné věci, vracejí ji úkoly kněžky"
+HB_CURSE,"Temné opály nesou kletbu.\n• Sebrání opálu −%d přízně, výroba z něj −%d, první nasazení prokletého kusu −%d\n• Prokletý kus přinese stav Kletba: −%d max. energie, Moudrost −%d, ráno −1 energie\n• Kletba zůstane i po sundání, dokud tě kněžka neočistí. První očištění je zdarma, další stojí %d zl\n• Očištěný kus už neproklíná\n• Odevzdání opálu kněžce: +%d přízně za kus, nejvýš %d denně\n• Požehnání kamene: %d energie, až %d opály denně se změní na posvěcené"
+HB_PALISADE,"Vesnici obklopuje palisáda.\n• Brána k lesu je zavřená od %s do %s\n• Od soumraku u palisády stojí Temný lovec. Porazit ho nejde, po prohře se probudíš v kostele\n• Kdo zůstane venku, přespí u kameníka nebo bylinkářky za %d zl\n• Ve %s odpadneš tam, kde stojíš"

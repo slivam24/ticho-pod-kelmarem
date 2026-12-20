@@ -4,6 +4,12 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Nápověda pravidel v menu (20. 12. 2026)**
+- Zadání: komplexní nápověda všech mechanik obou kapitol, čísla podle kódu. Claude navrhl strukturu, uživatel vybral: záložka menu hrdiny i položka pauzy a úvodního menu, dva sloupce (témata a text), všechna témata včetně kapitoly 2 hned, 25 témat v šesti skupinách.
+- Text se skládá z šablon v texts.csv a čísel z konstant (help_book.gd, args). Proč: ručně psaná čísla by se rozešla s kódem. Kvůli tomu dostaly jména dosud zapsaná čísla: vzorce životů, energie a many a velikost výběru s drakem (hero.gd), prahy kvality (Craft.QUALITY_PCT), přízeň za sebrání opálu se přesunula z main.gd do church.gd. test_help hlídá, že každá šablona dostane tolik čísel, kolik chce; test_text_fit měří všechna témata.
+- Nápověda nepopisuje příběh, jen mechaniky. Čísla pro konkrétního hrdinu zůstávají v popiscích Postavy, Schopností a předmětů.
+- Lišta záložek se se sedmou záložkou nevešla: nápověda „Q / E: přepnout“ zkrácena na „Q / E“. Pauza má šest položek, tlačítka jsou proto o 2 px nižší.
+
 **Jednotné popisky předmětů a schopností (20. 12. 2026)**
 - Uživatel: text bývá zbytečně velký a nevejde se, popisky nemají stejnou formu a u předmětů chybí, k čemu jsou. Při výrobě prstenu hráč viděl šanci, ale nevěděl, k čemu prsten je ani co šance znamená. Claude navrhl formu na snímcích a uživatel ji schválil i se třemi návrhy níže.
 - Forma: řádek k čemu to je, pak body s čísly z dat (účinky, kvalita, výdrž, porovnání s nasazeným). Nahrazuje pořadí z 6. 12. (Účinek nahoře, krátký popis dole). Proč: hráč se nejdřív potřebuje dozvědět, k čemu věc je, čísla pak čte po bodech.

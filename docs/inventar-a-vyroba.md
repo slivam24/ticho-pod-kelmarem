@@ -5,6 +5,7 @@ Stav: zkráceno 7. 12. 2026 na platný stav hry. Čísla jsou první odhad k lad
 ## HUD a nápověda
 
 - **HUD:** život, energie a mana s čísly, zlaťáky, den a část dne, ruda vytěženo / norma, stavy (Hladový). Při energii pod 3 pruh bliká. V dialogu a v menu se schová.
+- **Nápověda pravidel** (záložka Nápověda, i z pauzy): obecná pravidla všech mechanik po tématech, čísla z konstant (šablona HB_<téma> v texts.csv a args() v help_book.gd). Čísla pro konkrétního hrdinu zůstávají v popiscích níže, nápověda na ně odkazuje. Písmo seznamu a nadpisu 8, textu 7. Lišta záložek má kvůli sedmé záložce jen krátké „Q / E“.
 - **Hráč nic nepočítá z hlavy** (uživatel): hra ukazuje konkrétní čísla pro aktuální postavu.
   - Vlastnosti (Postava, Staty, nová úroveň): co ovlivňují a o kolik, při výběru bodu změna čísel („Moudrost 3 → 4: mana 7 → 8“).
   - Vybavení a předměty: jednotná forma (uživatel 20. 12. 2026). První řádek říká, k čemu věc je (bez čísel, texts.csv). Pod ním body z dat: účinky, u surovin „Na výrobu“ z receptů, u úkolových věcí, že nejdou prodat, u kusu kvalita a výdrž s tím, co ji ubírá. Na konci „Po nasazení“ s dopadem („Obrana 0 » 2“). Jídla mají společný první řádek, prsteny vlastností taky.

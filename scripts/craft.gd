@@ -58,11 +58,14 @@ const MIN_QUALITY_EVENT := 3  ## Slabá
 ## Kvalita 1 až 4 z přesnosti 0 až 1 (docs: Kvalita, výsledek minihry). gap = o kolik je recept nad úrovní (kapitola 2): prahy o 5 % výš za bod.
 func quality_of(accuracy: float, gap_ := 0) -> int:
 	var pct := accuracy * 100.0 - gap_step() * gap_
-	if pct < 30.0:
+	if pct < QUALITY_PCT[0]:
 		return 1
-	if pct < 55.0:
+	if pct < QUALITY_PCT[1]:
 		return 2
-	return 3 if pct < 80.0 else 4
+	return 3 if pct < QUALITY_PCT[2] else 4
+
+
+const QUALITY_PCT := [30, 55, 80]  ## přesnost (%) od které je Špatná, Slabá a Normální
 
 
 ## Dávky (docs: další plány 2.3, schválil uživatel 7. 12. 2026): kolik kusů jedna minihra a 1 energie zpracuje podle úrovně Výroby.

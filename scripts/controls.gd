@@ -108,7 +108,7 @@ static func pause_menu(main: Node) -> void:
 static func open_menu(main: Node, tab: int) -> void:
 	main.player.busy = true
 	while true:
-		var screen: CanvasLayer = [main.inventory_ui, main.character, main.stats_ui, main.character, main.quest_log, main.dialog_log][tab]
+		var screen: CanvasLayer = [main.inventory_ui, main.character, main.stats_ui, main.character, main.quest_log, main.dialog_log, main.help_book][tab]
 		if screen == main.character:
 			main.character.open("abilities" if tab == 3 else "stats")
 		else:
@@ -120,7 +120,7 @@ static func open_menu(main: Node, tab: int) -> void:
 			continue
 		if screen.switch == 0:
 			break
-		tab = wrapi(tab + screen.switch, 0, 6)
+		tab = wrapi(tab + screen.switch, 0, MenuTabs.NAMES.size())
 	main.player.busy = false
 
 

@@ -141,7 +141,7 @@ func _initialize() -> void:
 	# Dialogové okno: každý text hry jako řeč postavy
 	var d = main.dialog
 	for key in all_keys():
-		if key.begins_with("END"):  # závěry kapitol mají vlastní obrazovku
+		if key.begins_with("END") or key.begins_with("HB_"):  # závěry kapitol a nápověda mají vlastní obrazovku
 			continue
 		d.start("NPC_DORGAN", PackedStringArray([key]))
 		for page in d.lines:
@@ -209,6 +209,22 @@ func _initialize() -> void:
 		screen[0].open()
 		await sweep(screen[0], screen[1])
 		screen[0].hide()
+	# Nápověda: každé téma v obou režimech (záložka, pauza). Seznam a text jsou v posuvném okně, šířky se hlídají zvlášť.
+	var book = main.help_book
+	for menu in [true, false]:
+		book.open(menu)
+		for t in book.topics.size():
+			book._select(t)
+			book.reading = t % 2 == 1
+			book._hint()
+			await process_frame
+			var where: String = "nápověda " + book.topics[t]
+			check_fit(book, where)
+			for l in [book.head, book._rows[book.topics[t]]]:
+				var w: float = l.get_theme_font("font").get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size("font_size")).x
+				if w > (book.list_scroll.size.x if l != book.head else book.body.custom_minimum_size.x):
+					fail(where, l, "široký %d px" % w, l.text)
+		book.hide()
 	main.character.open("stats")
 	await sweep(main.character, "postava")
 	main.character.open("abilities")

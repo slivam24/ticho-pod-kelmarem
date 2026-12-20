@@ -85,4 +85,15 @@ func _initialize() -> void:
 	check(ql.visible and ql.item_name.text == "Šeptající střep" and ql.detail.text.contains("severozápadním") and ql.detail.text.contains("Valek"), "Úkoly: popis Š1 a komu odevzdat")
 	quests.state["q_s1"].progress = 1
 	check(ql.describe("q_s1") == "Splněno. Vrať se za: Valek Horn.", "splněný úkol: vrať se za zadavatelem")
+	# Nápověda (help_book): každé téma má tolik čísel, kolik jich šablona chce, a v textu nezbyde %d ani %s
+	var book = load("res://scripts/help_book.gd")
+	for g in book.GROUPS:
+		for id in g[1]:
+			var tpl: String = TranslationServer.translate("HB_" + id.to_upper()).replace("%%", "")
+			var need := tpl.count("%d") + tpl.count("%s")
+			var text: String = book.topic_text(id)
+			check(need == book.args(id).size() and not text.contains("%d") and not text.contains("%s") and not text.contains("\\n") and text.contains("\n"), "nápověda %s: %d čísel" % [id, need])
+			if OS.get_environment("HB_PRINT") != "":
+				print(text)
+	check(book.topic_text("energy").contains("Maximum %d + Odolnost" % hero.BASE_ENERGY), "nápověda: energie z konstanty")
 	quit(1 if failed else 0)
