@@ -41,11 +41,13 @@ func _initialize() -> void:
 	gear.unequip(ItemData.ITEMS.leather_boots.slot)
 	check(gear.equip(boots.uid) and hero.c.defense > 0, "kožené boty nasazené")
 	var def_before: int = hero.c.defense
+	q.tracked = "q_pickaxe"
 	check(main.SaveGame.write(main, PATH), "uložení")
 	check(main.SaveGame.write(main, PATH), "druhé uložení přepíše soubor")
 
 	main.load_map("res://scenes/maps/prison.tscn", Vector2i(14, 10))
 	q.state = {}
+	q.tracked = ""
 	hero.reset()
 	await process_frame
 	check(main.SaveGame.read(main, PATH), "načtení")
@@ -55,6 +57,7 @@ func _initialize() -> void:
 	check(gear.equipped.get(ItemData.ITEMS.leather_boots.slot) == boots.uid and hero.c.defense == def_before, "výbava po načtení zůstane nasazená, Obrana %d" % hero.c.defense)
 	check(q.status("q_pickaxe") == "active" and q.state.q_pickaxe.progress == 0, "úkol obnoven, vstup na mapu se nezapočítal znovu")
 	check(typeof(q.state.q_pickaxe.progress) == TYPE_INT, "průběh je zase celé číslo")
+	check(q.tracked == "q_pickaxe", "sledovaný úkol obnoven")
 	check(hero.c.energy == 5 and hero.xp == 3 and hero.c.hp == 10, "hrdina obnoven (energie, zkušenosti, život)")
 
 	for bad in ["nesmysl", "[]", '{"version": 99}',

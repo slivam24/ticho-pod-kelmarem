@@ -415,6 +415,9 @@ func _initialize() -> void:
 	day.sleep(true)  # konec dne 29: platba a konec okna bez hlášení
 	check(inv.gold == 92, "pak 8 zlaťáků denně")
 	check(rep.mayor == 12 - 2, "zameškané hlášení −2 (%d)" % rep.mayor)
+	inv.gold = village.tax()
+	day.sleep(true)
+	check(inv.gold == 0 and village.debt == 0, "přesná částka na platbu stačí, dluh nevznikne")
 	inv.gold = 2
 	var m0: int = rep.mayor
 	var news: PackedStringArray = day.sleep(true)
@@ -425,7 +428,7 @@ func _initialize() -> void:
 	village.reported = false
 	lines = village.report()
 	check(village.debt == 0 and inv.gold == 44, "při hlášení se dluh splatí")
-	check(day.day == start + 8, "osm nocí")
+	check(day.day == start + 9, "devět nocí")
 	q.state["q_k2_expose"] = {"status": "active", "progress": 0, "since": 0}  # starosta po Odhalení zmizel
 	inv.gold = 0
 	m0 = rep.mayor
@@ -948,8 +951,8 @@ func _initialize() -> void:
 	await frames()
 	check(main.map.get_node("Valek").present() and main.map.get_node("Dorgan").present(), "v kostele čekají Valek a Dorgan")
 	var rc: Array = [rep.crafters, rep.merchants]
-	rep.crafters = 40
-	rep.merchants = 10
+	rep.crafters = 20  # práh rozhodl uživatel 19. 12. 2026
+	rep.merchants = 19
 	main.load_map("res://scenes/maps/kovarna.tscn", Vector2i(5, 6))
 	await frames()
 	var smith: Npc = main.map.get_children().filter(func(n): return n is Npc and n.speaker == "NPC_SMITH")[0]
@@ -957,7 +960,7 @@ func _initialize() -> void:
 	await frames()
 	var said := read_dialog()
 	await frames()
-	check(said.size() == 2 and main.Escape.saved() == PackedStringArray(["NPC_SMITH"]), "kovář při 40 u výrobců jde: " + str(said))
+	check(said.size() == 2 and main.Escape.saved() == PackedStringArray(["NPC_SMITH"]), "kovář přesně na prahu 20 u výrobců jde: " + str(said))
 	main.load_map("res://scenes/maps/hostinec.tscn", Vector2i(6, 6))
 	await frames()
 	var strnad: Npc = main.map.get_children().filter(func(n): return n is Npc and n.speaker == "NPC_STRNAD")[0]
@@ -965,10 +968,18 @@ func _initialize() -> void:
 	await frames()
 	read_dialog()
 	await frames()
-	check(main.Escape.asked("NPC_STRNAD") and not "NPC_STRNAD" in main.Escape.saved(), "Strnad při 10 u obchodníků zůstane")
+	check(main.Escape.asked("NPC_STRNAD") and not "NPC_STRNAD" in main.Escape.saved(), "Strnad při 19 u obchodníků zůstane")
 	main.load_map("res://scenes/maps/dul.tscn", Vector2i(5, 10))
 	await frames()
 	check(main.map.get_node_or_null("Zaval") != null and main.map.get_node("Zaval").cell() == Vector2i(5, 9), "zával staré štoly v civilním dole")
+	var shaft_en0: int = hero.c.energy
+	hero.c.energy = 2
+	main.Talk.talk_to(main, main.map.get_node("Zaval"))
+	await frames()
+	var tired := read_dialog()
+	await frames()
+	check(tired == PackedStringArray([tr("SHAFT_TIRED")]) and hero.c.energy == 2 and q.status("q_k2_evacuate") == "active", "zával se 2 energiemi nepovolí (stojí 3): " + str(tired))
+	hero.c.energy = shaft_en0
 	q.report("escape")
 	main.Escape.finish(main)
 	await frames()
