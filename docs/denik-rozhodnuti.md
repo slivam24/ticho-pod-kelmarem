@@ -4,6 +4,11 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Revize vzhledu map a ikon (20. 12. 2026)**
+- Uživatel: lokace nemají vypadat jako vygenerované počítačem a ikony mají být jednotné. Claude zvolil obecné řešení v generátoru místo ručního kreslení každé mapy: okrajové dlaždice mezi podlahami (prolnutí venku, skála v dolech, stín u zdí uvnitř), vlastní cesta, podlaha a skála v dolech, víc variant trávy a dvora, barevné květiny, čtyři podoby stromů a posun lichých řad lesa. Proč: platí pro všechny mapy najednou a nové mapy to dostanou zadarmo. Rozmístění budov a cest zůstalo (testy, robot a polohy postav na něm stojí), přibyla jen výzdoba (květiny, tráva, pár keřů a kamenů mimo cesty).
+- Oprava: varianty dlaždic jednoho jména teď mají pořadí podle atlasu. Dřív mohly díly jednoho stromu vzít různé varianty a hlavní dlaždice nebyla vždy ta první přidaná.
+- Ikony: lektvary, voda ze studny (měla ikonu lektvaru many), byliny, hrubý kámen, ruda a balík byly z cizího balíčku v jiné velikosti a stylu, teď vlastní 16 × 16 (tools/own_art.gd), cívka drátu překreslená.
+
 **Testovací vydání s celou kapitolou 2 (19. 12. 2026)**
 - Uživatel schválil vydání: pre-release test-2026-12-19 (exe pro Windows, zip pro macOS) a webová verze v gh-pages. Před vydáním prošli roboti kapitoly 1 (propuštění 22. den) a ekonomiky (seedy 0 a 3, 30 dní bez kolapsu). Exe a web ověřené spuštěním (web až po začátek kapitoly 2), verze pro Mac nespuštěná.
 

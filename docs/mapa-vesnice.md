@@ -13,12 +13,12 @@ Stav: 10. 12. 2026, K2-M1 a K2-M2 (jádro vesnice). Mapy jsou text v `data/maps`
 - **Kostel Svitu** (K2-M6, bílá omítka a zelenomodrá střecha, x 34 až 38, y 13 až 16, dveře 36,16) na východním kraji za kovárnou, cestička k němu z cesty u kovárny. Pod ním **hřbitov** s náhrobky (zatím jen kulisa, duchové zemřelých přijdou s příběhem).
 - Dva stromy ke kácení: na návsi (13,8) a na hřbitově pod kostelem (36,20, dřív 36,16, kde stojí kostel).
 - Okraj tvoří keře. Z cestičky u hájovny vede na jih (10,24) **statek** (K2-M6).
-- Grafika: dlaždice nádvoří z kapitoly 1 (`prison.tres`), zelenější dvůr jako tráva a dlažba jako cesta (rozhodl Claude, zatím; vlastní venkovská sada až s okolím).
+- Grafika: dlaždice nádvoří z kapitoly 1 (`prison.tres`), zelenější dvůr jako udusaná hlína se stébly. Cesty jsou vlastní vyšlapaná hlína s nepravidelnými kraji (revize 20. 12. 2026, dřív dlažba v rovných pruzích), před domy trsy květin, v rozích u palisády keře.
 
 ## Les u potoka (40 × 25, `les.txt`, scéna `les.tscn`, K2-M5)
 
 - Vstup ze západu z vesnice (0,12), cesta napříč v řádku 12, potok sever-jih (sloupce 24 až 27) s brodem na cestě. Na východě cesta vede do civilního dolu (39,12).
-- Travnatá zem (vlastní dlaždice), potok s vlnkami. Hustý les ze stromů 2 × 2 v mřížce (žádné useknuté stromy), keře, tráva a květiny, rozmístěné ze seedu. **Domek bylinkářky** Liduše (došky, x 9 až 13, y 14 až 16, dveře 11,16, cestička k hlavní cestě), **kameník Hynek** u cesty k dolu (36,11). Dvě místa ke kácení se stromem (6,9 a 33,15) a **tábořiště** s ohništěm (30,9) u cesty za potokem.
+- Travnatá zem (vlastní dlaždice), potok s vlnkami. Hustý les ze stromů 2 × 2 (žádné useknuté stromy): čtyři podoby (listnáč, zrcadlený, tmavší, smrk), liché řady posunuté o buňku a na krajích keře, ať les nestojí v mřížce (revize 20. 12. 2026). Keře, tráva a barevné trsy květin. Cesty a potok mají nepravidelné kraje. **Domek bylinkářky** Liduše (došky, x 9 až 13, y 14 až 16, dveře 11,16, cestička k hlavní cestě), **kameník Hynek** u cesty k dolu (36,11). Dvě místa ke kácení se stromem (6,9 a 33,15) a **tábořiště** s ohništěm (30,9) u cesty za potokem.
 - **Temný lovec** (K2-M7, 9.13): od soumraku (19:00) stojí v prstenci u palisády (3,10, kousek od cesty), objeví se při vstupu do lesa po soumraku s hláškou o stínu. Dotyk znamená boj, který nejde vyhrát ani utéct, a probuzení v kostele (5,6). Dál od vesnice nechodí.
 - **Nocleh:** po zavření brány nabídne kameník Hynek i bylinkářka Liduše slamník za 3 zl (spánek jako v posteli).
 - **Nebezpečná zóna:** přepadení podle napětí (design-dokument, Venku). 
