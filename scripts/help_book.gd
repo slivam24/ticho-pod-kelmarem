@@ -181,7 +181,7 @@ static func args(id: String) -> Array:
 		"energy":
 			return [Hero.BASE_ENERGY, Gear.ENDURANCE_MAX, CombatData.ENERGY_COST, Craft.ENERGY, Day.LOW_ENERGY, Day.OUT_STEPS]
 		"day":
-			return [_time(Day.DAY_START), _time(Day.DAY_END), Day.OUT_STEPS, roundi(Day.OUT_STEPS * Day.STEP_MIN / 60.0),
+			return [_time(Day.DAY_START), _time(Day.DAY_END), roundi(60 / Day.STEP_MIN), 1,
 					Day.WORK_MIN, Day.EAT_MIN, Day.MEDITATE_MIN, _time(Day.DUSK), _time(Day.NIGHT), _time(Day.DAY_END), _time(Day.DAY_START)]
 		"food":
 			return [Day.MEAL.energy, Day.MEAL.hp, Inn.MEAL_PRICE]

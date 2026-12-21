@@ -5,6 +5,7 @@ extends CanvasLayer
 const BAR_W := 44
 const BAR_H := 5
 const COLORS := [Color(0.85, 0.2, 0.2), Color(0.95, 0.75, 0.2), Color(0.3, 0.5, 1.0)]
+const DAY_BAR_W := 60.0
 const LOW_ENERGY := 3  ## pod touto hodnotou pruh energie bliká (při 0 hrdina usne)
 
 @onready var label: Label = $Quests
@@ -16,12 +17,19 @@ const LOW_ENERGY := 3  ## pod touto hodnotou pruh energie bliká (při 0 hrdina 
 @onready var list_bg: ColorRect = $ListBg
 @onready var list: Label = $ListBg/List
 var _font: Font
+var day_bar: Control  ## lišta dne pod zlaťáky (kapitola 2): 7:00 až 23:00, slunce nebo měsíc ukazuje čas
 var _blink := 0.0
 
 
 func _ready() -> void:
 	_font = ThemeDB.fallback_font
 	bars.draw.connect(_draw_bars)
+	day_bar = Control.new()
+	day_bar.position = Vector2(256, 15)
+	day_bar.size = Vector2(DAY_BAR_W, 7)
+	day_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	day_bar.draw.connect(_draw_day_bar)
+	add_child(day_bar)
 	Quests.changed.connect(refresh)
 	Day.changed.connect(refresh)
 	Inventory.changed.connect(refresh)
@@ -37,6 +45,7 @@ func _process(delta: float) -> void:
 	var shown: bool = not (dialog and dialog.visible)
 	for n in [bars, gold, label, day_label, status]:
 		n.visible = shown
+	day_bar.visible = shown and Village.chapter == 2
 	label.visible = shown and not list_bg.visible  # otevřený seznam nahradí jednořádkový cíl
 	if not shown:
 		list_bg.hide()
@@ -60,7 +69,19 @@ func _draw_bars() -> void:
 		bars.draw_string(_font, Vector2(BAR_W + 3, y + BAR_H + 1), "%d/%d" % [cur, rows[i][1]], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, col.lightened(0.3))
 
 
+## Den od 7:00 do 23:00: světlý den, od 18:00 stmívání, od 20:00 noc; značka slunce (v noci měsíc) se posouvá s časem.
+func _draw_day_bar() -> void:
+	var x := func(m: float) -> float: return (m - Day.DAY_START) / float(Day.DAY_END - Day.DAY_START) * DAY_BAR_W
+	day_bar.draw_rect(Rect2(-1, 1, DAY_BAR_W + 2, 5), Color(0, 0, 0, 0.7))
+	for seg in [[Day.DAY_START, Day.DUSK - 60, Color("e0c060")], [Day.DUSK - 60, Day.NIGHT, Color("d07a40")], [Day.NIGHT, Day.DAY_END, Color("40407a")]]:
+		day_bar.draw_rect(Rect2(x.call(seg[0]), 2, x.call(seg[1]) - x.call(seg[0]), 3), seg[2])
+	var p: float = x.call(clampf(Day.clock, Day.DAY_START, Day.DAY_END))
+	day_bar.draw_circle(Vector2(p, 3.5), 3.5, Color.BLACK)
+	day_bar.draw_circle(Vector2(p, 3.5), 2.5, Color("fff3a0") if Day.clock < Day.NIGHT else Color("dfe6ee"))
+
+
 func refresh() -> void:
+	day_bar.queue_redraw()
 	var part := tr("DAY_" + Day.phase().to_upper())
 	if Village.chapter == 2:  # ve vesnici místo normy hlášení u starosty a dluh
 		day_label.text = tr("VILLAGE_HUD") % [Day.day, Day.time_text(), Village.report_by()] + (tr("VILLAGE_HUD_DEBT") % Village.debt if Village.debt > 0 else "")

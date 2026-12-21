@@ -480,11 +480,11 @@ func _initialize() -> void:
 	main.load_map(village.VILLAGE, Vector2i(20, 12), false)
 	await frames()
 	day.clock = day.DAY_START
-	for i in 100:
+	for i in 150:
 		main._on_player_moved(main.player.cell)
-	check(absf(day.clock - (day.DAY_START + 60)) < 0.01 and main.hud.day_label.text.contains("8:00"), "100 kroků venku = hodina: " + day.time_text())
-	day.work(3)
-	check(absf(day.clock - (day.DAY_START + 120)) < 0.01, "3 energie práce = hodina")
+	check(absf(day.clock - (day.DAY_START + 60)) < 0.01 and main.hud.day_label.text.contains("8:00"), "150 kroků venku = hodina: " + day.time_text())
+	day.work(4)
+	check(absf(day.clock - (day.DAY_START + 120)) < 0.01, "4 energie práce = hodina")
 	var notes := []
 	day.time_note.connect(func(k): notes.append(k))
 	day.clock = 1130
@@ -736,7 +736,7 @@ func _initialize() -> void:
 	await frames(1)
 	read_dialog()
 	await frames()
-	check(inv.gold == 5 and rep.farmers == 1 and hero.c.energy == 7 and is_equal_approx(day.clock, clock_f + 60) and not main.Farm.can_work(), "pole: 3 energie, hodina, 5 zl, zemědělci +1, jednou denně")
+	check(inv.gold == 5 and rep.farmers == 1 and hero.c.energy == 7 and is_equal_approx(day.clock, clock_f + 45) and not main.Farm.can_work(), "pole: 3 energie, 45 minut, 5 zl, zemědělci +1, jednou denně")
 	check(not main.player.busy, "po práci se dá chodit")
 	rep.farmers = 40
 	check(Shop.goods("NPC_FARMER").has("boar_hide") and Shop.buy_price("boar_hide", rep.shop_rep("NPC_FARMER")) == 8 and rep.shop_rep() == rep.merchants, "Klas prodává kůže, ceny podle zemědělců")
@@ -846,6 +846,17 @@ func _initialize() -> void:
 	main.load_map("res://scenes/maps/les.tscn", Vector2i(1, 12))
 	await frames()
 	check(main.map.get_node_or_null("Lovec") != null and main.map.get_node("Lovec").cell() == Vector2i(3, 10), "od soumraku stojí u palisády")
+	main.player.cell = Vector2i(2, 12)
+	main._on_player_moved(Vector2i(2, 12))  # 3 políčka od lovce
+	await frames(3)
+	var hb = main.battle_ui
+	check(hb.visible and hb.battle.fighters[1].id == "dark_hunter", "lovec zaútočí sám už ze tří políček")
+	check(hb.views[hb.battle.fighters[1]].bar.is_empty() and hb.foe_rows[0][2].is_empty() and hb.log_label.get_parsed_text().contains("neodhadneš"), "lovcův život není vidět, hláška o síle: " + hb.log_label.get_parsed_text())
+	hb.battle.outcome = "fled"
+	hb.ended.emit("fled")
+	await frames(5)
+	read_dialog()
+	await frames(3)
 	check(not main.gate_closed("res://scenes/maps/vesnice.tscn"), "v 19:00 je brána otevřená")
 	day.clock = day.NIGHT
 	check(main.gate_closed("res://scenes/maps/vesnice.tscn") and not main.gate_closed("res://scenes/maps/opal.tscn"), "v noci je brána do vesnice zavřená, jinam se jde")

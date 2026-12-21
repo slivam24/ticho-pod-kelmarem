@@ -26,6 +26,7 @@ func _ready() -> void:
 		frames = look.get("frames", frames)
 	if look.has("tint"):
 		$Sprite.modulate = look.tint
+	set_process(look.get("float", false))
 	$Body.color = color
 	if sprite:
 		$Sprite.texture = sprite
@@ -35,6 +36,13 @@ func _ready() -> void:
 		var size := sprite.get_size() / Vector2(frames)
 		$Sprite.position = Vector2(8 - size.x / 2, 16 - size.y)
 		$Body.hide()
+
+
+## Vznášející se nepřítel (mrak): pomalu stoupá a klesá a mírně pulzuje.
+func _process(_delta: float) -> void:
+	var t := Time.get_ticks_msec() / 1000.0
+	$Sprite.offset.y = roundf(sin(t * 1.6) * 2.0)
+	$Sprite.modulate.a = 0.85 + 0.15 * sin(t * 2.3)
 
 
 func cell() -> Vector2i:

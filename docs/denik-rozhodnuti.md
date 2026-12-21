@@ -4,6 +4,10 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Temný lovec jako mrak, pomalejší čas, lišta dne (21. 12. 2026)**
+- Uživatel: lovec vypadal strašně, místo něj letící mrak, který zaútočí, když k němu hrdina dojde, a informace, že ho nevidí kvůli velkému rozdílu úrovní. Rozhodl Claude: černý mrak s bledýma očima se vznáší a pulzuje, zaútočí sám na 3 políčka (CombatData pounce), v boji bez pruhu života a s hlášením „je o mnoho silnější než ty, jeho sílu neodhadneš“ (CombatData unknown). Nepřátelé úrovně nemají, proto hláška mluví o síle, ne o úrovních.
+- Uživatel: po vyjití z dolu byla nečekaně noc, čas by mohl běžet pomaleji a chce vidět, kolik je hodin. Rozhodl Claude: 150 kroků venku za hodinu (dřív 100) a 15 minut za energii práce (dřív 20); energie za kroky zůstává 1 za 100. Pod zlaťáky lišta dne se sluncem (v noci měsícem) a barevnými úseky den, stmívání od 18:00, noc od 20:00. Čas se zaokrouhluje na setiny minuty, jinak by 150 kroků po 0,4 dalo 59,999 minuty.
+
 **Testovací vydání 20. 12. 2026 d**
 - První vydání s APK (version/code 1): pre-release test-2026-12-20d (Windows, macOS, Android) a web. APK ověřené podpisem a výpisem balíčku, na zařízení nespuštěné; ovládání v pruzích ověřené v prohlížeči s emulací telefonu 20:9 a tabletu 4:3.
 

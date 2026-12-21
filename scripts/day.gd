@@ -15,8 +15,8 @@ const DAY_START := 420  ## 7:00
 const DUSK := 1140  ## 19:00 stmívá se
 const NIGHT := 1200  ## 20:00 začíná noc
 const DAY_END := 1380  ## 23:00 hrdina odpadne
-const STEP_MIN := 0.6  ## 100 kroků venku = 1 hodina
-const WORK_MIN := 20  ## 1 energie práce (těžba, výroba, boj)
+const STEP_MIN := 0.4  ## 150 kroků venku = 1 hodina (dřív 100, uživatel 21. 12. 2026: čas utíkal moc rychle)
+const WORK_MIN := 15  ## 1 energie práce (těžba, výroba, boj); dřív 20, zpomaleno 21. 12. 2026
 const EAT_MIN := 10
 const MEDITATE_MIN := 30
 var clock := float(DAY_START)
@@ -132,7 +132,7 @@ func pass_time(minutes: float) -> void:
 	if Village.chapter != 2:
 		return
 	var before := clock
-	clock = minf(clock + minutes, DAY_END)
+	clock = minf(snappedf(clock + minutes, 0.01), DAY_END)  # 0,4 minuty za krok se v binárním čísle sčítá nepřesně (150 kroků by dalo 59,999)
 	for mark in [[DUSK, "TIME_DUSK"], [NIGHT, "TIME_NIGHT"]]:
 		if before < mark[0] and clock >= mark[0]:
 			time_note.emit(mark[1])

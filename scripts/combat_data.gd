@@ -85,7 +85,8 @@ const ENEMIES := {
 	## Temný lovec (K2-M7, 9.13): starostova šelma, neporazitelná (čísla záměrně mimo hru), od soumraku u palisády. Prohra = probuzení u kněžky.
 	"dark_hunter": {"name": "EN_DARK_HUNTER", "hp": 999, "defense": 20, "energy": 99, "mana": 0, "prof": 10,
 		"mods": {"sil": 10, "obr": 10, "odl": 10}, "abilities": ["hunter_maw"], "xp": 0, "flee_dc": 99, "drops": {},
-		"sprite": "res://assets/own/dark_hunter.png", "frames": Vector2i(1, 1)},
+		"sprite": "res://assets/own/dark_hunter.png", "frames": Vector2i(1, 1),
+		"float": true, "pounce": 3, "unknown": true},  # mrak se vznáší, zaútočí sám na 3 políčka, v boji nejde odhadnout (uživatel 21. 12. 2026)
 	## Starostova stráž (K2-M7, odhalení): dva strážci a goblin u přístroje, jednou, jen během úkolu. Čísla Claude.
 	"mayor_guard": {"name": "EN_MAYOR_GUARD", "hp": 24, "defense": 2, "energy": 20, "mana": 0, "prof": 4,
 		"mods": {"sil": 3, "obr": 2, "odl": 2}, "abilities": ["guard_halberd"], "xp": 10, "flee_dc": 99, "drops": {},

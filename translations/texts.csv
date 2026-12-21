@@ -44,6 +44,7 @@ MENU_FLEE,Útěk
 MENU_BACK,Zpět
 MENU_NO_ITEMS,Nemáš žádné předměty.
 LOG_START,Útočí na tebe: %s!
+LOG_TOO_STRONG,"%s je o mnoho silnější než ty, jeho sílu neodhadneš"
 LOG_USES,%s: %s
 LOG_HIT,%s dostane %d poškození.
 LOG_CRIT,Kritický zásah! %s dostane %d poškození.
@@ -1572,7 +1573,7 @@ EN_DARK_HUNTER,Temný lovec
 AB_HUNTER_MAW,Tlama ze tmy
 GATE_CLOSED,"Brána palisády je zavřená, otevře se až ráno."
 HUNTER_CARRIED,"Ze tmy se vynořily bledé oči a pak už nic. Probudil ses v kostele, kněžka Vlasta nad tebou drží svíci. „Tohle se nedá porazit. Drž se za palisádou.“"
-HUNTER_SEEN,"Mezi stromy u palisády se pohnul černý stín. Nevydává žádný zvuk."
+HUNTER_SEEN,"Nad palisádou visí černý mrak. Vítr s ním nehne a zevnitř hledí dvě bledé oči."
 PRIEST_CHOICE_TALK,Potřebuješ s něčím pomoct?
 PRIEST_CHOICE_TALISMANS,Zasadit posvátné sošky do palisády (%d)
 PRIEST_TALISMANS,"Kněžka odnese sošky k palisádě a zasadíte je do kůlů. Kruh světla zesílil. Zasazeno: %d, zbývá: %d."

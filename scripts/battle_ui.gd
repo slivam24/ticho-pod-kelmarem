@@ -109,8 +109,17 @@ func start(b: Battle) -> void:
 	var names := PackedStringArray()
 	for f in b.foes(hero()):
 		names.append(tr(f.name_key))
-	_log([tr("LOG_START") % ", ".join(names)])
+	var out := [tr("LOG_START") % ", ".join(names)]
+	for f in b.foes(hero()):
+		if CombatData.ENEMIES.get(f.id, {}).get("unknown", false):
+			out.append(tr("LOG_TOO_STRONG") % tr(f.name_key))
+	_log(PackedStringArray(out))
 	_advance()
+
+
+## Nepřítel o mnoho silnější (Temný lovec): bez pruhu života.
+func _unknown(f: Combatant) -> bool:
+	return CombatData.ENEMIES.get(f.id, {}).get("unknown", false)
 
 
 func hero() -> Combatant:
@@ -272,7 +281,7 @@ func _build_arena() -> void:
 			b.focus_entered.connect(_aim.bind(foes[i]))
 			foe_box.add_child(b)
 			b.size = Vector2(78, 12)  # až ve stromu, jinak zůstane výška podle výchozího písma
-			foe_rows.append([foes[i], b, _bar(foe_box, Vector2(82, 131 + i * 12), 21, Color("e05a4a"))])
+			foe_rows.append([foes[i], b, [] if _unknown(foes[i]) else _bar(foe_box, Vector2(82, 131 + i * 12), 21, Color("e05a4a"))])  # příliš silný: život neodhadneš
 	_end_targeting()
 
 
@@ -317,7 +326,7 @@ func _add_view(f: Combatant, foot: Vector2, big: int) -> void:
 	ring.visible = false
 	arena.add_child(s)
 	arena.add_child(ring)
-	var bar: Array = [] if f == battle.fighters[0] else _bar(arena, foot + Vector2(-12, 3), 24, Color("e05a4a") if enemy else Color("5fd06a"))
+	var bar: Array = [] if f == battle.fighters[0] or _unknown(f) else _bar(arena, foot + Vector2(-12, 3), 24, Color("e05a4a") if enemy else Color("5fd06a"))
 	views[f] = {"sprite": s, "base": s.position, "foot": foot, "top": foot.y - px.y, "bar": bar, "ring": ring,
 			"grid": grid, "enemy": enemy, "phase": randf() * TAU, "shadow": shadow, "pops": []}
 
@@ -345,7 +354,8 @@ func _refresh(animate := false) -> void:
 				else:
 					node.hide()
 	for row in foe_rows:
-		_set_bar(row[2], float(row[0].hp) / row[0].max_hp, animate)
+		if not row[2].is_empty():
+			_set_bar(row[2], float(row[0].hp) / row[0].max_hp, animate)
 		row[1].add_theme_color_override("font_color", FOE_TEXT if row[0].alive() else GREY)
 	var h := hero()
 	hero_name.text = tr("BATTLE_HERO") % [tr(h.name_key), h.level]

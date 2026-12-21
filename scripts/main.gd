@@ -338,7 +338,8 @@ func _on_player_moved(cell: Vector2i) -> void:
 		if node is Enemy:
 			node.notice(cell, Hero.mod("obr"))
 	for node in map.get_children():
-		if node is Enemy and absi(node.cell().x - cell.x) + absi(node.cell().y - cell.y) == 1:
+		var reach: int = CombatData.ENEMIES.get(node.enemy_id, {}).get("pounce", 1) if node is Enemy else 0  # lovec zaútočí sám už z dálky
+		if node is Enemy and absi(node.cell().x - cell.x) + absi(node.cell().y - cell.y) <= reach:
 			Fight.start_battle(self, node.enemy_id, node)
 			return
 
