@@ -4,6 +4,9 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Ikona hry (21. 12. 2026)**
+- Uživatel schválil vlastní ikonu. Rozhodl Claude: pixel art 32 × 32 (noční hora Kelmar se sněhem, hvězdy a měsíc, vstup do dolu se světlem lucerny), kreslí tools/own_art.gd, zvětšená 8× na res://icon.png (ostré pixely). Exe ji dostane přes application/modify_resources v presetu Windows, Android má adaptivní popředí (ikona 320 px uprostřed 432, launcher ořízne okraje) a pozadí v barvě noci. Presety jsou mimo repo (export_presets.cfg je v .gitignore), proto nastavení zapsané tady.
+
 **Testovací vydání 21. 12. 2026**
 - Uživatel schválil build: pre-release test-2026-12-21 (Windows, macOS, Android version/code 2) a web. Exe ověřené spuštěním, APK podpisem a výpisem balíčku.
 

@@ -937,6 +937,40 @@ const BIG := {
 		"................................",
 		"................................",
 	], {"K": "211d2b", "D": "0e0c14", "L": "3a3450", "E": "dfe6ee", "M": "4a456099"}],
+	"icon": [[  # ikona hry (uživatel 21. 12. 2026): noční hora Kelmar se sněhem, vstup do dolu se světlem lucerny, hvězdy a měsíc
+		"..NNNNNNNNNNNNNNNNNNNNNNNNNNNN..",
+		".NNNNNNNNNNNNNNNNNNNNNNNNyyNNNN.",
+		"NNNNNNNNNNNNNNNNNNNNNNNNyNNNNNNN",
+		"NNNN*NNNNNNNNNNNNNNNNNNNyNN*NNNN",
+		"NNNNNNNNNNNNNNNNNNNNNNNNNyyNNNNN",
+		"NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+		"NNNNNNNNNNNNNNNNoNNNNN*NNNNNNNNN",
+		"NNNNNNNNNN*NNNNoWoNNNNNNNNNNNNNN",
+		"NNNNNNNNNNNNNNoWWWoNNNNNNNNNNNNN",
+		"NN*NNNNNNNNNNoWWWWwoNNNNNNNNN*NN",
+		"NNNNNNNNNNNNoWWgWWhwoNNNNNNNNNNN",
+		"NNNNNNNNNNNogWggghWhhoNNNoNNNNNN",
+		"NNNNNNNNNNogWggghhhWWhoNoWoNNNNN",
+		"NNNNNNNNNohgggghghhhhhhohWWoNNNN",
+		"NNNNNNoNohggggghghhhhhhhhhHHoNNN",
+		"NNNNNohoghgggghgghhhhhhhhhHHHoNN",
+		"NNNNohggghgggghgghhhhhhhhhhHHHoN",
+		"NNNohggghgggghggghhhhhhhhhhhHHHo",
+		"NNohgggghgggghggghhhhhhhhhhhhHHH",
+		"NohggggghggghgggghhhhhhhhhhhhhHH",
+		"ohggggghgggghgggghhhhhhhhhhhhhhH",
+		"hgggggghgggggddddddhhhhhhhhhhhhh",
+		"gggggggggggdbbbbbbbbdhhhhhhhhhhh",
+		"gggggggggggdbxxxxxxbdhhhhhhhhhhh",
+		"gggggggggggdbxxooxxbdhhhhhhhhhhh",
+		"gggggggggggdbxxYYxxbdhhhhhhhhhhh",
+		"gggggggggggdbxYyyYxbdhhhhhhhhhhh",
+		"gggggggggggdbxYyyYxbdhhhhhhhhhhh",
+		"gggggggggggdbxxYYxxbdhhhhhhhhhhh",
+		"gggggggggggdbxxxxxxbdhhhhhhhhhhh",
+		".ggggggggggdbxxxxxxbdhhhhhhhhhh.",
+		"..gggggggggdbxxxxxxbdhhhhhhhhh..",
+	], {"N": "1b2238", "*": "fff3a0", "y": "fff3a0", "Y": "e0a040", "W": "e8ecf0", "w": "b6beb0", "H": "3a4458", "g": "6b7891", "h": "4b5670"}],
 }
 
 
@@ -949,6 +983,17 @@ func _initialize() -> void:
 		failed = not _save(TEMPLATES.get(v[0], ART.get(v[0])), v[1], "res://assets/own/items/%s.png" % name) or failed
 	for name in BIG:
 		failed = not _save(BIG[name][0], BIG[name][1], "res://assets/own/%s.png" % name) or failed
+	var icon := Image.load_from_file("res://assets/own/icon.png")  # ikona hry 256 × 256 (exe, Mac, Android, web), ostré pixely
+	icon.resize(256, 256, Image.INTERPOLATE_NEAREST)
+	icon.save_png("res://icon.png")
+	# Android: adaptivní ikona se ořízne na střed (asi 314 z 432 px), proto popředí 320 px uprostřed a pozadí v barvě noci
+	var fg := Image.create(432, 432, false, Image.FORMAT_RGBA8)
+	icon.resize(320, 320, Image.INTERPOLATE_NEAREST)
+	fg.blit_rect(icon, Rect2i(0, 0, 320, 320), Vector2i(56, 56))
+	fg.save_png("res://assets/own/icon_android_fg.png")
+	var bg := Image.create(432, 432, false, Image.FORMAT_RGBA8)
+	bg.fill(Color("1b2238"))
+	bg.save_png("res://assets/own/icon_android_bg.png")
 	quit(1 if failed else 0)
 
 
