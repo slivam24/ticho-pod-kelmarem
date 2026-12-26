@@ -58,6 +58,30 @@ func _initialize() -> void:
 	while main.player.moving:  # dojde rozpracovaný krok
 		await frames()
 
+	# Klepnutí kamkoli = OK, v nabídce ne (tam se klepne přímo na položku)
+	main.dialog.start("NPC_JIRKA", PackedStringArray(["INTRO_J_FOOD", "INTRO_J_BED_1"]), PackedStringArray(["MENU_BACK", "MENU_NEW"]))
+	await frames()
+	var row: int = main.dialog.index
+	touch(12, Vector2(160, 90), true)
+	await frames()
+	check(main.dialog.index == row + 1 and Input.is_action_pressed("ui_accept"), "klepnutí kamkoli posune rozhovor a drží OK")
+	touch(12, Vector2(160, 90), false)
+	await frames()
+	check(not Input.is_action_pressed("ui_accept"), "zvednutý prst OK pustí")
+	while main.dialog.choice_box.get_child_count() == 0:
+		main.dialog.advance()
+	await frames()
+	touch(12, Vector2(160, 170), true)
+	touch(12, Vector2(160, 170), false)
+	await frames()
+	check(main.dialog.visible and main.dialog.choice_box.get_child_count() == 2, "klepnutí mimo volby nic nevybere")
+	touch(12, t.OK, true)
+	touch(12, t.OK, false)
+	await frames(3)
+	check(not main.dialog.visible, "tlačítko OK potvrdí označenou volbu")
+	main.player.busy = false
+	await frames()
+
 	touch(1, t.BACK, true)
 	touch(1, t.BACK, false)
 	await frames()
@@ -97,11 +121,16 @@ func _initialize() -> void:
 	check(main.battle_ui.offset == t.shift, "třesení boje se vrátí na posunuté místo: %s" % main.battle_ui.offset)
 	root.size = Vector2i(2048, 1536)  # tablet 4:3, hra 6×, pruhy nahoře a dole po 38 bodech
 	await frames()
-	check(t.outside and t.STICK.y > 180 and t.OK.y > 180, "tablet 4:3: ovládání pod hrou: %s" % t.STICK)
+	check(t.outside and t.STICK.y - t.STICK_R > 180 and t.OK.y - t.BTN_R > 180 and t.shift == Vector2.ZERO, "tablet 4:3: hra nahoře, ovládání celé pod ní: %s" % t.STICK)
+	await frames(5)
+	var top: float = (main.map.get_canvas_transform().affine_inverse() * Vector2.ZERO).y
+	var low: float = (main.map.get_canvas_transform().affine_inverse() * Vector2(0, 180)).y
+	var r: Rect2i = main.player.map.get_used_rect()
+	check(top >= r.position.y * 16 - 0.5 and low <= r.end.y * 16 + 0.5, "tablet 4:3: v obraze je jen mapa: %s až %s" % [top, low])
 	root.size = Vector2i(1280, 800)  # 16:10, pruh jen 10 bodů: přes hru
 	await frames()
 	check(t.shift == Vector2.ZERO and root.content_scale_aspect == Window.CONTENT_SCALE_ASPECT_KEEP and main.dialog.offset == Vector2.ZERO, "úzký pruh: hra zase bez posunu")
-	check(not t.outside and t.STICK == Vector2(34, 142) and main.dialog.get_node("Panel").position.y == 4, "úzký pruh: ovládání přes hru, dialog nahoře")
+	check(not t.outside and t.STICK == Vector2(36, 146) and main.dialog.get_node("Panel").position.y == 4, "úzký pruh: ovládání přes hru, dialog nahoře")
 
 	# Schování při držené páčce (připojený gamepad), klávesa ovládání schová a dotyk ukáže
 	main.player.busy = true  # ať hrdina nechodí

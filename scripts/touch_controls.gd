@@ -1,27 +1,33 @@
 extends CanvasLayer
 ## Dotykové ovládání (tablet, telefon): dotyky převádí na stejné akce jako klávesnice a gamepad, hra jinak nic neví.
 ## Na mapě páčka, OK, Batoh a Pauza. Jinde (menu, dialog, boj, minihry) místo páčky šipky, Batoh je Zpět a po stranách ◀ ▶ záložky.
+## Klepnutí kamkoli jinam je OK (rozhovor, minihra, věc před hrdinou). V nabídce se klepne přímo na položku, prázdné místo
+## nic nepotvrdí, ať rychlé odklepávání rozhovoru nevybere volbu nebo nekoupí zboží (uživatel a Claude 26. 12. 2026).
 ## Ukáže se jen na dotykovém zařízení. Schová se, když hráč použije gamepad nebo klávesnici, dotyk ho vždy vrátí.
 ## Připojený gamepad sám nestačí: Android jako gamepad hlásí i vestavěná zařízení (čtečka otisků), uživatel 26. 12. 2026.
 
 const DEAD := 5.0
 const MARGIN_MIN := 30.0  ## od takového volného pruhu kolem hry jde ovládání mimo hru
-const BTN_R := 13.0
-const SMALL_R := 9.0
+const STICK_MAX := 28.0
+const BTN_MAX := 19.0
+const SMALL_MAX := 13.0
 const ALPHA := 0.45
 const DEVICE_KEYS := [KEY_BACK, KEY_VOLUMEUP, KEY_VOLUMEDOWN, KEY_VOLUMEMUTE, KEY_NONE, KEY_UNKNOWN]  ## tlačítka tabletu a telefonu, ne klávesnice
 
 ## Rozložení (souřadnice hry 320 × 180, pruhy kolem hry jsou záporné nebo za okrajem); nastaví layout().
-var STICK := Vector2(34, 142)  ## střed páčky / šipek
-var STICK_R := 22.0
-var STICK_ZONE := 38.0  ## dotyk do této vzdálenosti od středu ovládá páčku
-var OK := Vector2(292, 140)
-var BACK := Vector2(262, 160)
-var PAUSE := Vector2(306, 30)  ## pod zlaťáky v HUD
-var TAB_L := Vector2(10, 90)
-var TAB_R := Vector2(310, 90)
+var STICK := Vector2(36, 146)  ## střed páčky / šipek
+var STICK_R := STICK_MAX
+var STICK_ZONE := STICK_MAX + 10  ## dotyk do této vzdálenosti od středu ovládá páčku
+var BTN_R := BTN_MAX
+var SMALL_R := SMALL_MAX
+var OK := Vector2(297, 138)
+var BACK := Vector2(257, 158)
+var PAUSE := Vector2(304, 36)  ## pod zlaťáky v HUD
+var TAB_L := Vector2(14, 90)
+var TAB_R := Vector2(306, 90)
 var outside := false  ## ovládání je v pruzích mimo hru
-var shift := Vector2.ZERO  ## posun hry doprostřed okna, když jsou pruhy (všechny CanvasLayer mají tento offset)
+var bars := Vector2.ZERO  ## půlka volného místa kolem hry (o tolik kamera vidí na každou stranu víc)
+var shift := Vector2.ZERO  ## posun hry v okně, když jsou pruhy (všechny CanvasLayer mají tento offset): na šířku doprostřed, na výšku nahoru
 var _size := Vector2i.ZERO  ## velikost okna při posledním layout() (signál size_changed nechodí vždy)
 
 var main: Node
@@ -53,8 +59,8 @@ func _init(main_node: Node) -> void:
 
 ## Na displeji jiného poměru než 16:9 zbydou kolem hry pruhy. Když jsou dost široké,
 ## ovládání jde do nich (telefon: páčka vlevo, tlačítka vpravo; tablet 4:3: vše pod hrou), jinak přes hru.
-## Godot do pruhů nekreslí, proto se okno roztáhne (aspect expand), vrstvy rozhraní se posunou o shift doprostřed
-## a pruhy začerní _draw_controls. Svět kamera vystředí sama, main.fit_camera jen rozšíří meze.
+## Godot do pruhů nekreslí, proto se okno roztáhne (aspect expand), vrstvy rozhraní se posunou o shift
+## a pruhy začerní _draw_controls. Kameru posune a její meze rozšíří main.fit_camera.
 func layout() -> void:
 	if not is_inside_tree():
 		return
@@ -64,44 +70,55 @@ func layout() -> void:
 	var m := Vector2(maxf(0, 180 * asp - 320), maxf(0, 320 / asp - 180)) / 2  # o kolik se hra roztáhne na poměr displeje (zbytek do celého násobku dorovná Godot černě)
 	outside = visible and (m.x >= MARGIN_MIN or m.y >= MARGIN_MIN)
 	m = m.floor()  # celé body, ať pixely sedí
-	shift = m if outside else Vector2.ZERO
+	bars = m if outside else Vector2.ZERO
+	shift = Vector2(bars.x, 0)  # tablet 4:3: hra nahoře, celé volné místo pod ní je pro ovládání
 	root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND if outside else Window.CONTENT_SCALE_ASPECT_KEEP
 	for l in root.find_children("*", "CanvasLayer", true, false):
 		l.offset = shift
 	main.fit_camera()
-	STICK_R = 22.0
-	if outside and m.x >= MARGIN_MIN:
-		var lx := -m.x / 2
-		var rx := 320 + m.x / 2
-		STICK_R = minf(22, m.x / 2 - 2)
-		STICK = Vector2(lx, 130)
-		TAB_L = Vector2(lx, 60)
+	_place()
+	main.dialog.set_top(visible and not outside)
+
+
+## Místa a velikosti prvků podle pruhů a režimu. V úzkém pruhu telefonu páčka na mapě přesahuje do hry, ať je dost velká;
+## šipky v menu a tlačítka se drží v pruhu, ať nezakryjí text.
+func _place() -> void:
+	STICK_R = STICK_MAX
+	BTN_R = BTN_MAX
+	SMALL_R = SMALL_MAX
+	if bars.x > 0:
+		var lx := -bars.x / 2
+		var rx := 320 + bars.x / 2
+		if not map_mode:
+			STICK_R = minf(STICK_MAX, bars.x / 2 - 1)
+		BTN_R = minf(BTN_MAX, bars.x / 2 - 1)
+		SMALL_R = minf(SMALL_MAX, bars.x / 2 - 1)
+		STICK = Vector2(maxf(lx, STICK_R + 1 - bars.x), 140)
+		TAB_L = Vector2(lx, 62)
 		PAUSE = Vector2(rx, 20)
-		TAB_R = Vector2(rx, 60)
-		OK = Vector2(rx, 118)
-		BACK = Vector2(rx, 152)
-	elif outside:
-		var y := 180 + m.y / 2
-		STICK_R = minf(22, m.y / 2 - 2)
-		STICK = Vector2(40, y)
-		TAB_L = Vector2(140, y)
+		TAB_R = Vector2(rx, 62)
+		OK = Vector2(rx, 112)
+		BACK = Vector2(rx, 156)
+	elif bars.y > 0:
+		var y := 180 + bars.y
+		STICK = Vector2(36, y)
+		TAB_L = Vector2(120, y)
 		PAUSE = Vector2(160, y)
-		TAB_R = Vector2(180, y)
-		OK = Vector2(292, y)
-		BACK = Vector2(262, y)
+		TAB_R = Vector2(200, y)
+		OK = Vector2(296, y)
+		BACK = Vector2(252, y)
 	else:
-		STICK = Vector2(34, 142)
-		OK = Vector2(292, 140)
-		BACK = Vector2(262, 160)
-		PAUSE = Vector2(306, 30)
-		TAB_L = Vector2(10, 90)
-		TAB_R = Vector2(310, 90)
-	STICK_ZONE = STICK_R + 16
+		STICK = Vector2(36, 146)
+		OK = Vector2(297, 138)
+		BACK = Vector2(257, 158)
+		PAUSE = Vector2(304, 36)
+		TAB_L = Vector2(14, 90)
+		TAB_R = Vector2(306, 90)
+	STICK_ZONE = STICK_R + 10
 	var spots := [[STICK, STICK_ZONE], [OK, BTN_R], [BACK, BTN_R], [PAUSE, SMALL_R], [TAB_L, SMALL_R], [TAB_R, SMALL_R]]
 	for i in 6:
 		get_child(i + 1).position = spots[i][0] - Vector2(spots[i][1], spots[i][1])
 		get_child(i + 1).size = Vector2(spots[i][1], spots[i][1]) * 2
-	main.dialog.set_top(visible and not outside)
 	_draw_node.queue_redraw()
 
 
@@ -117,7 +134,7 @@ func _process(_delta: float) -> void:
 	if m != map_mode or tb != tabs:
 		map_mode = m
 		tabs = tb
-		_draw_node.queue_redraw()
+		_place()
 	get_child(4).mouse_filter = Control.MOUSE_FILTER_STOP if map_mode else Control.MOUSE_FILTER_IGNORE  # pauza jen na mapě
 	for i in [5, 6]:  # záložky jen v menu se záložkami
 		get_child(i).mouse_filter = Control.MOUSE_FILTER_STOP if tabs else Control.MOUSE_FILTER_IGNORE
@@ -183,6 +200,8 @@ func _input(event: InputEvent) -> void:
 				get_viewport().set_input_as_handled()
 				return
 			var act := button_at(event.position)
+			if act == "" and not get_viewport().gui_get_focus_owner() is BaseButton:
+				act = "ui_accept"
 			if act != "":
 				held[event.index] = act
 				_send(act, true)
@@ -240,11 +259,11 @@ func _draw_controls() -> void:
 	var line := Color(1, 1, 1, ALPHA + 0.15)
 	var on := Color(1, 0.85, 0.4, 0.6)
 	if outside:  # pruhy kolem hry: kamera tam ukazuje kus mapy navíc a pozadí menu přesahuje
-		var w := Vector2(320, 180) + shift * 2 + Vector2(2, 2)
-		c.draw_rect(Rect2(-shift - Vector2.ONE, Vector2(shift.x + 1, w.y)), Color.BLACK)
-		c.draw_rect(Rect2(Vector2(320, -shift.y - 1), Vector2(shift.x + 1, w.y)), Color.BLACK)
-		c.draw_rect(Rect2(-shift - Vector2.ONE, Vector2(w.x, shift.y + 1)), Color.BLACK)
-		c.draw_rect(Rect2(Vector2(-shift.x - 1, 180), Vector2(w.x, shift.y + 1)), Color.BLACK)
+		if bars.x > 0:
+			c.draw_rect(Rect2(-bars.x - 1, -1, bars.x + 1, 182 + bars.y * 2), Color.BLACK)
+			c.draw_rect(Rect2(320, -1, bars.x + 1, 182 + bars.y * 2), Color.BLACK)
+		if bars.y > 0:
+			c.draw_rect(Rect2(-1, 180, 322, bars.y * 2 + 1), Color.BLACK)
 	c.draw_circle(STICK, STICK_R, fill)
 	c.draw_arc(STICK, STICK_R, 0, TAU, 32, line, 1.0)
 	if map_mode:

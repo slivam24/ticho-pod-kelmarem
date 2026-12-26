@@ -267,12 +267,14 @@ func load_map(path: String, cell: Vector2i, report := true) -> void:
 
 
 ## Meze kamery. Mapa menší než hra (interiér) je vystředěná: meze se rozšíří na velikost hry 320 × 180.
-## Pruhy dotykového ovládání kolem hry (touch.shift) kamera ukáže za okraj mapy, jsou zakryté.
+## Pruhy dotykového ovládání kolem hry (touch.bars) kamera ukáže za okraj mapy, jsou zakryté.
 func fit_camera() -> void:
 	if player.map == null:
 		return
 	var r: Rect2i = player.map.get_used_rect()
-	var pad: Vector2 = (Vector2(320, 180) - Vector2(r.size * TILE)).max(Vector2.ZERO) / 2 + (touch.shift if touch else Vector2.ZERO)
+	var bars: Vector2 = touch.bars if touch else Vector2.ZERO
+	var pad: Vector2 = (Vector2(320, 180) - Vector2(r.size * TILE)).max(Vector2.ZERO) / 2 + bars
+	camera.offset.y = bars.y  # hra je nahoře a pruh celý pod ní
 	camera.limit_left = int(r.position.x * TILE - pad.x)
 	camera.limit_top = int(r.position.y * TILE - pad.y)
 	camera.limit_right = int(r.end.x * TILE + pad.x)
