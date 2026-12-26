@@ -84,9 +84,9 @@ Po Dorganově případu dá starosta zakázku **Prokleté kameny**: v lese proti
 ## Útěk z Dolního Brodu (K2-M7, 19. 12. 2026, finále část 4, konec kapitoly)
 
 - **Zadání:** po Odhalení nabídne kněžka úkol Útěk z Dolního Brodu. V kostele čekají **Valek** (poprvé osobně) a **Dorgan**. Z hor táhne vojsko Hlubinné říše, kruh ho neudrží. Dorgan zná starou štolu pod civilním dolem, vede pod Kelmarem na druhou stranu hory.
-- **Přesvědčování:** hrdina obejde vesničany. Kdo má u své skupiny reputaci aspoň 20 (původně 30, snížil uživatel 19. 12. 2026 podle robota), přidá se, jinak odmítne a zůstane. Jedna šance na každého. Skupiny: kovář Bořek, kameník Hynek a bylinkářka Liduše výrobci, Eliška a Strnad obchodníci, Klas zemědělci, správce Kubát radnice (pracuje pro ni, tedy vždy).
-- **Štola:** zával na severozápadě civilního dolu (5,9). Uvolnění stojí 3 energie, pak dorazí **Mor-Gazh se dvěma gobliny** a hrdina kryje ústup. Po prohře se dá zkusit znovu.
-- **Konec:** po vítězství se štola zřítí, uprchlíci vyjdou za horou. Hra jmenuje zachráněné, Strnad (když jde) zjistí, že ho starosta obvinil křivě. Odměna 20 zk., pak závěrečné stránky kapitoly 2 (Hrát dál nebo Ukončit). Kapitola 3 začne jako odboj uprchlíků.
+- **Přesvědčování:** hrdina obejde vesničany. Komu splnil všechny jeho úkoly, ten se přidá od reputace 25 u své skupiny, ostatní až od 45 (27. 12. 2026 po ztížení, dřív 20 pro všechny). Jedna šance na každého, hra se před ní zeptá a rozhovor jde odložit. Kněžka na to připraví hráče už při Talismanech. Skupiny: kovář Bořek, kameník Hynek a bylinkářka Liduše výrobci, Eliška a Strnad obchodníci, Klas zemědělci, správce Kubát radnice (reputace u starosty bývá na konci vysoká, takže jde skoro vždy).
+- **Štola:** zával na severozápadě civilního dolu (5,9). Uvolnění stojí 3 energie, pak dorazí **Mor-Gazh se dvěma gobliny** a hrdina kryje ústup. Po prohře i po útěku z boje se dá zkusit znovu, ale pokaždé se jeden vesničan vrátí domů.
+- **Konec:** po vítězství se štola zřítí, uprchlíci vyjdou za horou. Hra jmenuje zachráněné i ty, kdo zůstali, Strnad (když jde) zjistí, že ho starosta obvinil křivě. Odměna 20 zk., pak závěrečné stránky kapitoly 2 (Hrát dál nebo Ukončit). Kapitola 3 začne jako odboj uprchlíků.
 
 **Počet úkolů:** rozpracovaných bez limitu, ale postava nedá další úkol, dokud hráč nesplní její rozpracovaný. Nových nejvýš 3 za den (uživatel 26. 12. 2026).
 

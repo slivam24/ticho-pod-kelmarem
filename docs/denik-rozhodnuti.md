@@ -4,6 +4,14 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Těžší útěk z Dolního Brodu (27. 12. 2026)**
+- Uživatel schválil ztížení závěrečného útěku. Důvod: po příběhových úkolech měl robot skupiny na 20 až 46, práh 20 už skoro nikoho neodmítl (zachránění 6 až 7 ze 7) a prohraný boj ve štole nic nestál.
+- Čísla rozhodl Claude: práh 25 pro toho, komu hrdina splnil všechny jeho úkoly, 45 pro ostatní. Návrat na 30 ne, protože práce u Klase dává jen +1 denně.
+- Každý nevyhraný boj ve štole (prohra, vyčerpání i útěk) znamená, že se jeden vesničan vrátí domů. Boj zůstal stejně silný: robot ho vyhrává s 1 až 5 energie. Zkusit ho jde znovu i bez vesničanů, příběh se nezasekne.
+- Aby to bylo férové: před přemlouváním se hra zeptá (dřív ho spustil první rozhovor), podmínky píše úkol i nápověda a kněžka na ně upozorní už při Talismanech, kdy jdou úkoly vesničanů ještě splnit. Závěr jmenuje i ty, kdo zůstali.
+- Opraveno: úkol uváděl starý práh 30.
+- Robot, seedy 0 až 3: 5 zachráněných ze 7 ve všech, kapitolu dohrál vždy.
+
 **Testovací vydání 26. 12. 2026 e**
 - Uživatel schválil build se stromem voleb Těžby a vysvětlením mechanik: pre-release test-2026-12-26e (Windows, macOS, Android version/code 8) a web.
 

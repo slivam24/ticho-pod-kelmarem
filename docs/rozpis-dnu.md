@@ -91,7 +91,7 @@ Měření 26. 12. 2026 s příběhovými úkoly vesničanů (robot, seedy 0 až 
 **Hluchá místa:** nejdelší pauza dřív ležela mezi 8. a 12. dnem, teď tam jsou Lampy, Účty a Noční svíce. Zbývají dny 17 až 21 a pár dní před finále (28 až 33), nejvíc u pomalého průběhu (seed 3).
 
 - **Rozmanitost:** z 18 úkolů radnice, skupin, vesničanů a Dorgana je 10 čistá donáška (dřív 10 ze 14). Úkol má teď každý vesničan.
-- **Zachránění při útěku:** 7 ve všech čtyřech průbězích (před příběhovými úkoly 4, 5, 7 a 2). Výrobci končí na 33 až 39, práh 20 je teď snadný.
+- **Zachránění při útěku:** po ztížení (27. 12. 2026) 5 ze 7 ve všech čtyřech průbězích, předtím 6 až 7. Zůstává Klas (zemědělci 20, chce 25) a Liduše (robot nedokončí Kvete po setmění), v jednom průběhu Kubát po prohraném boji.
 - **Kvete po setmění** robot dokončil jen v jednom průběhu: zbylé tři ho převzaly ráno a robot na večer nečeká. Hráče to neomezuje.
 - **Chudý hrdina:** bez 3 zlaťáků na jídlo se hrdina budí s polovinou energie a dluh roste. Vyjde se z toho těžbou, robot v tom ale dvakrát uvízl, než dostal lepší rozhodování.
 

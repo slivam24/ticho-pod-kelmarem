@@ -1039,24 +1039,55 @@ func _initialize() -> void:
 	await frames()
 	check(main.map.get_node("Valek").present() and main.map.get_node("Dorgan").present(), "v kostele čekají Valek a Dorgan")
 	var rc: Array = [rep.crafters, rep.merchants]
-	rep.crafters = 20  # práh rozhodl uživatel 19. 12. 2026
-	rep.merchants = 19
+	rep.crafters = 25  # komu hrdina pomohl, jde od 25, ostatní od 45
+	rep.merchants = 44
+	var old_stone = q.state.get("q_k2_whetstone")
+	var old_aprons = q.state.get("q_k2_aprons")
+	q.state["q_k2_whetstone"] = {"status": "done", "progress": 1, "since": 0}
+	q.state["q_k2_aprons"] = {"status": "active", "progress": 0, "since": 0}
 	main.load_map("res://scenes/maps/kovarna.tscn", Vector2i(5, 6))
 	await frames()
 	var smith: Npc = main.map.get_children().filter(func(n): return n is Npc and n.speaker == "NPC_SMITH")[0]
 	main.Talk.talk_to(main, smith)
 	await frames()
+	read_dialog()
+	main.dialog.choose(0)
+	await frames(5)
+	check(not main.Escape.asked("NPC_SMITH"), "Teď ne: kovář se dá zeptat později")
+	for i in 5:  # běžný rozhovor s kovářem, který po „Teď ne“ pokračuje
+		read_dialog()
+		if main.dialog.visible:
+			main.dialog.choose(choices().size() - 1)
+		await frames(5)
+	main.workshop_ui.hide()
+	main.shop_ui.hide()
+	main.player.busy = false
+	main.Talk.talk_to(main, smith)
+	await frames()
+	read_dialog()
+	main.dialog.choose(1)
+	await frames(5)
 	var said := read_dialog()
 	await frames()
-	check(said.size() == 2 and main.Escape.saved() == PackedStringArray(["NPC_SMITH"]), "kovář přesně na prahu 20 u výrobců jde: " + str(said))
+	check(said.size() == 2 and main.Escape.saved() == PackedStringArray(["NPC_SMITH"]), "kovář s hotovými úkoly a 25 u výrobců jde: " + str(said))
 	main.load_map("res://scenes/maps/hostinec.tscn", Vector2i(6, 6))
 	await frames()
 	var strnad: Npc = main.map.get_children().filter(func(n): return n is Npc and n.speaker == "NPC_STRNAD")[0]
 	main.Talk.talk_to(main, strnad)
 	await frames()
 	read_dialog()
+	main.dialog.choose(1)
+	await frames(5)
+	var refused := read_dialog()
 	await frames()
-	check(main.Escape.asked("NPC_STRNAD") and not "NPC_STRNAD" in main.Escape.saved(), "Strnad při 19 u obchodníků zůstane")
+	check(main.Escape.asked("NPC_STRNAD") and not "NPC_STRNAD" in main.Escape.saved() and refused[-1] == tr("EVAC_NO_STRANGER"), "Strnad bez hotových úkolů při 44 zůstane: " + str(refused))
+	q._flags("q_k2_evacuate")["NPC_FARMER"] = true
+	check(main.Escape.lose(main).contains(tr("NPC_FARMER")) and main.Escape.saved() == PackedStringArray(["NPC_SMITH"]) and main.Escape.asked("NPC_FARMER"), "nevyhraný boj: jeden se vrátí a znovu ho přemluvit nejde")
+	for old in [["q_k2_whetstone", old_stone], ["q_k2_aprons", old_aprons]]:
+		if old[1] == null:
+			q.state.erase(old[0])
+		else:
+			q.state[old[0]] = old[1]
 	main.load_map("res://scenes/maps/dul.tscn", Vector2i(5, 10))
 	await frames()
 	check(main.map.get_node_or_null("Zaval") != null and main.map.get_node("Zaval").cell() == Vector2i(5, 9), "zával staré štoly v civilním dole")
@@ -1073,7 +1104,7 @@ func _initialize() -> void:
 	await frames()
 	var end_lines := read_dialog()
 	await frames(5)
-	check(q.status("q_k2_evacuate") == "done" and main.ending.visible and main.ending.pages == main.ending.PAGES_2 and " ".join(end_lines).contains("Kovář Bořek"), "útěk: úkol hotový, závěrečné stránky kapitoly 2, zachránění jmenovaní")
+	check(q.status("q_k2_evacuate") == "done" and main.ending.visible and main.ending.pages == main.ending.PAGES_2 and " ".join(end_lines).contains("Kovář Bořek") and " ".join(end_lines).contains("zůstali: "), "útěk: úkol hotový, závěrečné stránky kapitoly 2, zachránění jmenovaní")
 	for i in main.ending.PAGES_2.size():
 		main.ending.next()
 	check(main.ending.menu.get_child_count() == 2, "konec kapitoly 2: jen Hrát dál a Ukončit")

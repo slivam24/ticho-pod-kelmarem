@@ -19,7 +19,7 @@ var cursed_days := 0
 
 
 ## Volby navíc: podložka, Valek (úkoly a strom), kameník (lekce a sada); jinak jako ekonomický robot.
-const STORY_CHOICES := ["K2L_TOWN", "K2N_TRUTH", "KNOCK_EARTH", "KNOCK_CALM", "ASK_CHA", "ASK_INT", "ASK_MDR", "ASK_QUEST", "K2L_TOPIC", "K2N_TOPIC", "ASK_OTHER"]
+const STORY_CHOICES := ["EVAC_NOW", "K2L_TOWN", "K2N_TRUTH", "KNOCK_EARTH", "KNOCK_CALM", "ASK_CHA", "ASK_INT", "ASK_MDR", "ASK_QUEST", "K2L_TOPIC", "K2N_TOPIC", "ASK_OTHER"]
 const STORY_QUESTS := {"q_k2_lamps": "NPC_STEWARD", "q_k2_ledger": "NPC_ELISKA", "q_k2_candle": "NPC_HERBALIST", "q_k2_knock": "NPC_STONEMASON"}
 const STORY_NPC := {"NPC_STEWARD": [DUL, "Steward"], "NPC_ELISKA": [OBCHOD, "Eliska"], "NPC_HERBALIST": ["res://scenes/maps/bylinkarka.tscn", "Liduse"],
 	"NPC_STONEMASON": [LES, "Kamenik"], "NPC_SMITH": [KOVARNA, "Kovar"], "NPC_STRNAD": [HOSTINEC, "Strnad"], "NPC_PRIEST": [KOSTEL, "Vlasta"], "LEDGER_NAME": [OBCHOD, "Kniha"]}
@@ -267,7 +267,7 @@ func finale() -> void:
 				break
 			if not main.Escape.asked(EVAC[n][1]) and await goto(EVAC[n][0]) and node(n):
 				await interact(node(n))
-				story("evakuace %s: %s" % [n, "jde" if EVAC[n][1] in main.Escape.saved() else "zůstane"])
+				story("evakuace %s: %s" % [n, "jde" if EVAC[n][1] in main.Escape.saved() else "zůstane (%d z %d)" % [rep().get(main.Escape.VILLAGERS[EVAC[n][1]]), main.Escape.needs(EVAC[n][1])]])
 		var all_asked: bool = EVAC.values().all(func(v): return main.Escape.asked(v[1]))
 		if day().day == today and (all_asked or today >= evac_from + 2) and hero().c.energy >= main.Escape.SHAFT_ENERGY + MINE_ENERGY and hero().c.hp >= hero().c.max_hp * TRIAL_HP and await goto(DUL):
 			await interact(node("Zaval"))

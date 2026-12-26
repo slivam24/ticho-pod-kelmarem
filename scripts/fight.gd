@@ -32,6 +32,8 @@ static func start_battle(main: Node, enemy_id: String, node: Enemy = null, extra
 	main.last_outcome = outcome
 	Day.work(battle.spent)
 	Gear.wear_battle(Hero.c)
+	# Štola při útěku: ztráta člověka ještě před kolapsem, ten hru uloží.
+	var deserter: String = main.Escape.lose(main) if enemy_id == "mor_gazh" and outcome != "won" and Quests.wants(main.Escape.QUEST) else ""
 	match outcome:
 		"won":
 			Quests.report("defeat_" + enemy_id)
@@ -58,10 +60,12 @@ static func start_battle(main: Node, enemy_id: String, node: Enemy = null, extra
 			if not learned.is_empty():
 				main.hud.show_message(main.tr("CHAR_LEARNED") % ", ".join(learned))
 		"fled":
+			if deserter != "":
+				main.hud.show_message(deserter)
 			if node:
 				node.queue_free()  # skupina zmizí do dalšího vstupu do oblasti
 		"lost", "asleep":
-			collapse(main, true, false, enemy_id == "dark_hunter")
+			collapse(main, true, false, enemy_id == "dark_hunter", deserter)
 	main.map_music()  # po kolapsu ji load_map už nastavil, stejná skladba se nerestartuje
 	if outcome == "won" and enemy_id == "mayor_guard":  # odhalení: starosta zmizí v mlze u přístroje (K2-M7)
 		var mayor: Node = main.map.get_node_or_null("Starosta")
@@ -77,7 +81,7 @@ static func start_battle(main: Node, enemy_id: String, node: Enemy = null, extra
 ## Kolaps (energie 0) nebo prohra: hrdina usne, ráno má vše nejvýš do poloviny (docs: Energie, den a jídlo).
 ## robbed = prohra v boji, krysa ukradne polovinu nesené rudy. Z dolů a tunelu ho stráže odnesou do ubikace,
 ## takže stihne snídani (rozhodl uživatel 6. 12. 2026). Co se stalo, řekne main.dialog, ne jen krátká hláška.
-static func collapse(main: Node, robbed := false, late := false, priest := false) -> void:
+static func collapse(main: Node, robbed := false, late := false, priest := false, extra := "") -> void:
 	var before: Array = main._active_quests()
 	Sound.sfx("collapse")
 	var lines := PackedStringArray([main.tr("DAY_LATE" if late else "DAY_COLLAPSE")])
@@ -88,6 +92,8 @@ static func collapse(main: Node, robbed := false, late := false, priest := false
 	var tithe: int = main.Mine.take_tithe()  # před spánkem, odvod platí jen v den těžby
 	if tithe > 0:
 		lines.append(main.tr("MINE_TITHE_TAKEN") % tithe)
+	if extra != "":
+		lines.append(extra)
 	var carried: bool = main.map.has_meta("return_map") or (main.map is MineArea and Village.chapter == 1)  # z civilního dolu nikdo nenese
 	if priest:  # po Temném lovci ho najde kněžka a donese do kostela (9.13)
 		main.map.set_meta("return_map", KOSTEL)

@@ -223,7 +223,7 @@ static func args(id: String) -> Array:
 			return [Quests.VILLAGE_NEW, Stories.ENOUGH]
 		"reputation":
 			return [-Reputation.MIN, Reputation.MAX, _pct(Shop.REP_STEP), _pct(Shop.REP_CAP), Reputation.RELEASE_STAFF, _pct(Reputation.EVENT_CHANCE),
-					Village.TRADE_STEP, Village.TRADE_CAP, Farm.WORK_ENERGY, Farm.WORK_GOLD, Farm.WORK_REP, _pct(Reputation.CHA_GAIN), Escape.JOIN]
+					Village.TRADE_STEP, Village.TRADE_CAP, Farm.WORK_ENERGY, Farm.WORK_GOLD, Farm.WORK_REP, _pct(Reputation.CHA_GAIN), Escape.JOIN, Escape.JOIN_STRANGER]
 		"shop":
 			return [int(Shop.ORE_MAX), Shop.BLACK_ORE, _pct(Shop.BLACK_RISK), _pct(1.0 - Shop.GLUT), Orders.MAX_ACTIVE, Orders.CHA_THIRD, int(Orders.PAY)]
 		"probation":
