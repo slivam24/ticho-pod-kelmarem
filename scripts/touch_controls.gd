@@ -32,6 +32,7 @@ var _size := Vector2i.ZERO  ## velikost okna při posledním layout() (signál s
 
 var main: Node
 var map_mode := true  ## páčka a Batoh, jinak šipky a Zpět
+var battle := false  ## boj: přes hru jdou OK a Zpět nahoru, dole vpravo je nabídka příkazů
 var tabs := false  ## je otevřené menu se záložkami (◀ ▶)
 var stick_touch := -1
 var stick_dir := ""  ## právě držený směr (ui_up / ui_down / ui_left / ui_right)
@@ -114,6 +115,9 @@ func _place() -> void:
 		PAUSE = Vector2(304, 36)
 		TAB_L = Vector2(14, 90)
 		TAB_R = Vector2(306, 90)
+		if battle:
+			OK = Vector2(297, 49)
+			BACK = Vector2(257, 49)
 	STICK_ZONE = STICK_R + 10
 	var spots := [[STICK, STICK_ZONE], [OK, BTN_R], [BACK, BTN_R], [PAUSE, SMALL_R], [TAB_L, SMALL_R], [TAB_R, SMALL_R]]
 	for i in 6:
@@ -131,8 +135,9 @@ func _process(_delta: float) -> void:
 		layout()
 	var m: bool = not main.player.blocked()
 	var tb: bool = [main.inventory_ui, main.character, main.stats_ui, main.quest_log, main.dialog_log, main.help_book].any(func(s): return s.visible)
-	if m != map_mode or tb != tabs:
+	if m != map_mode or tb != tabs or main.battle_ui.visible != battle:
 		map_mode = m
+		battle = main.battle_ui.visible
 		tabs = tb
 		_place()
 	get_child(4).mouse_filter = Control.MOUSE_FILTER_STOP if map_mode else Control.MOUSE_FILTER_IGNORE  # pauza jen na mapě

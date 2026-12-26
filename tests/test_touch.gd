@@ -132,6 +132,19 @@ func _initialize() -> void:
 	check(t.shift == Vector2.ZERO and root.content_scale_aspect == Window.CONTENT_SCALE_ASPECT_KEEP and main.dialog.offset == Vector2.ZERO, "úzký pruh: hra zase bez posunu")
 	check(not t.outside and t.STICK == Vector2(36, 146) and main.dialog.get_node("Panel").position.y == 4, "úzký pruh: ovládání přes hru, dialog nahoře")
 
+	# Boj přes hru: OK a Zpět nezakryjí nabídku příkazů
+	main.Fight.start_battle(main, "newt")
+	await create_timer(1.5).timeout
+	check(main.battle_ui.visible and not t.map_mode, "v boji šipky místo páčky")
+	var menu_btn = root.gui_get_focus_owner()
+	check(menu_btn is Button, "nabídka příkazů čeká na volbu")
+	if menu_btn is Button:
+		var box: Rect2 = menu_btn.get_parent().get_global_rect()
+		check(t.OK.y + t.BTN_R < box.position.y and t.BACK.y + t.BTN_R < box.position.y, "OK a Zpět jsou nad nabídkou příkazů: %s, nabídka %s" % [t.OK, box])
+	main.battle_ui.hide()
+	await frames()
+	check(t.OK == Vector2(297, 138), "po boji je OK zase dole")
+
 	# Schování při držené páčce (připojený gamepad), klávesa ovládání schová a dotyk ukáže
 	main.player.busy = true  # ať hrdina nechodí
 	touch(8, t.STICK + Vector2(15, 0), true)

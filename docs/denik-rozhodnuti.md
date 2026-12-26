@@ -4,10 +4,14 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Testovací vydání 26. 12. 2026 d**
+- Uživatel schválil build s pohodlnějším dotykovým ovládáním: pre-release test-2026-12-26d (Windows, macOS, Android version/code 7) a web.
+
 **Pohodlnější dotykové ovládání (26. 12. 2026)**
 - Uživatel: páčka a tlačítka jsou malé a potvrzovat by chtěl klepnutím kamkoli.
 - Páčka má poloměr 28 bodů (dřív 22, v pruzích 13 až 18), OK a Batoh/Zpět 19 (dřív 13), pauza a záložky 13 (dřív 9). Na telefonu se tlačítka drží v pruhu, jen páčka na mapě přesahuje do hry. Na tabletu 4:3 je hra nahoře, pruh pod ní je tak dvakrát vyšší.
 - Klepnutí kamkoli je OK. Rozhodl Claude, lze změnit: v nabídce prázdné místo nic nepotvrdí, klepne se na položku. Proč: rychlé odklepávání rozhovoru by jinak vybralo první volbu nebo koupilo zboží. Tlačítko OK zůstává.
+- V boji na displeji bez pruhů (16:9, 16:10) jdou OK a Zpět nahoru, dole by zakryly nabídku příkazů.
 
 **Testovací vydání 26. 12. 2026 c**
 - Uživatel schválil build s opravou dotykového ovládání a tlačítka Pokračovat: pre-release test-2026-12-26c (Windows, macOS, Android version/code 6) a web. Uživatel na svém Androidu potvrdil, že se ovládání ukazuje a funguje.
