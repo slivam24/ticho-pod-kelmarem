@@ -5,14 +5,14 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 ## 2026-12-07
 
 **Testovací vydání 26. 12. 2026 c**
-- Uživatel schválil build s opravou dotykového ovládání a tlačítka Pokračovat: pre-release test-2026-12-26c (Windows, macOS, Android version/code 6) a web. Na skutečném Androidu zatím neověřeno.
+- Uživatel schválil build s opravou dotykového ovládání a tlačítka Pokračovat: pre-release test-2026-12-26c (Windows, macOS, Android version/code 6) a web. Uživatel na svém Androidu potvrdil, že se ovládání ukazuje a funguje.
 
 **Pokračovat načetlo jinou hru (26. 12. 2026)**
 - Uživatel: po novém spuštění dal Pokračovat a byl ve 24. dnu. Příčina v kódu: nová hra od kapitoly 1 se poprvé uložila až po prvním spánku, Pokračovat proto vzalo starší hru. Den 24 je příchod do kapitoly 2, ten se ukládá hned.
 - Rozhodl Claude: hra se uloží i po úvodním rozhovoru s Valkem a tlačítko Pokračovat ukáže den a místo. Ukládání kdykoli zůstává [OTEVŘENÉ].
 
 **Dotykové ovládání se na Androidu neukázalo (26. 12. 2026)**
-- Uživatel: ve staženém APK chybí ovládání. Pravděpodobná příčina (bez zařízení neověřeno): ovládání se schovávalo při každém připojeném gamepadu a Android tak hlásí i vestavěná zařízení, třeba čtečku otisků.
+- Uživatel: ve staženém APK chybí ovládání. Pravděpodobná příčina (oprava na zařízení uživatele pomohla): ovládání se schovávalo při každém připojeném gamepadu a Android tak hlásí i vestavěná zařízení, třeba čtečku otisků.
 - Rozhodl Claude: ovládání schová až použitý gamepad (tlačítko nebo páčka přes polovinu) nebo klávesa, každý dotyk ho vrátí.
 
 **Testovací vydání 26. 12. 2026 b**
