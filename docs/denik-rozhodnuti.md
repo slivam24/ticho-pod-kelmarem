@@ -8,6 +8,7 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Uživatel schválil typ úkolu Zjisti informaci, příběhy Kdo bere lampy, Čísla, která nesedí, Kvete po setmění a Klepání ve skále a vizi před Odhalením bez draka. Všechno je ve hře, popis v pribeh-kapitola-2.
 - Rozhodl Claude (lze změnit): všechny zkoušky mají obtížnost 13; volba „Nechat to být“ je první, ať omylem stisknutý Enter nic nestojí; Strnad o mlčení prosí hned, takže zatajení jde zvolit i bez úspěšné zkoušky; větev země uklidní ducha bez hodu; úkoly se nabízejí jen před Odhalením.
 - U Elišky jde vybrat i špatný závěr (kostky): 3 zkušenosti, reputace beze změny. Stejně tak obvinění zapomnětlivého Kubáta.
+- Robot (seedy 0 až 3): všechny průběhy dohrály, kapitola trvá 27 až 40 dní, zachránění 7 ve všech čtyřech. Tabulka v rozpis-dnu.
 - Opravy nalezené cestou: čtvrtá volba dialogu při druhém otevření spadla přes text (i u starosty); vzkaz „Předák s tebou chce mluvit“ z kapitoly 1 svítil i ve vesnici tomu, kdo nedodělal předákovy vedlejší úkoly.
 
 **Rozložení úkolů a kdo hrdinu shání (26. 12. 2026)**

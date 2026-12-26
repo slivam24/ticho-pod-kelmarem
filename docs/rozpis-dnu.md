@@ -56,9 +56,9 @@ Zásada: dny 1 až 5 učí rytmus dne, 6 až 14 jsou střed (reputace, výroba, 
 
 Hluchá místa: žádná. Bez nového nebo splněného úkolu jsou jen 2 až 3 dny z kapitoly a nikdy dva po sobě.
 
-### Kapitola 2 (30 až 36 dní, počítáno od příchodu do vesnice)
+### Kapitola 2 (27 až 40 dní, počítáno od příchodu do vesnice)
 
-Stav po rozložení úkolů 26. 12. 2026 (nejvýš 3 nové denně, Dorganův případ před Divočáky). Před ním přišlo 6 nových úkolů hned první den a mezi 8. a 12. dnem skoro nic.
+Měření 26. 12. 2026 s příběhovými úkoly vesničanů (robot, seedy 0 až 3, nejvýš 3 nové úkoly denně).
 
 | Úkol | Kategorie | Náplň | Přijat | Splněn |
 |---|---|---|---|---|
@@ -66,30 +66,34 @@ Stav po rozložení úkolů 26. 12. 2026 (nejvýš 3 nové denně, Dorganův př
 | Střecha hájovny | radnice | donáška | 1 | 1 |
 | Rumpál na návsi | radnice | donáška | 2 | 2 |
 | Houby do kuchyně | obchodníci | donáška | 2 | 4 |
-| Hřebíky pro tesaře | výrobci | donáška | 3 | 7 |
-| Krysy v sýpce | zemědělci | boj | 4 | 4 |
+| Hřebíky pro tesaře | výrobci | donáška | 3 | 10 |
 | Hlas země | Valek | výroba, příběh | 4 | 4–7 |
-| Lavice na návsi | radnice | donáška | 4 | 7–13 |
-| Kožené zástěry | obchodníci | donáška | 6 | 7–10 |
+| Krysy v sýpce | zemědělci | boj | 4 | 4 |
+| Lavice na návsi | radnice | donáška | 4 | 7–22 |
+| Kožené zástěry | obchodníci | donáška | 6 | 10 |
 | Šamanská zkouška | Valek | boj | 7–10 | 7–10 |
-| Plot kolem pole | zemědělci | donáška | 7 | 16–25 |
-| Brusný kámen | výrobci | donáška | 8 | 10–19 |
-| Dorganův případ: spis | Dorgan | pátrání | 7–13 | 7–13 |
-| Dorganův případ: svědek | Dorgan | pátrání | 7–13 | 8–14 |
-| Dorganův případ: výdřeva | Dorgan | donáška | 8–14 | 10–19 |
-| Divočáci v zelí | radnice | boj, donáška | 10–19 | 15–20 |
-| Lucerny u brány | radnice | donáška | 15–20 | 19–25 |
-| Prokleté kameny | finále | výprava, výroba | 19–25 | 20–26 |
-| Talismany do palisády | finále | výprava, výroba | 21–27 | 23–29 |
-| Odhalení | finále | boj | 24–30 | 28–31 |
-| Útěk z Dolního Brodu | finále | rozhovory, boj | 28–31 | 28–35 |
+| Kdo bere lampy | výrobci (Kubát) | vyptávání | 7 | 7–10 |
+| Čísla, která nesedí | obchodníci (Eliška) | vyptávání, volba | 9 | 10 |
+| Brusný kámen | výrobci | donáška | 10–11 | 13–16 |
+| Plot kolem pole | zemědělci | donáška | 7–10 | 22–29 |
+| Kvete po setmění | výrobci (Liduše) | výprava | 13 | 13 |
+| Klepání ve skále | výrobci (Hynek) | záhada, boj | 16 | 16 |
+| Dorganův případ: spis | Dorgan | pátrání | 7–22 | 8–25 |
+| Dorganův případ: svědek | Dorgan | pátrání | 8–25 | 8–26 |
+| Dorganův případ: výdřeva | Dorgan | donáška | 8–26 | 16–26 |
+| Divočáci v zelí | radnice | boj, donáška | 16–26 | 17–29 |
+| Lucerny u brány | radnice | donáška | 17–29 | 19–34 |
+| Prokleté kameny | finále | výprava, výroba | 19–34 | 20–35 |
+| Talismany do palisády | finále | výprava, výroba | 21–36 | 23–38 |
+| Odhalení | finále | boj | 24–39 | 26–40 |
+| Útěk z Dolního Brodu | finále | rozhovory, boj | 26–40 | 27–40 |
 
-**Hluchá místa:** dny 11 až 12, 16 až 18 a před finále 25 až 28 (v nejpomalejším průběhu i 20 až 24). Sem míří čtyři navržené úkoly (pribeh-kapitola-2, Vyptávání a čtyři nové úkoly).
+**Hluchá místa:** nejdelší pauza dřív ležela mezi 8. a 12. dnem, teď tam jsou Lampy, Účty a Noční svíce. Zbývají dny 17 až 21 a pár dní před finále (28 až 33), nejvíc u pomalého průběhu (seed 3).
 
-- **Jednotvárnost:** ze 14 úkolů radnice, skupin a Dorgana je 10 čistá donáška. Eliška, kameník Hynek, bylinkářka Liduše a správce Kubát nemají žádný vlastní úkol.
-- **Zachránění při útěku:** 4, 5, 7 a 2. Výrobci skončili dvakrát na 16 a jednou na 19, tedy těsně pod prahem 20.
+- **Rozmanitost:** z 18 úkolů radnice, skupin, vesničanů a Dorgana je 10 čistá donáška (dřív 10 ze 14). Úkol má teď každý vesničan.
+- **Zachránění při útěku:** 7 ve všech čtyřech průbězích (před příběhovými úkoly 4, 5, 7 a 2). Výrobci končí na 33 až 39, práh 20 je teď snadný.
+- **Kvete po setmění** robot dokončil jen v jednom průběhu: zbylé tři ho převzaly ráno a robot na večer nečeká. Hráče to neomezuje.
 - **Chudý hrdina:** bez 3 zlaťáků na jídlo se hrdina budí s polovinou energie a dluh roste. Vyjde se z toho těžbou, robot v tom ale dvakrát uvízl, než dostal lepší rozhodování.
-- **Nesrovnalost:** Odhalení jde hrát bez Šamanské zkoušky, ve vizi přesto mluví o drakovi, kterého hrdina ještě nemá.
 
 ## Co se rozhodlo kvůli výpočtu (5. 12. 2026)
 
