@@ -4,6 +4,10 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Dotykové ovládání se na Androidu neukázalo (26. 12. 2026)**
+- Uživatel: ve staženém APK chybí ovládání. Pravděpodobná příčina (bez zařízení neověřeno): ovládání se schovávalo při každém připojeném gamepadu a Android tak hlásí i vestavěná zařízení, třeba čtečku otisků.
+- Rozhodl Claude: ovládání schová až použitý gamepad (tlačítko nebo páčka přes polovinu) nebo klávesa, každý dotyk ho vrátí.
+
 **Testovací vydání 26. 12. 2026 b**
 - Uživatel schválil build s vyptáváním, příběhy vesničanů, rozložením úkolů a opravou zaseknutého boje: pre-release test-2026-12-26b (Windows, macOS, Android version/code 5) a web. Exe ověřené spuštěním, APK podpisem (stejný klíč) a výpisem balíčku, web načtením hlavní nabídky.
 

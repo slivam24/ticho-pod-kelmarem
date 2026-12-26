@@ -1,15 +1,15 @@
 extends CanvasLayer
 ## Dotykové ovládání (tablet, telefon): dotyky převádí na stejné akce jako klávesnice a gamepad, hra jinak nic neví.
 ## Na mapě páčka, OK, Batoh a Pauza. Jinde (menu, dialog, boj, minihry) místo páčky šipky, Batoh je Zpět a po stranách ◀ ▶ záložky.
-## Ukáže se jen na dotykovém zařízení a schová se, když je připojený gamepad (rozhodl Claude, uživatel 20. 12. 2026)
-## nebo když hráč stiskne klávesu (notebook s dotykovým displejem); dotyk ho vrátí.
+## Ukáže se jen na dotykovém zařízení. Schová se, když hráč použije gamepad nebo klávesnici, dotyk ho vždy vrátí.
+## Připojený gamepad sám nestačí: Android jako gamepad hlásí i vestavěná zařízení (čtečka otisků), uživatel 26. 12. 2026.
 
 const DEAD := 5.0
 const MARGIN_MIN := 30.0  ## od takového volného pruhu kolem hry jde ovládání mimo hru
 const BTN_R := 13.0
 const SMALL_R := 9.0
 const ALPHA := 0.45
-const DEVICE_KEYS := [KEY_BACK, KEY_VOLUMEUP, KEY_VOLUMEDOWN, KEY_VOLUMEMUTE]  ## tlačítka tabletu a telefonu, ne klávesnice
+const DEVICE_KEYS := [KEY_BACK, KEY_VOLUMEUP, KEY_VOLUMEDOWN, KEY_VOLUMEMUTE, KEY_NONE, KEY_UNKNOWN]  ## tlačítka tabletu a telefonu, ne klávesnice
 
 ## Rozložení (souřadnice hry 320 × 180, pruhy kolem hry jsou záporné nebo za okrajem); nastaví layout().
 var STICK := Vector2(34, 142)  ## střed páčky / šipek
@@ -48,8 +48,7 @@ func _init(main_node: Node) -> void:
 		add_child(block)
 	visibility_changed.connect(_release_all)
 	visibility_changed.connect(layout)
-	visible = DisplayServer.is_touchscreen_available() and Input.get_connected_joypads().is_empty()
-	Input.joy_connection_changed.connect(func(_d, _c): visible = DisplayServer.is_touchscreen_available() and Input.get_connected_joypads().is_empty())
+	visible = DisplayServer.is_touchscreen_available()
 
 
 ## Na displeji jiného poměru než 16:9 zbydou kolem hry pruhy. Když jsou dost široké,
@@ -166,10 +165,11 @@ func _notification(what: int) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.keycode in DEVICE_KEYS:
+	if event is InputEventKey and event.pressed and not event.keycode in DEVICE_KEYS \
+			or event is InputEventJoypadButton and event.pressed or event is InputEventJoypadMotion and absf(event.axis_value) > 0.5:
 		visible = false
 	if not visible:
-		if event is InputEventScreenTouch and event.pressed and Input.get_connected_joypads().is_empty():
+		if event is InputEventScreenTouch and event.pressed:
 			visible = true  # tenhle dotyk ovládání jen ukáže
 		return
 	if event is InputEventScreenTouch or event is InputEventScreenDrag:

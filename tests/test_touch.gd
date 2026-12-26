@@ -124,6 +124,26 @@ func _initialize() -> void:
 	root.push_input(key)
 	check(not t.visible, "klávesa ovládání schová")
 
+	# Gamepad schová ovládání, až když ho hráč použije (chvění páčky nestačí), dotyk ho vrátí
+	touch(10, Vector2(160, 90), true)
+	touch(10, Vector2(160, 90), false)
+	var axis := InputEventJoypadMotion.new()
+	axis.axis_value = 0.2
+	root.push_input(axis)
+	check(t.visible, "dotyk po klávese ovládání vrátí a chvění páčky ho neschová")
+	axis = axis.duplicate()
+	axis.axis_value = 1.0
+	root.push_input(axis)
+	check(not t.visible, "páčka gamepadu ovládání schová")
+	touch(11, Vector2(160, 90), true)
+	touch(11, Vector2(160, 90), false)
+	check(t.visible, "dotyk ho vrátí i s gamepadem")
+	var joy := InputEventJoypadButton.new()
+	joy.button_index = JOY_BUTTON_LEFT_STICK
+	joy.pressed = true
+	root.push_input(joy)
+	check(not t.visible, "tlačítko gamepadu ovládání schová")
+
 	# Systémové Zpět na Androidu: pauza, ne konec hry
 	main.player.busy = false
 	await frames()
