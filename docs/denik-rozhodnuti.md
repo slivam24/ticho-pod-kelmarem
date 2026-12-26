@@ -4,6 +4,9 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Testovací vydání 26. 12. 2026 b**
+- Uživatel schválil build s vyptáváním, příběhy vesničanů, rozložením úkolů a opravou zaseknutého boje: pre-release test-2026-12-26b (Windows, macOS, Android version/code 5) a web. Exe ověřené spuštěním, APK podpisem (stejný klíč) a výpisem balíčku, web načtením hlavní nabídky.
+
 **Vyptávání a čtyři příběhy vesničanů (26. 12. 2026)**
 - Uživatel schválil typ úkolu Zjisti informaci, příběhy Kdo bere lampy, Čísla, která nesedí, Kvete po setmění a Klepání ve skále a vizi před Odhalením bez draka. Všechno je ve hře, popis v pribeh-kapitola-2.
 - Rozhodl Claude (lze změnit): všechny zkoušky mají obtížnost 13; volba „Nechat to být“ je první, ať omylem stisknutý Enter nic nestojí; Strnad o mlčení prosí hned, takže zatajení jde zvolit i bez úspěšné zkoušky; větev země uklidní ducha bez hodu; úkoly se nabízejí jen před Odhalením.
