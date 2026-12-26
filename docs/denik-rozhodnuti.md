@@ -4,6 +4,12 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Vysvětlení mechanik ve hře (26. 12. 2026)**
+- Uživatel: některé mechaniky nejsou dost vysvětlené, hlavně výroba, a hráč si nemusí všimnout, že už má Bouři. Schválil čtyři body: výměnu schopností, výrobu přes Lubora, rady postav a opravu neplatných textů.
+- Příčina u Bouře: čtyři místa zaplní Úder, Léčení, Meditace a Blesk, pátá schopnost se nezařadila a hra to neřekla. Teď se při dalším kroku zeptá, kterou vyměnit. První volba nic nemění, ať výběr nezkazí rychlé odklepnutí. O schopnosti, kterou hráč odložil sám, se znovu neptá. Starší uložená hra se zeptá jen na Bouři.
+- Claude: místo tajné nápovědy jednorázové rady, protože nápovědu už máme a hráč ji nehledá. Rada zazní, jen když je mluvčí na mapě, ne v prohlídce prvního dne.
+- Opravené texty: Grim sliboval 2 zl za rudu (základ je 1), dřevo prý platilo vstup do dílny, oprava u Lubora prý byla úplná (maximum klesne o 10 %), Schopnosti psaly 4 místa i po zkoušce (je jich 6).
+
 **Strom voleb Těžby (26. 12. 2026, uživatel: „vymysli to“)**
 - Vymyslel Claude, zatím: 3 Šetrný úder / Čich na rudu, 5 Silná ruka / Tiché kopání, 7 Pevná žíla / Oko pro kameny, 9 Mistr žíly / Důvěra správce. Přesná pravidla v design-dokumentu (Těžba). Jen v kapitole 2 jako u Výroby, volí se u ložiska.
 - Změny proti plánu: Rychlá směna (menší norma) odpadla, v kapitole 2 norma není. Čich na rudu dává i víc bohatých ložisek, samotné vidění umí Inteligence +1 a drak. Silná ruka ubere víc místo úderu zdarma, jinak by se kryla s Šetrným úderem.

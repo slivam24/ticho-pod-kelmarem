@@ -42,7 +42,7 @@ func open(page_ := page) -> void:
 		n.visible = stats_page
 	for n in [header, abilities]:
 		n.visible = not stats_page
-	$Hint.text = tr("CHAR_HINT" if stats_page else "ABIL_HINT")
+	$Hint.text = tr("CHAR_HINT") if stats_page else tr("ABIL_HINT") % Hero.loadout_size()
 	$Scroll.position = Vector2(112, 100) if stats_page else Vector2(6, 16)
 	$Scroll.size = Vector2(94, 64) if stats_page else Vector2(200, 148)
 	show()
@@ -58,7 +58,7 @@ func open(page_ := page) -> void:
 
 func toggle(id: String) -> void:
 	if not Hero.toggle_loadout(id):
-		detail.text = tr("CHAR_FULL") if not id in Hero.c.abilities else tr("CHAR_LAST")
+		detail.text = tr("CHAR_FULL") % Hero.loadout_size() if not id in Hero.c.abilities else tr("CHAR_LAST")
 		return
 	var focused := abilities.get_children().find(get_viewport().gui_get_focus_owner())
 	_refresh()

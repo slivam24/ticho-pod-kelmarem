@@ -40,6 +40,7 @@ var entered_mine := false
 var picked: Array[String] = []  ## houby sebrané dnes ("cesta_mapy:jméno_uzlu"), znovu vyrostou zítra
 const INTRO_DONE := 6  ## hotový úvod
 var intro := 0  ## průběh úvodu prvního dne (viz Intro)
+var tips := []  ## rady postav, které už zazněly (tips.gd)
 var pickaxe_hidden := false  ## rival schoval krumpáč: první žíla dne stojí +1 energii
 var field_event := false  ## dnes už byla náhodná událost (FieldEvents)
 var glow := false  ## svítivka zvětšila světlo v tmavé oblasti, do odchodu z oblasti (neukládá se)
@@ -54,6 +55,7 @@ func reset() -> void:
 	stomach = 0
 	Orders.reset()
 	intro = 0
+	tips = []
 	_morning()
 
 
@@ -250,7 +252,7 @@ func chapter_morning() -> void:
 
 
 func to_save() -> Dictionary:
-	return {"day": day, "norm": norm, "norm_done": norm_done, "ate": ate, "hungry": hungry, "snacked": snacked, "stomach": stomach, "lesson_done": lesson_done, "meditated": meditated, "entered_mine": entered_mine, "picked": picked, "pickaxe_hidden": pickaxe_hidden, "field_event": field_event, "intro": intro, "clock": clock, "out_steps": out_steps, "danger": danger}
+	return {"day": day, "norm": norm, "norm_done": norm_done, "ate": ate, "hungry": hungry, "snacked": snacked, "stomach": stomach, "lesson_done": lesson_done, "meditated": meditated, "entered_mine": entered_mine, "picked": picked, "pickaxe_hidden": pickaxe_hidden, "field_event": field_event, "intro": intro, "clock": clock, "out_steps": out_steps, "danger": danger, "tips": tips}
 
 
 ## null = starší uložená hra bez dne. ate a entered_mine chybí v uložených hrách před #37.
@@ -282,6 +284,8 @@ func load_state(d) -> void:
 		clock = clampf(float(t), DAY_START, DAY_END) if (t is float or t is int) else float(DAY_START)
 		out_steps = clampi(int(d.get("out_steps", 0)) if d.get("out_steps", 0) is float or d.get("out_steps", 0) is int else 0, 0, OUT_STEPS)
 		danger = maxi(0, int(d.get("danger", 0)) if d.get("danger", 0) is float or d.get("danger", 0) is int else 0)
+		if d.get("tips") is Array:
+			tips = d.tips
 		if d.get("picked") is Array:
 			picked.assign(d.picked.filter(func(k): return k is String))
 		changed.emit()

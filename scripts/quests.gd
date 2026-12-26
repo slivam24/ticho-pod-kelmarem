@@ -109,7 +109,7 @@ const QUESTS := {
 	"q_s1": {
 		"title": "S1_TITLE", "track": "s", "auto": true,
 		"gate": {"day": 3}, "event": "find_shard", "count": 1,
-		"offer": ["S1_DREAM"], "goal": ["S1_GOAL"], "turn_in": ["S1_TURN_1", "S1_TURN_2", "S1_TURN_3", "S1_TURN_4", "S1_TURN_5"], "done": ["S_DONE"],
+		"offer": ["S1_DREAM"], "goal": ["S1_GOAL"], "turn_in": ["S1_TURN_1", "S1_TURN_2", "S1_TURN_3", "S1_TURN_4", "S1_TURN_5", "S1_TURN_6"], "done": ["S_DONE"],
 		"choices": ["S1_HEAR", "CHOICE_GO_ON"], "outcomes": [{"min": {"stat": "mdr", "value": 4}, "once": true, "again": true, "bonus_xp": 1, "lines": ["S1_HEAR_1", "S1_HEAR_2"]}, {"lines": []}],
 		"consume": {"whisper_shard": 1},
 		"reward": {"xp": 3, "unlock": ["cure", "meditate"]},
@@ -117,7 +117,7 @@ const QUESTS := {
 	"q_s2": {
 		"title": "S2_TITLE", "track": "s",
 		"gate": {"day": 5, "level": 2, "after": ["q_s1"], "evening": true}, "event": "listen_thunder", "count": 1,
-		"offer": ["S2_OFFER_1", "S2_OFFER_2"], "goal": ["S2_GOAL"], "turn_in": ["S2_TURN_1", "S2_TURN_2"], "done": ["S_DONE"],
+		"offer": ["S2_OFFER_1", "S2_OFFER_2"], "goal": ["S2_GOAL"], "turn_in": ["S2_TURN_1", "S2_TURN_2", "S2_TURN_3"], "done": ["S_DONE"],
 		"reward": {"xp": 4, "unlock": ["lightning_bolt"]},
 	},
 	"q_s3": {
@@ -403,33 +403,33 @@ const QUESTS := {
 	"q_v1": {
 		"title": "V1_TITLE", "track": "v",
 		"gate": {"day": 2}, "hint": "HINT_V1", "event": "craft_cap", "count": 1,
-		"offer": ["V1_OFFER_1", "V1_OFFER_2"], "progress": ["V1_PROGRESS"], "regive": ["V1_REGIVE"], "turn_in": ["V1_TURN_IN"], "done": ["V1_DONE"],
+		"offer": ["V1_OFFER_1", "V1_OFFER_2", "V1_OFFER_3"], "progress": ["V1_PROGRESS"], "regive": ["V1_REGIVE"], "turn_in": ["V1_TURN_IN", "V1_TURN_2"], "done": ["V1_DONE"],
 		"give": {"rag": 4},
 		"reward": {"xp": 2, "craft_xp": 5, "rep": {"staff": 1}},
 	},
 	"q_v2": {
 		"title": "V2_TITLE", "track": "v",
 		"gate": {"day": 4, "craft": 2, "after": ["q_v1"]}, "hint": "HINT_V2", "event": "craft_brick", "count": 1,
-		"offer": ["V2_OFFER_1", "V2_OFFER_2"], "progress": ["V2_PROGRESS"], "turn_in": ["V2_TURN_IN"], "done": ["V2_DONE"],
+		"offer": ["V2_OFFER_1", "V2_OFFER_2", "V2_OFFER_3"], "progress": ["V2_PROGRESS"], "turn_in": ["V2_TURN_IN", "V2_TURN_2"], "done": ["V2_DONE"],
 		"reward": {"xp": 3, "craft_xp": 8, "gold": 8, "rep": {"staff": 1}},
 	},
 	"q_v3": {
 		"title": "V3_TITLE", "track": "v",
 		"gate": {"day": 7, "craft": 3, "after": ["q_v2"]}, "hint": "HINT_V3", "event": "repair_cap", "count": 1,
-		"offer": ["V3_OFFER_1", "V3_OFFER_2"], "progress": ["V3_PROGRESS"], "regive": ["V3_REGIVE"], "turn_in": ["V3_TURN_IN"], "done": ["V3_DONE"],
+		"offer": ["V3_OFFER_1", "V3_OFFER_2", "V3_OFFER_3"], "progress": ["V3_PROGRESS"], "regive": ["V3_REGIVE"], "turn_in": ["V3_TURN_IN", "V3_TURN_2"], "done": ["V3_DONE"],
 		"give": {"rag": 1}, "give_gear": {"cloth_cap": {"q": 2, "dur": 0}},
 		"reward": {"xp": 4, "craft_xp": 6, "rep": {"staff": 1}},
 	},
 	"q_v4": {
 		"title": "V4_TITLE", "track": "v",
 		"gate": {"day": 9, "craft": 4, "after": ["q_v3"]}, "hint": "HINT_V4", "event": "craft_gloves", "count": 1,
-		"offer": ["V4_OFFER_1", "V4_OFFER_2"], "progress": ["V4_PROGRESS"], "turn_in": ["V4_TURN_IN"], "done": ["V4_DONE"],
+		"offer": ["V4_OFFER_1", "V4_OFFER_2", "V4_OFFER_3"], "progress": ["V4_PROGRESS"], "turn_in": ["V4_TURN_IN", "V4_TURN_2"], "done": ["V4_DONE"],
 		"reward": {"xp": 5, "craft_xp": 10, "rep": {"staff": 1}},
 	},
 	"q_v5": {
 		"title": "V5_TITLE", "track": "v",
 		"gate": {"day": 12, "craft": 5, "after": ["q_v4"]}, "hint": "HINT_V5", "event": "craft_ring", "count": 1,
-		"offer": ["V5_OFFER_1", "V5_OFFER_2"], "progress": ["V5_PROGRESS"], "turn_in": ["V5_TURN_IN"], "done": ["V5_DONE"],
+		"offer": ["V5_OFFER_1", "V5_OFFER_2", "V5_OFFER_3"], "progress": ["V5_PROGRESS"], "turn_in": ["V5_TURN_IN"], "done": ["V5_DONE"],
 		"reward": {"xp": 6, "craft_xp": 12, "rep": {"staff": 1}},
 	},
 	"q_dungeon": {

@@ -16,6 +16,7 @@ const Church = preload("res://scripts/church.gd")
 const Farm = preload("res://scripts/farm.gd")
 const Escape = preload("res://scripts/escape.gd")
 const Stories = preload("res://scripts/stories.gd")
+const Tips = preload("res://scripts/tips.gd")
 const TILE := 16
 const QUARTERS := "res://scenes/maps/ubikace.tscn"
 const YARD := "res://scenes/maps/prison.tscn"
@@ -342,6 +343,7 @@ func _on_player_moved(cell: Vector2i) -> void:
 		if node is Enemy and absi(node.cell().x - cell.x) + absi(node.cell().y - cell.y) <= reach:
 			Fight.start_battle(self, node.enemy_id, node)
 			return
+	Tips.step(self)
 
 
 ## node = nepřítel na mapě, po výhře zmizí; null = nepřítel bez uzlu (krysa ze žíly).

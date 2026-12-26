@@ -57,6 +57,8 @@ func raise(e: String) -> bool:
 	var id: String = BRANCH_SKILL[e] + str(branches[e])
 	if old in unlocked:
 		unlocked[unlocked.find(old)] = id
+		if old in offered:
+			offered[offered.find(old)] = id
 		if old in c.abilities:
 			c.abilities[c.abilities.find(old)] = id
 	else:
@@ -76,6 +78,7 @@ const BLESS_EARTH := 0.25  ## odolnost proti zemi za stupeň požehnání
 const BLESS_XP := 0.1  ## zkušenosti navíc za stupeň požehnání
 var _xp_carry := 0.0  ## nevyplacené zlomky zkušeností z požehnání
 var unlocked: Array[String] = []  ## odemčené schopnosti
+var offered: Array[String] = []  ## schopnosti mimo boj, o kterých už hráč rozhodl (tips.gd se na ně znovu neptá)
 
 
 func _init() -> void:
@@ -89,6 +92,7 @@ func reset(keep_gear := false) -> void:
 	c.name_key = "HERO_NAME"
 	c.abilities.assign(["strike"])
 	unlocked = ["strike"]
+	offered = []
 	if not keep_gear:
 		Gear.reset()
 	xp = 0
@@ -207,7 +211,7 @@ func _recompute() -> void:
 
 
 func to_save() -> Dictionary:
-	return {"hp": c.hp, "energy": c.energy, "mana": c.mana, "xp": xp, "points": points, "loadout": c.abilities, "mining_xp": mining_xp, "craft_xp": craft_xp, "craft_sub": craft_sub, "branches": branches, "tree_bonus": tree_bonus, "dragon": dragon, "wood_xp": wood_xp, "craft_perks": craft_perks, "mine_perks": mine_perks, "thrift": thrift, "perk_day": perk_day, "temp": temp, "blessing": blessing, "cursed": cursed, "unlocked": unlocked, "meditated": c.meditated, "casts": c.casts}
+	return {"hp": c.hp, "energy": c.energy, "mana": c.mana, "xp": xp, "points": points, "loadout": c.abilities, "mining_xp": mining_xp, "craft_xp": craft_xp, "craft_sub": craft_sub, "branches": branches, "tree_bonus": tree_bonus, "dragon": dragon, "wood_xp": wood_xp, "craft_perks": craft_perks, "mine_perks": mine_perks, "thrift": thrift, "perk_day": perk_day, "temp": temp, "blessing": blessing, "cursed": cursed, "unlocked": unlocked, "offered": offered, "meditated": c.meditated, "casts": c.casts}
 
 
 ## null = starší uložená hra bez hrdiny (platí, hrdina začne s plnými zdroji).
@@ -281,6 +285,8 @@ func load_state(d) -> void:
 			loadout.append(id)
 	if not loadout.is_empty():
 		c.abilities = loadout
+	# Starší uložená hra: zeptá se jen na Bouři (tu hráči přehlíželi), ne na všechno, co má mimo boj.
+	offered.assign(d.get("offered", known().filter(func(id): return id != "thunderstorm")))
 
 
 ## Odemčené schopnosti v pořadí nabídky.
@@ -303,12 +309,23 @@ func unlock(id: String) -> bool:
 
 
 
+## První schopnost, která se nevešla do boje a hráč o ní ještě nerozhodl ("" = žádná).
+func unplaced() -> String:
+	if c.abilities.size() < loadout_size():
+		return ""  # volné místo: unlock ji zařadí sám
+	for id in known():
+		if not id in c.abilities and not id in offered:
+			return id
+	return ""
+
+
 ## Přidá nebo odebere schopnost z výběru do boje. Výběr má 1 až 4 známé schopnosti.
 func toggle_loadout(id: String) -> bool:
 	if id in c.abilities:
 		if c.abilities.size() <= 1:
 			return false
 		c.abilities.erase(id)
+		offered.append(id)
 		return true
 	if not id in known() or c.abilities.size() >= loadout_size():
 		return false
