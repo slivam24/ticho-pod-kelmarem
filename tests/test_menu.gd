@@ -16,6 +16,19 @@ func clean(menu) -> void:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(menu.slot_path(i)))
 
 
+## Proklikne dialogy, u voleb bere první.
+func settle(main) -> void:
+	for i in 200:
+		if not main.dialog.visible:
+			break
+		if main.dialog.choice_box.get_child_count() > 0:
+			main.dialog.choose(0)
+		else:
+			main.dialog.advance()
+		await process_frame
+	await process_frame
+
+
 func _initialize() -> void:
 	TranslationServer.set_locale("cs")
 	var main = load("res://scenes/main.tscn").instantiate()
@@ -70,6 +83,21 @@ func _initialize() -> void:
 	book._unhandled_input(key)
 	check(not book.visible and book.switch == -1 and book.bar.visible, "záložka Nápověda: Q přepne zpět")
 	await process_frame
+
+	# Kapitola 2, pak nová hra od začátku a hned konec: Pokračovat načte novou hru, ne den 24 (uživatel 26. 12. 2026)
+	main.new_chapter2()
+	await process_frame
+	check(menu.slot_info(0).get("day") == 24, "kapitola 2 se uloží při příchodu")
+	await settle(main)
+	main.new_game()
+	for i in main.intro.LIGHT.size() + 2:
+		main.intro.card_next.emit()
+		await process_frame
+	await process_frame
+	await settle(main)
+	menu.run("title")
+	check(menu.list.get_children().any(func(b): return b.text == "Pokračovat (den 1, kancelář)"), "Pokračovat ukáže, co načte")
+	check(main.SaveGame.read(main, menu.slot_path(menu.latest_slot())) and day.day == 1 and day.intro == 1 and main.map.name == "Kancelar", "Pokračovat po úvodu = nová hra, den 1")
 
 	# Nová hra vše vynuluje
 	root.get_node("Inventory").gold = 50

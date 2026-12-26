@@ -299,9 +299,12 @@ func _initialize() -> void:
 	main.game_menu.run("pause")
 	await sweep(main.game_menu, "pauza")
 	main.game_menu.hide()
+	main.game_menu.dir = "user://test_fit_"  # Pokračovat s nejdelším místem, ne hráčovy pozice
+	FileAccess.open(main.game_menu.slot_path(0), FileAccess.WRITE).store_string(JSON.stringify({"meta": {"day": 128, "place": "dul_3", "unix": 1}}))
 	main.game_menu.run("title")
 	await sweep(main.game_menu, "úvodní menu")
 	main.game_menu.hide()
+	DirAccess.remove_absolute(main.game_menu.slot_path(0))
 
 	# kapitola 2: HUD s dluhem, reputace vesnice, truhla s nejdelšími jmény, konec kapitoly se třemi volbami
 	var village = root.get_node("Village")

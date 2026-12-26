@@ -118,6 +118,7 @@ func start() -> void:
 			main.dialog.start("NPC_VALEK", pages(reply + ["INTRO_V_MORE"]), PackedStringArray(left.map(func(i): return "INTRO_Q%d" % (i + 1))))
 	set_step(1)
 	main.player.busy = false
+	main.autosave_now()  # jinak by Pokračovat až do prvního spánku načetlo starší hru
 
 
 func set_step(step: int) -> void:

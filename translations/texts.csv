@@ -7,7 +7,7 @@ GAME_TITLE,Ticho pod Kelmarem
 GAME_SUBTITLE,Šachty volají
 PAUSE_TITLE,Pauza
 PAUSE_SAVE_WHERE,Uložit jde jen v ubikaci. Hra se sama ukládá každé ráno.
-MENU_CONTINUE,Pokračovat
+MENU_CONTINUE_INFO,"Pokračovat (den %d, %s)"
 MENU_NEW,Nová hra
 MENU_LOAD,Načíst hru
 MENU_SAVE,Uložit hru

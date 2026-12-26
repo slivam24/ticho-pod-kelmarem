@@ -97,7 +97,8 @@ func _main_page() -> void:
 	_clear()
 	if mode == "title":
 		if latest_slot() >= 0:
-			_button(tr("MENU_CONTINUE"), func(): picked.emit(["continue", latest_slot()]))
+			var info := slot_info(latest_slot())
+			_button(tr("MENU_CONTINUE_INFO") % [info.get("day", 1), tr(PLACES.get(info.get("place", ""), "PLACE_YARD"))], func(): picked.emit(["continue", latest_slot()]))
 		_button(tr("MENU_NEW"), _new_page)
 		_button(tr("MENU_LOAD"), _slots_page.bind("load"))
 		_button(tr("MENU_HELP"), _help)
