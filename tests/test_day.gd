@@ -47,9 +47,8 @@ func _initialize() -> void:
 	c.hp = 1
 	c.energy = 0
 	c.mana = 0
-	day.mined.append("x:Vein1")
 	day.sleep(true)
-	check(day.day == 2 and day.phase() == "morning" and day.can_eat() and day.mined.is_empty(), "spánek: den 2, ráno, jídlo i žíly znovu")
+	check(day.day == 2 and day.phase() == "morning" and day.can_eat(), "spánek: den 2, ráno, jídlo znovu")
 	check(c.hp == c.max_hp and c.energy == c.max_energy and c.mana == c.max_mana, "postel doplní vše")
 	check(rep.staff == 1, "odevzdaná norma: bez postihu")
 
@@ -147,28 +146,26 @@ func _initialize() -> void:
 	var path := "user://test_day_save.json"
 	day.ate = true
 	day.entered_mine = true
-	day.mined.assign(["res://scenes/maps/mine.tscn:Vein2"])
 	var hc = root.get_node("Hero").c
 	hc.energy = hc.max_energy + 5  # snídaně, jídlo a meditace
 	check(main.SaveGame.write(main, path), "uložení")
 	day.reset()
-	check(main.SaveGame.read(main, path) and day.ate and day.entered_mine and day.mined == ["res://scenes/maps/mine.tscn:Vein2"], "jídlo, doly a vytěžené žíly obnoveny")
+	check(main.SaveGame.read(main, path) and day.ate and day.entered_mine, "jídlo a doly obnoveny")
 	hc = root.get_node("Hero").c
 	check(hc.energy == hc.max_energy + 5, "energie nad maximem přežije uložení a načtení")
 	check(main.map.has_node("Vein2") and main.map.has_node("Vein1"), "ložiska se po načtení obnovují")
 	var data = JSON.parse_string(FileAccess.get_file_as_string(path))
 	data.day.erase("ate")
-	data.day.erase("mined")
 	data.day.erase("entered_mine")
 	var f := FileAccess.open(path, FileAccess.WRITE)
 	f.store_string(JSON.stringify(data))
 	f.close()
-	check(main.SaveGame.read(main, path) and not day.ate and day.mined.is_empty(), "uložená hra z #38 jde načíst")
-	data.day.mined = [3]
+	check(main.SaveGame.read(main, path) and not day.ate, "uložená hra z #38 jde načíst")
+	data.day.ate = 3
 	f = FileAccess.open(path, FileAccess.WRITE)
 	f.store_string(JSON.stringify(data))
 	f.close()
-	check(not main.SaveGame.read(main, path), "vadný seznam žil odmítnut")
+	check(not main.SaveGame.read(main, path), "vadný údaj dne odmítnut")
 	DirAccess.remove_absolute(path)
 
 	# Postel v ubikaci a výdejní okénko v jídelně

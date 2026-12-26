@@ -1,7 +1,7 @@
 ## Statek (kapitola 2, K2-M6): hospodář Bohuslav Klas. Pomoc na poli jednou denně, prodej (hadry, kůže, jídlo,
 ## ceny podle zemědělců), úkoly Krysy v sýpce a Plot. Čísla rozhodl Claude, ladí se hraním.
 
-const WORK_ENERGY := 3  ## pomoc na poli: 3 energie (hodina práce)
+const WORK_ENERGY := 3  ## pomoc na poli: 3 energie (čas podle Day.WORK_MIN)
 const WORK_GOLD := 5
 const WORK_REP := 1
 

@@ -17,7 +17,7 @@ var last_user: Combatant  ## kdo naposledy jednal a čím (schopnost, předmět,
 var last_used := ""
 
 
-var spent := 0  ## energie, kterou hrdinové v boji utratili (čas kapitoly 2: 20 minut za energii)
+var spent := 0  ## energie, kterou hrdinové v boji utratili (čas kapitoly 2: Day.WORK_MIN za energii)
 
 
 func _init(heroes: Array, enemies: Array, rng_: RandomNumberGenerator = null) -> void:

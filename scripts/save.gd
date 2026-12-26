@@ -28,7 +28,12 @@ static func write(main: Node, path: String) -> bool:
 	if f == null:
 		return false
 	f.store_string(JSON.stringify(data, "\t"))
+	f.flush()
+	var ok := f.get_error() == OK
 	f.close()
+	if not ok:  # třeba plný disk: neúplný soubor nesmí přepsat dobrou pozici
+		DirAccess.remove_absolute(tmp)
+		return false
 	return DirAccess.rename_absolute(tmp, path) == OK
 
 

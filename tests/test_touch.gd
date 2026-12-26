@@ -92,6 +92,9 @@ func _initialize() -> void:
 	touch(7, t.BACK, true)
 	touch(7, t.BACK, false)
 	await frames(3)
+	main.battle_ui._shake(2, 3.0)
+	await create_timer(0.3).timeout
+	check(main.battle_ui.offset == t.shift, "třesení boje se vrátí na posunuté místo: %s" % main.battle_ui.offset)
 	root.size = Vector2i(2048, 1536)  # tablet 4:3, hra 6×, pruhy nahoře a dole po 38 bodech
 	await frames()
 	check(t.outside and t.STICK.y > 180 and t.OK.y > 180, "tablet 4:3: ovládání pod hrou: %s" % t.STICK)
@@ -99,5 +102,47 @@ func _initialize() -> void:
 	await frames()
 	check(t.shift == Vector2.ZERO and root.content_scale_aspect == Window.CONTENT_SCALE_ASPECT_KEEP and main.dialog.offset == Vector2.ZERO, "úzký pruh: hra zase bez posunu")
 	check(not t.outside and t.STICK == Vector2(34, 142) and main.dialog.get_node("Panel").position.y == 4, "úzký pruh: ovládání přes hru, dialog nahoře")
+
+	# Schování při držené páčce (připojený gamepad), klávesa ovládání schová a dotyk ukáže
+	main.player.busy = true  # ať hrdina nechodí
+	touch(8, t.STICK + Vector2(15, 0), true)
+	check(Input.is_action_pressed("ui_right"), "páčka drží směr")
+	t.visible = false
+	await frames()
+	check(not Input.is_action_pressed("ui_right"), "schované ovládání směr pustí")
+	touch(8, t.STICK, false)
+	touch(9, t.STICK, true)
+	check(t.visible and t.stick_dir == "", "dotyk ovládání ukáže a nic nestiskne")
+	touch(9, t.STICK, false)
+	var key := InputEventKey.new()
+	key.keycode = KEY_VOLUMEUP
+	key.pressed = true
+	root.push_input(key)
+	check(t.visible, "tlačítko hlasitosti ovládání neschová")
+	key = key.duplicate()
+	key.keycode = KEY_F5
+	root.push_input(key)
+	check(not t.visible, "klávesa ovládání schová")
+
+	# Systémové Zpět na Androidu: pauza, ne konec hry
+	main.player.busy = false
+	await frames()
+	check(not ProjectSettings.get_setting("application/config/quit_on_go_back"), "Zpět hru neukončí")
+	root.propagate_notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	await frames(3)
+	check(main.game_menu.visible, "Zpět na mapě otevře pauzu")
+	root.propagate_notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	await frames(3)
+	check(not main.game_menu.visible, "Zpět pauzu zavře")
+
+	# Otevřené okno blokuje menu, i když je hráč už uvolněný (kolaps po boji)
+	main.notice(PackedStringArray(["DAY_COLLAPSE"]))
+	main.player.busy = false
+	var inv := InputEventAction.new()
+	inv.action = "inventory"
+	inv.pressed = true
+	root.push_input(inv)
+	await frames()
+	check(main.dialog.visible and not main.inventory_ui.visible, "přes dialog batoh nejde otevřít")
 
 	quit(1 if failed else 0)

@@ -165,8 +165,8 @@ func to_village() -> void:
 
 ## Každé ráno (po spánku i kolapsu) se hra uloží do automatické pozice.
 func autosave_now() -> void:
-	if autosave:
-		SaveGame.write(self, game_menu.slot_path(0))
+	if autosave and not SaveGame.write(self, game_menu.slot_path(0)):
+		hud.show_message.call_deferred(tr("MSG_SAVE_FAILED"))  # až po ranních hláškách, ať ji nepřepíšou
 
 
 ## Po dialogu: když odměna za úkol přinesla novou úroveň, rovnou nabídne rozdělení bodu.
@@ -286,10 +286,6 @@ func apply_light() -> void:  # cíl signálu Day.changed a volání odjinud
 
 func map_music() -> void:
 	Sound.music(map.get_meta("music", "mine" if map is MineArea else "prison"))
-
-
-func vein_key(vein: Vein) -> String:
-	return map.scene_file_path + ":" + vein.name
 
 
 func _unhandled_input(event: InputEvent) -> void:

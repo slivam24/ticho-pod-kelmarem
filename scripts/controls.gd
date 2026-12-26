@@ -35,7 +35,7 @@ static func handle_input(main: Node, event: InputEvent) -> void:
 		var full := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if full else DisplayServer.WINDOW_MODE_FULLSCREEN)
 		return
-	if main.player.busy or main.player.moving:
+	if main.player.blocked() or main.player.moving:
 		return
 	if event.is_action_pressed("menu"):
 		main.get_viewport().set_input_as_handled()
@@ -49,11 +49,11 @@ static func handle_input(main: Node, event: InputEvent) -> void:
 		main.get_viewport().set_input_as_handled()
 		open_menu(main, 0)
 		return
-	if (event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")) and not main.player.blocked():
+	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
 		main.get_viewport().set_input_as_handled()
 		pause_menu(main)
 		return
-	if event.is_action_pressed("map") and not main.player.blocked():
+	if event.is_action_pressed("map"):
 		main.get_viewport().set_input_as_handled()
 		main.player.busy = true
 		main.map_view.open()
@@ -61,7 +61,7 @@ static func handle_input(main: Node, event: InputEvent) -> void:
 		main.player.busy = false
 		return
 	for pair in [["potion_heal", "potion_healing"], ["potion_energy", "potion_energy"], ["potion_mana", "potion_mana"]]:
-		if event.is_action_pressed(pair[0]) and not main.player.blocked():
+		if event.is_action_pressed(pair[0]):
 			main.get_viewport().set_input_as_handled()
 			quick_potion(main, pair[1])
 			return

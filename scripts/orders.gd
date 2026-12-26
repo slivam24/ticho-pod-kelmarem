@@ -100,14 +100,6 @@ func deliverable(giver: String) -> String:
 	return ""
 
 
-## Aktivní zakázka tohoto zadavatele, na kterou zatím nic nesedí (pro připomenutí).
-func pending(giver: String) -> String:
-	for id in active:
-		if ORDERS[id].giver == giver:
-			return id
-	return ""
-
-
 ## Kusy k odevzdání (nejhorší vyhovující první) jako pole uid, prázdné když nestačí.
 func _pick(id: String) -> Array:
 	var uids := []

@@ -1,13 +1,15 @@
 extends CanvasLayer
 ## Dotykové ovládání (tablet, telefon): dotyky převádí na stejné akce jako klávesnice a gamepad, hra jinak nic neví.
 ## Na mapě páčka, OK, Batoh a Pauza. Jinde (menu, dialog, boj, minihry) místo páčky šipky, Batoh je Zpět a po stranách ◀ ▶ záložky.
-## Ukáže se jen na dotykovém zařízení a schová se, když je připojený gamepad (rozhodl Claude, uživatel 20. 12. 2026).
+## Ukáže se jen na dotykovém zařízení a schová se, když je připojený gamepad (rozhodl Claude, uživatel 20. 12. 2026)
+## nebo když hráč stiskne klávesu (notebook s dotykovým displejem); dotyk ho vrátí.
 
 const DEAD := 5.0
 const MARGIN_MIN := 30.0  ## od takového volného pruhu kolem hry jde ovládání mimo hru
 const BTN_R := 13.0
 const SMALL_R := 9.0
 const ALPHA := 0.45
+const DEVICE_KEYS := [KEY_BACK, KEY_VOLUMEUP, KEY_VOLUMEDOWN, KEY_VOLUMEMUTE]  ## tlačítka tabletu a telefonu, ne klávesnice
 
 ## Rozložení (souřadnice hry 320 × 180, pruhy kolem hry jsou záporné nebo za okrajem); nastaví layout().
 var STICK := Vector2(34, 142)  ## střed páčky / šipek
@@ -44,6 +46,7 @@ func _init(main_node: Node) -> void:
 		var block := Control.new()  # pohltí myš, kterou prohlížeč z dotyku napodobí, ať neklikne na menu pod tlačítkem
 		block.mouse_filter = Control.MOUSE_FILTER_STOP
 		add_child(block)
+	visibility_changed.connect(_release_all)
 	visibility_changed.connect(layout)
 	visible = DisplayServer.is_touchscreen_available() and Input.get_connected_joypads().is_empty()
 	Input.joy_connection_changed.connect(func(_d, _c): visible = DisplayServer.is_touchscreen_available() and Input.get_connected_joypads().is_empty())
@@ -145,8 +148,29 @@ static func dir_for(v: Vector2) -> String:
 	return "ui_down" if v.y > 0 else "ui_up"
 
 
+## Schované ovládání už puštění prstu nedostane, proto se vše držené pustí hned.
+func _release_all() -> void:
+	stick_touch = -1
+	knob = Vector2.ZERO
+	_set_dir("")
+	for act in held.values():
+		_send(act, false)
+	held.clear()
+
+
+## Systémové Zpět Androidu (tlačítko nebo gesto): jako Esc, na mapě otevře pauzu. Hru neukončí (quit_on_go_back).
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		_send("ui_cancel", true)
+		_send("ui_cancel", false)
+
+
 func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.keycode in DEVICE_KEYS:
+		visible = false
 	if not visible:
+		if event is InputEventScreenTouch and event.pressed and Input.get_connected_joypads().is_empty():
+			visible = true  # tenhle dotyk ovládání jen ukáže
 		return
 	if event is InputEventScreenTouch or event is InputEventScreenDrag:
 		event = event.duplicate()

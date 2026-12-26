@@ -483,6 +483,11 @@ func _initialize() -> void:
 	for i in 150:
 		main._on_player_moved(main.player.cell)
 	check(absf(day.clock - (day.DAY_START + 60)) < 0.01 and main.hud.day_label.text.contains("8:00"), "150 kroků venku = hodina: " + day.time_text())
+	var at: float = day.clock
+	for i in 30:
+		day.pass_time(day.STEP_MIN)
+	check(main.hud.day_label.text.contains("8:12"), "HUD ukazuje i minuty za chůze: " + main.hud.day_label.text)
+	day.clock = at
 	day.work(4)
 	check(absf(day.clock - (day.DAY_START + 120)) < 0.01, "4 energie práce = hodina")
 	var notes := []

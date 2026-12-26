@@ -4,6 +4,12 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Oprava po auditu (26. 12. 2026)**
+- Uživatel: opravit nálezy auditu. Systémové Zpět na Androidu funguje jako Esc (dřív ukončilo hru a rozehraný den propadl). Třesení boje se vrací na posunuté místo (displej s pruhy). Schované dotykové ovládání pustí držený směr. HUD překresluje čas po minutách (dřív po hodinách). Přes otevřené okno nejde otevřít menu hrdiny. Nepovedený zápis (plný disk) nepřepíše uloženou hru a automatické uložení chybu ohlásí.
+- Rozhodl Claude: dotykové ovládání se schová i po stisku klávesy a dotyk ho vrátí (notebook s dotykovým displejem). export_presets.cfg je nově v repu jako záloha, hesla ani cesta ke klíči v něm nejsou a nesmí tam přijít.
+- Smazáno: nepoužívaný seznam vytěžených žil v Day (starší uložené hry jdou načíst), Orders.pending, main.vein_key.
+- Otevřené: kolaps v civilním dole zruší odvod rudy (odvod platí jen v den těžby); mění ekonomiku, rozhodne uživatel.
+
 **Testovací vydání 21. 12. 2026 b**
 - Uživatel schválil zveřejnění s ikonou: pre-release test-2026-12-21b (Windows, macOS, Android version/code 3) a web. Exe ověřené spuštěním, APK podpisem a výpisem balíčku.
 

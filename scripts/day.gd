@@ -37,7 +37,6 @@ var stomach := 0  ## Těžký žaludek ze špatného steaku: o kolik méně ener
 var lesson_done := false  ## dnes už měl lekci u Lubora
 var meditated := false
 var entered_mine := false
-var mined: Array[String] = []  ## žíly vytěžené dnes ("cesta_mapy:jméno_uzlu")
 var picked: Array[String] = []  ## houby sebrané dnes ("cesta_mapy:jméno_uzlu"), znovu vyrostou zítra
 const INTRO_DONE := 6  ## hotový úvod
 var intro := 0  ## průběh úvodu prvního dne (viz Intro)
@@ -136,7 +135,7 @@ func pass_time(minutes: float) -> void:
 	for mark in [[DUSK, "TIME_DUSK"], [NIGHT, "TIME_NIGHT"]]:
 		if before < mark[0] and clock >= mark[0]:
 			time_note.emit(mark[1])
-	if int(before) / 60 != int(clock) / 60 or minutes >= 1:
+	if int(before) != int(clock):  # HUD ukazuje minuty
 		changed.emit()
 
 
@@ -237,7 +236,6 @@ func _morning() -> void:
 	lesson_done = false
 	meditated = false
 	entered_mine = false
-	mined = []
 	picked = []
 	pickaxe_hidden = false
 	field_event = false
@@ -252,15 +250,14 @@ func chapter_morning() -> void:
 
 
 func to_save() -> Dictionary:
-	return {"day": day, "norm": norm, "norm_done": norm_done, "ate": ate, "hungry": hungry, "snacked": snacked, "stomach": stomach, "lesson_done": lesson_done, "meditated": meditated, "entered_mine": entered_mine, "mined": mined, "picked": picked, "pickaxe_hidden": pickaxe_hidden, "field_event": field_event, "intro": intro, "clock": clock, "out_steps": out_steps, "danger": danger}
+	return {"day": day, "norm": norm, "norm_done": norm_done, "ate": ate, "hungry": hungry, "snacked": snacked, "stomach": stomach, "lesson_done": lesson_done, "meditated": meditated, "entered_mine": entered_mine, "picked": picked, "pickaxe_hidden": pickaxe_hidden, "field_event": field_event, "intro": intro, "clock": clock, "out_steps": out_steps, "danger": danger}
 
 
-## null = starší uložená hra bez dne. ate, entered_mine a mined chybí v uložených hrách před #37.
+## null = starší uložená hra bez dne. ate a entered_mine chybí v uložených hrách před #37.
 func can_load(d) -> bool:
 	return d == null or (d is Dictionary and (d.get("day") is int or d.get("day") is float) \
 			and (d.get("norm") is int or d.get("norm") is float) and d.get("norm_done") is bool \
-			and d.get("ate", false) is bool and d.get("meditated", false) is bool and d.get("entered_mine", false) is bool and d.get("pickaxe_hidden", false) is bool \
-			and d.get("mined", []) is Array and d.get("mined", []).all(func(k): return k is String))
+			and d.get("ate", false) is bool and d.get("meditated", false) is bool and d.get("entered_mine", false) is bool and d.get("pickaxe_hidden", false) is bool)
 
 
 func load_state(d) -> void:
@@ -281,7 +278,6 @@ func load_state(d) -> void:
 		pickaxe_hidden = d.get("pickaxe_hidden", false)
 		field_event = d.get("field_event", false) == true
 		intro = int(d.get("intro", Day.INTRO_DONE))  # starší uložená hra úvod nehraje
-		mined.assign(d.get("mined", []))
 		var t = d.get("clock", DAY_START)
 		clock = clampf(float(t), DAY_START, DAY_END) if (t is float or t is int) else float(DAY_START)
 		out_steps = clampi(int(d.get("out_steps", 0)) if d.get("out_steps", 0) is float or d.get("out_steps", 0) is int else 0, 0, OUT_STEPS)

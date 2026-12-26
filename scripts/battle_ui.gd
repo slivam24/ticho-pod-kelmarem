@@ -697,10 +697,12 @@ func _flash(col: Color, fade := true) -> ColorRect:
 
 ## Třesení obrazovky (kritický zásah, zemětřesení).
 func _shake(steps: int, force: float) -> void:
+	var touch = get_parent().get("touch") if get_parent() else null
+	var home: Vector2 = touch.shift if touch else Vector2.ZERO  # s pruhy dotykového ovládání je vrstva posunutá
 	var tw := create_tween()
 	for i in steps:
-		tw.tween_property(self, "offset", Vector2(randf_range(-force, force), randf_range(-force * 0.6, force * 0.6)).round(), 0.04)
-	tw.tween_property(self, "offset", Vector2.ZERO, 0.04)
+		tw.tween_property(self, "offset", home + Vector2(randf_range(-force, force), randf_range(-force * 0.6, force * 0.6)).round(), 0.04)
+	tw.tween_property(self, "offset", home, 0.04)
 
 
 ## Vyskakující text nad bojovníkem: vyjede, zůstane čitelný a pak zmizí.
