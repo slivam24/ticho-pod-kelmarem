@@ -4,6 +4,9 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Testovací vydání 26. 12. 2026 c**
+- Uživatel schválil build s opravou dotykového ovládání a tlačítka Pokračovat: pre-release test-2026-12-26c (Windows, macOS, Android version/code 6) a web. Na skutečném Androidu zatím neověřeno.
+
 **Pokračovat načetlo jinou hru (26. 12. 2026)**
 - Uživatel: po novém spuštění dal Pokračovat a byl ve 24. dnu. Příčina v kódu: nová hra od kapitoly 1 se poprvé uložila až po prvním spánku, Pokračovat proto vzalo starší hru. Den 24 je příchod do kapitoly 2, ten se ukládá hned.
 - Rozhodl Claude: hra se uloží i po úvodním rozhovoru s Valkem a tlačítko Pokračovat ukáže den a místo. Ukládání kdykoli zůstává [OTEVŘENÉ].

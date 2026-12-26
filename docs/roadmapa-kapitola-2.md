@@ -93,6 +93,7 @@ Dorganův případ (9.8, začíná při 30 u starosty, dává starostovi +20 až
 ## K2-M8 Ladění a vydání
 
 Robot pro kapitolu 2 (start z menu „Začít kapitolou 2“), vyvážení, test vejití textů pro nové obrazovky, build.
+- **Hotovo (26. 12. 2026, build c):** test-2026-12-26c s opravou dotykového ovládání a tlačítka Pokračovat (Android version/code 6).
 - **Hotovo (26. 12. 2026, build b):** test-2026-12-26b s vyptáváním, čtyřmi příběhy vesničanů, nejvýš 3 novými úkoly denně a opravou zaseknutého boje (Android version/code 5).
 - **Hotovo (19. a 20. 12. 2026, build):** testovací vydání test-2026-12-19 pro Windows, macOS a web s celým příběhem kapitoly 2, test-2026-12-20 s Odhalením hned po talismanech, test-2026-12-20b s novou obrazovkou boje, nápovědou a zkrášlenými mapami, test-2026-12-20c s dotykovým ovládáním, test-2026-12-20d s APK pro Android, test-2026-12-21 s lovcem jako mrakem, pomalejším časem a lištou dne, test-2026-12-21b s ikonou hry, test-2026-12-26 s opravami po auditu a odvodem rudy při kolapsu.
 - **Hotovo (19. 12. 2026, robot dohraje příběh):** robot s úkoly hraje i finále: opál a soška, očištění, talismany, odhalení, evakuace a štola, běh končí závěrem kapitoly. Seedy 0 až 3 dohrály kapitolu 51. až 69. den. Zjištění k ladění v deníku (19. 12., robot a příběh).
