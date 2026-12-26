@@ -94,6 +94,7 @@ Dorganův případ (9.8, začíná při 30 u starosty, dává starostovi +20 až
 ## K2-M8 Ladění a vydání
 
 Robot pro kapitolu 2 (start z menu „Začít kapitolou 2“), vyvážení, test vejití textů pro nové obrazovky, build.
+- **Hotovo (26. 12. 2026, build e):** test-2026-12-26e se stromem voleb Těžby, výměnou nové schopnosti a radami postav (Android version/code 8).
 - **Hotovo (26. 12. 2026, build d):** test-2026-12-26d s klepnutím kamkoli jako OK a větší páčkou a tlačítky (Android version/code 7).
 - **Hotovo (26. 12. 2026, build c):** test-2026-12-26c s opravou dotykového ovládání a tlačítka Pokračovat (Android version/code 6).
 - **Hotovo (26. 12. 2026, build b):** test-2026-12-26b s vyptáváním, čtyřmi příběhy vesničanů, nejvýš 3 novými úkoly denně a opravou zaseknutého boje (Android version/code 5).

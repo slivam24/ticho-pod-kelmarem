@@ -4,6 +4,9 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Testovací vydání 26. 12. 2026 e**
+- Uživatel schválil build se stromem voleb Těžby a vysvětlením mechanik: pre-release test-2026-12-26e (Windows, macOS, Android version/code 8) a web.
+
 **Vysvětlení mechanik ve hře (26. 12. 2026)**
 - Uživatel: některé mechaniky nejsou dost vysvětlené, hlavně výroba, a hráč si nemusí všimnout, že už má Bouři. Schválil čtyři body: výměnu schopností, výrobu přes Lubora, rady postav a opravu neplatných textů.
 - Příčina u Bouře: čtyři místa zaplní Úder, Léčení, Meditace a Blesk, pátá schopnost se nezařadila a hra to neřekla. Teď se při dalším kroku zeptá, kterou vyměnit. První volba nic nemění, ať výběr nezkazí rychlé odklepnutí. O schopnosti, kterou hráč odložil sám, se znovu neptá. Starší uložená hra se zeptá jen na Bouři.
