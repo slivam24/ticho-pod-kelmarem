@@ -202,6 +202,43 @@ func _initialize() -> void:
 	check(res.energy == 1 or res.bonus.size() > 0, "druhý krok už stojí energii (nebo Hladký krok)")
 	hero.craft_perks = {}
 
+	# Strom voleb Těžby: volí se u ložiska, platí napořád a ukládá se
+	var mxp: int = hero.mining_xp
+	hero.mining_xp = hero.MINING_XP[4]
+	hero.mine_perks = {}
+	check(hero.pending_mine_perk() == 3, "těžba 5: čeká nejdřív volba úrovně 3")
+	answer_later.call_deferred(0)
+	var second := func():
+		await frames(4)
+		answer_later(1)
+	second.call_deferred()
+	await main.Mine.pick_perks(main)
+	check(seen.size() == 2 and seen[1].begins_with("Tiché kopání"), "volby úrovně 5: " + str(seen))
+	check(hero.mine_perks == {3: "thrifty_strike", 5: "quiet_dig"} and hero.pending_mine_perk() == 0, "obě volby padly: " + str(hero.mine_perks))
+	var en: int = hero.c.energy
+	check(hero.thrift_refund(["near"]) == 0, "Šetrný úder: bez zásahu v zelené nic")
+	var back := 0
+	for i in 5:
+		back += hero.thrift_refund(["hit"])
+	check(back == 3 and hero.c.energy == en + 3, "Šetrný úder: nejvýš 3 energie za den")
+	var kept = JSON.parse_string(JSON.stringify(hero.to_save()))
+	hero.load_state(kept)
+	check(hero.mine_perks == {3: "thrifty_strike", 5: "quiet_dig"} and hero.thrift_refund(["hit"]) == 0, "volby i denní strop přežijí uložení")
+	hero.c.energy = en
+	var fee0: float = village.mine_discount()
+	hero.mine_perks = {9: "steward_trust"}
+	check(is_equal_approx(village.mine_discount(), fee0 * 2 / 3), "Důvěra správce: o třetinu míň")
+	hero.mine_perks = {3: "ore_nose"}
+	var rich := 0
+	for i in 20:
+		main.load_map(village.MINE, Vector2i(23, 22), false)
+		for v in main.map.get_children().filter(func(n): return n is Vein):
+			rich += 1 if v.rich else 0
+			check(not v.disguised, "Čich na rudu: bohaté žíly jsou vidět")
+	check(rich > 60 and rich < 100, "Čich na rudu: asi dvě třetiny bohatých (%d ze 120)" % rich)
+	hero.mine_perks = {}
+	hero.mining_xp = mxp
+
 	# Kovárna zdarma, vybavení se platí ve denní platbě (uživatel 11. 12. 2026)
 	main.load_map("res://scenes/maps/kovarna.tscn", Vector2i(2, 2))
 	inv.gold = 10

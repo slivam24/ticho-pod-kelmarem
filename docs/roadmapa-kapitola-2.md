@@ -39,6 +39,7 @@ Podkategorie (Činění, Šití, Kování, Vaření, Alchymie, Truhlařství, Ka
 - **Hotovo (10. 12. 2026, Alchymie a Kamenictví):** bylinkářka Liduše s kotlíkem a bylinami, lektvary a odvary v Alchymii, kameník Hynek s kamenem a kamenickou sadou, opracovaný kámen a kamenný amulet.
 - **Hotovo (10. 12. 2026, dřevo):** sekyra, Kácení (2 stromy ve vesnici), Truhlařství u kováře s truhlářskou sadou, prkna a pohodlná postel, vstup za 3 dřeva.
 - **Hotovo (10. 12. 2026, strom voleb):** Výroba 3, 5, 7 a 9, dvě schopnosti na úroveň (inventar-a-vyroba).
+- **Hotovo (26. 12. 2026, strom voleb Těžby):** těžba 3, 5, 7 a 9, volí se u ložiska (design-dokument, Těžba).
 - **Hotovo (10. 12. 2026, výztuž):** druhý slot materiálu u kožených kusů (drát, plát, hadr), měděný plát.
 - **Zbývá:** ozdoba (třetí slot) s jádry, nové tiery (bronz, silná kůže, plátno), lepší sady, tvrdé dřevo a tvrdé kameny, vlastní obrázky nových miniher.
 - **Rozhodnuto (uživatel 10. 12. 2026):** Zmetek a Špatná bez denního stropu zkušeností, hodnota kusu = 2 × cena všech surovin (třetí slot se přičte), pracovní stůl v hájovně bez poplatku.

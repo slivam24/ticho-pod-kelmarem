@@ -162,10 +162,25 @@ static func take_tithe() -> int:
 static func finds(main: Node) -> String:
 	var out := ""
 	for id in Village.FINDS:
-		if main.group_rng.randf() < Village.FINDS[id]:
+		if main.group_rng.randf() < Village.FINDS[id] * (3 if Hero.has_perk("gem_eye") else 1):  # Oko pro kameny
 			Inventory.add(id, 1, true)
 			out += "  " + main.tr("PICKUP_FOUND") % main.tr(ItemData.ITEMS[id].name)
 	return out
+
+
+## Strom voleb Těžby: u ložiska nabídne na dosažené úrovni 3, 5, 7 a 9 dvě schopnosti, vybraná platí napořád.
+static func pick_perks(main: Node) -> void:
+	while Hero.pending_mine_perk() > 0:
+		var lvl: int = Hero.pending_mine_perk()
+		var labels := PackedStringArray()
+		for id in Hero.MINE_PERKS[lvl]:
+			var key: String = "PERK_" + id.to_upper()
+			labels.append("%s: %s" % [main.tr(key), main.tr(key + "_DESC")])
+		main.dialog.portrait = null
+		main.dialog.start("HERO_NAME", PackedStringArray([main.tr("MINE_PERK_ASK") % lvl]), labels)
+		var i: int = await main.dialog.chosen
+		Hero.mine_perks[lvl] = Hero.MINE_PERKS[lvl][i]
+		Sound.sfx("level_up")
 
 
 ## Těžba žíly: 1 energie, minihra, ruda do inventáře, případně krysa (docs: Těžba).
@@ -177,6 +192,7 @@ static func mine_vein(main: Node, vein: Vein) -> void:
 		main.hud.show_message(main.tr("MINE_NO_ENERGY"))
 		return
 	main.player.busy = true
+	await pick_perks(main)
 	Hero.c.energy -= extra
 	Day.pickaxe_hidden = false
 	var game: Mining
@@ -206,6 +222,8 @@ static func mine_vein(main: Node, vein: Vein) -> void:
 			msg += "  " + main.tr("MINE_LEVEL") % Hero.mining_level()
 	if game.broken() and Village.in_mine(main.map.scene_file_path):
 		msg += finds(main)
+	if game.broken() and Hero.thrift_refund(game.results) > 0:
+		msg += "  " + main.tr("PERK_THRIFTY_STRIKE_DONE")
 	if (Day.day > 1 or Day.intro == 0) and game.rat_appears():
 		main.hud.show_message(main.tr("MINE_RAT"))
 		var group: Array = main._roll_group()

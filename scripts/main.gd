@@ -205,8 +205,9 @@ func load_map(path: String, cell: Vector2i, report := true) -> void:
 					continue
 				node.set_group(_roll_group(map))
 			if node is Vein:
-				node.rich = group_rng.randf() < Vein.RICH_CHANCE
-				node.disguised = Hero.mod("int") < Vein.SEE_RICH_INT  # bohatou žílu pozná zdálky až Inteligence +1
+				var nose := Hero.has_perk("ore_nose")
+				node.rich = group_rng.randf() < (Vein.NOSE_CHANCE if nose else Vein.RICH_CHANCE)
+				node.disguised = Hero.mod("int") < Vein.SEE_RICH_INT and not nose  # bohatou žílu pozná zdálky až Inteligence +1 nebo Čich na rudu
 	for node in map.get_children():
 		if node is ShamanSpot and not Array(node.quests).any(func(q): return Quests.wants(q)):
 			node.free()  # stopa Š tu je, jen dokud běží její úkol

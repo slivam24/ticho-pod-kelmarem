@@ -4,6 +4,7 @@ extends Node2D
 ## Bohaté ložisko (víc oranžové a bílé) dá o 1 rudu víc než chudé (rozhodl Claude 6. 12. 2026, lze změnit).
 
 const RICH_CHANCE := 1.0 / 3.0  ## šance, že žíla je při vstupu do oblasti bohatá (main.load_map)
+const NOSE_CHANCE := 2.0 / 3.0  ## se schopností Čich na rudu
 const RICH_TEX := preload("res://assets/ninja/objects/OreRich.png")
 const POOR_TEX := preload("res://assets/ninja/objects/OrePoor.png")
 

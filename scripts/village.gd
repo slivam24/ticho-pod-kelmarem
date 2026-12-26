@@ -274,7 +274,7 @@ func in_mine(path: String) -> bool:
 
 
 func mine_discount() -> float:
-	return 1.0 - 0.05 * clampi(Reputation.mayor / 10, 0, 5)
+	return (1.0 - 0.05 * clampi(Reputation.mayor / 10, 0, 5)) * (2.0 / 3.0 if Hero.has_perk("steward_trust") else 1.0)  # Důvěra správce: o třetinu míň
 
 
 ## Denní poplatek: 40 % očekávaného výnosu (žíly × výnos žíly × cena rudy), se slevou, aspoň 1 zl.

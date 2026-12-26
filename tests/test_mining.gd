@@ -84,6 +84,24 @@ func _initialize() -> void:
 			rats += 1
 	check(rats > 800 and rats < 1000, "krysa vyleze přibližně podle šance (%d/2000)" % rats)
 
+	# Strom voleb Těžby (kapitola 2) v minihře
+	g = Mining.new(7, 0, rng, Vector2i(40, 40))
+	g.perks = ["strong_arm", "steady_vein", "vein_master", "quiet_dig"]
+	g.ore_yield = 16
+	g.strike(g.center)
+	check(g.resistance == 40 - 13, "Silná ruka: první úder 9 × 1,5 dolů = 13, zbývá %d" % g.resistance)
+	g.strike(g.center)
+	check(g.resistance == 40 - 13 - 9, "druhý úder už bez bonusu")
+	check(g.ore() == 0, "nepovolené ložisko nic nedá ani s volbami")
+	g.resistance = 1
+	g.strike(g.center)
+	check(g.ore() == 16 + 4 + 5, "vše v zelené: Pevná žíla +4, Mistr žíly +5")
+	check(g.rat_chance() == 0.0, "Tiché kopání: bez úderu mimo krysa nepřijde")
+	g.results.assign(["hit", "near"])
+	check(g.ore() == 16 + 4, "těsně vedle: jen Pevná žíla")
+	g.results.assign(["hit", "miss"])
+	check(g.ore() == 16 and is_equal_approx(g.rat_chance(), 0.1), "úder mimo: bez bonusu, krysa 10 %")
+
 	# Úroveň těžby
 	var hero = root.get_node("Hero")
 	hero.reset()

@@ -354,7 +354,20 @@ func _initialize() -> void:
 		await process_frame
 		check_fit(cg2, "minihra " + k)
 		cg2._end(-1.0)
+	for lvl in root.get_node("Hero").MINE_PERKS:  # volba u ložiska
+		var labels := PackedStringArray()
+		for id in root.get_node("Hero").MINE_PERKS[lvl]:
+			labels.append("%s: %s" % [tr("PERK_" + id.to_upper()), tr("PERK_" + id.to_upper() + "_DESC")])
+		main.dialog.start("HERO_NAME", PackedStringArray([tr("MINE_PERK_ASK") % lvl]), labels)
+		for page in main.dialog.lines.size():
+			main.dialog.advance()
+		await sweep(main.dialog, "volba těžby %d" % lvl)
+		main.dialog.choose(0)
+	main.hud.show_message(tr("MINE_ORE") % 32 + "  " + tr("MINE_LEVEL") % 10 + "  " + tr("PICKUP_FOUND") % tr("IT_ROUGH_STONE") + "  " + tr("PERK_THRIFTY_STRIKE_DONE"))
+	await process_frame
+	check_fit(main.hud, "HUD: ruda, úroveň, nález a Šetrný úder")
 	root.get_node("Hero").craft_perks = {3: "steady_hand", 5: "regular", 7: "apprentice", 9: "workshop_master"}
+	root.get_node("Hero").mine_perks = {3: "thrifty_strike", 5: "strong_arm", 7: "steady_vein", 9: "steward_trust"}
 	main.stats_ui.open()
 	await sweep(main.stats_ui, "staty kapitoly 2")
 	main.stats_ui.hide()
@@ -404,6 +417,7 @@ func _initialize() -> void:
 	village.reset()
 	root.get_node("Hero").craft_sub = {}
 	root.get_node("Hero").craft_perks = {}
+	root.get_node("Hero").mine_perks = {}
 	for pages in [main.ending.PAGES, main.ending.PAGES_2]:  # každá stránka obou závěrů
 		main.ending.open(pages, pages == main.ending.PAGES)
 		for p in pages.size():

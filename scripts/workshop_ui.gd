@@ -312,7 +312,7 @@ func _perk_choice() -> void:
 
 func pick_perk(id: String) -> void:
 	if Hero.pick_perk(id):
-		Sound.sfx("level")
+		Sound.sfx("level_up")
 		_refresh()
 		_say(tr("PERK_PICKED") % tr("PERK_" + id.to_upper()), Color(0.5, 1, 0.5))
 

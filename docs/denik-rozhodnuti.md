@@ -4,6 +4,13 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Strom voleb Těžby (26. 12. 2026, uživatel: „vymysli to“)**
+- Vymyslel Claude, zatím: 3 Šetrný úder / Čich na rudu, 5 Silná ruka / Tiché kopání, 7 Pevná žíla / Oko pro kameny, 9 Mistr žíly / Důvěra správce. Přesná pravidla v design-dokumentu (Těžba). Jen v kapitole 2 jako u Výroby, volí se u ložiska.
+- Změny proti plánu: Rychlá směna (menší norma) odpadla, v kapitole 2 norma není. Čich na rudu dává i víc bohatých ložisek, samotné vidění umí Inteligence +1 a drak. Silná ruka ubere víc místo úderu zdarma, jinak by se kryla s Šetrným úderem.
+- Šetrný úder vrátí nejvýš 3 energie za den a Mistr žíly dá třetinu, ne polovinu. Proč: ve výpočtu dávaly první verze dohromady 3 až 4krát víc rudy za energii.
+- Robot (seedy 0 až 3, vybírá vždy první možnost): všechny průchody dohrané za 27 až 33 dní, na konci 31 až 275 zlatých (před tím 28 až 42 dní a 50 až 153). Seed 0 zbohatl nejvíc, sledovat při hraní.
+- Oprava: volba schopnosti v dílně byla bez zvuku (soubor se jmenuje level_up).
+
 **Testovací vydání 26. 12. 2026 d**
 - Uživatel schválil build s pohodlnějším dotykovým ovládáním: pre-release test-2026-12-26d (Windows, macOS, Android version/code 7) a web.
 

@@ -143,6 +143,14 @@ Minihra „úder na správném místě“: ukazatel běží tam a zpět po lišt
 - **Úroveň těžby:** 1 zkušenost za kus, součty 10, 30, 60, 100, 150, 210, 280, 360, 450. Proč tak rychle: s dvojnásobnou křivkou přišla těžba 7 až kolem dne 23 a oblast 3 by hráč skoro neviděl.
 - **Krysa po ložisku:** 5, 10, 15 % podle oblasti + 20 % za každý úder mimo (nejvýš 80 %).
 - **6 ložisek v oblasti,** ložiska i nepřátelé se obnoví při každém vstupu do oblasti (uživatel). Limit dává energie, ne mapa.
+- **Strom voleb Těžby** (kapitola 2, 26. 12. 2026): na těžbě 3, 5, 7 a 9 se u ložiska vybere jedna ze dvou schopností, platí napořád a ukazují ji Staty.
+
+| Těžba | Volba A | Volba B |
+|---|---|---|
+| 3 | **Šetrný úder:** ložisko se zásahem v zelené vrátí 1 energii, nejvýš 3krát za den | **Čich na rudu:** bohaté jsou dvě třetiny ložisek místo jedné a jsou vidět zdálky |
+| 5 | **Silná ruka:** první úder do ložiska ubere o polovinu víc | **Tiché kopání:** krysa přijde jen po úderu mimo, 10 % za každý |
+| 7 | **Pevná žíla:** ložisko bez úderu mimo dá o čtvrtinu rudy víc | **Oko pro kameny:** nálezy v civilním dole třikrát častěji |
+| 9 | **Mistr žíly:** všechny údery v zelené dají o třetinu rudy víc | **Důvěra správce:** poplatek i odvod o třetinu nižší |
 
 ## Oblasti dolů a nepřátelé
 

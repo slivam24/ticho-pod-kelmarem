@@ -25,7 +25,9 @@ static func avg(dice: Array, add: int) -> float:
 ## Šance, že útok hrdiny nepřítele zraní: trefí (proti 12 + jeho Obratnost) a on neuhne (kritický zásah uhnout nejde).
 ## Těžba podle hrdiny a výbavy (hra i nápověda počítají stejně; v mining.gd by testy bez autoloadů nešly zkompilovat).
 static func mining_for_hero(rng: RandomNumberGenerator = null, resist_range := Vector2i(3, 8)) -> Mining:
-	return Mining.new(Hero.mining_level() + Gear.mining_bonus(), Hero.mod("sil"), rng, resist_range, Gear.zone_bonus() / 100.0, Hero.mod("int"))
+	var m := Mining.new(Hero.mining_level() + Gear.mining_bonus(), Hero.mod("sil"), rng, resist_range, Gear.zone_bonus() / 100.0, Hero.mod("int"))
+	m.perks = Hero.mine_perks.values()
+	return m
 
 
 static func attack_chance(id: String, foe: String) -> int:

@@ -8,20 +8,6 @@ Stav: v0.57 (10. 12. 2026). Jen to, co ještě není ve hře ani v jiných dokum
 
 Energie určuje jen tempo, ne obtížnost (uživatel 6. 12. 2026). Každá vlastnost dává jiný druh užitku: Síla výkon, Obratnost přesnost a vyhýbání, Odolnost výdrž, Moudrost duchové, Inteligence informace a kvalita, Charisma lidé. Specializace nemusí být důležitá, ale hráč ji má pocítit (uživatel 7. 12. 2026).
 
-### Dovednosti: těžba a výroba jako stromy voleb
-
-Plán pro kapitolu 2 (termín a uzavření volby viz deník 7. 12. 2026). Na úrovni 3, 5, 7 a 9 hráč vybere jednu ze dvou schopností.
-
-Těžba:
-- Úr. 3: **Čich na rudu** (bohaté žíly viditelné) nebo **Šetrný úder** (zásah v zelené zóně vrátí 1 energii, nejvýš 1 za žílu).
-- Úr. 5: **Tiché kopání** (menší šance krysy po žíle) nebo **Silná ruka** (první úder do žíly stojí 0 energie).
-- Úr. 7: **Pevná žíla** (aspoň 1 kus navíc při dokonalé sérii) nebo **Rychlá směna** (norma o 1 rudu menší).
-- Úr. 9: **Mistr žíly**.
-
-Pozor: v kapitole 1 hráč dosáhne těžby 7 až kolem dne 20, takže použije 2 až 3 volby.
-
-Výroba: **ve hře od kapitoly 2** (10. 12. 2026, vymyslel Claude, doladí se hraním), viz inventar-a-vyroba (Strom voleb Výroby). Původní kandidáti se překrývali s bonusy po kroku, proto jsou volby jiné.
-
 ## 2. Alternativy úkolů
 
 Hotové (7. 12. 2026), viz pribeh-kapitola-1.

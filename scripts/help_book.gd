@@ -190,7 +190,8 @@ static func args(id: String) -> Array:
 			return [_pct(Mining.ZONE[0]), _pct(Mining.ZONE[1]), _pct(Mining.INT_ZONE), str(Mining.CROSS_TIME[0]).replace(".", ","),
 					str(Mining.CROSS_TIME[1]).replace(".", ","), _pct(Mining.DEX_SLOW), Mining.STRENGTH_FREE, CombatData.ENERGY_COST,
 					Vein.SEE_RICH_INT, _pct(Mining.RAT_BASE), _pct(Mining.RAT_PER_MISS), _pct(Mining.RAT_MAX), Day.NORM_PER_LEVEL,
-					Village.MINE_LEVELS.values()[1], Village.MINE_LEVELS.values()[2]]
+					Village.MINE_LEVELS.values()[1], Village.MINE_LEVELS.values()[2],
+					", ".join(Hero.MINE_PERKS.keys().map(func(k): return str(k)))]
 		"craft":
 			return [Craft.ENERGY, _pct(CraftGames.STAT_BONUS), Craft.BATCH_PROCESS[0][1], Craft.BATCH_PIECE[0][1],
 					_pct(Craft.BONUS_PER_POINT), _pct(Craft.BONUS_CAP), Craft.GAP_MAX, int(Craft.GAP_STEP), Craft.GAP_RUIN,

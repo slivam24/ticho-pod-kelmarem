@@ -67,6 +67,8 @@ func open() -> void:
 		_row(tr("STATS_SUB") % [tr("CRAFT_SUB_" + k.to_upper()), Hero.sub_level(k)], "sub_" + k)
 	for lvl in Hero.craft_perks:  # zvolené schopnosti stromu Výroby
 		_row(tr("STATS_SUB") % [tr("PERK_" + Hero.craft_perks[lvl].to_upper()), lvl], "perk_" + Hero.craft_perks[lvl])
+	for lvl in Hero.mine_perks:  # a stromu Těžby
+		_row(tr("STATS_SUB") % [tr("PERK_" + Hero.mine_perks[lvl].to_upper()), lvl], "perk_" + Hero.mine_perks[lvl])
 	UiList.header(list, tr("STATS_H_REP"))
 	if Village.chapter == 2:  # vesnice: průměr nahoře, pod ním zapnuté skupiny (docs: další plány 9.2)
 		_row(tr("STATS_REP_VILLAGE") % Reputation.average(), "village")

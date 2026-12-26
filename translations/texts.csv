@@ -1009,7 +1009,7 @@ STATS_MINING,Těžba %d
 STATS_ZONE,Zóna těžby %d %%
 STATS_CRAFT,Výroba %d
 STATS_SUB,"   %s %d"
-SRC_PERK,"volba stromu Výroby (číslo je úroveň, na které padla)"
+SRC_PERK,"volba schopnosti (číslo je úroveň, na které padla)"
 PERK_H,"Volba Výroby, úroveň %d (vyber jednu):"
 PERK_FOREVER,"Volba platí napořád."
 PERK_PICKED,"Zvoleno: %s."
@@ -1030,6 +1030,24 @@ PERK_WORKSHOP_MASTER,Mistr dílny
 PERK_WORKSHOP_MASTER_DESC,"Kvalita Dobrá už od úrovně řemesla 4."
 PERK_MENDER,Opravář
 PERK_MENDER_DESC,"Oprava u stolu nesníží maximum výdrže."
+MINE_PERK_ASK,"Těžba, úroveň %d: něco už umím. Čemu se budu věnovat? Volba platí napořád."
+PERK_THRIFTY_STRIKE,Šetrný úder
+PERK_THRIFTY_STRIKE_DESC,"Ložisko se zásahem v zelené vrátí 1 energii, nejvýš 3krát za den."
+PERK_THRIFTY_STRIKE_DONE,Šetrný úder: energie +1
+PERK_ORE_NOSE,Čich na rudu
+PERK_ORE_NOSE_DESC,"Bohatých ložisek je dvakrát víc a poznáš je zdálky."
+PERK_STRONG_ARM,Silná ruka
+PERK_STRONG_ARM_DESC,"První úder do ložiska ubere o polovinu víc."
+PERK_QUIET_DIG,Tiché kopání
+PERK_QUIET_DIG_DESC,"Krysa přiběhne, jen když udeříš mimo, a s poloviční šancí."
+PERK_STEADY_VEIN,Pevná žíla
+PERK_STEADY_VEIN_DESC,"Ložisko bez úderu mimo dá o čtvrtinu rudy víc."
+PERK_GEM_EYE,Oko pro kameny
+PERK_GEM_EYE_DESC,"Kameny a krystaly v dole nacházíš třikrát častěji."
+PERK_VEIN_MASTER,Mistr žíly
+PERK_VEIN_MASTER_DESC,"Ložisko se všemi údery v zelené dá o třetinu rudy víc."
+PERK_STEWARD_TRUST,Důvěra správce
+PERK_STEWARD_TRUST_DESC,"Poplatek i odvod v dole jsou o třetinu nižší."
 STATS_DO_CRAFT_K2,"Okno miniher a velikost dávek. Roste o polovinu zkušeností z každého řemesla."
 STATS_DO_SUB,"Recepty tohoto řemesla: jak těžké jsou a jakou nejlepší kvalitu dají (Dobrá od 6)."
 STATS_REP_STAFF,Stráže %+d
@@ -1734,7 +1752,7 @@ HB_CONTROLS,"Klávesnice, v závorce gamepad.\n• Pohyb: šipky nebo WASD (kř�
 HB_ENERGY,"Energie je hlavní zdroj. Stihneš tolik, na kolik ti stačí.\n• Maximum %d + Odolnost, Prsten vytrvalosti +1 (nejvýš %d prsteny)\n• Stojí: úder do ložiska %d, krok výroby %d, schopnosti v boji podle své ceny\n• Zdarma: chůze ve vesnici a táboře, rozhovory, obchod, jídlo, spánek, oprava a lekce za zlaťáky\n• Výroba nezačne na poslední bod energie\n• Při %d energiích HUD varuje\n• Kolaps (0 energie mimo boj): usneš na místě a ráno máš vše nejvýš na polovinu\n• V lese bere energii i chůze: 1 za %d kroků"
 HB_DAY,"Kapitola 1: den má části ráno, těžba a večer.\n• Ráno od probuzení, těžba od vstupu do dolů, večer od odevzdání normy\n• Spánek v posteli doplní vše a začne nový den\nKapitola 2: den má hodiny %s až %s.\n• %d kroků venku je %d hodina, v domech čas neběží\n• 1 energie práce je %d minut, jídlo %d minut, meditace %d minut\n• V %s se stmívá, ve %s začíná noc, ve %s odpadneš jako při kolapsu\n• Přechod mezi vesnicí a lesem stojí hodinu\n• Spánek v posteli posune čas na %s"
 HB_FOOD,"Jíš dvakrát denně: snídani a nejvýš jedno další jídlo z batohu.\n• Snídaně ráno v jídelně zdarma: +%d energie i nad maximum, +%d životy\n• V kapitole 2 se jí v hostinci za %d zl jednou denně\n• Kdo za den nejí, je Hladový: ráno má jen polovinu energie, dokud se nenají\n• Další jídlo dá energii nebo životy, některá i +1 k vlastnosti do rána\n• Spálený krysí steak ráno ubere energii (Těžký žaludek)\n• Kamarád Jirka ve vězení připomene hlad a prodá steak"
-HB_MINING,"Ukazatel běží po liště. Stiskni ho v zelené zóně. Na čas se nehraje.\n• Zóna %d %% (těžba 1) až %d %% (těžba 10), Inteligence +%d %% za bod\n• Ukazatel přejede lištu za %s až %s s, Obratnost ho zpomalí o %d %% za bod\n• Ložisko má odolnost. Zásah ubere těžbu + 2, těsně vedle těžbu, mimo polovinu těžby\n• Síla přidá +1 za každý bod nad +%d, krumpáč přidá těžbu\n• Každý úder stojí %d energii\n• Bohaté ložisko dá kus navíc, zdálky ho poznáš od Inteligence +%d\n• Po ložisku může přiběhnout krysa: %d %% v první oblasti, hlouběji víc, +%d %% za každý úder mimo (nejvýš %d %%)\n• Norma kapitoly 1: %d × úroveň těžby, odevzdává se celá Grimovi\n• Úroveň těžby roste o 1 zkušenost za kus rudy, hlubší oblasti od těžby %d a %d"
+HB_MINING,"Ukazatel běží po liště. Stiskni ho v zelené zóně. Na čas se nehraje.\n• Zóna %d %% (těžba 1) až %d %% (těžba 10), Inteligence +%d %% za bod\n• Ukazatel přejede lištu za %s až %s s, Obratnost ho zpomalí o %d %% za bod\n• Ložisko má odolnost. Zásah ubere těžbu + 2, těsně vedle těžbu, mimo polovinu těžby\n• Síla přidá +1 za každý bod nad +%d, krumpáč přidá těžbu\n• Každý úder stojí %d energii\n• Bohaté ložisko dá kus navíc, zdálky ho poznáš od Inteligence +%d\n• Po ložisku může přiběhnout krysa: %d %% v první oblasti, hlouběji víc, +%d %% za každý úder mimo (nejvýš %d %%)\n• Norma kapitoly 1: %d × úroveň těžby, odevzdává se celá Grimovi\n• Úroveň těžby roste o 1 zkušenost za kus rudy, hlubší oblasti od těžby %d a %d\n• Kapitola 2: na těžbě %s si u ložiska vybereš jednu ze dvou schopností"
 HB_CRAFT,"Vyrábí se u pracovišť po krocích, každý krok je minihra.\n• Krok stojí %d energii\n• Minihra podle pracoviště: Buben (Moudrost), Steh (Obratnost), Žár (Odolnost), Napětí (Síla), Kroužek (Inteligence), v kapitole 2 i Řezba (Obratnost), Kapky (Inteligence), Štěpení (Moudrost) a Kácení (Síla)\n• Okno minihry roste s úrovní Výroby a o %d %% za bod vlastnosti\n• Dávky šipkami vlevo a vpravo: zpracování až %d kusů, hotové kusy až %d, podle Výroby\n• Bonusy po kroku %d %% za bod vlastnosti, nejvýš %d %%: Hladký krok, Bez odpadu, Dar ducha, Mistrovské dílo\n• Kapitola 2: řemesla Činění, Šití, Kování a Vaření mají vlastní úroveň, Truhlařství, Alchymie a Kamenictví naučí učitelé\n• Recept jde zkusit až %d úrovní nad řemeslem. Za každou úroveň nad jsou prahy kvality o %d %% přísnější, od %d nad zkazí Slabá a horší suroviny\n• Na Výrobě %s si vybereš jednu ze dvou schopností\n• Recept v dílně ukáže prahy, šance bonusů a obtížnost"
 HB_QUALITY,"Kvalita kusu podle přesnosti v minihře:\n• od %d %% Normální, od %d %% Slabá, od %d %% Špatná, méně Zmetek\n• Mistrovské dílo udělá z Normální Dobrou, jen od přesnosti %d %% (v kapitole 2 od úrovně řemesla %d)\n• Výdrž podle kvality: Zmetek %d %%, Špatná %d %%, Slabá %d %%, Normální %d %%, Dobrá %d %%\n• Kapitola 2: Špatná −1 a Zmetek −2 ke všem číslům kusu\n• Oprava u pracovního stolu: 1 materiál a %d energie, minihra. Maximum výdrže při ní klesne\n• Oprava u Lubora je úplná a platí se zlaťáky\n• Rozebrání u pracoviště materiálu: %d energie, vrátí polovinu vložených surovin, nic navíc\n• Jediný krumpáč a plášť rozebrat nejde, talismany vůbec"
 HB_GEAR,"Sloty: hlava, tělo, plášť, nohy, ruce, nástroj, talisman a %d prstenů.\n• Obrana je jen z vybavení: ubere 1 poškození za bod, nejvýš polovinu zásahu\n• Výdrž: každý přijatý zásah ubere 1 jednomu náhodnému kusu oděvu, rukavice ztratí 1 za ložisko, prsteny 1 za noc\n• Rozbitý kus nedává nic, ale nemizí a jde opravit\n• Krumpáče, talismany a začáteční oblečení jsou nezničitelné\n• Krumpáč přidává zónu, těžbu a Sílu Úderu\n• Batoh: %d míst a +1 za %d body Síly, suroviny po %d na místo\n• Popis kusu v batohu ukáže, co se po nasazení změní"

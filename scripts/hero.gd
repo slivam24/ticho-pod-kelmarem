@@ -100,6 +100,8 @@ func reset(keep_gear := false) -> void:
 	dragon = false
 	wood_xp = 0
 	craft_perks = {}
+	mine_perks = {}
+	thrift = [0, 0]
 	perk_day = -1
 	points = {}
 	temp = {}
@@ -205,7 +207,7 @@ func _recompute() -> void:
 
 
 func to_save() -> Dictionary:
-	return {"hp": c.hp, "energy": c.energy, "mana": c.mana, "xp": xp, "points": points, "loadout": c.abilities, "mining_xp": mining_xp, "craft_xp": craft_xp, "craft_sub": craft_sub, "branches": branches, "tree_bonus": tree_bonus, "dragon": dragon, "wood_xp": wood_xp, "craft_perks": craft_perks, "perk_day": perk_day, "temp": temp, "blessing": blessing, "cursed": cursed, "unlocked": unlocked, "meditated": c.meditated, "casts": c.casts}
+	return {"hp": c.hp, "energy": c.energy, "mana": c.mana, "xp": xp, "points": points, "loadout": c.abilities, "mining_xp": mining_xp, "craft_xp": craft_xp, "craft_sub": craft_sub, "branches": branches, "tree_bonus": tree_bonus, "dragon": dragon, "wood_xp": wood_xp, "craft_perks": craft_perks, "mine_perks": mine_perks, "thrift": thrift, "perk_day": perk_day, "temp": temp, "blessing": blessing, "cursed": cursed, "unlocked": unlocked, "meditated": c.meditated, "casts": c.casts}
 
 
 ## null = starší uložená hra bez hrdiny (platí, hrdina začne s plnými zdroji).
@@ -231,10 +233,14 @@ func load_state(d) -> void:
 	xp = maxi(int(d.xp), 0)
 	mining_xp = maxi(int(d.get("mining_xp", 0)), 0)
 	craft_xp = maxi(int(d.get("craft_xp", 0)), 0)
-	var perks = d.get("craft_perks", {})
-	if perks is Dictionary:
-		for lvl in perks:
-			craft_perks[int(lvl)] = str(perks[lvl])
+	for key in ["craft_perks", "mine_perks"]:
+		var perks = d.get(key, {})
+		if perks is Dictionary:
+			for lvl in perks:
+				get(key)[int(lvl)] = str(perks[lvl])
+	var used = d.get("thrift")
+	if used is Array and used.size() == 2:
+		thrift = [int(used[0]), int(used[1])]
 	perk_day = int(d.get("perk_day", -1))
 	wood_xp = maxi(int(d.get("wood_xp", 0)), 0)
 	if d.get("branches") is Dictionary:
@@ -366,6 +372,12 @@ var craft_sub := {}
 ## Strom voleb Výroby (kapitola 2, docs: inventar-a-vyroba): na celkové Výrobě 3, 5, 7 a 9 jedna ze dvou schopností.
 const PERKS := {3: ["steady_hand", "quick_hands"], 5: ["quick_start", "regular"], 7: ["master_touch", "apprentice"], 9: ["workshop_master", "mender"]}
 var craft_perks := {}  ## úroveň -> zvolená schopnost
+
+## Strom voleb Těžby (kapitola 2, docs: design-dokument, Těžba): volí se u ložiska.
+const MINE_PERKS := {3: ["thrifty_strike", "ore_nose"], 5: ["strong_arm", "quiet_dig"], 7: ["steady_vein", "gem_eye"], 9: ["vein_master", "steward_trust"]}
+const THRIFT_MAX := 3  ## Šetrný úder vrátí nejvýš tolik energie za den
+var mine_perks := {}  ## úroveň -> zvolená schopnost
+var thrift := [0, 0]  ## Šetrný úder: [den, kolikrát už vrátil energii]
 var wood_xp := 0  ## Kácení: samostatná úroveň (rozhodl uživatel 10. 12. 2026), tabulka jako Výroba
 
 
@@ -375,7 +387,7 @@ var perk_day := -1  ## den, kdy už byla použita Rychlá práce
 
 
 func has_perk(id: String) -> bool:
-	return id in craft_perks.values()
+	return id in craft_perks.values() or id in mine_perks.values()
 
 
 ## Nejnižší dosažená úroveň stromu bez volby, 0 = nic nečeká (kapitola 1 nic).
@@ -394,6 +406,28 @@ func pick_perk(id: String) -> bool:
 		return false
 	craft_perks[lvl] = id
 	return true
+
+
+func pending_mine_perk() -> int:
+	if craft_sub.is_empty():
+		return 0
+	for lvl in MINE_PERKS:
+		if mining_level() >= lvl and not mine_perks.has(lvl):
+			return lvl
+	return 0
+
+
+## Šetrný úder: ložisko se zásahem v zelené vrátí 1 energii, nejvýš THRIFT_MAX za den. Vrátí, kolik přidal.
+func thrift_refund(results: Array) -> int:
+	if not has_perk("thrifty_strike") or not "hit" in results:
+		return 0
+	if thrift[0] != Day.day:
+		thrift = [Day.day, 0]
+	if thrift[1] >= THRIFT_MAX:
+		return 0
+	thrift[1] += 1
+	c.energy += 1
+	return 1
 
 
 func sub_level(k: String) -> int:

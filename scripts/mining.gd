@@ -23,6 +23,7 @@ var resistance := 5  ## zbývající odolnost ložiska
 var ore_yield := 2  ## kusů mědi z vytěženého ložiska
 var strike_bonus := 0  ## o kolik víc ubere každý úder (Síla)
 var rat_base := RAT_BASE
+var perks: Array = []  ## schopnosti stromu Těžby (Hero.mine_perks), které mění minihru
 var hero: Combatant  ## když je zadaný, každý úder mu vezme 1 energii a těžba končí s jeho energií
 var rng: RandomNumberGenerator
 
@@ -57,14 +58,10 @@ func judge(pos: float) -> String:
 	return "miss"
 
 
-## O kolik úder ubere odolnost: mimo těžba / 2 (aspoň 1), vedle těžba, zásah těžba + 2.
+## O kolik úder ubere odolnost: mimo těžba / 2 (aspoň 1), vedle těžba, zásah těžba + 2. Volá se až po zapsání úderu do results.
 func reduction(result: String) -> int:
-	match result:
-		"hit":
-			return mining_level + 2 + strike_bonus
-		"near":
-			return mining_level + strike_bonus
-	return maxi(1, mining_level / 2) + strike_bonus
+	var n: int = {"hit": mining_level + 2, "near": mining_level}.get(result, maxi(1, mining_level / 2)) + strike_bonus
+	return n * 3 / 2 if "strong_arm" in perks and results.size() == 1 else n  # Silná ruka: první úder o polovinu víc
 
 
 func strike(pos: float) -> String:
@@ -90,7 +87,14 @@ func done() -> bool:
 
 
 func ore() -> int:
-	return ore_yield if broken() else 0
+	if not broken():
+		return 0
+	var n := ore_yield
+	if "steady_vein" in perks and misses() == 0:  # Pevná žíla
+		n += ore_yield / 4
+	if "vein_master" in perks and results.count("hit") == results.size():  # Mistr žíly
+		n += ore_yield / 3
+	return n
 
 
 func misses() -> int:
@@ -98,6 +102,8 @@ func misses() -> int:
 
 
 func rat_chance() -> float:
+	if "quiet_dig" in perks:  # Tiché kopání: jen za údery mimo, a to napůl
+		return minf(RAT_MAX, RAT_PER_MISS / 2 * misses())
 	return minf(RAT_MAX, rat_base + RAT_PER_MISS * misses())
 
 
