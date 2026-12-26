@@ -1747,7 +1747,7 @@ HB_FLEE,"Útěk: d20 + Obratnost ≥ obtížnost nejsilnějšího nepřítele.\n
 HB_SHAMAN,"Šamanem tě udělá předák Valek úkoly Š1 až Š5: Léčení, Meditace, Blesk, plášť a Bouře.\n• Bouři dostane jen ten, kdo používal Blesk (%d Blesků)\n• Podložka: meditace i mimo boj\n• Kapitola 2: Valka zavoláš na podložce v hájovně\n• Hlas vody a Hlas země otevřou větve stromu elementů, každá má 3 stupně. Stupeň zesílí střelu a přidá štít a hromadný útok\n• Šamanská zkouška je boj ve vizi. Prohra stojí %d energie a jde znovu\n• Po zkoušce máš draka a %d schopností do boje. Drak se volá na podložce, v dole svítí a ukáže bohaté žíly"
 HB_REPUTATION,"Reputace má rozsah −%d až %d, stupeň je reputace děleno 10.\n• Kapitola 1: stráže a vězni. Stráže mění ceny o %d %% za 10 bodů, nejvýš %d %%\n• Propuštění chce u stráží %d a úkoly 1 až 5 a Š1 až Š5\n• Vězni: hlavně ranní události (%d %% po spánku v posteli)\n• Kapitola 2: starosta, výrobci, obchodníci, kněžka a zemědělci\n• Obchodníci: +1 za každých %d zl obratu, nejvýš +%d denně\n• Výrobci: nižší platba za vybavení, pod nulou zavřené dílny\n• Zemědělci: pomoc na poli jednou denně (%d energie, %d zl, +%d)\n• Charisma zvětšuje kladné zisky o %d %% za bod, ztráty ne\n• Při útěku z Dolního Brodu se vesničan přidá od reputace %d u své skupiny"
 HB_SHOP,"Obchodníci mají neomezené zásoby.\n• Ruda: reputace a Charisma zvednou výkup, nejvýš na %d zl za kus\n• Pištík (černý trh) vykupuje rudu vždy za %d zl, při návštěvě je %d %% riziko, že stráže něco zahlédnou\n• Hotové kusy: kapitola 1 polovina hodnoty, kapitola 2 celá, vždy podle kvality a výdrže\n• Kapitola 2: každý prodaný kus stejného druhu srazí cenu o %d %%, za noc se trh vzpamatuje\n• Koupit a prodat dokola se nevyplatí: výkup je nejvýš polovina prodejní ceny\n• Zakázky: nejvýš %d najednou (od Charismy +%d tři), nový nenošený kus v limitu. Splnění dá reputaci, nesplnění ji vezme\n• Opakované zakázky kapitoly 2 platí %d× hodnotu kusu"
-HB_QUESTS,"Úkoly zadávají postavy s vykřičníkem.\n• J ukáže seznam, záložka Úkoly podmínky. Sledovaný úkol má šipku k cíli\n• Ve vesnici dostaneš nejvýš %d nové úkoly za den. Kdo tě shání, vidíš ráno, v HUD (J) a v záložce Úkoly\n• Postava dá další úkol, až splníš rozpracovaný\n• Alternativy nabízí zadavatel u rozpracovaného úkolu\n• Za zlaťáky: zlato nahradí energii a čas, odměna je o trochu menší\n• Přes vlastnost: d20 + vlastnost proti obtížnosti. Neúspěch něco stojí a znovu jde až další den\n• Úrovně postavy a těžby alternativu nemají\n• Úkolové věci nejdou prodat ani zahodit a nezabírají místo"
+HB_QUESTS,"Úkoly zadávají postavy s vykřičníkem.\n• J ukáže seznam, záložka Úkoly podmínky. Sledovaný úkol má šipku k cíli\n• Ve vesnici dostaneš nejvýš %d nové úkoly za den. Kdo tě shání, vidíš ráno, v HUD (J) a v záložce Úkoly\n• Postava dá další úkol, až splníš rozpracovaný\n• Vyptávání: obejdi lidi a ptej se. Víc řeknou přes Charisma, Inteligenci nebo Moudrost. Od %d stop můžeš zadavateli říct závěr, i špatný\n• Alternativy nabízí zadavatel u rozpracovaného úkolu\n• Za zlaťáky: zlato nahradí energii a čas, odměna je o trochu menší\n• Přes vlastnost: d20 + vlastnost proti obtížnosti. Neúspěch něco stojí a znovu jde až další den\n• Úrovně postavy a těžby alternativu nemají\n• Úkolové věci nejdou prodat ani zahodit a nezabírají místo"
 HB_PROBATION,"V kapitole 2 místo normy platíš a hlásíš se starostovi.\n• Platba každou noc: nájem %d zl a vybavení dílen %d zl\n• Vybavení je o 1 zl levnější za každých 10 u výrobců, od %d zdarma\n• Prvních %d dní se neplatí\n• Kdo nemá na platbu, má dluh: −%d u starosty za každý den s dluhem. Splatíš ho u starosty\n• Hlášení jednou za %d dny: včas +%d, zameškané −%d\n• Těžební povolení dá starosta od reputace %d\n• Po začátku Odhalení se nic neplatí ani nehlásí"
 HB_HOME,"Hájovna je tvůj domov ve vesnici.\n• Postel: spánek doplní vše a posune čas na %s. Pohodlná postel z prken přidá ráno +1 energii\n• Truhla na %d míst: materiály z ní platí na všech pracovištích a pro úkoly, nejdřív se bere z batohu\n• Pracovní stůl: opravy, zakázky a s nářadím truhlařina a kamenictví\n• Krb: jednoduchá jídla\n• Podložka: meditace, Valek a drak\n• Ručně se ukládá jen tady"
 HB_CIVIL_MINE,"Důl patří vesnici, vstup hlídá správce Kubát.\n• Potřebuješ těžební povolení od starosty (reputace %d)\n• Při prvním vstupu za den volíš: poplatek %d %% očekávaného výnosu, nebo odvod %d %% rudy při odchodu\n• Obojí zlevní reputace u starosty\n• Oblasti od úrovně těžby %d, %d a %d\n• Kameny a nálezy jsou bez odvodu: surový kámen %d %%, granát %d %%, zemní krystal %d %% na žílu\n• V dole běží čas a jsou tam krysy, kroky energii neberou\n• Kolaps v dole: probudíš se na místě, odvod si správce vezme i tak"
@@ -1765,3 +1765,119 @@ QL_WAITING_HINT,"Má pro tebe práci. Enter: šipka tě k němu dovede."
 PLACE_FARM,statek
 PLACE_CHURCH,kostel
 PLACE_MAT,podložka v hájovně
+ASK_HELLO,"„Copak potřebuješ?“"
+ASK_QUEST,Promluvit si o práci
+ASK_OTHER,Něco jiného
+ASK_LEAVE,Nechat to být
+ASK_AGAIN,"„Už jsem ti řekl všechno, co vím.“ Uhne očima."
+ASK_CHA,Přemluvit
+ASK_INT,Hledat rozpor
+ASK_MDR,Poznat pravdu
+ASK_FAIL_CHA,"„Nech toho. Nic ze mě nedostaneš.“ Dnes už to nemá cenu zkoušet."
+ASK_FAIL_INT,"Něco na tom nesedí, ale nevíš co. Zkus to zítra s čistou hlavou."
+ASK_FAIL_MDR,"Tvář jako zavřené dveře. Dnes z ní nic nevyčteš."
+ASK_FAIL_LEDGER,"Čísla ti plavou před očima. Zkus to zítra."
+QL_CLUES,Co víš:
+QL_ASK_MORE,"Závěr čeká: %s. Nebo se ptej dál (stopa +1 zkušenost)."
+K2L_TITLE,Kdo bere lampy
+K2L_TOPIC,Zeptat se na lampy
+K2L_OFFER_1,"„Z dolu mi v noci mizí lampy. Už šest. A zámek je celý, nikdo ho nevypáčil.“"
+K2L_OFFER_2,"„Já myslím, že je bere Hynek. Bydlí u cesty a v noci se svítí i jemu. Než to ale řeknu starostovi, chci mít jistotu.“"
+K2L_OFFER_3,"„Poptej se lidí. Hynka, kováře, hostinského a Liduše. Pak mi řekni, kdo to byl.“"
+K2L_PROGRESS,"Poptat se na lampy z dolu: Hynek, Bořek, Strnad a Liduše."
+K2L_ASK,"„Tak co? Kdo mi bere lampy?“"
+K2L_WAIT,Ještě se poptám
+K2L_WAIT_LINE,"„Dobře. Ale pospěš si, mám už jen pět lamp.“"
+K2L_HYNEK,Kameník Hynek
+K2L_KUBAT,Nikdo. Zapomněls je zamknout
+K2L_TOWN,Někdo s klíčem z radnice
+K2L_HYNEK_LINE,"„Já to věděl.“ Druhý den je Hynkova chata přeházená od strážných. Lampy tam nejsou. A mizejí dál."
+K2L_KUBAT_LINE,"„Já že zapomínám? Klíč nosím na opasku dvacet let!“ Kubát se urazí. Lampy mizejí dál."
+K2L_TOWN_LINE_1,"Kubát zbledne a zavře dveře boudy. „Druhý klíč má radnice. To je pravda.“"
+K2L_TOWN_LINE_2,"„Tohle jsem neslyšel. A ty jsi to neřekl. Hynkovi se ale omluvím.“"
+K2L_DONE,"„Lampy teď nosím večer domů. Neptej se proč.“"
+K2L_STONEMASON,"„Lampy? V noci spím. Kámen se v noci netesá.“ Hynek si utře ruce, i když je má čisté."
+K2L_STONEMASON_C,"Hynek: v noci prý spí."
+K2L_STONEMASON_MDR,"Nelže. Bojí se. „Viděl jsem v lese světla. Tyrkysová i obyčejná, šla za sebou na severovýchod. Nikomu to neříkej.“"
+K2L_STONEMASON_MDR_C,"Hynek nelže, bojí se. Viděl v lese světla."
+K2L_SMITH,"„Klíče od dolu? Ty jsem dělal já. Dva kusy, víc ne.“"
+K2L_SMITH_C,"Bořek: klíče od dolu jsou dva."
+K2L_SMITH_INT,"Dva klíče a Kubát má jen jeden. Bořek otevře knihu zakázek: „První správce. Druhý platila radnice.“"
+K2L_SMITH_INT_C,"Bořek: druhý klíč si objednala radnice."
+K2L_STRNAD,"„Kubát? Sedává tu každý večer. Klíč mu cinká na opasku, slyším ho až do kuchyně.“"
+K2L_STRNAD_C,"Strnad: Kubát nosí klíč na opasku."
+K2L_STRNAD_CHA,"„Tak dobře. Ani jednou ho neztratil, to bych věděl. A když mizely lampy, seděl tady u piva.“"
+K2L_STRNAD_CHA_C,"Strnad: Kubát klíč neztratil, ty noci seděl u piva."
+K2L_HERBALIST,"„Lampy nemám. Ale ráno jsem u potoka našla střepy skla. Čisté, z lampy.“"
+K2L_HERBALIST_C,"Liduše: u potoka ležely střepy z lampy."
+K2L_HERBALIST_MDR,"Něco ji trápí. „Vedle byly stopy. Na severovýchod. Hladké podrážky, městské boty. Takové tady nosí jen páni z radnice.“"
+K2L_HERBALIST_MDR_C,"Liduše: u střepů stopy městských bot, na severovýchod."
+K2N_TITLE,"Čísla, která nesedí"
+K2N_TOPIC,Zeptat se na deset zlatých
+K2N_OFFER_1,"„Vedu tátovi účty a každý měsíc v nich chybí deset zlatých. Vezme je, odejde a neřekne kam.“"
+K2N_OFFER_2,"„Bojím se, že hraje v kostky. Mně to nepoví. Zkusíš to zjistit? Účetní kniha leží tady na pultu.“"
+K2N_PROGRESS,"Zjistit, kam Strnad nosí peníze: Strnad, účetní kniha v obchodě a kněžka Vlasta."
+K2N_ASK,"„Tak kam ty peníze nosí?“"
+K2N_WAIT,Ještě to nevím
+K2N_WAIT_LINE,"„Počkám. Jen mi pak řekni pravdu.“"
+K2N_DICE,Prohrává je v kostkách
+K2N_TRUTH,Platí na radnici starý dluh
+K2N_SECRET,"Nic zlého, víc neřeknu"
+K2N_DICE_LINE,"„Já to tušila.“ Večer se s tátou pohádá. Strnad jen mlčí a další měsíc odnese deset zlatých zase."
+K2N_TRUTH_LINE_1,"„Dluh? Ten je přece dávno splacený, mám ho v knize!“ Eliška si sedne. „On se jich bojí.“"
+K2N_TRUTH_LINE_2,"„Od zítřka schovávám opis každé stránky. Kdyby se jednou někdo ptal.“"
+K2N_SECRET_LINE_1,"Eliška se na tebe dlouho dívá. „Ty něco víš. Dobře. Aspoň že to nejsou kostky.“"
+K2N_SECRET_LINE_2,"Večer ti Strnad beze slova vtiskne do dlaně osm zlatých."
+K2N_DONE,"„Účty teď sedí. Skoro.“"
+K2N_STRNAD,"„Deset zlatých? To je moje věc. A Elišce ani slovo, rozumíš?“"
+K2N_STRNAD_C,"Strnad zapírá. Eliška to nemá vědět."
+K2N_STRNAD_CHA,"„Mám na radnici starý dluh. Podepsal jsem ho, když umřela žena. Platím a mlčím, ať má Eliška klid.“"
+K2N_STRNAD_CHA_C,"Strnad platí na radnici starý dluh."
+K2N_STRNAD_MDR,"Tohle není stud, to je strach. Všimne si, že to vidíš: „Radnice nezapomíná. Já platit musím.“"
+K2N_STRNAD_MDR_C,"Strnad se bojí radnice, proto platí."
+LEDGER_NAME,Účetní kniha
+LEDGER_LINE,Tlustá kniha plná Eliščina úhledného písma.
+K2N_LEDGER,"Prvního v měsíci vždy deset zlatých. Vedle jen písmeno R a žádné potvrzení."
+K2N_LEDGER_C,"Kniha: deset zlatých měsíčně, poznámka R."
+K2N_LEDGER_INT,"Sečteš staré stránky. Dluh u radnice byl splacený před čtyřmi lety. Peníze chodí dál a nikdo na ně nedává potvrzení."
+K2N_LEDGER_INT_C,"Kniha: dluh u radnice je čtyři roky splacený."
+K2N_PRIEST,"„Matěj před lety na radnici něco podepsal. Víc ti říct nesmím, svěřil mi to v kostele.“"
+K2N_PRIEST_C,"Vlasta: Strnad kdysi na radnici něco podepsal."
+K2C_TITLE,Kvete po setmění
+K2C_OFFER_1,"„Dochází mi noční svíce, bez ní lektvar neuvařím. Kvete v lese, ale otevře se až po šesté večer.“"
+K2C_OFFER_2,"„Přines mi tři květy. A pozor na čas: v osm se zavírá brána a po setmění v lese něco chodí.“"
+K2C_PROGRESS,"Tři květy noční svíce z lesa u potoka. Otevírají se v 18:00, brána se zavírá ve 20:00."
+K2C_TURN_IN_1,"„Tři a krásné! Z těch bude lektvarů na celou zimu.“"
+K2C_TURN_IN_LEFT,"„A poslední jsi nechal? To dnes udělá málokdo. Příští rok pokvete znovu.“"
+K2C_TURN_IN_2,"„Stromy na severu usychají od kořenů?“ Liduše zbledne. „Les stůně od severovýchodu. Na to žádná bylina není.“"
+K2C_DONE,"„Lektvary se vaří. Jen ten les se mi nelíbí.“"
+IT_NIGHT_CANDLE,Noční svíce
+IT_NIGHT_CANDLE_DESC,"Bledý květ, který se otevírá po setmění. Potřebuje ho bylinkářka Liduše."
+CANDLE_CLOSED,Květ je zavřený. Otevře se v 18:00.
+CANDLE_ENOUGH,"Tři květy stačí, víc jich Liduše nechce."
+CANDLE_DRY,"Kolem květu zbyly jen pahýly. I živé stromy tu usychají od kořenů a dřevo je studené."
+CANDLE_LEFT,"V lese zbývá poslední květ. Necháš ho, aby svíce kvetly i příští rok."
+K2R_TITLE,Klepání ve skále
+K2R_OFFER_1,"„Za chatou mi něco klepe ve skále. Já už týden netesám, takže to nejsem já.“"
+K2R_OFFER_2,"„Je to jen voda. Určitě voda. Ale poslechneš si to za mě?“"
+K2R_PROGRESS,"Poslechnout si skálu za Hynkovou chatou v lese."
+K2R_TURN_IN_1,"„Duch? A svázaný?“ Hynek si sedne na kámen. „Černé lano z kořenů… Takové u nás nikdo neplete.“"
+K2R_TURN_IN_2,"„Děkuju. Tohle jsem ve skále našel já. U tebe bude líp.“"
+K2R_DONE,"„Ticho. Konečně zase slyším jen potok.“"
+KNOCK_NAME,Klepající skála
+KNOCK_1,"Tři údery, ticho, tři údery. Ve škvíře se něco hýbe."
+KNOCK_2,"Je to duch kamene. Drží ho černé lano z kořenů, stažené tak pevně, že skála praská."
+KNOCK_LEAVE,Odejít
+KNOCK_CALM,Uklidnit ducha
+KNOCK_EARTH,Promluvit řečí země
+KNOCK_FIGHT,Přetnout lano silou
+KNOCK_ANGRY,"Duch ti nerozumí. Trhne lanem a vrhne se na tebe."
+KNOCK_CUT,"Sekneš do lana. Duch bolestí zařve a oboří se na tebe."
+KNOCK_FREE_1,"Duch přestane tlouct. Přeřízneš lano a ono se svine jako spálený vlas."
+KNOCK_FREE_2,"Skála si oddechne. Do dlaně ti sklouznou dva hladké kameny. Vrať se za Hynkem."
+KNOCK_WON,"S posledním úderem lano praskne. Duch zmizí ve skále a je ticho. Vrať se za Hynkem."
+KNOCK_QUIET,"Skála mlčí. Ve škvíře leží kousek černého kořene."
+EN_BOUND_SPIRIT,Svázaný duch kamene
+K2X_PLAIN_1,"V noci se ti zdálo, že jdeš lesem za Valkem. Za trnitým houštím na severovýchodě svítí tyrkysové světlo, stejné jako žilky Temného opálu."
+K2X_PLAIN_3,"„Dál už musíš sám,“ řekl Valek. Probudil ses, radnice je zavřená a okno na severovýchod otevřené."
+EXPOSE_1_PLAIN,"„Ty? Kdo tě sem přivedl? Měl jsem tě nechat v opálovém dole.“"

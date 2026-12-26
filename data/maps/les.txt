@@ -27,6 +27,14 @@ at:
 14,9 node Kanec
 31,18 node Kanec
 20,23 node Kanec
+18,10 node Svice
+20,14 node Svice2
+12,23 node Svice3
+28,2 node SviceDaleko
+27,1 deco stump
+29,1 deco stump
+29,3 deco stump
+35,9 node Skala
 map:
 hhhhhhhhhhhhhhhhhhhhhh:hhhhhhhhhhhhhhh:h
 h.tttttttttttttttttttt:g~~....tttttttt:h

@@ -13,6 +13,7 @@ b deco barrel
 + warp res://scenes/maps/vesnice.tscn 7,7
 at:
 4,2 node Eliska
+3,1 node Kniha
 2,0 deco window
 6,0 deco window
 map:

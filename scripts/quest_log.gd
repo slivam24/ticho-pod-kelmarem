@@ -12,12 +12,14 @@ const GIVERS := {"q_pickaxe": "NPC_DORGAN", "q_dispute": "NPC_JIRKA", "q_sick": 
 	"q_k2_roof": "NPC_MAYOR", "q_k2_well": "NPC_MAYOR",
 	"q_k2_benches": "NPC_MAYOR", "q_k2_boars": "NPC_MAYOR", "q_k2_lanterns": "NPC_MAYOR",
 	"q_k2_nails": "NPC_SMITH", "q_k2_whetstone": "NPC_SMITH", "q_k2_kitchen": "NPC_STRNAD", "q_k2_aprons": "NPC_STRNAD",
+	"q_k2_lamps": "NPC_STEWARD", "q_k2_ledger": "NPC_ELISKA", "q_k2_candle": "NPC_HERBALIST", "q_k2_knock": "NPC_STONEMASON",
 	"q_k2_granary": "NPC_FARMER", "q_k2_fence": "NPC_FARMER",
 	"q_d1": "NPC_MAYOR", "q_d2": "NPC_MAYOR", "q_d3": "NPC_MAYOR", "q_k2_opal": "NPC_MAYOR", "q_k2_talismans": "NPC_PRIEST", "q_k2_expose": "NPC_PRIEST", "q_k2_evacuate": "NPC_PRIEST",
 	"q_e_water": "NPC_VALEK", "q_e_earth": "NPC_VALEK", "q_e_trial": "NPC_VALEK"}
 ## Kde zadavatel kapitoly 2 čeká.
 const PLACES := {"NPC_MAYOR": "PLACE_HALL", "NPC_SMITH": "PLACE_SMITHY", "NPC_STRNAD": "PLACE_INN", "NPC_FARMER": "PLACE_FARM",
-	"NPC_PRIEST": "PLACE_CHURCH", "NPC_VALEK": "PLACE_MAT"}
+	"NPC_PRIEST": "PLACE_CHURCH", "NPC_VALEK": "PLACE_MAT",
+	"NPC_STEWARD": "PLACE_CIVIL_MINE", "NPC_ELISKA": "PLACE_SHOP", "NPC_HERBALIST": "PLACE_HERBALIST", "NPC_STONEMASON": "PLACE_FOREST"}
 ## Portrét postavy, za kterou se s úkolem vrátit.
 const FACES := {"NPC_DORGAN": "res://assets/own/dorgan/Faceset.png", "NPC_HANUS": "res://assets/own/hanus/Faceset.png",
 	"NPC_JIRKA": "res://assets/ninja/actors/Boy/Faceset.png", "NPC_LUBOR": "res://assets/own/lubor/Faceset.png",
@@ -122,8 +124,13 @@ func describe(id: String) -> String:
 	var giver := tr(GIVERS.get(id, ""))
 	if Quests.status(id) == "done":
 		return tr("QL_FINISHED")
+	var known := PackedStringArray()  # vyptávání: co už hrdina ví
+	for key in load("res://scripts/stories.gd").clues(id):  # load: preload by uzavřel kruh skriptů
+		known.append("• " + tr(key))
+	if not known.is_empty():
+		known.insert(0, tr("QL_CLUES"))
 	if Quests.is_complete(id):
-		return tr("QL_RETURN") % giver
+		return "\n".join(PackedStringArray([tr("QL_RETURN") % giver] if known.is_empty() else [tr("QL_ASK_MORE") % giver]) + known)
 	var lines := PackedStringArray()
 	for key in q.get("goal", q.get("progress", [])):  # "goal" = jen pro záložku Úkoly, "progress" řekne i zadavatel
 		lines.append(tr(key))
@@ -133,7 +140,7 @@ func describe(id: String) -> String:
 	var ways := Quests.other_ways(id)
 	if not ways.is_empty():
 		lines.append(tr("QL_OTHER_WAY") % ", ".join(ways))
-	return "\n".join(lines)
+	return "\n".join(lines + known)
 
 
 ## „Kovář Bořek tě shání (kovárna)“

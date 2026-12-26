@@ -130,6 +130,8 @@ func has_news() -> bool:
 		return true
 	if report_event and Q.state.keys().any(func(id): return Q.wants(id) and Q.QUESTS[id].event == report_event):
 		return true
+	if get_node("/root/Village").chapter == 2 and load("res://scripts/stories.gd").unasked_by(speaker):  # load: preload by uzavřel kruh skriptů
+		return true
 	var id: String = Q.pick(quests, speaker) if not quests.is_empty() else ""
 	if id == "":
 		id = quest_id

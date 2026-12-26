@@ -15,6 +15,7 @@ const Light = preload("res://scripts/light.gd")
 const Church = preload("res://scripts/church.gd")
 const Farm = preload("res://scripts/farm.gd")
 const Escape = preload("res://scripts/escape.gd")
+const Stories = preload("res://scripts/stories.gd")
 const TILE := 16
 const QUARTERS := "res://scenes/maps/ubikace.tscn"
 const YARD := "res://scenes/maps/prison.tscn"
@@ -222,7 +223,7 @@ func load_map(path: String, cell: Vector2i, report := true) -> void:
 		if node is Enemy and Village.chapter == 2 and not map is MineArea and not Village.can_chop(Village.tree_key(node.cell(), path)):
 			node.free()  # kanec v lese poražený dnes, zítra je tu znovu
 			continue
-		if node is Pickup and ((node.item == "dark_opal" and Mine.mushroom_key(map, node.name) in Day.picked) or (node.item == "goblin_order" and Inventory.count("goblin_order") > 0)):
+		if node is Pickup and ((node.item in ["dark_opal", "night_candle"] and Mine.mushroom_key(map, node.name) in Day.picked) or (node.item == "goblin_order" and Inventory.count("goblin_order") > 0)):
 			node.free()  # opál sebraný dnes, rozkaz už v batohu (důkaz pro finále)
 			continue
 		if (node is Pickup or node is Enemy) and node.quest_id and not Quests.wants(node.quest_id):
@@ -248,7 +249,7 @@ func load_map(path: String, cell: Vector2i, report := true) -> void:
 		Quests._flags("q_k2_expose").seen = true  # odhalení u přístroje (K2-M7): starosta promluví jednou, pak boj se strážemi
 		player.busy = true
 		dialog.portrait = mayor.faceset
-		dialog.start("NPC_MAYOR", PackedStringArray(["EXPOSE_1", "EXPOSE_2", "EXPOSE_3", "EXPOSE_4", "EXPOSE_5"]))
+		dialog.start("NPC_MAYOR", PackedStringArray(["EXPOSE_1" if Hero.dragon else "EXPOSE_1_PLAIN", "EXPOSE_2", "EXPOSE_3", "EXPOSE_4", "EXPOSE_5"]))
 	fit_camera()
 	Day.zone_rate = ZONES.get(_region(map.scene_file_path), 0.0) if Village.chapter == 2 else 0.0
 	Day.changed.emit()  # HUD: napětí podle zóny
@@ -426,15 +427,19 @@ func _interact_at(cell: Vector2i) -> bool:
 			Talk.talk_to(self, node)
 			return true
 		if node is Pickup and node.cell() == cell:
+			if node.item == "night_candle" and not Stories.candle_ready(self):
+				return true
 			Sound.sfx("pickup")
 			Inventory.add(node.item, 1, true)
 			Quests.report(node.event)
-			if node.name.begins_with("Mushroom") or node.item == "dark_opal":  # houby a opál dorostou zítra
+			if node.name.begins_with("Mushroom") or node.item in ["dark_opal", "night_candle"]:  # houby, opál a noční svíce dorostou zítra
 				Day.picked.append(Mine.mushroom_key(map, node.name))
 			if node.item == "dark_opal":  # sebrání temného kamene: přízeň −2 (docs: dalsi-plany 9.12)
 				Church.gain_favor(-Church.DARK_PICK)
 			node.queue_free()
 			hud.show_message(tr("PICKUP_FOUND") % tr(ItemData.ITEMS[node.item].name))
+			if node.item == "night_candle":
+				Stories.candle_picked(self, node.name == "SviceDaleko")
 			return true
 		if node is Vein and node.cell() == cell:
 			Mine.mine_vein(self, node)

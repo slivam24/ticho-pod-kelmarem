@@ -12,6 +12,24 @@ const PALETTE := {
 }
 
 const ART := {
+	"ledger": [  # otevřená účetní kniha na pultu (úkol Čísla, která nesedí)
+		"................",
+		"................",
+		"................",
+		"................",
+		"................",
+		"..oooooooooooo..",
+		".obyyyyydyyyyybo",
+		".obyhhhydyhhhybo",
+		".obyyyyydyyyyybo",
+		".obyhhyydyhhhybo",
+		".obyyyyydyyyyybo",
+		".obyhhhydyhyyybo",
+		".obbbbbbdbbbbbbo",
+		"..oooooooooooo..",
+		"................",
+		"................",
+	],
 	"boar": [  # kanec na mapě lesa, z boku (jeden snímek)
 		"................",
 		"................",
@@ -871,6 +889,7 @@ const VARIANTS := {
 	"well_water": ["bucket", {"G": "6aa8d8", "i": "d8eef8"}],
 	"healing_herb": ["sprig", {"G": "5fa84a", "H": "3a7a32", "T": "4a6a2a"}],
 	"herb": ["sprig", {"G": "5a9ad8", "H": "2a5a9e", "T": "4a6a2a", "i": "e8f4ff"}],  # bylinka s modrými lístky (Hanuš)
+	"night_candle": ["sprig", {"G": "cfd6ff", "H": "7a80c8", "T": "4a6a5a", "i": "fffbe8"}],  # noční svíce, bledý květ
 	"rough_stone": ["lump", {"P": "b6beb0", "Q": "8d977f"}],
 	"ore": ["lump", {"P": "f6c453", "Q": "e8742c"}],  # ruda: kámen se zrnky mědi
 	"package": ["parcel", {"b": "c8a070", "p": "e0c090", "d": "9a7848", "T": "f2ede2"}],

@@ -30,6 +30,7 @@ speaker = "NPC_STEWARD"
 lines = PackedStringArray("STEWARD_1", "STEWARD_2", "STEWARD_3")
 sprite = ExtResource("s_V3")
 faceset = ExtResource("f_V3")
+quests = PackedStringArray("q_k2_lamps")
 
 [node name="Duch" parent="." unique_id=1296828868 instance=ExtResource("npc")]
 position = Vector2(176, 272)

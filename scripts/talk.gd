@@ -69,9 +69,12 @@ static func talk_to(main: Node, npc: Npc) -> void:
 		return
 	if await main.Escape.talk(main, npc):
 		return
+	var topic: String = await main.Stories.talk(main, npc)
+	if topic == "done":
+		return
 	if await main.Rest.lodge(main, npc):
 		return
-	if Village.chapter == 2 and Village.TEACH.has(npc.speaker) and await main.Workshops.teacher(main, npc.speaker):
+	if Village.chapter == 2 and topic != "quest" and Village.TEACH.has(npc.speaker) and await main.Workshops.teacher(main, npc.speaker):
 		return
 	if Village.chapter == 2 and npc.speaker == "NPC_FARMER" and await main.Farm.talk(main, npc):
 		return
@@ -101,7 +104,7 @@ static func talk_to(main: Node, npc: Npc) -> void:
 	if npc.black_market_quest and Quests.status(npc.black_market_quest) == "done" and not Quests.market_open(npc.black_market_quest):
 		main.dialog.start(npc.speaker, PackedStringArray(["BLACK_SHUT"]))  # donesl balík strážím
 		return
-	if npc.shop or (npc.black_market_quest and Quests.market_open(npc.black_market_quest)):
+	if (npc.shop and topic != "quest") or (npc.black_market_quest and Quests.market_open(npc.black_market_quest)):
 		if npc.shop:
 			await main.intro.on_merchant()
 		var black := not npc.shop

@@ -75,6 +75,8 @@ func target_keys(id: String) -> Array:
 	var keys := ["quest:" + id, "event:" + ev]
 	if EVENT_TARGETS.has(ev):
 		keys.append(EVENT_TARGETS[ev])
+	for who in main.Stories.unasked(id):  # vyptávání: kdo ještě nepromluvil
+		keys.append("npc:" + who)
 	if giver:
 		keys.append("npc:" + giver)  # poslední možnost: zadavatel ví víc
 	return keys

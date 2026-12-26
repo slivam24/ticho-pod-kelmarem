@@ -65,6 +65,9 @@ func advance() -> void:
 			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			b.pressed.connect(choose.bind(i))
 			choice_box.add_child(b)
+		choice_box.size.y = 0  # vynutí přepočet výšky: podruhé se nabídka sama nezvětšila a čtvrtá volba spadla přes text dialogu
+		if choice_box.grow_vertical == Control.GROW_DIRECTION_BEGIN:
+			choice_box.position.y = minf(60, 122 - choice_box.size.y)
 		choice_box.get_child(0).grab_focus()
 	else:
 		hide()

@@ -90,7 +90,7 @@ Po Dorganově případu dá starosta zakázku **Prokleté kameny**: v lese proti
 
 **Počet úkolů:** rozpracovaných bez limitu, ale postava nedá další úkol, dokud hráč nesplní její rozpracovaný. Nových nejvýš 3 za den (uživatel 26. 12. 2026).
 
-**Nejdřívější den ve vesnici (26. 12. 2026, dny navrhl Claude):** 1 Střecha a Hlas vody, 2 Rumpál a Houby do kuchyně, 3 Hřebíky a Krysy v sýpce, 4 Lavice a Hlas země, 5 Plot, 6 Divočáci a Kožené zástěry, 8 Lucerny a Brusný kámen. Dorganův případ dál od 30 u starosty, na radnici má přednost před Divočáky a Lucernami. Předchozí úkol postavy musí být hotový.
+**Nejdřívější den ve vesnici (26. 12. 2026, dny navrhl Claude):** 1 Střecha a Hlas vody, 2 Rumpál a Houby do kuchyně, 3 Hřebíky a Krysy v sýpce, 4 Lavice a Hlas země, 5 Plot, 6 Divočáci a Kožené zástěry, 7 Kdo bere lampy, 8 Lucerny a Brusný kámen, 9 Čísla, která nesedí, 11 Kvete po setmění, 16 Klepání ve skále (poslední čtyři se nabízejí jen před Odhalením). Dorganův případ dál od 30 u starosty, na radnici má přednost před Divočáky a Lucernami. Předchozí úkol postavy musí být hotový.
 
 **Kdo hrdinu shání:** postava s novým úkolem se ohlásí v HUD („Kovář Bořek tě shání (kovárna)“), v ranní zprávě a v záložce Úkoly, odkud k ní jde zapnout šipka. Valek se volá na podložce v hájovně.
 
@@ -116,7 +116,7 @@ Suroviny prodává Eliška. Předměty k odevzdání se berou nejdřív z batohu
 - Strnad: kožené boty, pak 2 čepice (obchodníci).
 - Zakázky z vězení se ve vesnici nenabízejí.
 
-## Vyptávání a čtyři nové úkoly [NÁVRH 26. 12. 2026, čeká na schválení uživatele, není ve hře]
+## Vyptávání a čtyři nové úkoly (schválil uživatel 26. 12. 2026, ve hře, `scripts/stories.gd`)
 
 ### Nový typ úkolu: Zjisti informaci
 
@@ -130,6 +130,8 @@ Suroviny prodává Eliška. Předměty k odevzdání se berou nejdřív z batohu
 5. Od dvou stop jde za zadavatelem vyslovit závěr: hráč **sám vybere odpověď** z několika možností. Víc stop znamená větší jistotu a víc zkušeností (+1 za každou nad dvě). Špatný závěr úkol také ukončí, ale s menší odměnou a jiným koncem.
 
 Základní odpovědi zadarmo stačí k rozumnému odhadu, vlastnosti dávají jistotu. Postava bez Charismatu tedy neuvízne.
+
+Obtížnost všech zkoušek je 13. Každá základní odpověď i každá zkouška je jedna stopa. Závěr jde odložit (Ještě se poptám). Lidé s nezodpovězenou otázkou mají vykřičník a šipka sledovaného úkolu k nim vede. Obchodníci (Eliška, Liduše, Hynek) s úkolem nebo otázkou nejdřív ukážou rozcestník, jinak se rovnou otevře obchod.
 
 ### Kdo bere lampy (správce Kubát, 7. den, vyptávání)
 
@@ -163,7 +165,7 @@ Eliška vede účty obchodu. Otec každý měsíc odnese deset zlaťáků a nech
 
 Liduše potřebuje tři květy noční svíce. Otevírají se až po 18. hodině a brána se zavírá ve 20:00. Hrdina má dvě hodiny, nebo přespí venku.
 
-- V lese jsou čtyři květy. **Moudrost:** pozná, že poslední se má nechat, aby kvetly i příští rok (+2 zkušenosti a poděkování).
+- V lese jsou čtyři květy, před 18:00 zavřené. Utržený doroste druhý den, víc než tři hrdina netrhá. **Moudrost:** pozná, že poslední se má nechat, aby kvetly i příští rok (od +2, +2 zkušenosti a poděkování).
 - Nejvzdálenější květ roste u stromů, které **usychají od kořenů**. Liduše zbledne: les stůně od severovýchodu a bylina na to není.
 
 **Odměna:** 5 zkušeností, 2 léčivé lektvary, +10 u výrobců. Napětí dělá čas a brána, ne donáška.
@@ -173,11 +175,11 @@ Liduše potřebuje tři květy noční svíce. Otevírají se až po 18. hodině
 Ve skále za Hynkovou chatou v noci něco klepe. Hynek netesá už týden a tvrdí, že je to jen voda. Prosí hrdinu, ať to jde poslechnout.
 
 - Ve skále je **duch kamene svázaný černým lanem z kořenů**, stejným, jaké zbyde po Kamenném stínu ve Zkoušce.
-- **Moudrost nebo otevřená větev země:** hrdina ducha uklidní a lano přeřeže bez boje.
+- **Moudrost (13) nebo otevřená větev země (bez hodu):** hrdina ducha uklidní a lano přeřeže bez boje. Nepovedená Moudrost znamená boj.
 - **Boj:** jinak se duch brání. Po výhře lano praskne a duch odejde.
 
 **Smysl:** druhý důkaz, že někdo v okolí váže duchy násilím. **Odměna:** 7 zkušeností, granát, +10 u výrobců. Bez boje navíc 2 opracované kameny.
 
 ### Vize draka bez draka
 
-Odhalení jde hrát i bez Šamanské zkoušky, vize přesto mluví o drakovi. Návrh: kdo draka nemá, uvidí ve vizi Valka, který ho k světlu dovede. Odhalení se tím na zkoušku neváže a nic se nezablokuje.
+Odhalení jde hrát i bez Šamanské zkoušky, vize přesto mluví o drakovi. Kdo draka nemá, uvidí proto ve vizi Valka, který ho k světlu dovede, a starosta u přístroje o drakovi nemluví. Odhalení se tím na zkoušku neváže a nic se nezablokuje.

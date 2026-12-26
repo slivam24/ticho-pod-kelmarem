@@ -108,6 +108,10 @@ const ENEMIES := {
 	"stone_shadow": {"name": "EN_STONE_SHADOW", "hp": 30, "defense": 2, "energy": 30, "mana": 0, "prof": 3,
 		"mods": {"sil": 3, "obr": 0, "odl": 3}, "abilities": ["shadow_fist"], "xp": 12, "flee_dc": 30,
 		"elem": "earth", "resist": {"air": 0.5}, "sprite": "res://assets/ninja/actors/Spirit/SpriteSheet.png", "tint": Color(0.55, 0.5, 0.45)},
+	## Svázaný duch kamene (úkol Klepání ve skále, 26. 12. 2026): slabší Kamenný stín, jde od něj utéct. Čísla Claude.
+	"bound_spirit": {"name": "EN_BOUND_SPIRIT", "hp": 26, "defense": 2, "energy": 24, "mana": 0, "prof": 3,
+		"mods": {"sil": 3, "obr": 0, "odl": 2}, "abilities": ["shadow_fist"], "xp": 8, "flee_dc": 12,
+		"elem": "earth", "resist": {"air": 0.5}, "sprite": "res://assets/ninja/actors/Spirit/SpriteSheet.png", "tint": Color(0.75, 0.68, 0.55)},
 	"rat_mother": {"name": "EN_RAT_MOTHER", "hp": 40, "defense": 2, "energy": 30, "mana": 6, "prof": 3,
 		"mods": {"sil": 3, "obr": 2, "odl": 2}, "abilities": ["crushing_bite", "claw"], "xp": 15, "flee_dc": 14,
 		"sprite": "res://assets/ninja/actors/GiantRacoon/RatMother.png", "frames": Vector2i(1, 1)},

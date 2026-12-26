@@ -168,6 +168,8 @@ func _initialize() -> void:
 			PackedStringArray([tr("E1_TITLE"), tr("E2_TITLE"), "VALEK_TREE", "VALEK_BYE"]), PackedStringArray([tr("VALEK_RAISE") % [tr("ELEM_WATER"), 3, 1], tr("VALEK_RAISE") % [tr("ELEM_EARTH"), 3, 1], "VALEK_BYE"]), PackedStringArray(["MAT_MEDITATE", "MAT_VALEK", "MAT_DRAGON_AWAY", "MAT_LEAVE"]),
 			PackedStringArray([tr("MINE_TITHE") % 45, tr("MINE_PAY") % 99, "MINE_LEAVE"]), PackedStringArray(["MAYOR_CHOICE_REPORT", tr("MAYOR_CHOICE_DEBT") % 99, "MAYOR_CHOICE_WORK", "MAYOR_CHOICE_PERMIT", "MAYOR_CHOICE_BYE"]), PackedStringArray(["CAMP_SLEEP", "CAMP_LEAVE"]),
 			PackedStringArray(["PRIEST_CHOICE_PRAY", tr("PRIEST_CHOICE_GIVE") % 5, "PRIEST_CHOICE_HEAL", "PRIEST_CHOICE_BYE"]), PackedStringArray(["PRIEST_CHOICE_PRAY", tr("PRIEST_CHOICE_GIVE") % 5, "PRIEST_CHOICE_HEAL", tr("PRIEST_CHOICE_CLEANSE") % 10, tr("PRIEST_CHOICE_HANDIN") % 3, tr("PRIEST_CHOICE_STONE") % 3, "PRIEST_CHOICE_BYE"]), PackedStringArray([tr("PRIEST_CHOICE_TALISMANS") % 6, "PRIEST_CHOICE_TALK", "PRIEST_CHOICE_BYE"]), PackedStringArray([tr("BLESS_STAT") % 2, tr("BLESS_EARTH") % 50, tr("BLESS_XP") % 20]), load("res://scripts/church.gd").stat_choices(main),
+			quests_choices(quests, "q_k2_lamps"), quests_choices(quests, "q_k2_ledger"), PackedStringArray(["ASK_QUEST", "K2L_TOPIC", "K2N_TOPIC", "ASK_OTHER"]),
+			PackedStringArray(["ASK_LEAVE", hero.check_label(tr("ASK_CHA"), "cha", 13), hero.check_label(tr("ASK_MDR"), "mdr", 13)]), PackedStringArray(["KNOCK_LEAVE", hero.check_label(tr("KNOCK_CALM"), "mdr", 13), "KNOCK_FIGHT"]),
 			PackedStringArray([tr("FARMER_CHOICE_WORK") % [3, 5], "FARMER_CHOICE_SHOP", "FARMER_CHOICE_TALK"]),
 			load("res://scripts/field_events.gd").choices("fe_beg"), load("res://scripts/field_events.gd").choices("fe_lost"), root.get_node("Reputation").event_choices("ev_injured")]:
 		if set.is_empty():
@@ -205,6 +207,11 @@ func _initialize() -> void:
 	for id in quests.QUESTS:
 		quests.state[id] = {"status": "active", "progress": quests.QUESTS[id].count if i % 2 else 0, "since": 1}
 		i += 1
+	for id in main.Stories.INQUIRIES:  # vyptávání: všechny stopy v nejdelší podobě
+		for who in main.Stories.INQUIRIES[id].people:
+			quests.state[id].flags = quests.state[id].get("flags", {}).merged({"free_" + who: true})
+			for w in main.Stories.INQUIRIES[id].people[who]:
+				quests.state[id].flags["deep_" + who] = w[0]
 	for screen in [[main.quest_log, "úkoly"], [main.dialog_log, "deník"]]:
 		screen[0].open()
 		await sweep(screen[0], screen[1])

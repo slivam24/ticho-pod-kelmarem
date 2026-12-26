@@ -74,6 +74,7 @@ const ITEMS := {
 	"blessed_opal": {"name": "IT_BLESSED_OPAL", "desc": "IT_BLESSED_OPAL_DESC", "kind": "material", "sell": 4, "icon": "res://assets/own/items/blessed_opal.png"},
 	"opal_figurine": {"name": "IT_OPAL_FIGURINE", "desc": "IT_OPAL_FIGURINE_DESC", "kind": "gear", "slot": "talisman", "points": {"odl": 2, "sil": 1}, "cursed": true, "icon": "res://assets/own/items/opal_figurine.png"},
 	"holy_figurine": {"name": "IT_HOLY_FIGURINE", "desc": "IT_HOLY_FIGURINE_DESC", "kind": "gear", "slot": "talisman", "def": 1, "points": {"mdr": 1}, "icon": "res://assets/own/items/holy_figurine.png"},
+	"night_candle": {"name": "IT_NIGHT_CANDLE", "desc": "IT_NIGHT_CANDLE_DESC", "kind": "quest", "icon": "res://assets/own/items/night_candle.png"},  ## úkol Kvete po setmění
 	"goblin_order": {"name": "IT_GOBLIN_ORDER", "desc": "IT_GOBLIN_ORDER_DESC", "kind": "quest", "icon": "res://assets/own/items/goblin_order.png"},
 	"cut_stone": {"name": "IT_CUT_STONE", "desc": "IT_CUT_STONE_DESC", "kind": "material", "sell": 8, "buy": 16, "icon": "res://assets/own/cut_stone.png"},
 	"wood": {"name": "IT_WOOD", "desc": "IT_WOOD_DESC", "kind": "material", "sell": 1, "buy": 4, "icon": "res://assets/own/wood.png"},  ## kácení v lese (kapitola 2)

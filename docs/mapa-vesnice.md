@@ -24,6 +24,7 @@ Stav: 10. 12. 2026, K2-M1 a K2-M2 (jádro vesnice). Mapy jsou text v `data/maps`
 - **Nebezpečná zóna:** přepadení podle napětí (design-dokument, Venku). 
 - **Tři divočáci na mapě** (14,9, 31,18 a 20,23, uzly Kanec až Kanec3): stojí jako krysy v dolech, boj začne dotykem. Poražený divočák se vrátí až další den (Village.chopped jako pokácený strom), po útěku do dalšího vstupu do lesa. Vlastní sprite assets/own/boar.png.
 
+- **Příběhové úkoly** (26. 12. 2026): čtyři noční svíce (18,10, 20,14, 12,23 a vzdálená 28,2 mezi pahýly) a klepající skála (35,9). Vidět jsou jen, dokud úkol běží. V obchodě leží při úkolu na pultu účetní kniha (3,1).
 - **Stezka na sever** (K2-M7) vede podél potoka ve sloupci 22 k přechodu 22,0 do skrytého dolu goblinů.
 
 ## Zakázaná část lesa (30 × 20, `pristroj.txt`, scéna `pristroj.tscn`, K2-M7)

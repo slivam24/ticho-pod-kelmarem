@@ -25,6 +25,7 @@ lines = PackedStringArray("HERBALIST_1", "HERBALIST_2")
 shop = true
 sprite = ExtResource("s_OldWoman")
 faceset = ExtResource("f_OldWoman")
+quests = PackedStringArray("q_k2_candle")
 
 [node name="Warp" type="Node2D" parent="." unique_id=9412030]
 position = Vector2(64, 112)

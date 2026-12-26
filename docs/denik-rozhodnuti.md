@@ -4,6 +4,12 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Vyptávání a čtyři příběhy vesničanů (26. 12. 2026)**
+- Uživatel schválil typ úkolu Zjisti informaci, příběhy Kdo bere lampy, Čísla, která nesedí, Kvete po setmění a Klepání ve skále a vizi před Odhalením bez draka. Všechno je ve hře, popis v pribeh-kapitola-2.
+- Rozhodl Claude (lze změnit): všechny zkoušky mají obtížnost 13; volba „Nechat to být“ je první, ať omylem stisknutý Enter nic nestojí; Strnad o mlčení prosí hned, takže zatajení jde zvolit i bez úspěšné zkoušky; větev země uklidní ducha bez hodu; úkoly se nabízejí jen před Odhalením.
+- U Elišky jde vybrat i špatný závěr (kostky): 3 zkušenosti, reputace beze změny. Stejně tak obvinění zapomnětlivého Kubáta.
+- Opravy nalezené cestou: čtvrtá volba dialogu při druhém otevření spadla přes text (i u starosty); vzkaz „Předák s tebou chce mluvit“ z kapitoly 1 svítil i ve vesnici tomu, kdo nedodělal předákovy vedlejší úkoly.
+
 **Rozložení úkolů a kdo hrdinu shání (26. 12. 2026)**
 - Uživatel: v kapitole 2 nejvýš 3 nové úkoly za den a hráč se má dozvědět, kdo pro něj má úkol, aby nemusel obcházet všechny.
 - Dny podle Clauda (lze změnit): úkoly vesnice mají nejdřívější den od příchodu (`vday`), rozpis je v pribeh-kapitola-2. Strop 3 denně platí i pro ostatní úkoly kapitoly.
@@ -12,7 +18,7 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 - Rozhodl Claude (lze změnit): Dorganův případ jde na radnici hned po Lavicích, Divočáci a Lucerny až po něm. Proč: po rozložení začínal případ až kolem 13. až 22. dne a střed kapitoly byl prázdný.
 - Robot (seedy 0 až 3): všechny průběhy dohrály, kapitola trvá 30 až 36 dní, zachránění 4, 5, 7 a 2 (před rozložením 7 ve třech dohraných průbězích). Tabulka v rozpis-dnu.
 - Oprava boje: tam, odkud nejde utéct (stráže starosty, zkouška, Temný lovec), nabere vyčerpaný nepřítel dech (+2 energie místo čekání). Dřív se boj mohl zaseknout, když nepřátelům došla energie a hrdinovi zbyla 1 (Úder stojí 2).
-- Uživatel chce nový typ úkolu Zjisti informaci s vlivem Charismatu, Inteligence a Moudrosti: návrh a čtyři příběhy v pribeh-kapitola-2 čekají na schválení.
+- Uživatel chce nový typ úkolu Zjisti informaci s vlivem Charismatu, Inteligence a Moudrosti: viz záznam výš.
 
 **Testovací vydání 26. 12. 2026**
 - Uživatel schválil build s opravami po auditu a odvodem při kolapsu: pre-release test-2026-12-26 (Windows, macOS, Android version/code 4) a web. Exe ověřené spuštěním, APK podpisem (stejný klíč jako dřív) a výpisem balíčku.

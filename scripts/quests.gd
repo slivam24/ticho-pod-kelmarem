@@ -307,6 +307,38 @@ const QUESTS := {
 		"consume": {"plank": 4},
 		"reward": {"xp": 4, "rep": {"farmers": 10}},
 	},
+	## Příběhové úkoly vesničanů (uživatel 26. 12. 2026): průběh vede stories.gd. "before": nabízí se jen před Odhalením.
+	"q_k2_lamps": {
+		"title": "K2L_TITLE", "gate": {"vday": 7, "before": "q_k2_expose"}, "event": "clue_q_k2_lamps", "count": 2,
+		"offer": ["K2L_OFFER_1", "K2L_OFFER_2", "K2L_OFFER_3"], "progress": ["K2L_PROGRESS"], "ask": ["K2L_ASK"], "done": ["K2L_DONE"],
+		"choices": ["K2L_WAIT", "K2L_HYNEK", "K2L_KUBAT", "K2L_TOWN"],
+		"outcomes": [{"lines": ["K2L_WAIT_LINE"], "later": true},
+			{"lines": ["K2L_HYNEK_LINE"], "reward": {"xp": 3, "rep": {"crafters": -5}}},
+			{"lines": ["K2L_KUBAT_LINE"], "reward": {"xp": 3}},
+			{"lines": ["K2L_TOWN_LINE_1", "K2L_TOWN_LINE_2"]}],
+		"reward": {"xp": 6, "gold": 10, "rep": {"crafters": 5}},
+	},
+	"q_k2_ledger": {
+		"title": "K2N_TITLE", "gate": {"vday": 9, "before": "q_k2_expose"}, "event": "clue_q_k2_ledger", "count": 2,
+		"offer": ["K2N_OFFER_1", "K2N_OFFER_2"], "progress": ["K2N_PROGRESS"], "ask": ["K2N_ASK"], "done": ["K2N_DONE"],
+		"choices": ["K2N_WAIT", "K2N_DICE", "K2N_TRUTH", "K2N_SECRET"],
+		"outcomes": [{"lines": ["K2N_WAIT_LINE"], "later": true},
+			{"lines": ["K2N_DICE_LINE"], "reward": {"xp": 3}},
+			{"lines": ["K2N_TRUTH_LINE_1", "K2N_TRUTH_LINE_2"]},
+			{"lines": ["K2N_SECRET_LINE_1", "K2N_SECRET_LINE_2"], "reward": {"xp": 6, "gold": 8, "rep": {"merchants": 5}}}],
+		"reward": {"xp": 6, "rep": {"merchants": 10}},
+	},
+	"q_k2_candle": {
+		"title": "K2C_TITLE", "gate": {"vday": 11, "before": "q_k2_expose"}, "event": "night_candle", "count": 3,
+		"offer": ["K2C_OFFER_1", "K2C_OFFER_2"], "progress": ["K2C_PROGRESS"], "turn_in": ["K2C_TURN_IN_1", "K2C_TURN_IN_2"], "done": ["K2C_DONE"],
+		"consume": {"night_candle": 3},
+		"reward": {"xp": 5, "items": {"potion_healing": 2}, "rep": {"crafters": 10}},
+	},
+	"q_k2_knock": {
+		"title": "K2R_TITLE", "gate": {"vday": 16, "before": "q_k2_expose"}, "event": "defeat_bound_spirit", "count": 1,
+		"offer": ["K2R_OFFER_1", "K2R_OFFER_2"], "progress": ["K2R_PROGRESS"], "turn_in": ["K2R_TURN_IN_1", "K2R_TURN_IN_2"], "done": ["K2R_DONE"],
+		"reward": {"xp": 7, "items": {"garnet": 1}, "rep": {"crafters": 10}},
+	},
 	## Dorganův případ (uživatel 11. 12. 2026, zkrácená verze 9.8): spis, podpis (kovář nebo Inteligence), duch ve štole, výdřeva a důkazy.
 	## Strnad je nevinný obětní viník, hráč to zjistí až po finále (rozhodnuto 10. 12. 2026).
 	"q_d1": {
@@ -345,7 +377,7 @@ const QUESTS := {
 	## U přístroje starosta s gobliny, hrdina ho odhalí a porazí stráže (útěk z boje nejde), starosta zmizí. Odevzdává se kněžce.
 	"q_k2_expose": {
 		"title": "K2X_TITLE", "auto": true, "chapter": 2, "gate": {"after": ["q_k2_talismans"]}, "event": "defeat_mayor_guard", "count": 1,
-		"offer": ["K2X_VISION_1", "K2X_VISION_2", "K2X_VISION_3"], "progress": ["K2X_PROGRESS"], "turn_in": ["K2X_TURN_IN_1", "K2X_TURN_IN_2", "K2X_TURN_IN_3"], "done": ["K2X_DONE"],
+		"offer": ["K2X_VISION_1", "K2X_VISION_2", "K2X_VISION_3"], "offer_plain": ["K2X_PLAIN_1", "K2X_VISION_2", "K2X_PLAIN_3"], "progress": ["K2X_PROGRESS"], "turn_in": ["K2X_TURN_IN_1", "K2X_TURN_IN_2", "K2X_TURN_IN_3"], "done": ["K2X_DONE"],
 		"reward": {"xp": 15, "rep": {"priest": 10}, "favor": 10},
 	},
 	## Evakuace a útěk (K2-M7, finále část 4): kněžka po Odhalení. Vesničané se přidají podle reputace (escape.gd),
@@ -455,6 +487,8 @@ func gate_missing(id: String) -> PackedStringArray:
 		out.append("day")
 	if Day.day - Village.start_day + 1 < g.get("vday", -1000):
 		out.append("vday")
+	if g.has("before") and status(g.before) != "new":
+		out.append("before")
 	if Hero.level() < g.get("level", 0):
 		out.append("level")
 	if Hero.mining_level() < g.get("mining", 0):
@@ -576,7 +610,7 @@ func morning_starts() -> PackedStringArray:
 	for id in QUESTS:
 		if QUESTS[id].get("auto", false) and QUESTS[id].get("chapter", 1) == Village.chapter and status(id) == "new" and gate_missing(id).is_empty():
 			state[id] = {"status": "active", "progress": 0, "since": Day.day}
-			out.append_array(QUESTS[id].offer)
+			out.append_array(QUESTS[id].offer if Hero.dragon else QUESTS[id].get("offer_plain", QUESTS[id].offer))  # bez draka ho k světlu dovede Valek (uživatel 26. 12. 2026)
 	if not out.is_empty():
 		changed.emit()
 	return out
@@ -598,7 +632,7 @@ const VALEK_QUESTS := ["q_s1", "q_s2", "q_s3", "q_s4", "q_s5", "q_supports", "q_
 
 ## Má předák nový úkol k nabídnutí? (HUD: Předák s tebou chce mluvit; uživatel 7. 12. 2026)
 func valek_waiting() -> bool:  # bez spouštěčů (testy) se nabízí všechno, připomínka by svítila pořád
-	return gates and VALEK_QUESTS.any(func(id): return status(id) == "new" and available(id, "NPC_VALEK"))
+	return gates and Village.chapter == 1 and VALEK_QUESTS.any(func(id): return status(id) == "new" and available(id, "NPC_VALEK"))
 
 
 ## Kapitola 2: úkoly, které teď někdo hrdinovi chce zadat, pro každého zadavatele jeden (HUD, ráno a záložka Úkoly).
@@ -783,6 +817,8 @@ func choose(id: String, index: int) -> PackedStringArray:
 		return PackedStringArray()
 	var key: String = entries[index][0]
 	var o: Dictionary = entries[index][1]
+	if o.get("later", false):  # vyptávání: závěr až příště
+		return PackedStringArray(o.lines)
 	var turn := can_turn_in(id)
 	var f := _flags(id)
 	if not _can_pay(o.get("cost", {})):

@@ -87,6 +87,7 @@ func _initialize() -> void:
 	day.day += 1
 	check("q_k2_nails" in q.waiting(), "druhý den kovář shání hrdinu")
 	main.hud.refresh()
+	check(not q.valek_waiting() and not main.hud.list.text.contains(tr("HUD_VALEK_WANTS")), "vzkaz od předáka patří jen do kapitoly 1")
 	check(main.hud.list.text.contains("Kovář Bořek tě shání (kovárna)"), "HUD řekne, kdo a kde: " + main.hud.list.text)
 	check("\n".join(main.Rest.morning_news(main)).contains("Kovář Bořek (kovárna)"), "ráno zpráva, kdo hrdinu shání")
 	q.tracked = "q_k2_nails"

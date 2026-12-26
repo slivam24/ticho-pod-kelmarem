@@ -19,8 +19,39 @@ var cursed_days := 0
 
 
 ## Volby navíc: podložka, Valek (úkoly a strom), kameník (lekce a sada); jinak jako ekonomický robot.
+const STORY_CHOICES := ["K2L_TOWN", "K2N_TRUTH", "KNOCK_EARTH", "KNOCK_CALM", "ASK_CHA", "ASK_INT", "ASK_MDR", "ASK_QUEST", "K2L_TOPIC", "K2N_TOPIC", "ASK_OTHER"]
+const STORY_QUESTS := {"q_k2_lamps": "NPC_STEWARD", "q_k2_ledger": "NPC_ELISKA", "q_k2_candle": "NPC_HERBALIST", "q_k2_knock": "NPC_STONEMASON"}
+const STORY_NPC := {"NPC_STEWARD": [DUL, "Steward"], "NPC_ELISKA": [OBCHOD, "Eliska"], "NPC_HERBALIST": ["res://scenes/maps/bylinkarka.tscn", "Liduse"],
+	"NPC_STONEMASON": [LES, "Kamenik"], "NPC_SMITH": [KOVARNA, "Kovar"], "NPC_STRNAD": [HOSTINEC, "Strnad"], "NPC_PRIEST": [KOSTEL, "Vlasta"], "LEDGER_NAME": [OBCHOD, "Kniha"]}
+
+
+## Příběhové úkoly ve výrobní den: vzít, obejít lidi, skála, odevzdat; na noční svíce počká v lese do 18:00.
+func stories() -> void:
+	var today: int = day().day
+	for id in STORY_QUESTS:
+		var giver: Array = STORY_NPC[STORY_QUESTS[id]]
+		if day().day == today and q().status(id) == "new" and q().available(id, STORY_QUESTS[id]):
+			await visit_npc(giver[0], giver[1])
+		for who in (main.Stories.unasked(id) if q().status(id) == "active" else []):
+			if day().day == today:
+				await visit_npc(STORY_NPC[who][0], STORY_NPC[who][1])
+		if day().day == today and id == "q_k2_knock" and q().wants(id):
+			await visit_npc(LES, "Skala")
+		if day().day == today and id == "q_k2_candle" and q().wants(id) and day().clock >= 840 and hero().c.energy >= HOME_RESERVE + 2 and await goto(LES):
+			day().pass_time(maxf(0, main.Stories.CANDLE_OPEN - day().clock))
+			for n in main.map.get_children().filter(func(n): return n is Pickup):
+				if day().day == today and q().wants(id):
+					await interact(n)
+		if day().day == today and day().clock < day().NIGHT and q().status(id) == "active" and q().can_turn_in(id):
+			await visit_npc(giver[0], giver[1])
+
+
 func pick_choice() -> int:
 	var texts: Array = main.dialog.choice_box.get_children().map(func(b): return b.text)
+	for key in STORY_CHOICES:  # příběhové úkoly vesničanů (stories.gd)
+		for i in texts.size():
+			if texts[i].begins_with(tr(key)):
+				return i
 	if main.dialog.name_label.text == tr("NPC_PRIEST"):  # příběh: sošky, očištění (text bez ceny je začátek obou voleb), požehnání kamenům, úkoly kněžky
 		for want in [_prefix("PRIEST_CHOICE_TALISMANS"), tr("PRIEST_CHOICE_CLEANSE_FREE"), _prefix("PRIEST_CHOICE_STONE") if holy_needed() > inv().count("blessed_opal") else "-", tr("PRIEST_CHOICE_TALK") if priest_quest() else "-"]:
 			for i in texts.size():
@@ -135,6 +166,7 @@ func play_day() -> void:
 	await finale()
 	if craft_today():  # úkoly jen ve výrobní den, ostatní dny těží (uživatel 11. 12. 2026)
 		await shaman()
+		await stories()
 	await super()
 
 

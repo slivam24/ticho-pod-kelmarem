@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/ninja/actors/Woman/Faceset.png" id="f_Woman"]
 [ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="npc"]
 [ext_resource type="Texture2D" path="res://assets/ninja/actors/Woman/SpriteSheet.png" id="s_Woman"]
+[ext_resource type="Texture2D" path="res://assets/own/ledger.png" id="ledger"]
 
 [node name="Obchod" type="Node2D" unique_id=1579625497]
 
@@ -22,6 +23,7 @@ speaker = "NPC_ELISKA"
 shop = true
 sprite = ExtResource("s_Woman")
 faceset = ExtResource("f_Woman")
+quests = PackedStringArray("q_k2_ledger")
 
 [node name="Warp" type="Node2D" parent="." unique_id=377742889]
 position = Vector2(64, 112)
@@ -29,3 +31,10 @@ script = ExtResource("5_y45e7")
 target_map = "res://scenes/maps/vesnice.tscn"
 target_cell = Vector2i(7, 7)
 metadata/generated = true
+
+[node name="Kniha" parent="." instance=ExtResource("npc")]
+position = Vector2(48, 16)
+speaker = "LEDGER_NAME"
+lines = PackedStringArray("LEDGER_LINE")
+sprite = ExtResource("ledger")
+while_quest = "q_k2_ledger"
