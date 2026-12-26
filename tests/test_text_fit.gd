@@ -304,6 +304,29 @@ func _initialize() -> void:
 	main.hud.refresh()
 	await process_frame
 	check_fit(main.hud, "HUD kapitoly 2")
+	var had: Dictionary = quests.state  # kdo hrdinu shání: všichni zadavatelé najednou
+	var g0: bool = quests.gates
+	quests.gates = true
+	quests.state = {"q_k2_opal": {"status": "done", "progress": 1, "since": 0}}
+	if quests.waiting().size() < 6:
+		fail("HUD kapitoly 2", main.hud.label, "shání jen %d zadavatelů" % quests.waiting().size(), "")
+	main.hud.refresh()
+	main.hud.list_bg.show()
+	await process_frame
+	check_fit(main.hud, "HUD: kdo hrdinu shání")
+	main.hud.list_bg.hide()
+	main.quest_log.open()
+	await sweep(main.quest_log, "úkoly: shánějí tě")
+	main.quest_log.hide()
+	for text in main.Rest.morning_news(main):
+		d.start("", PackedStringArray([text]))
+		for page in d.lines:
+			d.text_label.text = page
+			if d.text_label.get_line_count() > d.text_label.get_visible_line_count():
+				fail("dialog", d.text_label, "ráno: kdo hrdinu shání", page)
+	d.hide()
+	quests.state = had
+	quests.gates = g0
 	root.get_node("Hero").split_crafts()  # řemesla: Kování 1 a Šití 1 ukážou obtížnost receptů nad úrovní
 	root.get_node("Hero").craft_sub["smithing"] = 0
 	root.get_node("Hero").craft_sub["sewing"] = 0

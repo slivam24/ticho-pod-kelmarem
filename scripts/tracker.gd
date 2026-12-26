@@ -35,6 +35,9 @@ func find_target() -> Vector2i:
 	if main.craft_next != "" and Sound.craft_arrow:  # po kroku výroby: pracoviště, kde řetězec pokračuje
 		return _route(["station:" + main.craft_next])
 	var id: String = Quests.tracked
+	if id in Quests.waiting():  # postava, která hrdinu shání (kapitola 2); Valek se volá na podložce
+		var giver: String = main.quest_log.GIVERS[id]
+		return _route(["meditate" if giver == "NPC_VALEK" else "npc:" + giver])
 	if id == "" or Quests.status(id) != "active":
 		return Vector2i(-1, -1)
 	return _route(target_keys(id))

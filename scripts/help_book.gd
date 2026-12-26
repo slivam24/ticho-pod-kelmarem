@@ -217,6 +217,8 @@ static func args(id: String) -> Array:
 			return [e.rat.flee_dc, e.big_rat.flee_dc, e.rat_guardian.flee_dc, e.rat_mother.flee_dc]
 		"shaman":
 			return [Quests.QUESTS.q_s5.gate.casts.n, Shaman.TRIAL_COST, Hero.DRAGON_LOADOUT]
+		"quests":
+			return [Quests.VILLAGE_NEW]
 		"reputation":
 			return [-Reputation.MIN, Reputation.MAX, _pct(Shop.REP_STEP), _pct(Shop.REP_CAP), Reputation.RELEASE_STAFF, _pct(Reputation.EVENT_CHANCE),
 					Village.TRADE_STEP, Village.TRADE_CAP, Farm.WORK_ENERGY, Farm.WORK_GOLD, Farm.WORK_REP, _pct(Reputation.CHA_GAIN), Escape.JOIN]

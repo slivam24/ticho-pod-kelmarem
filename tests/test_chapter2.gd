@@ -63,6 +63,39 @@ func _initialize() -> void:
 	await frames()
 	check(main.map.scene_file_path == village.VILLAGE and village.chapter == 2 and not main.player.busy, "hrdina stojí ve vesnici, kapitola 2")
 	check(hero.level() == 10 and hero.known().size() == 5 and hero.pending_points() == 0, "připravený hrdina: úroveň 10, všech pět schopností, body rozdělené")
+	# Rozložení úkolů (uživatel 26. 12. 2026): nejvýš 3 nové denně a hrdina ví, kdo ho shání
+	var d0: int = day.day
+	var state0: Dictionary = q.state.duplicate(true)
+	var most := 0
+	for i in 12:
+		day.day = d0 + i
+		var today := 0
+		while not q.waiting().is_empty() and today < 10:  # hráč, který všechno hned splní
+			var id: String = q.waiting()[0]
+			q.state[id] = {"status": "done", "progress": 0, "since": day.day, "flags": {}}
+			today += 1
+		most = maxi(most, today)
+		if i == 0:
+			check(today == 2, "den příchodu: jen starosta a Valek, je %d" % today)
+	check(most <= q.VILLAGE_NEW and most > 0, "nejvýš 3 nové úkoly denně: %d" % most)
+	check(["q_k2_lanterns", "q_k2_whetstone", "q_k2_aprons", "q_k2_fence"].all(func(id): return q.status(id) == "done"), "do 12. dne se nabídnou všechny úkoly skupin")
+	q.state = state0
+	day.day = d0 + 2
+	for i in 3:
+		q.state[["q_soup", "q_v1", "q_v2"][i]] = {"status": "active", "progress": 0, "since": day.day, "flags": {}}
+	check(q.waiting().is_empty() and not q.available("q_k2_nails", "NPC_SMITH"), "po třech nových úkolech už dnes nikdo další nedá")
+	day.day += 1
+	check("q_k2_nails" in q.waiting(), "druhý den kovář shání hrdinu")
+	main.hud.refresh()
+	check(main.hud.list.text.contains("Kovář Bořek tě shání (kovárna)"), "HUD řekne, kdo a kde: " + main.hud.list.text)
+	check("\n".join(main.Rest.morning_news(main)).contains("Kovář Bořek (kovárna)"), "ráno zpráva, kdo hrdinu shání")
+	q.tracked = "q_k2_nails"
+	check(main.tracker.find_target() != Vector2i(-1, -1), "šipka vede k tomu, kdo hrdinu shání")
+	q.tracked = ""
+	q.state = state0
+	day.day = d0
+	village.start_day -= 30  # další testy nečekají na dny ve vesnici
+	main.hud.refresh()
 	check(main.hud.day_label.text.contains("Hlášení do dne %d" % village.report_by()), "HUD: hlášení místo normy: " + main.hud.day_label.text)
 	check(day.norm_done and day.phase() == "village", "ve vesnici není norma")
 	check(rep.mayor == 0 and rep.merchants == 0 and rep.staff == 60, "reputace vesnice od nuly, vězeňská zůstává")

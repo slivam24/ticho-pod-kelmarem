@@ -100,6 +100,8 @@ func refresh() -> void:
 		lines.append(tr("INTRO_GOAL_%d" % Day.intro))
 	if Quests.valek_waiting():
 		lines.append(tr("HUD_VALEK_WANTS"))
+	for id in Quests.waiting():
+		lines.append(preload("res://scripts/quest_log.gd").wants_line(id))
 	for text in [Quests.active_text(), Orders.hud_text()]:
 		if text:
 			lines.append_array(text.split("\n"))

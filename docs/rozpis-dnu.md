@@ -56,43 +56,40 @@ Zásada: dny 1 až 5 učí rytmus dne, 6 až 14 jsou střed (reputace, výroba, 
 
 Hluchá místa: žádná. Bez nového nebo splněného úkolu jsou jen 2 až 3 dny z kapitoly a nikdy dva po sobě.
 
-### Kapitola 2 (24 až 34 dní, počítáno od příchodu do vesnice)
+### Kapitola 2 (30 až 36 dní, počítáno od příchodu do vesnice)
+
+Stav po rozložení úkolů 26. 12. 2026 (nejvýš 3 nové denně, Dorganův případ před Divočáky). Před ním přišlo 6 nových úkolů hned první den a mezi 8. a 12. dnem skoro nic.
 
 | Úkol | Kategorie | Náplň | Přijat | Splněn |
 |---|---|---|---|---|
 | Hlas vody | Valek | příběh | 1 | 1 |
 | Střecha hájovny | radnice | donáška | 1 | 1 |
-| Krysy v sýpce | zemědělci | boj | 1 | 1 |
-| Rumpál na návsi | radnice | donáška | 1 | 2 |
-| Houby do kuchyně | obchodníci | donáška | 1 | 4 |
-| Plot kolem pole | zemědělci | donáška | 1 | 8–13 |
-| Lavice na návsi | radnice | donáška | 2 | 4–7 |
-| Hřebíky pro tesaře | výrobci | donáška | 4 | 4 |
-| Kožené zástěry | obchodníci | donáška | 4 | 7–16 |
-| Hlas země | Valek | výroba, příběh | 4 | 13–25 |
-| Divočáci v zelí | radnice | boj, donáška | 4–7 | 5–8 |
-| Lucerny u brány | radnice | donáška | 5–8 | 7–13 |
-| Brusný kámen | výrobci | donáška | 7 | 13–25 |
-| Dorganův případ: spis | Dorgan | pátrání | 7–13 | 10–16 |
-| Dorganův případ: svědek | Dorgan | pátrání | 10–16 | 11–17 |
-| Dorganův případ: výdřeva | Dorgan | donáška | 11–17 | 13–19 |
-| Prokleté kameny | finále | výprava, výroba | 13–19 | 14–25 |
-| Talismany do palisády | finále | výprava, výroba | 15–26 | 17–28 (jednou nesplněn) |
-| Šamanská zkouška | Valek | boj | 16–28 | 19 a 28 (dvakrát nesplněna) |
-| Odhalení | finále | boj | 18–29 | 20–31 |
-| Útěk z Dolního Brodu | finále | rozhovory, boj | 20–31 | 23–33 |
+| Rumpál na návsi | radnice | donáška | 2 | 2 |
+| Houby do kuchyně | obchodníci | donáška | 2 | 4 |
+| Hřebíky pro tesaře | výrobci | donáška | 3 | 7 |
+| Krysy v sýpce | zemědělci | boj | 4 | 4 |
+| Hlas země | Valek | výroba, příběh | 4 | 4–7 |
+| Lavice na návsi | radnice | donáška | 4 | 7–13 |
+| Kožené zástěry | obchodníci | donáška | 6 | 7–10 |
+| Šamanská zkouška | Valek | boj | 7–10 | 7–10 |
+| Plot kolem pole | zemědělci | donáška | 7 | 16–25 |
+| Brusný kámen | výrobci | donáška | 8 | 10–19 |
+| Dorganův případ: spis | Dorgan | pátrání | 7–13 | 7–13 |
+| Dorganův případ: svědek | Dorgan | pátrání | 7–13 | 8–14 |
+| Dorganův případ: výdřeva | Dorgan | donáška | 8–14 | 10–19 |
+| Divočáci v zelí | radnice | boj, donáška | 10–19 | 15–20 |
+| Lucerny u brány | radnice | donáška | 15–20 | 19–25 |
+| Prokleté kameny | finále | výprava, výroba | 19–25 | 20–26 |
+| Talismany do palisády | finále | výprava, výroba | 21–27 | 23–29 |
+| Odhalení | finále | boj | 24–30 | 28–31 |
+| Útěk z Dolního Brodu | finále | rozhovory, boj | 28–31 | 28–35 |
 
-**Hluchá místa** (seedy 0, 1 a 3, které kapitolu dohrály; bez nového nebo splněného úkolu je 9 až 19 dní kapitoly, často dva a víc po sobě):
+**Hluchá místa:** dny 11 až 12, 16 až 18 a před finále 25 až 28 (v nejpomalejším průběhu i 20 až 24). Sem míří čtyři navržené úkoly (pribeh-kapitola-2, Vyptávání a čtyři nové úkoly).
 
-- **Den 1 je přeplněný:** 6 nových úkolů najednou, 3 z nich hned splněné.
-- **Dny 5 až 6 a 8 až 12:** nové úkoly skupin došly (poslední je Brusný kámen 7. den), hráč jen shání materiál a čeká na Dorganův případ.
-- **Dny 14 až 18:** jen Dorganův případ a dodělávky.
-- **Dny 20 až 24** v pomalém průběhu: čekání na sošku a opály.
 - **Jednotvárnost:** ze 14 úkolů radnice, skupin a Dorgana je 10 čistá donáška. Eliška, kameník Hynek, bylinkářka Liduše a správce Kubát nemají žádný vlastní úkol.
-
-**Nesrovnalost:** Odhalení jde hrát bez Šamanské zkoušky (seed 3), ve vizi přesto mluví o drakovi, kterého hrdina ještě nemá.
-
-**Uvíznutý průběh (seed 2):** od 19. dne neměl robot peníze ani energii na poslední talisman. Chodil každé ráno marně pro kámen, do dolu pak nešel a dluh rostl do konce měření. Je to hlavně chyba rozhodování robota (hráč by šel těžit), ale ukazuje, že talismany jdou za hodně chudým hrdinou.
+- **Zachránění při útěku:** 4, 5, 7 a 2. Výrobci skončili dvakrát na 16 a jednou na 19, tedy těsně pod prahem 20.
+- **Chudý hrdina:** bez 3 zlaťáků na jídlo se hrdina budí s polovinou energie a dluh roste. Vyjde se z toho těžbou, robot v tom ale dvakrát uvízl, než dostal lepší rozhodování.
+- **Nesrovnalost:** Odhalení jde hrát bez Šamanské zkoušky, ve vizi přesto mluví o drakovi, kterého hrdina ještě nemá.
 
 ## Co se rozhodlo kvůli výpočtu (5. 12. 2026)
 

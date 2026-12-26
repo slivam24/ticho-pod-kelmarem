@@ -194,4 +194,24 @@ func _initialize() -> void:
 	check(not main.battle_ui.visible and not main.player.busy, "po boji se hra vrátí na mapu")
 	check(root.get_node("Hero").xp == 1 and not main.map.has_node("Rat1"), "krysa zmizela, zkušenost uložena u hrdiny")
 	check(h.energy < 12, "energie spotřebovaná v boji zůstává i po boji")
+	# Boj bez útěku musí skončit, i když oběma dojde energie (robot v něm 26. 12. 2026 uvízl): hrdina s 1 energií na Úder nemá
+	var stuck := Combatant.new()
+	stuck.name_key = "HERO_NAME"
+	stuck.defense = 0
+	stuck.max_hp = 40
+	stuck.hp = 40
+	stuck.max_energy = 10
+	stuck.energy = 1
+	stuck.abilities.assign(["strike"])
+	var tired := Combatant.from_enemy("mayor_guard")
+	tired.energy = 0
+	var fight := Battle.new([stuck], [tired])
+	var turns := 0
+	while fight.outcome == "" and turns < 500:
+		turns += 1
+		if fight.current().side == 0:
+			fight.flee()
+		else:
+			fight.enemy_turn()
+	check(fight.outcome == "lost", "boj bez útěku a bez energie skončí prohrou, ne zaseknutím (%d tahů)" % turns)
 	quit(1 if failed else 0)

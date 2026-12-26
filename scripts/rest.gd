@@ -7,6 +7,9 @@ static func morning_news(main: Node) -> PackedStringArray:
 		out.append(main.tr(key))
 	for key in Quests.hints_for_tomorrow():
 		out.append(main.tr(key))
+	var who := Array(Quests.waiting()).map(func(id): return "%s (%s)" % [main.tr(main.quest_log.GIVERS[id]), main.tr(main.quest_log.PLACES[main.quest_log.GIVERS[id]])])
+	if not who.is_empty():
+		out.append(main.tr("MORNING_WANTS") % ", ".join(who))
 	return out
 
 

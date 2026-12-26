@@ -88,7 +88,11 @@ Po Dorganově případu dá starosta zakázku **Prokleté kameny**: v lese proti
 - **Štola:** zával na severozápadě civilního dolu (5,9). Uvolnění stojí 3 energie, pak dorazí **Mor-Gazh se dvěma gobliny** a hrdina kryje ústup. Po prohře se dá zkusit znovu.
 - **Konec:** po vítězství se štola zřítí, uprchlíci vyjdou za horou. Hra jmenuje zachráněné, Strnad (když jde) zjistí, že ho starosta obvinil křivě. Odměna 20 zk., pak závěrečné stránky kapitoly 2 (Hrát dál nebo Ukončit). Kapitola 3 začne jako odboj uprchlíků.
 
-**Počet úkolů:** bez limitu, ale postava nedá další úkol, dokud hráč nesplní její rozpracovaný.
+**Počet úkolů:** rozpracovaných bez limitu, ale postava nedá další úkol, dokud hráč nesplní její rozpracovaný. Nových nejvýš 3 za den (uživatel 26. 12. 2026).
+
+**Nejdřívější den ve vesnici (26. 12. 2026, dny navrhl Claude):** 1 Střecha a Hlas vody, 2 Rumpál a Houby do kuchyně, 3 Hřebíky a Krysy v sýpce, 4 Lavice a Hlas země, 5 Plot, 6 Divočáci a Kožené zástěry, 8 Lucerny a Brusný kámen. Dorganův případ dál od 30 u starosty, na radnici má přednost před Divočáky a Lucernami. Předchozí úkol postavy musí být hotový.
+
+**Kdo hrdinu shání:** postava s novým úkolem se ohlásí v HUD („Kovář Bořek tě shání (kovárna)“), v ranní zprávě a v záložce Úkoly, odkud k ní jde zapnout šipka. Valek se volá na podložce v hájovně.
 
 **Drby v hostinci:** Strnad každý den řekne jinou ze šesti zpráv (Dorgan v Kamenné bráně, stopy za palisádou, Kubát, goblini na východě, starosta, kněžka a kletby). Jen nálada a stopy, nic neprozradí.
 
@@ -111,3 +115,69 @@ Suroviny prodává Eliška. Předměty k odevzdání se berou nejdřív z batohu
 - Kovář: 2 hadrové rukavice, pak prsten Síly (výrobci).
 - Strnad: kožené boty, pak 2 čepice (obchodníci).
 - Zakázky z vězení se ve vesnici nenabízejí.
+
+## Vyptávání a čtyři nové úkoly [NÁVRH 26. 12. 2026, čeká na schválení uživatele, není ve hře]
+
+### Nový typ úkolu: Zjisti informaci
+
+1. Zadavatel položí otázku, na kterou nezná odpověď. Hrdina obchází vesničany, v rozhovoru jim přibude volba **Zeptat se na …** (10 minut).
+2. Každý řekne **základní odpověď zadarmo**. Kdo něco tají, u toho jde zkusit jedna ze tří cest (d20 + vlastnost, šance je u volby vidět):
+   - **Charisma: přemluvit.** Řekne, co nechtěl.
+   - **Inteligence: všimnout si rozporu.** Odpověď nesedí s tím, co hrdina už ví nebo vidí.
+   - **Moudrost: poznat, co za tím je.** Strach, stud, nebo lež.
+3. Neúspěch stojí 20 minut a u stejného člověka jde zkusit znovu až další den. Úkol se nedá zkazit natrvalo.
+4. Zjištěné stopy se zapisují do záložky Úkoly (**Co víš**).
+5. Od dvou stop jde za zadavatelem vyslovit závěr: hráč **sám vybere odpověď** z několika možností. Víc stop znamená větší jistotu a víc zkušeností (+1 za každou nad dvě). Špatný závěr úkol také ukončí, ale s menší odměnou a jiným koncem.
+
+Základní odpovědi zadarmo stačí k rozumnému odhadu, vlastnosti dávají jistotu. Postava bez Charismatu tedy neuvízne.
+
+### Kdo bere lampy (správce Kubát, 7. den, vyptávání)
+
+Z civilního dolu mizí v noci lampy, už šest. Zámek je celý. Kubát podezřívá kameníka Hynka, který bydlí u cesty, a chce důkaz, než to řekne starostovi.
+
+| Koho se ptát | Zadarmo | Přes vlastnost |
+|---|---|---|
+| kameník Hynek | „V noci spím. Kámen v noci netešu.“ | Moudrost: nelže, ale bojí se. Viděl v lese světla a nikomu to neřekl |
+| kovář Bořek | Klíče od dolu dělal on, dva kusy | Inteligence: jeden má Kubát, druhý je v účtu radnice |
+| hostinský Strnad | Kubát u něj večer sedává, klíč nosí na opasku | Charisma: ani jednou ho neztratil, Strnad by to věděl |
+| bylinkářka Liduše | Ráno našla u potoka střepy ze skla | Moudrost: stopy vedly na severovýchod, v městských botách |
+
+**Závěr:** Hynek, zapomnětlivý Kubát, nebo **někdo s klíčem z radnice** (správně). Kubát ztichne: „Tohle jsem neslyšel. A ty jsi to neřekl.“ Starostu nikdo nejmenuje, je to první stopa k Odhalení (lampy svítí u přístroje).
+**Odměna:** 6 zkušeností, 10 zl, +5 u výrobců (Hynek je očištěný). Při obvinění Hynka 3 zkušenosti a −5 u výrobců.
+
+### Čísla, která nesedí (Eliška Strnadová, 9. den, vyptávání a volba)
+
+Eliška vede účty obchodu. Otec každý měsíc odnese deset zlaťáků a nechce říct kam. Bojí se, že hraje v kostky.
+
+- **Strnad** zapírá. Charisma: přizná, že má na radnici starý dluh. Moudrost: nestydí se, má strach.
+- **Účetní kniha** v obchodě. Inteligence: dluh je dávno splacený, platí se dál bez potvrzení.
+- **Kněžka Vlasta** ví, že Strnad na radnici před lety něco podepsal, a víc říct nesmí.
+
+**Volba:** říct Elišce celou pravdu, nebo splnit Strnadovu prosbu a zatajit ji.
+- **Pravda:** +10 u obchodníků. Eliška začne schovávat opisy účtů.
+- **Mlčení:** +5 u obchodníků a 8 zl od Strnada. Eliška pozná, že hrdina něco ví.
+
+**Smysl:** hráč pozná, že starosta drží Strnada v hrsti, dřív než na něj v Dorganově případu hodí vinu. **Odměna:** 6 zkušeností.
+
+### Kvete po setmění (bylinkářka Liduše, 11. den, výprava)
+
+Liduše potřebuje tři květy noční svíce. Otevírají se až po 18. hodině a brána se zavírá ve 20:00. Hrdina má dvě hodiny, nebo přespí venku.
+
+- V lese jsou čtyři květy. **Moudrost:** pozná, že poslední se má nechat, aby kvetly i příští rok (+2 zkušenosti a poděkování).
+- Nejvzdálenější květ roste u stromů, které **usychají od kořenů**. Liduše zbledne: les stůně od severovýchodu a bylina na to není.
+
+**Odměna:** 5 zkušeností, 2 léčivé lektvary, +10 u výrobců. Napětí dělá čas a brána, ne donáška.
+
+### Klepání ve skále (kameník Hynek, 16. den, záhada a boj)
+
+Ve skále za Hynkovou chatou v noci něco klepe. Hynek netesá už týden a tvrdí, že je to jen voda. Prosí hrdinu, ať to jde poslechnout.
+
+- Ve skále je **duch kamene svázaný černým lanem z kořenů**, stejným, jaké zbyde po Kamenném stínu ve Zkoušce.
+- **Moudrost nebo otevřená větev země:** hrdina ducha uklidní a lano přeřeže bez boje.
+- **Boj:** jinak se duch brání. Po výhře lano praskne a duch odejde.
+
+**Smysl:** druhý důkaz, že někdo v okolí váže duchy násilím. **Odměna:** 7 zkušeností, granát, +10 u výrobců. Bez boje navíc 2 opracované kameny.
+
+### Vize draka bez draka
+
+Odhalení jde hrát i bez Šamanské zkoušky, vize přesto mluví o drakovi. Návrh: kdo draka nemá, uvidí ve vizi Valka, který ho k světlu dovede. Odhalení se tím na zkoušku neváže a nic se nezablokuje.

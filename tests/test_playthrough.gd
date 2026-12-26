@@ -58,6 +58,7 @@ func log_line(what: String) -> void:
 	if log_file:
 		var c: Combatant = hero().c
 		log_file.store_line("  %s%s: %s  [energie %d, zdraví %d/%d, zlato %d]" % [day().time_text() + " " if root.get_node("Village").chapter == 2 else "", main.map.name if main.map else "-", what, c.energy, c.hp, c.max_hp, inv().gold])
+		log_file.flush()  # když se běh zasekne, je v logu vidět kde
 
 
 ## Zapíše, co se od minula změnilo.

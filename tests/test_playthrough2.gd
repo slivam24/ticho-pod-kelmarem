@@ -23,6 +23,7 @@ const BAD_Q := 2  ## prsten kvality Zmetek (−1) a Špatná (0) vlastnost nezve
 const LEATHER := ["leather_helmet", "leather_boots"]
 const GOLD_KEEP := 20  ## rezerva na jídlo a denní platbu (10 zl), když robot platí lekci, sadu nebo dřevo
 const MAYOR_QUESTS := ["q_k2_roof", "q_k2_well", "q_k2_benches", "q_k2_boars", "q_k2_lanterns", "q_d1", "q_d2", "q_d3"]
+const GIVER_NPC := {"Kovar": "NPC_SMITH", "Strnad": "NPC_STRNAD"}
 const GIVERS := [["res://scenes/maps/kovarna.tscn", "Kovar"], ["res://scenes/maps/hostinec.tscn", "Strnad"]]  ## zadavatelé zakázek kapitoly 2
 const HOME_RESERVE := 4  ## energie na cestu z dolu domů (kroky v lese a rezerva na přepadení; přechod energii nebere)
 const MINE_ENERGY := 12  ## s menší energií ráno do dolu nejde (cesta tam a zpět 4 až 6, žíla asi 5), den odpočívá
@@ -501,7 +502,7 @@ func civil_mine() -> void:
 		if day().day != today:
 			stats.collapses += 1
 			return
-		if hero().c.energy < HOME_RESERVE + VEIN_ENERGY + (VEIN_MARGIN if inv().gold >= 3 else 0) or day().clock >= LEAVE_AT or hero().c.hp < hero().c.max_hp * 0.4:
+		if hero().c.energy < HOME_RESERVE + VEIN_ENERGY + (VEIN_MARGIN if inv().gold >= 3 else -2) or day().clock >= LEAVE_AT or hero().c.hp < hero().c.max_hp * 0.4:
 			break
 		var veins: Array = main.map.get_children().filter(func(n): return n is Vein and not n.is_queued_for_deletion())
 		if veins.is_empty():
@@ -583,6 +584,9 @@ func play_day() -> void:
 	await mayor()
 	if day().day == today:
 		await church()
+	for g in GIVERS:  # kdo hrdinu shání (HUD), k tomu dojde i v den dolu (26. 12. 2026)
+		if day().day == today and Array(q().waiting()).any(func(id): return main.quest_log.GIVERS[id] == GIVER_NPC[g[1]]):
+			await visit_npc(g[0], g[1])
 	if day().day == today and not pit_day() and farm_work():
 		await farm()
 	if wood_needed() > 0 and day().day == today:
@@ -594,7 +598,7 @@ func play_day() -> void:
 		pass  # vyráběl nebo opravoval: do dolu už nejde (pozdě, kolaps); den bez práce v dílně nepropadne
 	elif quest_needs().has("boar_hide") and day().day == today and hero().c.energy >= MINE_ENERGY:
 		await forest()
-	elif vil().has_permit() and day().day == today and hero().c.energy >= (MINE_ENERGY if inv().gold >= 3 else HOME_RESERVE + VEIN_ENERGY):  # bez peněz na jídlo jde i s méně energie, jinak by nikdy nevydělal
+	elif vil().has_permit() and day().day == today and hero().c.energy >= (MINE_ENERGY if inv().gold >= 3 else HOME_RESERVE + VEIN_ENERGY - 2):  # bez peněz (hladový má ráno jen polovinu energie) na jídlo jde i s méně energie, jinak by nikdy nevydělal
 		await civil_mine()
 	elif vil().has_permit():
 		trace("odpočinek, do dolu nejde")

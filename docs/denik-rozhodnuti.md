@@ -4,6 +4,16 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Rozložení úkolů a kdo hrdinu shání (26. 12. 2026)**
+- Uživatel: v kapitole 2 nejvýš 3 nové úkoly za den a hráč se má dozvědět, kdo pro něj má úkol, aby nemusel obcházet všechny.
+- Dny podle Clauda (lze změnit): úkoly vesnice mají nejdřívější den od příchodu (`vday`), rozpis je v pribeh-kapitola-2. Strop 3 denně platí i pro ostatní úkoly kapitoly.
+- Zadavatelé se hlásí v HUD a v seznamu (J), v ranní zprávě a v záložce Úkoly (Shánějí tě), kde Enter zapne šipku k nim. Kapitola 1 zůstává u vzkazu od předáka.
+- Robot chodí za tím, kdo ho shání, i ve dnech dolu a bez peněz už nechodí marně pro kámen (uvízlý průběh z měření).
+- Rozhodl Claude (lze změnit): Dorganův případ jde na radnici hned po Lavicích, Divočáci a Lucerny až po něm. Proč: po rozložení začínal případ až kolem 13. až 22. dne a střed kapitoly byl prázdný.
+- Robot (seedy 0 až 3): všechny průběhy dohrály, kapitola trvá 30 až 36 dní, zachránění 4, 5, 7 a 2 (před rozložením 7 ve třech dohraných průbězích). Tabulka v rozpis-dnu.
+- Oprava boje: tam, odkud nejde utéct (stráže starosty, zkouška, Temný lovec), nabere vyčerpaný nepřítel dech (+2 energie místo čekání). Dřív se boj mohl zaseknout, když nepřátelům došla energie a hrdinovi zbyla 1 (Úder stojí 2).
+- Uživatel chce nový typ úkolu Zjisti informaci s vlivem Charismatu, Inteligence a Moudrosti: návrh a čtyři příběhy v pribeh-kapitola-2 čekají na schválení.
+
 **Testovací vydání 26. 12. 2026**
 - Uživatel schválil build s opravami po auditu a odvodem při kolapsu: pre-release test-2026-12-26 (Windows, macOS, Android version/code 4) a web. Exe ověřené spuštěním, APK podpisem (stejný klíč jako dřív) a výpisem balíčku.
 

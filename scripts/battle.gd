@@ -208,6 +208,8 @@ func enemy_turn() -> PackedStringArray:
 			return use(id, targets[rng.randi() % targets.size()])
 	last_user = u
 	last_used = ""
+	if u.flee_dc >= CombatData.NO_FLEE:  # odkud nejde utéct, tam musí boj skončit: vyčerpaný nepřítel nabere dech
+		u.energy += 2
 	var out := PackedStringArray([tr("LOG_WAIT") % tr(u.name_key)])
 	_end_turn(u, "", out)
 	return out

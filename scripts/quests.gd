@@ -17,7 +17,7 @@ signal goal_done(id: String)  ## cíl úkolu právě splněný (zbývá odevzdat
 ## - "risk": {chance, action, line}.
 ## - "reward": {xp, items, gold, rep: {staff/inmates: n}, gear: [kus rovnou na sebe]}.
 ## - "track": "main" (výchozí), "s" (Valek) nebo "v" (Lubor). Nejvýš 1 nový hlavní a 1 nový mistrovský (s nebo v) úkol za den, rozpracované nejvýš 2 hlavní, 1 s a 1 v.
-## - "gate": spouštěč (docs: Spouštěče úkolů): {"day": nejdřívější den, "level", "mining", "craft" (Výroba), "staff", "inmates" (reputace),
+## - "gate": spouštěč (docs: Spouštěče úkolů): {"day": nejdřívější den, "vday": nejdřívější den ve vesnici (den příchodu = 1), "level", "mining", "craft" (Výroba), "staff", "inmates" (reputace),
 ##   "after": [id splněných úkolů], "or_rep": {staff/inmates: práh} (stačí jeden), "gold_alt": {"cost": zlaťáky, "waive": [podmínky, které platba nahradí], "xp": méně zkušeností, "give": {předměty při přijetí}, "skip": [předměty, které se neodevzdávají], "done": hned splněno}, "or_done": [úkoly, které nahradí or_rep]}.
 ## - "hint": klíč textu, který hráč dostane den před nejdřívějším dnem.
 ## - "goal": popis pro záložku Úkoly, když nestačí řádky "progress" (ty řekne i zadavatel).
@@ -202,7 +202,7 @@ const QUESTS := {
 		"reward": {"xp": 5, "branch": "water"},
 	},
 	"q_e_earth": {
-		"title": "E2_TITLE", "track": "e", "event": "vision_earth", "count": 1,
+		"title": "E2_TITLE", "track": "e", "gate": {"vday": 4}, "event": "vision_earth", "count": 1,
 		"offer": ["E2_OFFER_1", "E2_OFFER_2"], "goal": ["E2_GOAL"], "turn_in": ["E2_TURN_1", "E2_TURN_2"], "done": ["E_DONE"],
 		"reward": {"xp": 5, "branch": "earth"},
 	},
@@ -224,7 +224,7 @@ const QUESTS := {
 	},
 	"q_k2_well": {
 		"title": "K2Q2_TITLE",
-		"gate": {"after": ["q_k2_roof"]},
+		"gate": {"vday": 2, "after": ["q_k2_roof"]},
 		"event": "none",
 		"count": 0,
 		"offer": ["K2Q2_OFFER_1", "K2Q2_OFFER_2"],
@@ -237,7 +237,7 @@ const QUESTS := {
 	## Další úkoly kapitoly 2 (uživatel 11. 12. 2026: víc úkolů ve vesnici, obsah Claude). Radnice +10 u starosty, kovář a Strnad hlavní úkoly skupin po +10.
 	"q_k2_benches": {
 		"title": "K2Q3_TITLE",
-		"gate": {"after": ["q_k2_well"]},
+		"gate": {"vday": 4, "after": ["q_k2_well"]},
 		"event": "none", "count": 0,
 		"offer": ["K2Q3_OFFER_1", "K2Q3_OFFER_2"], "progress": ["K2Q3_PROGRESS"], "turn_in": ["K2Q3_TURN_IN"], "done": ["K2Q3_DONE"],
 		"consume": {"plank": 4},
@@ -245,7 +245,7 @@ const QUESTS := {
 	},
 	"q_k2_boars": {
 		"title": "K2Q4_TITLE",
-		"gate": {"after": ["q_k2_benches"]},
+		"gate": {"vday": 6, "after": ["q_k2_benches"]},
 		"event": "none", "count": 0,
 		"offer": ["K2Q4_OFFER_1", "K2Q4_OFFER_2"], "progress": ["K2Q4_PROGRESS"], "turn_in": ["K2Q4_TURN_IN"], "done": ["K2Q4_DONE"],
 		"consume": {"boar_hide": 3},
@@ -253,7 +253,7 @@ const QUESTS := {
 	},
 	"q_k2_lanterns": {
 		"title": "K2Q5_TITLE",
-		"gate": {"after": ["q_k2_boars"]},
+		"gate": {"vday": 8, "after": ["q_k2_boars"]},
 		"event": "none", "count": 0,
 		"offer": ["K2Q5_OFFER_1", "K2Q5_OFFER_2"], "progress": ["K2Q5_PROGRESS"], "turn_in": ["K2Q5_TURN_IN"], "done": ["K2Q5_DONE"],
 		"consume": {"copper_plate": 2},
@@ -261,6 +261,7 @@ const QUESTS := {
 	},
 	"q_k2_nails": {
 		"title": "K2S1_TITLE",
+		"gate": {"vday": 3},
 		"event": "none", "count": 0,
 		"offer": ["K2S1_OFFER_1", "K2S1_OFFER_2"], "progress": ["K2S1_PROGRESS"], "turn_in": ["K2S1_TURN_IN"], "done": ["K2S1_DONE"],
 		"consume": {"copper_wire": 6},
@@ -268,7 +269,7 @@ const QUESTS := {
 	},
 	"q_k2_whetstone": {
 		"title": "K2S2_TITLE",
-		"gate": {"after": ["q_k2_nails"]},
+		"gate": {"vday": 8, "after": ["q_k2_nails"]},
 		"event": "none", "count": 0,
 		"offer": ["K2S2_OFFER_1", "K2S2_OFFER_2"], "progress": ["K2S2_PROGRESS"], "turn_in": ["K2S2_TURN_IN"], "done": ["K2S2_DONE"],
 		"consume": {"cut_stone": 2},
@@ -276,6 +277,7 @@ const QUESTS := {
 	},
 	"q_k2_kitchen": {
 		"title": "K2H1_TITLE",
+		"gate": {"vday": 2},
 		"event": "none", "count": 0,
 		"offer": ["K2H1_OFFER_1", "K2H1_OFFER_2"], "progress": ["K2H1_PROGRESS"], "turn_in": ["K2H1_TURN_IN"], "done": ["K2H1_DONE"],
 		"consume": {"cave_bolete": 6},
@@ -283,7 +285,7 @@ const QUESTS := {
 	},
 	"q_k2_aprons": {
 		"title": "K2H2_TITLE",
-		"gate": {"after": ["q_k2_kitchen"]},
+		"gate": {"vday": 6, "after": ["q_k2_kitchen"]},
 		"event": "none", "count": 0,
 		"offer": ["K2H2_OFFER_1", "K2H2_OFFER_2"], "progress": ["K2H2_PROGRESS"], "turn_in": ["K2H2_TURN_IN"], "done": ["K2H2_DONE"],
 		"consume": {"tanned_leather": 3},
@@ -292,13 +294,14 @@ const QUESTS := {
 	## Statek Bohuslava Klase (K2-M6, návrh Claude schválený uživatelem 19. 12. 2026): krysy v sýpce, pak plot z prken.
 	"q_k2_granary": {
 		"title": "K2F1_TITLE",
+		"gate": {"vday": 3},
 		"event": "defeat_barn_rat", "count": 3,
 		"offer": ["K2F1_OFFER_1", "K2F1_OFFER_2"], "progress": ["K2F1_PROGRESS"], "turn_in": ["K2F1_TURN_IN"], "done": ["K2F1_DONE"],
 		"reward": {"xp": 4, "gold": 6, "rep": {"farmers": 10}},
 	},
 	"q_k2_fence": {
 		"title": "K2F2_TITLE",
-		"gate": {"after": ["q_k2_granary"]},
+		"gate": {"vday": 5, "after": ["q_k2_granary"]},
 		"event": "none", "count": 0,
 		"offer": ["K2F2_OFFER_1", "K2F2_OFFER_2"], "progress": ["K2F2_PROGRESS"], "turn_in": ["K2F2_TURN_IN"], "done": ["K2F2_DONE"],
 		"consume": {"plank": 4},
@@ -419,6 +422,7 @@ const QUESTS := {
 
 ## Úkoly potřebné k propuštění (docs: úkoly 1 až 4 a dungeon).
 const MARKET_REOPEN := 20  ## o kolik musí reputace u vězňů vzrůst, než Pištík zase obchoduje (rozhodl uživatel 7. 12. 2026)
+const VILLAGE_NEW := 3  ## kapitola 2: nejvýš tolik nových úkolů za den (uživatel 26. 12. 2026)
 const RELEASE_QUESTS := ["q_pickaxe", "q_dispute", "q_sick", "q_package", "q_s1", "q_s2", "q_s3", "q_s4", "q_s5", "q_dungeon"]
 
 var state := {}  ## id -> {"status": "active"|"done", "progress": int}
@@ -449,6 +453,8 @@ func gate_missing(id: String) -> PackedStringArray:
 		return out
 	if Day.day < g.get("day", 0):
 		out.append("day")
+	if Day.day - Village.start_day + 1 < g.get("vday", -1000):
+		out.append("vday")
 	if Hero.level() < g.get("level", 0):
 		out.append("level")
 	if Hero.mining_level() < g.get("mining", 0):
@@ -528,7 +534,9 @@ func _track(id: String) -> String:
 func _slot_free(id: String) -> bool:
 	if not gates:
 		return true
-	if Village.chapter == 2:  # bez limitu úkolů, ale postava nedá další, dokud hráč nesplní její rozpracovaný (uživatel 11. 12. 2026)
+	if Village.chapter == 2:  # nejvýš VILLAGE_NEW nových za den a postava nedá další, dokud hráč nesplní její rozpracovaný (uživatel 11. a 26. 12. 2026)
+		if state.values().filter(func(s): return s.get("since", 0) == Day.day).size() >= VILLAGE_NEW:
+			return false
 		var givers: Dictionary = preload("res://scripts/quest_log.gd").GIVERS
 		var who: String = givers.get(id, "")
 		return who == "" or not state.keys().any(func(o): return o != id and state[o].status == "active" and givers.get(o, "") == who)
@@ -591,6 +599,24 @@ const VALEK_QUESTS := ["q_s1", "q_s2", "q_s3", "q_s4", "q_s5", "q_supports", "q_
 ## Má předák nový úkol k nabídnutí? (HUD: Předák s tebou chce mluvit; uživatel 7. 12. 2026)
 func valek_waiting() -> bool:  # bez spouštěčů (testy) se nabízí všechno, připomínka by svítila pořád
 	return gates and VALEK_QUESTS.any(func(id): return status(id) == "new" and available(id, "NPC_VALEK"))
+
+
+## Kapitola 2: úkoly, které teď někdo hrdinovi chce zadat, pro každého zadavatele jeden (HUD, ráno a záložka Úkoly).
+func waiting() -> PackedStringArray:
+	var out := PackedStringArray()
+	if not gates or Village.chapter != 2:
+		return out
+	var givers: Dictionary = preload("res://scripts/quest_log.gd").GIVERS
+	var seen := []
+	for id in givers:
+		if not (id.begins_with("q_k2_") or id.begins_with("q_e_") or id in ["q_d1", "q_d2", "q_d3"]) or givers[id] in seen:
+			continue
+		if givers[id] == "NPC_MAYOR" and status("q_k2_expose") != "new":  # po Odhalení je radnice prázdná
+			continue
+		if status(id) == "new" and available(id, givers[id]):
+			seen.append(givers[id])
+			out.append(id)
+	return out
 
 
 ## Může mluvčí úkol nabídnout? (předchozí úkol, práh reputace)

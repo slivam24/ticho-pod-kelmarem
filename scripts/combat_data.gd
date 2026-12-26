@@ -40,6 +40,9 @@ const ABILITIES := {
 	"crushing_bite": {"name": "AB_CRUSHING_BITE", "mana": 2, "cd": 1, "kind": "attack", "stat": "sil", "dice": [2, 6], "add_mod": 1, "target": "enemy"},
 }
 
+const NO_FLEE := 30  ## obtížnost útěku, od které se z boje utéct nedá (zkouška, stráže starosty, Temný lovec)
+
+
 static func energy_cost(id: String) -> int:
 	return ABILITIES[id].get("energy", 1)
 

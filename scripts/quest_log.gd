@@ -15,6 +15,9 @@ const GIVERS := {"q_pickaxe": "NPC_DORGAN", "q_dispute": "NPC_JIRKA", "q_sick": 
 	"q_k2_granary": "NPC_FARMER", "q_k2_fence": "NPC_FARMER",
 	"q_d1": "NPC_MAYOR", "q_d2": "NPC_MAYOR", "q_d3": "NPC_MAYOR", "q_k2_opal": "NPC_MAYOR", "q_k2_talismans": "NPC_PRIEST", "q_k2_expose": "NPC_PRIEST", "q_k2_evacuate": "NPC_PRIEST",
 	"q_e_water": "NPC_VALEK", "q_e_earth": "NPC_VALEK", "q_e_trial": "NPC_VALEK"}
+## Kde zadavatel kapitoly 2 čeká.
+const PLACES := {"NPC_MAYOR": "PLACE_HALL", "NPC_SMITH": "PLACE_SMITHY", "NPC_STRNAD": "PLACE_INN", "NPC_FARMER": "PLACE_FARM",
+	"NPC_PRIEST": "PLACE_CHURCH", "NPC_VALEK": "PLACE_MAT"}
 ## Portrét postavy, za kterou se s úkolem vrátit.
 const FACES := {"NPC_DORGAN": "res://assets/own/dorgan/Faceset.png", "NPC_HANUS": "res://assets/own/hanus/Faceset.png",
 	"NPC_JIRKA": "res://assets/ninja/actors/Boy/Faceset.png", "NPC_LUBOR": "res://assets/own/lubor/Faceset.png",
@@ -78,6 +81,11 @@ func open() -> void:
 		_button(star + mark + tr(Quests.QUESTS[id].title), _show_quest.bind(id), Color(1, 0.85, 0.4) if star else Color(1, 1, 1), track.bind(id))
 	if active.is_empty():
 		_header(tr("HUD_LIST_EMPTY"), Color(0.6, 0.6, 0.6))
+	var waiting := Quests.waiting()
+	if not waiting.is_empty():
+		_header(tr("QL_WAITING"))
+		for id in waiting:  # Enter: šipka k zadavateli
+			_button(("» " if id == Quests.tracked else "") + tr(GIVERS[id]), _show_waiting.bind(id), Color(1, 0.85, 0.4) if id == Quests.tracked else Color(1, 1, 1), track.bind(id))
 	var orders := Orders.hud_text()
 	if orders:
 		_header(tr("QL_ORDERS"))
@@ -126,6 +134,18 @@ func describe(id: String) -> String:
 	if not ways.is_empty():
 		lines.append(tr("QL_OTHER_WAY") % ", ".join(ways))
 	return "\n".join(lines)
+
+
+## „Kovář Bořek tě shání (kovárna)“
+static func wants_line(id: String) -> String:
+	return TranslationServer.translate("HUD_WANTS") % [TranslationServer.translate(GIVERS[id]), TranslationServer.translate(PLACES[GIVERS[id]])]
+
+
+func _show_waiting(id: String) -> void:
+	var who: String = FACES.get(GIVERS[id], "")
+	face.texture = load(who) if who else null
+	item_name.text = tr(GIVERS[id])
+	detail.text = wants_line(id) + "\n" + tr("QL_WAITING_HINT")
 
 
 func _show_quest(id: String) -> void:

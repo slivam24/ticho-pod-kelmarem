@@ -208,7 +208,7 @@ func finale() -> void:
 				break
 			await interact(m)
 		story("opál (%d)" % inv().count("dark_opal"))
-	if day().day == today and cut_needed() > 0 and inv().count("rough_stone") < STONES * cut_needed():
+	if day().day == today and cut_needed() > 0 and inv().count("rough_stone") < STONES * cut_needed() and inv().gold >= Shop.buy_price("rough_stone") + 3:  # bez peněz radši do dolu (seed 2 uvízl)
 		await visit_npc(LES, "Kamenik")
 	if day().day == today and bench_work() and await goto(KOVARNA):
 		var bench: Array = main.map.get_children().filter(func(n): return n is Spot and n.station == "bench")
