@@ -4,6 +4,9 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Testovací vydání 26. 12. 2026**
+- Uživatel schválil build s opravami po auditu a odvodem při kolapsu: pre-release test-2026-12-26 (Windows, macOS, Android version/code 4) a web. Exe ověřené spuštěním, APK podpisem (stejný klíč jako dřív) a výpisem balíčku.
+
 **Oprava po auditu (26. 12. 2026)**
 - Uživatel: opravit nálezy auditu. Systémové Zpět na Androidu funguje jako Esc (dřív ukončilo hru a rozehraný den propadl). Třesení boje se vrací na posunuté místo (displej s pruhy). Schované dotykové ovládání pustí držený směr. HUD překresluje čas po minutách (dřív po hodinách). Přes otevřené okno nejde otevřít menu hrdiny. Nepovedený zápis (plný disk) nepřepíše uloženou hru a automatické uložení chybu ohlásí.
 - Rozhodl Claude: dotykové ovládání se schová i po stisku klávesy a dotyk ho vrátí (notebook s dotykovým displejem). export_presets.cfg je nově v repu jako záloha, hesla ani cesta ke klíči v něm nejsou a nesmí tam přijít.
