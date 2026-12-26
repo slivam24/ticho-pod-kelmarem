@@ -144,11 +144,18 @@ static func entry(main: Node) -> bool:
 
 ## Odchod z civilního dolu: v režimu odvodu se odevzdá polovina vytěžené rudy.
 static func exit(main: Node) -> void:
+	var due := take_tithe()
+	if due > 0:
+		main.hud.show_message(main.tr("MINE_TITHE_TAKEN") % due)
+
+
+## Odebere dnešní odvod a vrátí, kolik rudy to bylo (odchod z dolu i kolaps v něm).
+static func take_tithe() -> int:
 	var due := mini(Village.tithe_due(), Inventory.count("ore"))
 	Village.tithe_ore = 0
 	if due > 0:
 		Inventory.remove("ore", due)
-		main.hud.show_message(main.tr("MINE_TITHE_TAKEN") % due)
+	return due
 
 
 ## Vzácné nálezy v civilním dole (bez odvodu): úlomky kamene, drahý kámen, krystal.

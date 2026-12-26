@@ -85,6 +85,9 @@ static func collapse(main: Node, robbed := false, late := false, priest := false
 	if robbed and stolen > 0:
 		Inventory.remove("ore", stolen)
 		lines.append(main.tr("DAY_ROBBED") % stolen)
+	var tithe: int = main.Mine.take_tithe()  # před spánkem, odvod platí jen v den těžby
+	if tithe > 0:
+		lines.append(main.tr("MINE_TITHE_TAKEN") % tithe)
 	var carried: bool = main.map.has_meta("return_map") or (main.map is MineArea and Village.chapter == 1)  # z civilního dolu nikdo nenese
 	if priest:  # po Temném lovci ho najde kněžka a donese do kostela (9.13)
 		main.map.set_meta("return_map", KOSTEL)

@@ -619,6 +619,7 @@ func _initialize() -> void:
 	inv.add("ore", 9, true)
 	main.Mine.exit(main)
 	check(inv.count("ore") == 9 - floori(9 * 0.5 * 0.9), "při odchodu odvod: zbylo %d rudy" % inv.count("ore"))
+	check(village.tithe_ore == 0 and main.Mine.take_tithe() == 0, "odvod se nevybere dvakrát")
 	main.load_map(village.MINE, Vector2i(23, 22), false)
 	await frames()
 	check(main.map is MineArea and main.map.get_children().filter(func(n): return n is Vein).size() == 6 and day.zone_rate > 0.0, "civilní důl: 6 žil, napětí")
@@ -1011,6 +1012,21 @@ func _initialize() -> void:
 	rep.merchants = rc[1]
 	for id in ["q_k2_evacuate", "q_k2_expose", "q_k2_talismans", "q_k2_opal"]:
 		q.state.erase(id)
+
+	# Kolaps v civilním dole: správce si odvod vezme i tak (uživatel 26. 12. 2026)
+	main.load_map(village.MINE, Vector2i(23, 22), false)
+	inv.remove("ore", inv.count("ore"))
+	inv.add("ore", 10, true)
+	village.mine_mode = "tithe"
+	village.mine_day = day.day
+	village.tithe_ore = 10
+	var due: int = village.tithe_due()
+	main.Fight.collapse(main)
+	check(due > 0 and inv.count("ore") == 10 - due, "kolaps v dole: odvod %d, zbylo %d rudy" % [due, inv.count("ore")])
+	check(Array(main.dialog.lines).any(func(l): return l.contains("odvod")), "okno po kolapsu odvod řekne")
+	while main.dialog.visible:
+		main.dialog.advance()
+	await frames()
 
 	# Nová hra kapitolu 2 vypne (a vynuluje napětí z minulé hry)
 	day.danger = 300
