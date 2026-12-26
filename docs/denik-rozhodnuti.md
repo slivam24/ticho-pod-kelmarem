@@ -4,6 +4,9 @@ Nejnovější nahoře. Co jsme se rozhodli, kdo a proč. Zkráceno 7. 12. 2026: 
 
 ## 2026-12-07
 
+**Testovací vydání 27. 12. 2026**
+- Uživatel schválil build s těžším útěkem: pre-release test-2026-12-27 (Windows, macOS, Android version/code 9) a web.
+
 **Těžší útěk z Dolního Brodu (27. 12. 2026)**
 - Uživatel schválil ztížení závěrečného útěku. Důvod: po příběhových úkolech měl robot skupiny na 20 až 46, práh 20 už skoro nikoho neodmítl (zachránění 6 až 7 ze 7) a prohraný boj ve štole nic nestál.
 - Čísla rozhodl Claude: práh 25 pro toho, komu hrdina splnil všechny jeho úkoly, 45 pro ostatní. Návrat na 30 ne, protože práce u Klase dává jen +1 denně.
